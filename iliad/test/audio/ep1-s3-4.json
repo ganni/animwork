@@ -1,0 +1,246 @@
+{
+  "voice": "af_heart:0.3+bm_george:0.7",
+  "speed": 0.85,
+  "seconds": 121.12,
+  "cues": [
+    {
+      "scene": 3,
+      "pause": 3,
+      "picture": "The crowd of the army parts. An old man walks through the gap; behind him, the cart.",
+      "start": 0,
+      "end": 3
+    },
+    {
+      "scene": 3,
+      "who": "NARRATOR",
+      "say": "One day an old man walks into the camp, Chryses, a priest of Apollo, with a ransom too large to count. The Achaeans took his daughter when they sacked a town, and she was given to Agamemnon.",
+      "start": 3,
+      "end": 18.2,
+      "sentences": [
+        [
+          3,
+          11.5
+        ],
+        [
+          11.8,
+          18.2
+        ]
+      ],
+      "phonemes": "wˈʌn dˈeɪ ɐn ˈoʊld mˈæn wˈɔːks ˌɪntʊ ðə kˈæmp, kɹˈaɪzᵻz, ɐ pɹˈiːst ʌv ɐpˈɑːloʊ, wɪð ɐ ɹˈænsəm tˈuː lˈɑːɹdʒ tə kˈaʊnt. ðɪ ɐ kˈiːənz tˈʊk hɪz dˈɔːɾɚ wɛn ðeɪ sˈækt ɐ tˈaʊn, ænd ʃiː wʌz ɡˈɪvən tʊ ˈæɡə mˈɛmnɑːn."
+    },
+    {
+      "scene": 3,
+      "pause": 1.6,
+      "picture": "He holds the staff out to all of them.",
+      "start": 18.2,
+      "end": 19.8
+    },
+    {
+      "scene": 3,
+      "who": "CHRYSES",
+      "say": "Kings, and all you soldiers, may the gods let you take the city of Priam, and bring you safe home. Only let me have my child back. Take what I have brought. Be afraid of Apollo.",
+      "start": 19.8,
+      "end": 36.27,
+      "sentences": [
+        [
+          19.8,
+          27.28
+        ],
+        [
+          27.58,
+          30.65
+        ],
+        [
+          30.95,
+          33.3
+        ],
+        [
+          33.6,
+          36.27
+        ]
+      ],
+      "phonemes": "kˈɪŋz, ænd ˈɔːl juː sˈoʊldʒɚz, mˈeɪ ðə ɡˈɑːdz lˈɛt juː tˈeɪk ðə sˈɪɾi ʌv pɹˈiəm, ænd bɹˈɪŋ juː sˈeɪf hˈoʊm. ˈoʊnli lˈɛt mˌiː hæv maɪ tʃˈaɪld bˈæk. tˈeɪk wʌt aɪ hæv bɹˈɔːt. biː ɐfɹˈeɪd ʌv ɐpˈɑːloʊ."
+    },
+    {
+      "scene": 3,
+      "pause": 0.9,
+      "start": 36.27,
+      "end": 37.17
+    },
+    {
+      "scene": 3,
+      "who": "NARRATOR",
+      "say": "And the whole army shouts yes. One man says no.",
+      "start": 37.17,
+      "end": 42.87,
+      "sentences": [
+        [
+          37.17,
+          40.15
+        ],
+        [
+          40.45,
+          42.87
+        ]
+      ],
+      "phonemes": "ænd ðə hˈoʊl ˈɑːɹmi ʃˈaʊts jˈɛs. wˈʌn mˈæn sˈɛz nˈoʊ."
+    },
+    {
+      "scene": 3,
+      "pause": 2,
+      "picture": "Agamemnon stands. The painted crowd goes still.",
+      "start": 42.87,
+      "end": 44.87
+    },
+    {
+      "scene": 3,
+      "who": "AGAMEMNON",
+      "say": "Old man, don't let me find you by my ships again. Your god's staff won't help you. The girl is mine. She will grow old in my house, a long way from you, walking up and down at my loom, and coming to my bed.",
+      "start": 44.87,
+      "end": 63.67,
+      "sentences": [
+        [
+          44.87,
+          49.02
+        ],
+        [
+          49.32,
+          52.27
+        ],
+        [
+          52.57,
+          55.02
+        ],
+        [
+          55.32,
+          63.67
+        ]
+      ],
+      "phonemes": "ˈoʊld mˈæn, dˈoʊnt lˈɛt mˌiː fˈaɪnd juː baɪ maɪ ʃˈɪps ɐɡˈɛn. jʊɹ ɡˈɑːdz stˈæf woʊnt hˈɛlp juː. ðə ɡˈɜːl ɪz mˈaɪn. ʃiː wɪl ɡɹˈoʊ ˈoʊld ɪn maɪ hˈaʊs, ɐ lˈɔŋ wˈeɪ fɹʌm juː, wˈɔːkɪŋ ˌʌp ænd dˌaʊn æt maɪ lˈuːm, ænd kˈʌmɪŋ tə maɪ bˈɛd."
+    },
+    {
+      "scene": 3,
+      "pause": 1.3,
+      "start": 63.67,
+      "end": 64.97
+    },
+    {
+      "scene": 3,
+      "who": "AGAMEMNON",
+      "say": "Now go, while you can still walk.",
+      "start": 64.97,
+      "end": 68.1,
+      "sentences": [
+        [
+          64.97,
+          68.1
+        ]
+      ],
+      "phonemes": "nˈaʊ ɡˈoʊ, wˌaɪl juː kæn stˈɪl wˈɔːk."
+    },
+    {
+      "scene": 3,
+      "pause": 3.2,
+      "picture": "The priest lowers the staff. The vase stops. The camera pushes into his black shape.",
+      "start": 68.1,
+      "end": 71.3
+    },
+    {
+      "scene": 4,
+      "pause": 2.5,
+      "picture": "Step-off. The silhouette takes light: grey hair, a wet hem, walking away along the tide line.",
+      "start": 71.3,
+      "end": 73.8
+    },
+    {
+      "scene": 4,
+      "who": "NARRATOR",
+      "say": "He is afraid, and he does as he is told. He walks away in silence, along the edge of the loud sea.",
+      "start": 73.8,
+      "end": 83.13,
+      "sentences": [
+        [
+          73.8,
+          77.8
+        ],
+        [
+          78.1,
+          83.13
+        ]
+      ],
+      "phonemes": "hiː ɪz ɐfɹˈeɪd, ænd hiː dˈʌz æz hiː ɪz tˈoʊld. hiː wˈɔːks ɐwˈeɪ ɪn sˈaɪləns, ɐlˈɔŋ ðɪ ˈɛdʒ ʌvðə lˈaʊd sˈiː."
+    },
+    {
+      "scene": 4,
+      "pause": 7,
+      "picture": "Only the waves. He walks for longer than is comfortable.",
+      "start": 83.13,
+      "end": 90.13
+    },
+    {
+      "scene": 4,
+      "pause": 2.5,
+      "picture": "He stops. The staff goes into the sand. His hands lift, seen from behind.",
+      "start": 90.13,
+      "end": 92.63
+    },
+    {
+      "scene": 4,
+      "who": "CHRYSES",
+      "quiet": true,
+      "say": "Apollo. Lord of the silver bow. If I ever put a roof on a temple for you, and you were glad of it, hear me. Let your arrows make them pay for my tears.",
+      "start": 92.63,
+      "end": 107.62,
+      "sentences": [
+        [
+          92.63,
+          94.42
+        ],
+        [
+          94.72,
+          97.52
+        ],
+        [
+          97.82,
+          103.47
+        ],
+        [
+          103.77,
+          107.62
+        ]
+      ],
+      "phonemes": "ɐpˈɑːloʊ. lˈɔːɹd ʌvðə sˈɪlvɚ bˈoʊ. ɪf aɪ ˈɛvɚ pˌʊt ɐ ɹˈuːf ˌɔn ɐ tˈɛmpəl fɔːɹ juː, ænd juː wɜː ɡlˈæd ʌv ɪt, hˈɪɹ mˌiː. lˈɛt jʊɹ ˈæɹoʊz mˌeɪk ðˌɛm pˈeɪ fɔːɹ maɪ tˈɪɹz."
+    },
+    {
+      "scene": 4,
+      "pause": 3,
+      "picture": "The ribbons on the staff stir. Then the wind drops completely.",
+      "start": 107.62,
+      "end": 110.62
+    },
+    {
+      "scene": 4,
+      "who": "NARRATOR",
+      "say": "Remember him: a father with a ransom, asking for his child. There will be another, before the end.",
+      "start": 110.62,
+      "end": 119.12,
+      "sentences": [
+        [
+          110.62,
+          115.7
+        ],
+        [
+          116,
+          119.12
+        ]
+      ],
+      "phonemes": "ɹᵻmˈɛmbɚ hˌɪm: ɐ fˈɑːðɚ wɪð ɐ ɹˈænsəm, ˈæskɪŋ fɔːɹ hɪz tʃˈaɪld. ðɛɹ wɪl biː ɐnˈʌðɚ, bᵻfˌoːɹ ðɪ ˈɛnd."
+    },
+    {
+      "scene": 4,
+      "pause": 2,
+      "start": 119.12,
+      "end": 121.12
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+# The Iliad: guide
+
+Nine episodes, about two hours, all 24 books. This file holds the rules every episode follows. `OUTLINE.md` has the scenes, `screenplay/` has the scripts.
+
+## The story we are telling
+
+**The frame.** The poem opens with a father who brings a ransom for his child and is thrown out. It closes with a father who brings a ransom for his child and is heard. Chryses in Episode 1, Priam in Episode 9. Everything between is what it costs to get from the first answer to the second.
+
+**The thread.** Achilles' wrath. It changes its object twice: Agamemnon (Episodes 1 to 6), Hector (7 and 8), then it has nobody left to fall on (9).
+
+**The question.** What is a short life owed? Thetis raises it in Episode 1. In Episode 4 Achilles says he still has a choice: go home and live long unknown, or stay, die, and be remembered. In Episode 7 he chooses, for Patroclus. In Episode 9 he sits with Priam and talks about his own father, who will never see him again.
+
+**The other half.** Hector gets equal weight: commander, son, brother, husband, father. The Trojans are never "the enemy".
+
+## Rules
+
+1. **Homer only.** Nothing from later tradition inside the story: no heel, no wooden horse, no fall of Troy, no death of Achilles shown. The poem's own prophecies of these things are allowed, as prophecy.
+2. **No invented events, lines or motives.** Every spoken line condenses a speech that character makes at that point in the poem. The wording is ours, taken from no modern translation.
+3. **Staging is ours, and is marked.** Light, weather, gesture and camera may be added. Any physical detail that Homer doesn't give and a viewer might take for his is tagged `[staging]`.
+4. **Show the custom, then name it once.** Prizes, supplication, guest-friendship and burial each get one short explanation, at the first scene that needs it.
+5. **No moral at the end of a scene.** Stop on the image or the fact.
+6. **Background is kept short** and limited to what the poem itself refers to.
+7. **Lines with breath in them.** The narrator's normal sentence is long: clause after clause, each one a picture, so that it can be sung, and so that it can be cut at any comma in Mongolian. Homer's similes are told whole. A very short sentence is a blow, and a scene gets one or two. Present tense.
+8. **Let the picture do its work.** The narrator never says what we can already see. If a line describes the image, one of the two goes.
+9. **Say a thing directly.** Avoid the "not X but Y" pattern, which reads as a tic in Mongolian.
+
+## One voice
+
+The narrator performs every role, the way a bard sang Homer and a tuulch sings a tuul. No cast, no lip-sync.
+
+- `NARRATOR` is the storyteller. `AS ACHILLES` is the same voice, taking the part.
+- With one voice for everyone, **the wording has to tell them apart.** Cover the label, and you should still know who is speaking. The table below says how. Pace helps too: Achilles is fast and then suddenly quiet, Agamemnon slow and loud, Priam tired and exact.
+- **On the vase**, the speaker's painted name brightens while they speak.
+- **In 3D**, we never watch a mouth say the words. The speaker is seen from behind, in profile against light, from a distance, or through their hands. Often we watch the listener.
+
+| | How they talk |
+|---|---|
+| Achilles | In pictures: a bird feeding its chicks, a dead staff, honey and smoke. Asks questions and answers them himself. Runs on, then stops dead |
+| Agamemnon | Counts. I, me, mine. Gives orders, and finds somebody to blame |
+| Nestor | Starts with his youth, wanders, and arrives, late, at exactly the right point |
+| Odysseus | Polite, in good order, with the awkward part left out |
+| Ajax | As few words as possible, and all of them plain |
+| Diomedes | Blunt and correct. Never explains twice |
+| Patroclus | Gentle, and talks about other people. From the armour on, he boasts like the rest |
+| Hector | Plain. Keeps hearing what people will say about him one day |
+| Andromache | Counts her dead, and sees what is coming in small household details |
+| Priam | Says "child" to everyone. Exact about numbers and losses |
+| Hecuba | Speaks from the body: milk, teeth, iron |
+| Helen | Turns the blame on herself before anyone else can. Dry, and tired of it |
+| Paris | Agrees with you pleasantly, and nothing changes |
+| Zeus | Weary. Speaks of the future as if reading it from a list |
+| Hera, Athena | Hera is sharp and never forgets. Athena is level and practical |
+| Apollo | Reminds people that they are mortal |
+| Thetis | Asks, strokes, and mourns in advance |
+
+## Two worlds
+
+| | Vase | 3D |
+|---|---|---|
+| What lives there | Gods, armies, battles, assemblies, crowds, tales told inside the story | People alone or nearly alone: a shore, a hut, a gate, a loom |
+| How it feels | Public, fixed, already legend | Private, happening now |
+| Share | About 78 min | About 42 min |
+
+**Why it divides this way.** On the vase these people are famous. Off it, they are only people. The story steps off the vase when fame stops helping someone.
+
+**Gods.** On the vase they have bodies. In 3D an undisguised god is never a figure, only an effect: mist, wind, a shifted light, a dent in the sand. A god disguised as a mortal looks like that mortal in both worlds. The dead man in Achilles' dream (Episode 9) looks like himself, but firelight doesn't touch him.
+
+**Crossing over**
+- **Step-off (vase to 3D):** the vase stops turning, the camera pushes into one figure's black silhouette, and the glaze takes on light and depth. The figure is in the same pose on both sides of the cut.
+- **Return (3D to vase):** the person goes still, light drains to a silhouette, the clay comes up behind it.
+- At most two or three crossings each way per episode, always on a held pose.
+
+## Look
+
+**Vase.** The existing black-figure kit in `~/codes/bookish/the-iliad/motion/`: ochre clay, black glaze, added red and white, background `#17110E`. Women's skin is in added white. Each book opens with its existing panel as a card (`ХАЙЛААН I` to `ХАЙЛААН XXIV`). Books 11 to 18 are one day, so the painted sun crosses the sky through Episodes 5 to 7.
+
+**3D.** The look reached in the farewell film: low sun, long shadows, cool light in the shade, strand hair. Eevee. Few people, few objects, real distance between them.
+
+**Type.** Forum for titles, Alegreya Sans for text, Cormorant Garamond for captions, as in the vase intro.
+
+**Violence.** Deaths happen on the vase. In 3D we see what comes before and after.
+
+## People
+
+Vase emblems are the ones already in the panels.
+
+| | On screen | Vase emblem | What to hold on to |
+|---|---|---|---|
+| Achilles | АХИЛЛЭС | Sun; ringed shield from Book 19 | Fair hair. His hands: on a sword, a lyre, a dead friend's chest, an old man's wrist |
+| Patroclus | ПАТРОКЛ | Dots; sun when in Achilles' armour | Does what he is asked, until Episode 6 |
+| Agamemnon | АГАМЭМНОН | The king's staff | Stands while others sit, until Episode 7, when he is wounded and speaks from his seat |
+| Menelaus | МЭНЭЛАЙ | Dots | The wronged husband, decent, second to his brother |
+| Odysseus | ОДИССЭЙ | Crescent | Finds the words that work |
+| Ajax, son of Telamon | ИХ АЯКС | Tower shield | Defence. The last man still standing at the ships |
+| Diomedes | ДИОМЭД | Star | Young, correct, frightening |
+| Nestor | НЭСТОР | To design | Old, long-winded, usually right |
+| Briseis | БРИСЭИС | To design | Silent until Book 19 |
+| Hector | ХЭКТОР | Serpent; sun from Book 17 | The horsehair helmet |
+| Andromache | АНДРОМАХЭ | Veil | Her loom |
+| Priam | ПРИАМ | Old king, white beard | Kindness to Helen, then the hut |
+| Hecuba | ХЭКУБА | To design | |
+| Paris | ПАРИС | Leopard skin (was the star) | Beautiful, ashamed, unchanged by it |
+| Helen | ХЭЛЭН | To design | Weaves the war she is blamed for |
+| Sarpedon | САРПЭДОН | To design | Knows exactly why he fights |
+| Zeus | ЗЕВС | Throne, scales | The nod |
+| Hera, Athena | ХЭРА, АФИНА | Athena: helmet, aegis | For the Achaeans |
+| Apollo | АПОЛЛО | Bow, mist | For the Trojans |
+| Thetis | ТЭТИС | Veil, sea | Already grieving |
+
+**To redraw in the kit before Episode 2:** Paris and Diomedes both carry the star in the existing panels, and Episode 2 has them both. Diomedes keeps it, because Homer compares him to the harvest star (5.5). Paris gets the leopard skin he wears when he first steps out (3.17).
+
+**Names.** Spellings follow `names.json` in the bookish project. The scripts use English names so the lines read cleanly, with Mongolian in the on-screen labels and in a name list at the top of each episode. Names the glossary doesn't cover yet are avoided where possible and listed in the outline where not.
+
+## Images that return
+
+- **Hands on knees.** Supplication. Thetis to Zeus is granted (1). A Trojan to Menelaus (3), Dolon to Diomedes (4), Lycaon to Achilles (8) and Hector to Achilles (8) are refused. Priam to Achilles is granted (9). Frame them all alike.
+- **Repeated lines.** Homer repeats himself on purpose, and so do we, word for word. "He is afraid, and he does as he is told": Chryses (1), Priam (9). "A day will come when holy Troy will be destroyed": Agamemnon (2), Hector (3). "Tell me, so we both know": Thetis (1), Achilles (6). "Like some stranger with no rights": Achilles (4 and 6). "A mortal man, whose fate was settled long ago?": Hera (6), Athena (8). "And his soul went out of him, down to Hades": Patroclus (6), Hector (8). Translate each pair identically.
+- **The shore.** Chryses walks it, then Achilles. Every grief in the Achaean camp goes to the edge of the water.
+- **Fire.** Plague pyres (1), the Trojans' watch fires (4), the burning ship (6), the flame over Achilles' head (7), Patroclus' pyre and Hector's (9).
+- **The helmet.** Taken off for a child (3). Knocked off Patroclus into the dust (6). On Hector's head when Achilles looks for the gap (8).
+- **Cloth.** Helen's web (2), the robe Athena refuses (3), Andromache's loom (8), the cloth left to wrap Hector's body (9).
+- **The staff.** Chryses', Agamemnon's, the one Achilles throws down (1), the one that beats Thersites (1).
+
+## Sound
+
+- The duduk from the vase intro is the series' theme: titles and endings. It stays out of the arguments. Its phrase is left unfinished at the end of every episode and completed only at the end of the ninth.
+- The sea is under every scene in the Achaean camp. Wind is under every scene on Troy's walls.
+- On the vase, sounds are few and close: a footstep, a bowstring, one shield. A crowd is a low hum.
+- Silence is written into the scripts as `(silence)` and counted in the timing.
+
+## Script format
+
+Each scene has a number and title, then one line: world, Homer reference, length. Spoken lines are in block quotes. Everything else is picture and sound.
+
+References are to book and line, checked against A. T. Murray's line-numbered translation and Samuel Butler's, both in the public domain.
+
+Timing assumes about 145 spoken English words a minute, close to the pace of the channel's Mongolian retellings (about 880 characters a minute). Recheck against the Mongolian text.

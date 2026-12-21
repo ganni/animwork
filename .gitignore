@@ -1,0 +1,24 @@
+# Made by the scripts, or too big for git
+renders/
+mocap/
+out/
+*.blend
+*.blend1
+*.mp4
+*.wav
+*.mp3
+
+# Iliad test piece: rendered output and files build.mjs / make.sh generate
+iliad/test/animatic/render/
+iliad/test/animatic/shared.js
+iliad/test/animatic/base.css
+iliad/test/animatic/scenes.json
+iliad/test/crossing/crossing.ass
+
+# Claude Code: local settings, and the Blender skill pack (installed, not written here)
+.claude/settings.local.json
+.claude/skills/
+
+.DS_Store
+__pycache__/
+node_modules/

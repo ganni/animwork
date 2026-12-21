@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iliad narrator: voice comparison</title>
+<style>
+  :root { --clay: #c8743a; --ink: #17110e; --paper: #f3e9dc; --mute: #8a7a6a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--mute); margin: 0 0 20px; }
+  .text { border-left: 3px solid var(--clay); padding: 4px 0 4px 14px; margin: 0 0 24px; color: #d9cbb8; }
+  .text p { margin: 0 0 6px; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  button { font: inherit; background: #2a201a; color: var(--paper); border: 1px solid #4a3a2e; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--clay); }
+  button.on { background: var(--clay); border-color: var(--clay); color: var(--ink); }
+  .row { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid #33271f; border-radius: 8px; margin-bottom: 8px; }
+  .row.fav { border-color: var(--clay); }
+  .key { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #2a201a; font-weight: 600; }
+  .row.playing .key { background: var(--clay); color: var(--ink); }
+  .name { font-weight: 600; }
+  .meta { color: var(--mute); font-size: 13px; }
+  .stars button { padding: 2px 6px; border: none; background: none; color: #5a4a3e; font-size: 20px; }
+  .stars button.lit { color: var(--clay); }
+  textarea { width: 100%; margin-top: 6px; background: #211913; color: var(--paper); border: 1px solid #33271f; border-radius: 6px; padding: 6px; font: inherit; font-size: 14px; resize: vertical; }
+  .hint { color: var(--mute); font-size: 13px; margin-top: 20px; }
+  .pbar { position: relative; height: 6px; border-radius: 3px; background: #33271f; margin: 6px 0 2px; max-width: 280px; }
+  .pbar b { position: absolute; top: 0; height: 6px; border-radius: 3px; opacity: .35; }
+  .pbar i { position: absolute; top: -3px; width: 3px; height: 12px; border-radius: 2px; background: var(--paper); }
+  kbd { background: #2a201a; border: 1px solid #4a3a2e; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Who should narrate the Iliad?</h1>
+  <p class="sub">Every sample reads the same lines from Episode 1, scenes 3 and 4, through Sonsoo's Kokoro. All are matched in loudness (−23 LUFS), so none wins by being louder. The bar is the median speaking pitch on a 90–220 Hz scale: <span style="color:#6a9be0">typical male</span> 85–155 Hz, <span style="color:#e07aa8">typical female</span> 165–255 Hz. Rate each one; ratings and notes stay in this browser.</p>
+  <div class="text" id="text"></div>
+  <div class="bar">
+    <button id="blind">Blind: off</button>
+    <button id="shuffle">Shuffle</button>
+    <button id="reveal" hidden>Reveal names</button>
+    <button id="stop">Stop</button>
+    <button id="copy">Copy results</button>
+  </div>
+  <div id="list"></div>
+  <p class="hint">Keys: <kbd>1</kbd>–<kbd>9</kbd> play a sample, <kbd>space</kbd> stops. In blind mode the names stay hidden until you reveal them, so judge by ear first.</p>
+</main>
+<script src="voices.js"></script>
+<script>
+const S = window.SAMPLES;
+const store = JSON.parse(localStorage.getItem("iliad-voices") || "{}");
+const save = () => localStorage.setItem("iliad-voices", JSON.stringify(store));
+let order = S.voices.map((_, i) => i), blind = false, revealed = false, playing = null;
+const pct = hz => Math.max(0, Math.min(100, (hz - 90) / (220 - 90) * 100));
+const band = (a, b, c) => `<b style="left:${pct(a)}%;width:${pct(b) - pct(a)}%;background:${c}"></b>`;
+const audio = new Audio();
+audio.onended = () => { playing = null; draw(); };
+
+document.getElementById("text").innerHTML = S.text.map(t => `<p>${t}</p>`).join("");
+
+function play(i) {
+  if (playing === i) { audio.pause(); playing = null; return draw(); }
+  audio.src = S.voices[i].name + ".wav"; audio.currentTime = 0; audio.play(); playing = i; draw();
+}
+
+function draw() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  order.forEach((i, pos) => {
+    const v = S.voices[i], r = store[v.name] || {};
+    const hide = blind && !revealed;
+    const row = document.createElement("div");
+    row.className = "row" + (playing === i ? " playing" : "") + (r.stars === 5 ? " fav" : "");
+    row.innerHTML = `
+      <button class="key" title="Play">${hide ? String.fromCharCode(65 + pos) : pos + 1}</button>
+      <div>
+        <div class="name">${hide ? "Voice " + String.fromCharCode(65 + pos) : v.name}</div>
+        <div class="meta">${hide ? `${v.seconds} s` : `${v.voice} · speed ${v.speed} · ${v.seconds} s · ${v.wpm} words a minute · ${v.hz} Hz`}</div>
+        ${hide || !v.hz ? "" : `<div class="pbar">${band(85, 155, "#6a9be0")}${band(165, 255, "#e07aa8")}<i style="left:${pct(v.hz)}%"></i></div>`}
+        <textarea rows="1" placeholder="Notes">${r.note || ""}</textarea>
+      </div>
+      <div class="stars">${[1,2,3,4,5].map(n => `<button data-n="${n}" class="${(r.stars||0) >= n ? "lit" : ""}">★</button>`).join("")}</div>`;
+    row.querySelector(".key").onclick = () => play(i);
+    row.querySelector("textarea").oninput = e => { store[v.name] = { ...store[v.name], note: e.target.value }; save(); };
+    row.querySelectorAll(".stars button").forEach(b => b.onclick = () => {
+      store[v.name] = { ...store[v.name], stars: +b.dataset.n }; save(); draw();
+    });
+    list.appendChild(row);
+  });
+}
+
+function shuffle() { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
+
+document.getElementById("blind").onclick = e => {
+  blind = !blind; revealed = false; if (blind) shuffle();
+  e.target.textContent = "Blind: " + (blind ? "on" : "off"); e.target.classList.toggle("on", blind);
+  document.getElementById("reveal").hidden = !blind; draw();
+};
+document.getElementById("shuffle").onclick = () => { shuffle(); draw(); };
+document.getElementById("reveal").onclick = () => { revealed = true; draw(); };
+document.getElementById("stop").onclick = () => { audio.pause(); playing = null; draw(); };
+document.getElementById("copy").onclick = () => {
+  const lines = S.voices.map(v => { const r = store[v.name] || {}; return `${v.voice} (speed ${v.speed}): ${"★".repeat(r.stars || 0) || "unrated"}${r.note ? " · " + r.note : ""}`; });
+  navigator.clipboard.writeText(lines.join("\n")).then(() => { const b = document.getElementById("copy"); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy results", 1200); });
+};
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.key === " ") { e.preventDefault(); audio.pause(); playing = null; draw(); }
+  const n = +e.key; if (n >= 1 && n <= order.length) play(order[n - 1]);
+});
+draw();
+</script>
+</body>
+</html>
