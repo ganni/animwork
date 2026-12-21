@@ -279,9 +279,14 @@ def make_andromache(x=0.0):
     # dropped onto the body by cloth simulation
     # the top ring is a lens pinned at the two shoulder brooches; its front and back edges bow out
     # so the slack falls into a draped neckline
-    prof = resample([(0.145, 0.17, H * 0.79), (0.205, 0.16, H * 0.745), (0.195, 0.155, H * 0.69),
-                     (0.17, 0.15, H * 0.655), (0.133, 0.111, WAIST), (0.15, 0.13, H * 0.6), (0.18, 0.17, H * 0.5),
-                     (0.215, 0.205, H * 0.33), (0.245, 0.24, H * 0.15), (0.255, 0.25, 0.01)], 0.022)
+    # below the girdle the skirt is cut close front to back and widens only toward the hem: cut as deep as
+    # it was wide (0.17 m at the hips over a 0.12 m body), it stood out from the belly and read as pregnant
+    # and above it the bodice narrows front to back toward the girdle, so its fullest part is at the bust
+    # (as deep just above the girdle as at the chest, it bloused into a round mass sitting on the belt)
+    prof = resample([(0.145, 0.17, H * 0.79), (0.205, 0.16, H * 0.745), (0.19, 0.14, H * 0.69),
+                     (0.16, 0.122, H * 0.655), (0.133, 0.108, WAIST), (0.148, 0.115, H * 0.6),
+                     (0.175, 0.135, H * 0.5), (0.21, 0.17, H * 0.33), (0.24, 0.215, H * 0.15),
+                     (0.25, 0.235, 0.01)], 0.022)
     chiton = garment("and_chiton", prof, seg=80, wobble=folds(12, 0.03),
                      cut=lambda px, py, pz, a: H * 0.655 < pz < H * 0.762 and abs(math.cos(a)) > 0.86)
     seat_on(chiton, ch["objs"]["body"], lambda co: co.z > H * 0.785 and abs(co.x) < 0.19)
@@ -313,8 +318,10 @@ def make_andromache(x=0.0):
             start = (sx * 0.04, -0.66 + 0.9 * u, 0.75 + 0.25 * u)
             side = (sx * 0.97, -0.3 + 0.5 * u, 0.16 - 0.16 * u)
             back = (sx * 0.34, 0.95, 0.04)
+            # each lock starts thin at the parting: blunt starts caught the light as a row of pale dashes (and
+            # sharp points read as a row of spikes)
             locks.append(lock(f"and_lock{sx}{k}", F, (0, 0, hc), [start, side, back], hair_m,
-                              width=0.019, lift=0.012, n=10, taper=(0.35, 1.0, 0.6)))
+                              width=0.019, lift=0.012, n=10, taper=(0.2, 1.0, 0.6)))
     bun = blob("and_bun", (0, R * 1.02, hc + R * 0.0), (R * 0.4, R * 0.36, R * 0.36), hair_m, 5,
                lambda q: q + q.normalized() * 0.06 * math.sin(7 * math.atan2(q.z, q.x)))
     hair_locks = join(locks, "and_locks")

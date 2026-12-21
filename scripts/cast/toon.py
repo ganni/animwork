@@ -29,17 +29,13 @@ def _ramp(cr, stops):
 # Faces are shaped while the cast is built, so these go in before cast.build_cast() (install()).
 # Per character: Face parameter changes, and extra sculpt terms (ToonFace.extra).
 FACE = dict(
-    andromache=dict(
-        # features closer together: a shorter middle face, a smaller fuller mouth higher up
-        nose_z=-0.14, mouth_z=-0.405, mouth_w=0.17, lips=0.062, lower_lip=0.045,
-        # a narrower jaw ending in a small defined chin, a short button nose on a soft bridge
-        # (the head's own sculpted bridge, not the nose blob, made the long cone in profile: it stood 2.5 cm
-        # proud of the blob)
-        jaw=0.33, chin=0.06, nose=(0.1, 0.15, 0.1), bridge=0.06, alae=0.04,
-        cheek=0.0,                    # (the round apples below replace the plain cheek bump)
-        # (a hollow under the cheekbone made her look gaunt in three-quarter: none)
-        extra=dict(apples=0.085, cheekbone=0.025, hollow=0.0, chin_pt=0.03, muzzle=0.025),
-    ),
+    # Tried and dropped: a short button nose (her nose's profile is the head's own sculpted bridge; without it
+    # the nose read as a ball stuck on, in profile and from below, which is how the film mostly sees her), and
+    # a shorter middle face with the mouth raised (its open-mouth keys then showed a pale smear above the lip).
+    # A gentle version (her own nose and mouth, round cheeks, a slightly narrower jaw) could not be told
+    # from the old face in the shots, so none is applied: the machinery stays for a real redesign.
+    # andromache=dict(jaw=0.34, chin=0.05, cheek=0.0,
+    #                 extra=dict(apples=0.06, cheekbone=0.02, hollow=0.0, chin_pt=0.025, muzzle=0.0)),
 )
 SKIN_OF = dict(andromache="#e3a986", hector="#c98a63", nurse="#b97a58", astyanax="#efb898")
 

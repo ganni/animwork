@@ -20,6 +20,9 @@ from shots import (CLIP, H_SPOT, A_SPOT, N_SPOT, step_x, step_z, upd, wpos, rota
 from mathutils import Vector, Matrix
 
 FPS = 24
+BABY_DROP = 0.09            # shot 10: how much lower she holds the boy in the close two-shot (m)
+CRADLE_LEAN = 9.0           # shot 10: degrees her spine comes forward against the cradle clip's lean back
+WALL_GLOW = 9000.0         # shot 10: watts of low sun on the house fronts behind them
 ROOT = stage.ROOT
 LEGS = ["pelvis", "L_thigh", "R_thigh", "L_shin", "R_shin", "L_foot", "R_foot"]
 UPPER = ["spine", "chest", "neck", "head", "L_clav", "R_clav", "L_upperarm", "R_upperarm", "L_forearm",
@@ -332,7 +335,9 @@ class S05:
         hold_baby(c, "nurse")
         look(h, Vector((0.0, 40.0, 1.6)), ramp(u, 0.0, 0.4))
         act(h, f, "grave", 0.8, seed=1)
-        cam.set(Vector((1.45, 0.9, 1.85)).lerp(Vector((1.2, 1.5, 1.8)), smooth(u)), (-0.1, 14.0, 1.6), 32,
+        # over his shoulder: his helmet on the left third, the gate and the plain beyond it (aimed down the
+        # gate itself, he sat 30 degrees off centre, at the frame's edge)
+        cam.set(Vector((1.45, 0.9, 1.85)).lerp(Vector((1.36, 1.18, 1.86)), smooth(u)), (-1.7, 14.0, 1.75), 32,
                 focus=head_c(h))
 
 
@@ -488,8 +493,28 @@ class S10:
         meeting_setup(c, self.n, andro=("cradle", 5.0), nurse=("idle", 4.0), hrot=-100,
                       hspot=(A_SPOT[0] + 0.6, A_SPOT[1] + 0.26))      # room for the boy between them
 
+    def lights(self):
+        # the house fronts behind them were a flat navy wall: the low sun catches their upper storeys, so the
+        # warm couple stands against warm light above and cool shadow below
+        # (a soft-edged spot from high behind the camera: its lower edge is the line where the sun leaves the wall)
+        ld = bpy.data.lights.new("shot_wallglow", "SPOT")
+        ld.energy, ld.color = WALL_GLOW, (1.0, 0.52, 0.26)
+        ld.spot_size, ld.spot_blend = math.radians(34), 0.5
+        ld.volume_factor = 0.0
+        ld.use_shadow = False
+        ob = link(bpy.data.objects.new("shot_wallglow", ld))
+        ob.location = Vector((-7.0, 2.0, 14.0))
+        ob.rotation_euler = (Vector((-7.0, -12.0, 6.5)) - ob.location).to_track_quat("-Z", "Y").to_euler()
+        ob.scale = (2.6, 1.0, 1.0)           # the cone stretched sideways: a band along the houses, not a round pool
+
     def frame(self, c, f, u, cam, st):
         h, a, b = c["hector"], c["andromache"], c["astyanax"]
+        # the nurse has no part here, and from where the camera looks she only peeked in at the frame's edge
+        c["nurse"]["rig"].location = (0, 0, -50)
+        # the cradle clip carries a baby the real way, leaning back with the hips forward: on her that read as
+        # pregnant, so bring her upper body forward over her hips (before her holds are worked out below)
+        rotate(a, "spine", (1, 0, 0), CRADLE_LEAN)
+        rotate(a, "chest", (1, 0, 0), CRADLE_LEAN * 0.5)
         set_aside(h)
         move_helmet(h, Vector((H_SPOT[0] - 0.35, H_SPOT[1] - 0.5, 0.2)))
         if st.get("h0") is None:
@@ -521,6 +546,10 @@ class S10:
         face_d = h_face.lerp(c_face, r)
         if face_d.length < 1e-3:
             face_d = c_face
+        if u >= 0.5:
+            # in the close two-shot she holds him lower, so his raised feet are not up at her chin (the drop
+            # happens on the cut, so it never shows)
+            pel = pel + Vector((0, 0, -BABY_DROP))
         put_baby(b, pel, up, face_d)
         upd()
         for s in "LR":
@@ -672,6 +701,8 @@ def animate(i, c, cam):
         key_all(c, cam, f)
         if f == 1:
             light_rig(cam.location, cm.aim, 1.0)
+            if hasattr(shot, "lights"):          # a shot's own extra lights (named shot_*, so the next rig clears them)
+                shot.lights()
     scene.frame_start, scene.frame_end = 1, shot.n
     return shot.n
 
@@ -685,8 +716,15 @@ def main():
         ((640, 360) if preview else (1920, 1080))
     scene = lib.reset()
     stage.build_set(fog=float(argv[argv.index("--fog") + 1]) if "--fog" in argv else 0.002)
+    toon_on = "--no-toon" not in argv           # the cartoon pass (toon.py): eyes, skin, hair, mouths, lamps
+    if toon_on:
+        import toon
+        importlib.reload(toon)
+        toon.install(cast)
     c = cast.build_cast(xs=(0, 0, 0, 0))
     print("SURFACE DETAIL", surface.enrich_materials(list(bpy.data.objects)), flush=True)
+    if toon_on:
+        toon.apply(c, scene)
     upd()
     stash_props(c)
     stash_faces(c)
@@ -705,6 +743,8 @@ def main():
     for i in only:
         t = time.time()
         stage.set_time((i - 1) / 11)            # the sun sinks across the twelve shots
+        if toon_on:
+            toon.per_frame(c, scene)            # the lamps come up as it sinks
         n = animate(i, c, cam)
         print(f"ANIMATED {i}: {n} frames in {time.time() - t:.0f} s", flush=True)
         if "--no-cloth" not in argv:
@@ -724,7 +764,8 @@ def main():
         t = time.time()
         bpy.ops.render.render(animation=True)
         print(f"RENDERED {i} in {time.time() - t:.0f} s", flush=True)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "anim.blend"))
+    if "--no-save" not in argv:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "anim.blend"))
 
 
 if __name__ == "__main__":
