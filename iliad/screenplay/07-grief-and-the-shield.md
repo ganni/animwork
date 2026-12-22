@@ -1,6 +1,6 @@
 # Episode 7: Grief and the shield
 
-Books 18 and 19. Target 13:15, of which 5:10 in 3D.
+Books 18 and 19. Target 13:55, of which 5:10 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АНТИЛОХ Antilochus · ТЭТИС Thetis · АФИНА Athena · ПОЛИДАМАС Polydamas · ХЭКТОР Hector · ПАТРОКЛ Patroclus · ХЭФАЙСТОС Hephaestus · АГАМЭМНОН Agamemnon · БРИСЭИС Briseis · КСАНТУС Xanthus, the horse
 
@@ -27,12 +27,12 @@ A boy comes up the beach, crying, and stops too far away from him.
 Then his knees go. Two hands push into the ash of a dead cooking fire, and come up full.
 
 **NARRATOR**
-> And he takes the black dust in both hands, and pours it over his head, and over his lovely face, and the ash settles on his clean shirt. And he lies down in it, all the great length of him, and tears his hair.
+> And he pours it over his head, and over his lovely face, and the ash settles on his clean shirt, and he lies down in it, all the great length of him, and tears his hair.
 
 The boy is on his knees too, holding both of Achilles' wrists.
 
 **NARRATOR**
-> And Antilochus, crying, holds on to his hands. He is afraid that he will take a knife, and cut his own throat.
+> The boy is afraid that he will take a knife, and cut his own throat.
 
 ---
 
@@ -45,7 +45,7 @@ The scream, heard from under water: far off, a long way up.
 **NARRATOR**
 > And his mother hears it, at the bottom of the sea, and she screams too, and all her sisters come and sit round her, and she cries for him as if he were already dead.
 
-The same beach as Episode 1, the same framing. The mist comes in low, and this time there is a great deal of it. It closes round his head. The hair moves at his temple. `[staging: the framing. In Homer she holds his head in her hands]`
+The same beach as Episode 1, the same framing. The mist comes in low, and this time there is a great deal of it. It closes round his head. The hair moves at his temple. We are behind him again, and while he speaks we watch his hands. `[staging: the framing. In Homer she holds his head in her hands]`
 
 **AS THETIS**
 > Child, why are you crying? What is it now? Hasn't Zeus done it, everything you asked me for?
@@ -61,16 +61,16 @@ The same beach as Episode 1, the same framing. The mist comes in low, and this t
 He lifts his head. There is ash on his hands, and the tracks of water through it.
 
 **AS ACHILLES** (at once)
-> Then let me die now. He was a long way from home, and he needed me, and where was I? I was sitting here beside my ships, a dead weight on the earth.
+> Then let me die now, because he was a long way from home, and he needed me, and where was I? I was sitting here beside my ships, a dead weight on the earth.
 >
-> I wish it would die out of the world, anger, out of gods and out of men. It can make a sensible man savage. It's much sweeter than honey when it's running down your throat, and then it fills your chest like smoke.
+> I wish it would die out of the world, anger, out of gods and out of men, because it can make a sensible man savage, and it's much sweeter than honey when it's running down your throat, and then it fills your chest like smoke.
 >
 > Well, let it go. I'm going to find the man who killed him. And my own death I'll take whenever Zeus likes to send it. Don't try to keep me. I know you love me.
 
 (silence)
 
 **NARRATOR**
-> There were two roads. That was the choice, and it took him no time at all.
+> There were two roads, and it takes him no time at all to choose.
 
 **AS THETIS**
 > But they have your armour, child. Wait until you see me again. I will come at sunrise, and bring you some from the god who makes it.
@@ -88,7 +88,7 @@ VASE · Il. 18.148-242 · 1:15
 Achilles walks to the trench, empty-handed, the only figure on the vase with no armour. Athena lays the aegis on his shoulders.
 
 **NARRATOR**
-> He has nothing to fight in. So he goes out to the trench as he is, and stands there, and Athena puts a golden cloud round his head, and lights it. You know how it is when there's a town on an island, far off, with enemies all round it, and they have been fighting from the walls the whole day, and then the sun goes down, and you see the fires, one after another, and the glow going up, so that somebody, somewhere, might see it, and come with ships. The light went up from his head like that.
+> He has nothing to fight in. So he goes out to the trench as he is, and stands there, and Athena puts a golden cloud round his head, and lights it. You know how it is when there's a town on an island, far off, with enemies all round it, and they have been fighting from the walls the whole day, and then the sun goes down, and you see the fires, one after another, and the glow going up, so that somebody, somewhere, might see it, and come with ships. The light goes up from his head like that.
 
 Flame in added white, as high as the panel. He opens his mouth.
 
@@ -137,12 +137,12 @@ Every painted mouth opens in a cheer.
 Two larger hands are laid flat on a dead man's chest. We don't see either face.
 
 **NARRATOR**
-> All that night he lies with his hands on his friend's chest, groaning, like a lion when a hunter has taken her cubs out of the thick of the wood, and she comes home too late, and goes up one valley and down another, looking for the man's footprints.
+> All that night he groans, like a lion when a hunter has taken his cubs out of the thick of the wood, and he comes home too late, and goes up one valley and down another, looking for the man's footprints.
 
 **AS ACHILLES**
 > What a stupid thing I said, that day, to cheer your father up. I told him I would bring you home to him, famous, with your share of everything. Zeus doesn't finish all the things that men begin. We're going to stain the same ground, you and I, here, in Troy.
 >
-> I won't bury you yet, Patroclus. I'm coming after you. But first I'll bring you Hector.
+> I won't bury you yet, Patroclus. I'm coming after you. But first I'll bring you Hector, and twelve of their sons, to burn beside you.
 
 ---
 
@@ -169,7 +169,7 @@ Twenty bellows breathe in.
 
 ## 7. The shield
 
-VASE · Il. 18.478-608 · 2:35
+VASE · Il. 18.478-608 · 3:15
 
 The showpiece. A blank disc fills the frame: a vase inside the vase. Each hammer stroke leaves a picture, and the picture moves. Music, for once, right through: the lyre from Episode 4, then pipes, then voices. The narrator is sparing, and lets us look.
 
@@ -234,7 +234,7 @@ The ring of the army, as in Episode 1. Some of them are leaning on spears now, w
 Agamemnon answers. **He stays in his seat, for the first time: his arm is bound up.**
 
 **AS AGAMEMNON**
-> Let me speak, and don't interrupt me. It wasn't my fault. It was Zeus, and Fate, and the Fury that walks in the dark. They put a madness in me that day, and what could I do? But I will pay.
+> Let me speak, and don't interrupt me. Blame Zeus for it, and Fate, and the Fury that walks in the dark. They put a madness in me that day, and what could I do? But I will pay.
 
 The wall of gifts from Episode 4 is carried in, piece by piece. Last comes a young woman.
 
@@ -263,7 +263,7 @@ Past her shoulder, a bed, a sheet, a man's bare feet, turned toward the door.
 **NARRATOR**
 > And the women cry with her, for Patroclus, they say, and each of them is crying for herself.
 
-Achilles, outside in the grey light, his back against the wall of the hut. Somebody's hand puts bread down next to him. He doesn't touch it.
+Achilles, outside in the grey light, his back against the wall of the hut. Somebody's hand puts bread down next to him. He doesn't touch it. We stay on the bread.
 
 **AS ACHILLES**
 > You used to get my breakfast, when they were all in a hurry to be off and fight. You were quick, and it was always good.

@@ -59,7 +59,7 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 |---|---|---|
 | What lives there | Gods, armies, battles, assemblies, crowds, tales told inside the story | People alone or nearly alone: a shore, a hut, a gate, a loom |
 | How it feels | Public, fixed, already legend | Private, happening now |
-| Share | About 78 min | About 42 min |
+| Share | About 80 min | About 44 min |
 
 **Why it divides this way.** On the vase these people are famous. Off it, they are only people. The story steps off the vase when fame stops helping someone.
 
@@ -68,7 +68,7 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 **Crossing over**
 - **Step-off (vase to 3D):** the vase stops turning, the camera pushes into one figure's black silhouette, and the glaze takes on light and depth. The figure is in the same pose on both sides of the cut.
 - **Return (3D to vase):** the person goes still, light drains to a silhouette, the clay comes up behind it.
-- At most two or three crossings each way per episode, always on a held pose.
+- At most two or three crossings each way per episode, always on a held pose, or on one matched object: a thread, a door, a line of dust.
 
 ## Look
 
@@ -114,7 +114,7 @@ Vase emblems are the ones already in the panels.
 ## Images that return
 
 - **Hands on knees.** Supplication. Thetis to Zeus is granted (1). A Trojan to Menelaus (3), Dolon to Diomedes (4), Lycaon to Achilles (8) and Hector to Achilles (8) are refused. Priam to Achilles is granted (9). Frame them all alike.
-- **Repeated lines.** Homer repeats himself on purpose, and so do we, word for word. "He is afraid, and he does as he is told": Chryses (1), Priam (9). "A day will come when holy Troy will be destroyed": Agamemnon (2), Hector (3). "Tell me, so we both know": Thetis (1), Achilles (6). "Like some stranger with no rights": Achilles (4 and 6). "A mortal man, whose fate was settled long ago?": Hera (6), Athena (8). "And his soul went out of him, down to Hades": Patroclus (6), Hector (8). Translate each pair identically.
+- **Repeated lines.** Homer repeats himself on purpose, and so do we, word for word. "He is afraid, and he does as he is told": Chryses (1), Priam (9). "A day will come when holy Troy will be destroyed": Agamemnon (2), Hector (3). "Tell me, so we both know": Thetis (1), Achilles (6). "Like some stranger with no rights": Achilles (4 and 6). "A mortal man, whose fate was settled long ago?": Hera (6), Athena (8). "And his soul went out of him, down to Hades": Patroclus (6), Hector (8). "Take me alive!": the Trojan in front of Menelaus (3), Dolon (4). "My own death I'll take whenever Zeus likes to send it": Achilles (7 and 8). Translate each pair identically.
 - **The shore.** Chryses walks it, then Achilles. Every grief in the Achaean camp goes to the edge of the water.
 - **Fire.** Plague pyres (1), the Trojans' watch fires (4), the burning ship (6), the flame over Achilles' head (7), Patroclus' pyre and Hector's (9).
 - **The helmet.** Taken off for a child (3). Knocked off Patroclus into the dust (6). On Hector's head when Achilles looks for the gap (8).

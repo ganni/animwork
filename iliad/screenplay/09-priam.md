@@ -1,8 +1,8 @@
 # Episode 9: Priam
 
-Books 23 and 24. Target 18:35, of which 10:10 in 3D.
+Books 23 and 24. Target 18:45, of which 10:20 in 3D.
 
-**On screen:** АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · АНТИЛОХ Antilochus · МЭНЭЛАЙ Menelaus · НЭСТОР Nestor · АГАМЭМНОН Agamemnon · АПОЛЛО Apollo · ЗЕВС Zeus · ТЭТИС Thetis · ИРИС Iris · ПРИАМ Priam · ХЭКУБА Hecuba · ХЭРМЭС Hermes · АНДРОМАХЭ Andromache · ХЭЛЭН Helen
+**On screen:** АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · АНТИЛОХ Antilochus · МЭНЭЛАЙ Menelaus · НЭСТОР Nestor · АГАМЭМНОН Agamemnon · АПОЛЛО Apollo · ЗЕВС Zeus · ТЭТИС Thetis · ИРИС Iris · ПРИАМ Priam · ХЭКУБА Hecuba · ХЭРМЭС Hermes · АНДРОМАХЭ Andromache · ХЭЛЭН Helen · ХЭКТОР Hector
 
 ---
 
@@ -43,22 +43,22 @@ VASE · Il. 23.108-257 · 1:10
 **Return**, on the seated man. Card: **ХАЙЛААН XXIII**, *Патроклын оршуулгын наадам*. A hill of timber. Men file past, and each cuts off a lock of hair.
 
 **NARRATOR**
-> They cover him all over with their hair. And Achilles cuts off his own, the fair hair he has been growing for a river at home, because his father had promised it to the river, for the day he came back. He looks out over the dark sea, and he puts it in his friend's hands.
+> They cover him all over with their hair, and Achilles cuts off his own, the fair hair he has been growing for a river at home, because his father had promised it to the river, for the day he came back. He looks out over the dark sea, and he puts it in his friend's hands.
 
 The twelve, in a row, hands tied. The vase goes on turning and doesn't slow for them. A red band, where they were.
 
 **NARRATOR**
-> And he kills the twelve boys. It was an evil thing that he had in his heart.
+> And he kills the twelve boys. It's an evil thing that he has in his heart.
 
 The wood doesn't light.
 
 **NARRATOR**
-> And the pyre won't burn. He has to pray to the winds, and they come, with a great noise, driving the clouds in front of them, over the sea.
+> He has to pray to the winds, and they come, with a great noise, driving the clouds in front of them, over the sea.
 
 Fire, the height of the vase, all night. A small man goes round and round it, pouring from a cup.
 
 **NARRATOR**
-> And all night long he pours wine on the ground, and calls him by his name. As a father cries when he is burning the bones of his son, who was only just married, so Achilles cried, burning the bones of his friend, dragging himself round the fire.
+> And all night long he pours wine on the ground, and calls him by his name. As a father cries when he is burning the bones of his son, who was only just married, so Achilles cries, burning the bones of his friend, dragging himself round the fire.
 
 ---
 
@@ -71,7 +71,13 @@ Morning. The brightest panel in the whole series. Prizes are carried out of a hu
 **NARRATOR**
 > When a man like that is buried, there are games.
 >
-> Young Antilochus cuts in on Menelaus, where the road is narrow, and comes in second, and wins a horse. Achilles wants to give it to a better driver, who crashed. If he wants my horse, says the boy, he can come and fight me for it. And Achilles smiles. It's the only time in the poem.
+> Young Antilochus cuts in on Menelaus, where the road is narrow, and comes in second, and wins a horse. Achilles wants to give it to a better driver, who crashed.
+
+**AS ANTILOCHUS**
+> If anybody wants my horse, he can come and fight me for it.
+
+**NARRATOR**
+> And Achilles smiles.
 
 **AS MENELAUS**
 > You used to have some sense. Now put your hand on that horse, and swear you didn't cheat me.
@@ -98,9 +104,12 @@ VASE · Il. 24.1-140 · 1:20
 Card: **ХАЙЛААН XXIV**, *Эцгийн гуйлт*. Night. The ring is empty. One man lies awake, on his side, on his back, on his face.
 
 **NARRATOR**
-> And Achilles can't sleep. He thinks of everything the two of them did together, the wars, and the bad seas. And he gets up, and wanders about on the shore. And when it gets light he ties Hector to his chariot, and drags him three times round the grave, and goes in again and lies down, and leaves him there, on his face in the dust.
+> Achilles can't sleep. He thinks of everything the two of them did together, the wars, and the bad seas, and gets up, and wanders about on the shore, and when it gets light he ties Hector to his chariot, and drags him three times round the grave, and goes in again and lies down, and leaves him there, on his face in the dust.
 
 The chariot, going round, and the sun, coming up, and the chariot. The body is whole and clean. Over it there is always a hand with a golden shield.
+
+**NARRATOR**
+> And on the twelfth morning Apollo speaks.
 
 **AS APOLLO** (to the gods)
 > You are cruel, all of you. Did Hector never burn anything for you? Other men have lost somebody, somebody closer than this, a brother, or a son. And they cry, and then they stop, because the Fates gave mortal men a heart that can bear things. This man has killed pity. It is only earth now, what he is hurting. It can't feel it.
@@ -135,7 +144,7 @@ He opens chests. Robes, twelve of them; twelve cloaks; gold; a cup he is fond of
 **AS PRIAM**
 > I had the best sons in this whole country, and there isn't one of them left, I tell you, not one. What have I got? The liars, and the dancers. Will you get that cart ready?
 
-They load it. The gates.
+They load it. The gates. The mule cart goes out first, with the old herald, and behind it Priam, driving his own chariot.
 
 **NARRATOR**
 > And the family goes with him, as far as the plain, crying, as if he were going to his death. And then they turn back, and there are two old men, and the mules, and the dark.
@@ -143,7 +152,7 @@ They load it. The gates.
 By the river, a young man with his first beard steps out in front of them.
 
 **NARRATOR**
-> And the hair stands up on the old man's arms. But the young man takes his hand.
+> The hair stands up on the old man's arms, but the young man takes his hand.
 
 **AS HERMES**
 > Where are you taking those mules, father, in the middle of the night? Aren't you afraid? I won't hurt you. You're like my own father.
@@ -179,7 +188,9 @@ He goes past us. He is very close to Achilles. He gets down, first one knee, the
 (silence) The two men stare. They look at each other.
 
 **NARRATOR**
-> Sometimes a man goes mad, and kills somebody in his own country, and runs away, and comes to a rich man's house among strangers, and the people there look at him, and wonder. That was how Achilles looked at Priam.
+> Sometimes a man goes mad, and kills somebody in his own country, and runs away, and comes to a rich man's house among strangers, and the people there look at him, and wonder. That is how Achilles looks at Priam.
+
+We stay behind Achilles. For as long as the old man is speaking, Achilles' shoulders hide him from us.
 
 **AS PRIAM**
 > Remember your father, Achilles.
@@ -197,7 +208,7 @@ He goes past us. He is very close to Achilles. He gets down, first one knee, the
 
 The fire. Both of them, in one frame, as shapes. Hold this for a long time. (silence)
 
-Achilles gets up. He lifts the old man by the hand.
+Achilles gets up. He lifts the old man by the hand, and what we watch is the old man, listening.
 
 **AS ACHILLES**
 > You poor man, what things you have had to bear. How did you dare to come here by yourself, and look at me? Your heart must be iron. Come, sit on this chair. We'll let it lie quiet for a while, what we've got in there, however much it hurts. Crying is cold comfort.
@@ -239,7 +250,7 @@ The hut. Two chairs, and a table between them.
 Hands: a knife, bread in a basket. An old hand takes a piece, and holds it. Then it goes up out of the frame.
 
 **NARRATOR**
-> And when they have eaten, Priam looks at Achilles, and wonders at him, how tall he is, and how beautiful, like one of the gods. And Achilles looks at Priam, and wonders at him, at his good face, and the way he talks. And they go on looking at each other, until they have looked enough.
+> When they have eaten, Priam looks at Achilles, and wonders at him, how tall he is, and how beautiful, like one of the gods, and Achilles looks at Priam, and wonders at him, at his good face, and the way he talks. And they go on looking at each other, until they have looked enough.
 
 (silence)
 
@@ -260,7 +271,7 @@ Women with torches, and blankets. A bed is being made on the porch.
 A young hand, round an old wrist.
 
 **NARRATOR**
-> And he holds the old man by the wrist, so that he won't be frightened.
+> He doesn't want the old man to be frightened.
 
 Dark. The porch: two old men under heavy cloaks. The inner room: Achilles, asleep, and beside him, a woman's hair on the pillow. It is Briseis.
 
@@ -291,9 +302,9 @@ The whole city comes out. There is nobody left inside it.
 
 ## 8. Three women
 
-3D · Il. 24.719-776 · 1:45
+3D · Il. 24.719-776 · 1:55
 
-**Step-off.** A high room, morning. A carved bed. He lies in the cloth that was left for him. We see a hand, and a shoulder, and that he has been well looked after. Singers, low, at the far end, and women's voices answering.
+**Step-off**, on Cassandra's raised arm. It comes down, and it is another woman's. A high room, morning. A carved bed. He lies in the cloth that was left for him. We see a hand, and a shoulder, and that he has been well looked after. Singers, low, at the far end, and women's voices answering.
 
 A woman's hands are holding his head.
 
@@ -308,7 +319,7 @@ Older hands, over his.
 A third woman, standing further off than the others. They have left a space round her. `[staging: the space]`
 
 **AS HELEN**
-> Hector. This is the twentieth year, since I left home, and I never heard one hard word from you. If somebody was unpleasant to me in the house, one of the brothers, or their wives, or your mother, you would talk to them, and stop them, in that gentle way you had. So I'm crying for you, and for me too, for my bad luck. There's nobody in the whole of Troy who is kind to me now. They all shudder when I go past.
+> Hector. This is the twentieth year, since I left home, and I never heard one hard word from you, or from your father, who was always as gentle with me as my own. If somebody was unpleasant to me in the house, one of the brothers, or their wives, or your mother, you would talk to them, and stop them, in that gentle way you had. So I'm crying for you, and for me too, for my bad luck. There's nobody in the whole of Troy who is kind to me now. They all shudder when I go past.
 
 (silence)
 
@@ -318,7 +329,7 @@ A third woman, standing further off than the others. They have left a space roun
 
 VASE · Il. 24.777-804 · 1:05
 
-**Return.** The vase as we first saw it, turning slowly, out of the dark. Nine suns go over it. Carts of wood.
+**Return**, on Helen, standing by herself. The vase as we first saw it, turning slowly, out of the dark. Nine suns go over it. Carts of wood.
 
 **NARRATOR**
 > For nine days they bring in the wood. And when the tenth dawn comes, they carry out brave Hector, crying, and lay him on the very top, and light the fire.
@@ -326,7 +337,7 @@ VASE · Il. 24.777-804 · 1:05
 It burns down. Small figures, bending.
 
 **NARRATOR**
-> And early the next day, when Dawn shows her rosy fingers, they put out the last of it with wine, and his brothers and his friends gather up the white bones, with the tears running down their faces. And they wrap them in soft purple cloth, and lay them in a golden box, and put the box in the ground, with great stones over it, close together, and pile up the earth, quickly, with men watching on every side, in case the Achaeans come too soon. And then they go back, and eat together, in the house of Priam.
+> And early the next day, when Dawn shows her rosy fingers, they put out the last of it with wine, and his brothers and his friends gather up the white bones, with the tears running down their faces, and they wrap them in soft purple cloth, and lay them in a golden box, and put the box in the ground, with great stones over it, close together, and pile up the earth, quickly, with men watching on every side, in case the Achaeans come too soon. Then they go back, and eat together, in the house of Priam.
 
 The plain, empty. One mound. The sea beyond it, and a ship, too small to have a name. `[staging: the ship, from Hector's speech in Episode 3]`
 

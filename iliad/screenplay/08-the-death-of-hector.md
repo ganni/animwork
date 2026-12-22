@@ -1,6 +1,6 @@
 # Episode 8: The death of Hector
 
-Books 20 to 22. Target 16:55, of which 5:00 in 3D.
+Books 20 to 22. Target 17:25, of which 5:30 in 3D.
 
 **On screen:** ЗЕВС Zeus · АХИЛЛЭС Achilles · ХЭКТОР Hector · АПОЛЛО Apollo · ЛИКАОН Lycaon · СКАМАНДР Scamander · ХЭФАЙСТОС Hephaestus · ПРИАМ Priam · ХЭКУБА Hecuba · АФИНА Athena · ДЭЙФОБ Deiphobus · АНДРОМАХЭ Andromache
 
@@ -86,7 +86,7 @@ The water stands up. There is a face in it.
 And he jumps into the middle of it.
 
 **NARRATOR**
-> So the river gets up, roaring like a bull, and throws the dead out onto its banks, and comes for him, and he runs. And as when a man is letting the water into his garden, and takes his spade and clears the ditch, and the water starts to run, and carries the pebbles along, chattering, downhill, until it's in front of the man who was leading it: so the river kept catching Achilles, fast as he was. Gods are stronger than men.
+> So the river gets up, roaring like a bull, and throws the dead out onto its banks, and comes for him, and he runs. And as when a man is letting the water into his garden, and takes his spade and clears the ditch, and the water starts to run, and carries the pebbles along, chattering, downhill, until it's in front of the man who was leading it: so the river keeps catching Achilles, fast as he is. Gods are stronger than men.
 
 A wall of water, the height of the panel, breaks over a pair of shoulders.
 
@@ -109,9 +109,9 @@ VASE · Il. 21.520-22.24 · 0:45
 Priam on the wall, his arm up. The gates swing open. The whole Trojan army pours in, with dust in their throats.
 
 **NARRATOR**
-> Old Priam has the gates opened, and they run in, dying of thirst, and nobody waits to ask who is alive and who isn't. And Achilles would have come in with them, if Apollo hadn't made himself look like one of the Trojans, and run the other way, and kept a little in front, always just out of reach, all across the corn.
+> Nobody waits to ask who is alive and who isn't. And Achilles would have come in with them, if Apollo hadn't made himself look like one of the Trojans, and run the other way, and kept a little in front, always just out of reach, all across the corn.
 
-The running man stops, and turns round.
+Card: **ХАЙЛААН XXII**, *Хэкторын үхэл*. The running man stops, and turns round.
 
 **AS APOLLO**
 > Why are you chasing me, with those quick feet of yours? You are going to die, and I'm not. Haven't you noticed yet that I'm a god?
@@ -123,8 +123,6 @@ Far behind, the gates are closing. The Trojans are inside, leaning on the wall, 
 ## 5. The wall
 
 3D · Il. 22.25-130 · 2:35
-
-Card, over black: **ХАЙЛААН XXII**, *Хэкторын үхэл*.
 
 **Step-off.** Hector, from behind, at the Scaean gate. The same stones and the same light as the farewell. His shield is propped against the tower. The gate beside him is closed. The plain is empty except for one bright point, a long way off, moving.
 
@@ -175,7 +173,7 @@ The vase starts to turn. The city stands still in the middle, and the two of the
 Faint under the running feet: women, laughing, water. `[staging: the sound]` Gone.
 
 **NARRATOR**
-> They ran past there. It was a good man in front, and a far better one behind him. And it wasn't for a prize that they were running, for an ox, or a shield. It was for the life of Hector.
+> They run past there, a good man in front, and a far better one behind him. Men race for an ox, or a shield. These two are running for the life of Hector.
 
 The whole vase, from a distance. Gods sit along the rim, watching, like people at a race.
 
@@ -189,12 +187,12 @@ The whole vase, from a distance. Gods sit along the rim, watching, like people a
 > Very well, child. I didn't quite mean it. Do what you want to do.
 
 **NARRATOR**
-> It was like a dream, when you run after a man, and you can't catch him, and he can't get away. And the fourth time they came to the springs, the father took out his golden scales.
+> It's like a dream, when you run after a man, and you can't catch him, and he can't get away. And the fourth time they come to the springs, the father takes out his golden scales.
 
 The beam. Two small weights. One goes down, all the way, off the bottom of the vase.
 
 **NARRATOR**
-> And Apollo left him.
+> And Apollo leaves him.
 
 ---
 
@@ -234,16 +232,16 @@ He throws. It strikes the shield in the very centre, among the stars, and spring
 
 3D · Il. 22.294-305 · 0:35
 
-**Step-off**, in mid-throw. Dust. Hector's back, his arm still out. He reaches behind him, without looking, with his hand open.
+**Step-off**, on Hector, held in mid-throw. Dust. Hector's back, his arm still out. He reaches behind him, without looking, with his hand open.
 
 **AS HECTOR**
 > Deiphobus! A spear.
 
 The hand stays open. (silence)
 
-He turns round.
+He turns round, and we turn with him.
 
-Grass, flattened by the wind. The long wall. Nobody.
+Grass, flattened by the wind. The long wall. Nobody. We stay on the empty grass, and hear him.
 
 **AS HECTOR** (quite calm)
 > Ah. So the gods have called me. I thought he was here, and he's inside the wall. It was Athena.
@@ -258,10 +256,10 @@ His hand goes to his sword.
 
 VASE · Il. 22.306-366 · 2:05
 
-**Return.** He comes down like an eagle, sword out. Achilles stands behind the shield, and looks him over.
+**Return**, on that hand. He comes down like an eagle, sword out. Achilles stands behind the shield, and looks him over, from the top: first the helmet, with dust still on the plume. `[staging: the dust]`
 
 **NARRATOR**
-> He has bronze on him from head to foot, and it's the armour he took from Patroclus, and Achilles knows it very well, because it's his own. There's one place where it doesn't meet, by the collarbone, at the throat. And as a star moves among the other stars in the dark of the night, the evening star, the loveliest one in the sky: that was how the light moved on the point of the spear.
+> He has bronze on him from head to foot, and it's the armour he took from Patroclus, and Achilles knows it very well, because it's his own. There's one place where it doesn't meet, by the collarbone, at the throat. And as a star moves among the other stars in the dark of the night, the evening star, the loveliest one in the sky: that is how the light moves on the point of the spear.
 
 It travels across the panel, quite slowly.
 
@@ -315,7 +313,7 @@ On the wall: his mother, throwing off her veil. His father, held back by many ha
 
 ## 11. The bath
 
-3D · Il. 22.437-515 · 1:50
+3D · Il. 22.437-515 · 2:20
 
 **Step-off**, from dust to wool. A high inner room, very quiet. A loom. A woman's hands put a red flower into purple cloth.
 
