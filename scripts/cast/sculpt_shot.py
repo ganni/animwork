@@ -11,8 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from mathutils import Matrix, Vector
 import sculpt as S
+import sculpt_hand
+import sculpt_tunic
 
-SKIN_TINT = np.array((0.74, 0.69, 0.66))
 
 
 def _bone_attach(o, rig, bone):
@@ -23,15 +24,20 @@ def _bone_attach(o, rig, bone):
     o.matrix_basis = basis
 
 
-def _skin(o, rig, names):
-    """Head above the jaw, neck, then the nearest bones below, blended so nothing creases."""
+# heights (sculpt units) where the head gives way to the neck, and the neck to the body
+JOINS = {"andx_": (-13.0, -7.5, -22.5, -15.0), "hecx_": (-14.0, -8.5, -19.5, -12.5), "astx_": (-11.0, -7.8, -12.5, -9.5)}
+
+
+def _skin(o, rig, names, pre="andx_", head=True, damp=None):
+    """Head above the jaw, neck, then the nearest bones below, blended so nothing creases. head=False: body only.
+    damp: {part of a bone's name: how much of its pull to keep}."""
     bones = rig.data.bones
     me = o.data
     co = np.zeros(len(me.vertices) * 3, np.float32)
     me.vertices.foreach_get("co", co)
     M = np.array(o.matrix_world)
     W = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
-    P = np.stack([W[:, 0] * 100, (W[:, 1] - S.EYE_Y) * 100, (W[:, 2] - S.EYE_Z) * 100], 1)
+    P = S.from_world(W, S.AT[pre])
     D = []
     for b in names:
         a, c = np.array(bones[b].head_local), np.array(bones[b].tail_local)
@@ -39,11 +45,25 @@ def _skin(o, rig, names):
         D.append(np.linalg.norm(W - a - t[:, None] * (c - a), axis=1))
     D = np.array(D).T
     inv = 1 / np.maximum(D, 1e-4) ** 4
-    cut = np.sort(inv, 1)[:, -min(3, len(names))][:, None]
-    inv = np.where(inv >= cut, inv, 0)
+    if pre != "astx_" and head:     # an arm moves only itself: not the side of the chest it hangs beside
+        far = {"andx_": (0.09, 0.055), "hecx_": (0.115, 0.08)}[pre]
+        for i, b in enumerate(names):
+            if "arm" in b:
+                inv[:, i] *= S.sstep(*far, D[:, i])
+    if pre == "astx_":              # his arms lie against his sides at rest, so distance cannot tell them apart
+        on = sculpt_tunic.arm_share(P)
+        for i, b in enumerate(names):
+            inv[:, i] *= np.maximum(on if "arm" in b or "hand" in b else 1 - on, 1e-6)
+    for part, v in (damp or {}).items():
+        inv *= np.array([v if part in b else 1.0 for b in names])
+    if len(names) > 3:              # the three nearest, each fading out before a fourth takes its place (no creases)
+        inv = np.maximum(inv - np.sort(inv, 1)[:, -4][:, None], 0)
     low = inv / inv.sum(1, keepdims=True)
-    h = S.sstep(-13.0, -7.5, P[:, 2] - 0.45 * np.clip(P[:, 1], -8, 8))
-    k = S.sstep(-22.5, -15.0, P[:, 2]) * (1 - h)
+    h0, h1, n0, n1 = JOINS[pre]
+    h = S.sstep(h0, h1, P[:, 2] - 0.45 * np.clip(P[:, 1], -8, 8)) * head
+    k = S.sstep(n0, n1, P[:, 2]) * (1 - h) * head
+    if pre == "astx_":              # his shoulders come up nearly to his chin: only the middle is neck
+        k = k * S.sstep(6.5, 4.5, np.abs(P[:, 0]))
     g = {"head": h, "neck": k}
     for i, b in enumerate(names):
         g[b] = g.get(b, 0) + low[:, i] * (1 - h - k)
@@ -82,29 +102,111 @@ def install(rig, path, prefix="and_"):
         scene.collection.objects.link(o)
     import sculpt_dress
     sculpt_dress.no_fine_shadows(new.values())
-    arms = [f"{s}_{b}" for s in "LR" for b in ("clav", "upperarm", "forearm")]
     for name, o in new.items():
         if name.startswith("andx_bust"):
-            _skin(o, rig, ["pelvis", "spine", "chest"] + arms)
+            _skin(o, rig, ["pelvis", "spine", "chest"] + ARMS)
         elif name.startswith("andx_veil"):
             _skin(o, rig, ["spine", "chest", "L_clav", "R_clav"])
         elif name.startswith("andx_chiton"):
-            # the same bones as the body under it (so the arms can't push through at the armholes), and the legs
-            _skin(o, rig, ["pelvis", "spine", "chest"] + arms + ["L_thigh", "R_thigh", "L_shin", "R_shin"])
+            # the bones of the body under it, and the legs, but not the arms: a raised arm lifted the dress's side
+            # off her like a blade
+            _skin(o, rig, ["pelvis", "spine", "chest", "L_clav", "R_clav", "L_thigh", "R_thigh", "L_shin", "R_shin"],
+                  damp={"clav": 0.3})
         elif name.startswith("andx_pin"):
             _bone_attach(o, rig, "chest")
         else:
             _bone_attach(o, rig, "head")
-    m = bpy.data.materials.new("andx_handskin")
-    m.use_nodes = True
-    b = next(q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED")
-    b.inputs["Base Color"].default_value = (*(S.srgb("#d79f7c") * SKIN_TINT), 1)
-    b.inputs["Subsurface Weight"].default_value, b.inputs["Subsurface Scale"].default_value = 0.3, 0.006
-    for s in "LR":
-        o = bpy.data.objects.get(f"{prefix}{s}_hand")
-        if o:
-            for sl in o.material_slots:
-                sl.material = m
+    sculpt_hand.replace(rig, prefix, "andx_", "woman")
+    bpy.context.view_layer.update()
+    return new
+
+
+def _append(path, pre):
+    with bpy.data.libraries.load(path, link=False) as (src, dst):
+        dst.objects = [n for n in src.objects if n.startswith(pre)]
+    new = {o.name: o for o in dst.objects if o}
+    for o in new.values():
+        bpy.context.scene.collection.objects.link(o)
+    import sculpt_dress
+    sculpt_dress.no_fine_shadows(new.values())
+    return new
+
+
+def _keep_part(body, group, inside):
+    """Show only the part of the old body where inside(rest point)."""
+    vg = body.vertex_groups.new(name=group)
+    vg.add([v.index for v in body.data.vertices if inside(v.co)], 1.0, "REPLACE")
+    mk = body.modifiers.new(group, "MASK")
+    mk.vertex_group = group
+
+
+ARMS = [f"{s}_{b}" for s in "LR" for b in ("clav", "upperarm", "forearm")]
+
+
+def install_hector(c, path):
+    """Hector's sculpt on his old rig. His hands, bracers, skirt, cloak, helmet and arms are kept, and his old legs."""
+    ch, O = c["hector"], bpy.data.objects
+    rig = ch["rig"]
+    keep = ("_hand", "hec_skirt", "hec_pteryges", "hec_cloak", "hec_helm", "hec_plume", "hec_shield", "hec_spear")
+    for o in list(O):
+        if o.name.startswith("hec_") and o.type != "ARMATURE" and not any(k in o.name for k in keep):
+            o.hide_render = True
+    body = O["hec_body"]
+    # the cloak and skirt still fall on the old body, a little fuller to match the new bronze; it is never seen
+    col = body.copy()
+    col.data = body.data.copy()
+    bpy.context.scene.collection.objects.link(col)
+    col.name, col.hide_render = "hec_collide", True
+    d = col.modifiers.new("fuller", "DISPLACE")
+    d.strength, d.mid_level = 0.022, 0.0
+    # the skirt rides on his hips and thighs: simulated, it slipped in between them
+    ch["cloth"] = [(g, pin, [col]) for g, pin, _ in ch["cloth"] if g.name != "hec_skirt"]
+    _keep_part(body, "legs", lambda p: p.z < 1.0 and abs(p.x) < 0.21)
+    body.hide_render = False
+    new = _append(path, "hecx_")
+    for name, o in new.items():
+        if name.startswith("hecx_bust"):
+            _skin(o, rig, ["pelvis", "spine", "chest"] + ARMS, "hecx_")
+        elif name.startswith("hecx_cuirass"):
+            _skin(o, rig, ["pelvis", "spine", "chest"], "hecx_", head=False)
+        elif name.startswith("hecx_straps"):
+            _skin(o, rig, ["chest", "L_clav", "R_clav", "L_upperarm", "R_upperarm"], "hecx_", head=False)
+        elif name.startswith("hecx_bracer"):
+            # opened a little toward the hand, so a bent wrist does not come through it
+            a, w = (np.array(rig.data.bones[f"{name[-1]}_{q}"].head_local) for q in ("forearm", "hand"))
+            X = np.empty(len(o.data.vertices) * 3, np.float32)
+            o.data.vertices.foreach_get("co", X)
+            X = X.reshape(-1, 3)
+            t = (X - a) @ (w - a) / ((w - a) @ (w - a))
+            r = X - a - t[:, None] * (w - a)
+            X = X + r * (0.04 + 0.13 * S.sstep(0.75, 1.0, t))[:, None]
+            o.data.vertices.foreach_set("co", X.reshape(-1).astype(np.float32))
+            _bone_attach(o, rig, name[-1] + "_forearm")
+        else:
+            _bone_attach(o, rig, "head")
+    sculpt_hand.replace(rig, "hec_", "hecx_", "man")
+    bpy.context.view_layer.update()
+    return new
+
+
+def install_baby(c, path):
+    ch, O = c["astyanax"], bpy.data.objects
+    rig = ch["rig"]
+    for o in list(O):
+        if o.name.startswith("ast_") and o.type != "ARMATURE" and not any(k in o.name for k in ("_hand", "ast_tunic")):
+            o.hide_render = True
+    new = _append(path, "astx_")
+    for name, o in new.items():
+        if name.startswith("astx_bust"):
+            _skin(o, rig, ["pelvis", "spine", "chest"] + ARMS + [f"{s}_{b}" for s in "LR" for b in ("thigh", "shin", "foot")],
+                  "astx_")
+        else:
+            _bone_attach(o, rig, "head")
+    # the old tunic was cut for another body, and tore on this one
+    O["ast_tunic"].hide_render = True
+    new["astx_tunic"] = t = sculpt_tunic.make(O["ast_tunic"].data.materials[0])
+    _skin(t, rig, ["pelvis", "spine", "chest"] + [b for b in ARMS if "arm" not in b and "hand" not in b] + [f"{s}_{b}" for s in "LR" for b in ("thigh", "shin", "foot")], "astx_")
+    sculpt_hand.replace(rig, "ast_", "astx_", "baby")
     bpy.context.view_layer.update()
     return new
 
@@ -114,13 +216,13 @@ def head_matrix(rig):
     return rig.matrix_world @ rig.pose.bones["head"].matrix @ rig.data.bones["head"].matrix_local.inverted()
 
 
-def aim_eyes(rig, new, target, limit=26.0):
+def aim_eyes(rig, new, target, limit=26.0, pre="andx_"):
     """Turn the eyeballs toward a world point. Returns how far below level they look, degrees."""
     H = head_matrix(rig)
     pitch = 0.0
     for s, sx in (("L", 1), ("R", -1)):
-        e = new["andx_eye" + s]
-        c = Vector(S.to_world(np.array([(sx * S.EX, S.EY, S.EZ)], float))[0])
+        e = new[pre + "eye" + s]
+        c = Vector(S.to_world(np.array([(sx * S.EX, S.EY, S.EZ)], float), S.AT[pre])[0])
         want = (H.inverted() @ Vector(target)) - c
         q = Vector((0, -1, 0)).rotation_difference(want)
         q.angle = min(q.angle, math.radians(limit))
@@ -130,8 +232,8 @@ def aim_eyes(rig, new, target, limit=26.0):
     return pitch
 
 
-def face_point(rig, x, y, z):
-    return head_matrix(rig) @ Vector(S.to_world(np.array([(x, y, z)], float))[0])
+def face_point(rig, x, y, z, pre="andx_"):
+    return head_matrix(rig) @ Vector(S.to_world(np.array([(x, y, z)], float), S.AT[pre])[0])
 
 
 def main():

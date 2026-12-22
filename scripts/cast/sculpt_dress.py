@@ -187,6 +187,10 @@ def diadem():
     return ob
 
 
+BROW = dict(color=("#24150d", "#4a2d1b"), z=(2.05, 2.62, 2.72, 1.75), count=360, wide=1.0, radius=0.00009)
+LASH = 1.0
+
+
 def brows_lashes(skin, E, seed=5):
     rng = np.random.default_rng(seed)
     tree = BVHTree.FromObject(skin, bpy.context.evaluated_depsgraph_get())
@@ -194,19 +198,20 @@ def brows_lashes(skin, E, seed=5):
     def on_skin(x, z):
         o = Vector(S.to_world(np.array([(x, -20.0, z)]))[0])
         loc, nr, *_ = tree.ray_cast(o, Vector((0, 1, 0)))
-        return np.array(((loc.x) * 100, (loc.y - S.EYE_Y) * 100, (loc.z - S.EYE_Z) * 100)), np.array(nr)
-    dark = hair_material("andx_brow", "#24150d", "#4a2d1b", 0.6, 0.15)
+        return S.from_world([loc])[0], np.array(nr)
+    dark = hair_material(S.PRE + "brow", *BROW["color"], 0.6, 0.15)
     bi, bu = E["brow_in"], E["brow_up"]
-    line = S.curve([(1.25, 0, 2.05 + 0.6 * bi + 0.5 * bu), (2.7, 0, 2.62 + 0.28 * bi + 0.6 * bu),
-                    (4.1, 0, 2.72 + 0.5 * bu - 0.1 * bi), (5.5, 0, 1.75 + 0.3 * bu - 0.15 * bi)], 60)
+    zs = BROW["z"]
+    line = S.curve([(1.25, 0, zs[0] + 0.6 * bi + 0.5 * bu), (2.7, 0, zs[1] + 0.28 * bi + 0.6 * bu),
+                    (4.1, 0, zs[2] + 0.5 * bu - 0.1 * bi), (5.5, 0, zs[3] + 0.3 * bu - 0.15 * bi)], 60)
     B, K = [], 6
     for sx in (1, -1):
-        for _ in range(360):
+        for _ in range(BROW["count"]):
             t = rng.random() ** 0.9
             i = int(t * 58)
             p, q = line[i], line[i + 1]
             tg = (q - p) / np.linalg.norm(q - p)
-            wide = np.interp(t, [0, 0.12, 0.45, 0.8, 1], [0.14, 0.25, 0.23, 0.13, 0.04])
+            wide = BROW["wide"] * np.interp(t, [0, 0.12, 0.45, 0.8, 1], [0.14, 0.25, 0.23, 0.13, 0.04])
             s =np.clip(rng.normal(0, 0.5), -1, 1)
             x, z = p[0] - tg[2] * s * wide, p[2] + tg[0] * s * wide
             lean = np.interp(t, [0, 0.2, 0.5, 1], [1.2, 0.65, 0.2, 0.0]) - 0.35 * s * (t > 0.2)
@@ -219,9 +224,9 @@ def brows_lashes(skin, E, seed=5):
                 c, nn = on_skin(sx * (x + d[0] * ln * f), z + d[2] * ln * f - 0.05 * f * f)
                 pts.append(c + nn * (0.01 + 0.055 * math.sin(math.pi * min(f + 0.15, 1))))
             B.append(pts)
-    out = [curves("andx_brows", np.array(B), 0.00009, dark, taper=0.2)]
+    out = [curves(S.PRE + "brows", np.array(B), BROW["radius"], dark, taper=0.2)]
     # lashes: rooted on the outer edge of each lid margin, fanning outward, tips gathered in points
-    black = hair_material("andx_lash", "#080504", "#140b07", 0.4, 0.3)
+    black = hair_material(S.PRE + "lash", "#080504", "#140b07", 0.4, 0.3)
     A, K = [], 8
     for sx in (1, -1):
         for lid, n, sgn in ((0, 230, 1), (1, 60, -1)):
@@ -234,7 +239,7 @@ def brows_lashes(skin, E, seed=5):
                 y = -math.sqrt(max(r * r - uu * uu - z * z, 0.2))
                 o = np.array([uu, y, z])
                 nn = o / np.linalg.norm(o)
-                ln = ((0.4 + 0.34 * np.clip(t, -0.5, 1)) if lid == 0 else 0.15) * (0.65 + 0.5 * rng.random())
+                ln = ((0.4 + 0.34 * np.clip(t, -0.5, 1)) if lid == 0 else 0.15) * (0.65 + 0.5 * rng.random()) * LASH
                 d0 = nn * 0.9 + np.array([0.75 * tip + 0.25 * (tip - t) * 4, 0, -0.16 * sgn])
                 d1 = nn * 0.7 + np.array([0.75 * tip, 0, 0.85 * sgn])
                 p = o.copy()
@@ -247,8 +252,9 @@ def brows_lashes(skin, E, seed=5):
                 q = np.array(pts) + np.array((S.EX, S.EY, S.EZ))
                 q[:, 0] *= sx
                 A.append(q)
-    out.append(curves("andx_lashes", np.array(A), 0.0001, black, taper=0.1))
-    out += tears(on_skin, E)
+    out.append(curves(S.PRE + "lashes", np.array(A), 0.0001 * LASH, black, taper=0.1))
+    if S.PRE == "andx_":
+        out += tears(on_skin, E)
     return out
 
 
@@ -287,12 +293,12 @@ def ride(skin, objs):
         kb.value = 0.0
     bpy.context.view_layer.update()
     for o in objs:
-        if o.type == "CURVES" and o.name.startswith(("andx_brow", "andx_lash", "andx_brim", "andx_tear", "andx_baby")):
+        if o.type == "CURVES" and o.name[5:].startswith(("brow", "lash", "brim", "tear", "baby", "beard", "stache")):
             strands.follow(o, skin)
     no_fine_shadows(objs)
 
 
-FINE = ("andx_brow", "andx_lash", "andx_brim", "andx_tear", "andx_baby", "andx_wisp")
+FINE = tuple(p + k for p in ("andx_", "hecx_", "astx_") for k in ("brow", "lash", "brim", "tear", "baby", "wisp"))
 
 
 def no_fine_shadows(objs):

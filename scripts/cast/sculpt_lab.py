@@ -1,6 +1,6 @@
 """Portraits of the redesigned Andromache, in a dusk light like the film's.
     blender -b --factory-startup -P scripts/cast/sculpt_lab.py -- [--tag v1] [--views front,tq,side] [--expr tender]
-        [--clay] [--parts skin,hair,cloth] [--h 0.14] [--save file.blend]
+        [--clay] [--parts skin,hair,cloth] [--h 0.14] [--save file.blend] [--who andromache|hector|baby]
 Writes renders/redesign/<tag>_<view>.png.
 """
 import bpy, math, os, sys, time
@@ -23,8 +23,14 @@ E = sculpt.TENDER if opt("--expr", "tender") == "tender" else sculpt.NEUTRAL
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 t = time.time()
-skin = sculpt.bust(E, h=float(opt("--h", "0.14")))
-sculpt.eyes(gaze=(-60, -200, 25))
+who = opt("--who", "andromache")
+if who == "andromache":
+    skin = sculpt.bust(E, h=float(opt("--h", "0.14")))
+    sculpt.eyes(gaze=(-60, -200, 25))
+else:
+    import importlib
+    skin = importlib.import_module("sculpt_" + who).build(parts, draft="--draft" in argv)
+    parts = []
 print("SCULPT", len(skin.data.vertices), "verts", round(time.time() - t, 1), "s", flush=True)
 if "hair" in parts or "cloth" in parts:
     import sculpt_dress
@@ -44,7 +50,8 @@ if "hair" in parts or "cloth" in parts:
     elif "cloth" in parts:
         sculpt_dress.cloth(E)
     print("DRESSED", round(time.time() - t, 1), "s", flush=True)
-sculpt.set_face(skin, E)
+if skin.data.shape_keys:
+    sculpt.set_face(skin, E)
 if "--save" in argv:
     bpy.ops.wm.save_as_mainfile(filepath=opt("--save", ""))
 
@@ -88,7 +95,8 @@ cam = bpy.data.objects.new("cam", cd)
 scene.collection.objects.link(cam)
 scene.camera = cam
 V = {"front": (0, -1, 0.02), "tq": (-0.66, -0.76, 0.04), "side": (-1, -0.04, 0.02), "back": (-0.5, 0.85, 0.2),
-     "eye": (-0.35, -0.94, 0.02), "mouth": (-0.4, -0.9, 0.0), "bust": (-0.55, -0.83, 0.05)}
+     "torso": (-0.4, -0.92, 0.05), "torsoback": (-0.6, 0.8, 0.1), "whole": (-0.5, -0.86, 0.1),
+     "wholeside": (-1, 0, 0.1), "eye": (-0.35, -0.94, 0.02), "mouth": (-0.4, -0.9, 0.0), "bust": (-0.55, -0.83, 0.05)}
 out = os.path.join(ROOT, "renders", "redesign")
 os.makedirs(out, exist_ok=True)
 for v in views:
@@ -99,6 +107,10 @@ for v in views:
         dist, at = 0.42, Vector((0, -0.1, sculpt.EYE_Z - 0.065))
     if v == "bust":
         dist, at = 1.75, tgt + Vector((0, 0.03, -0.13))
+    if v.startswith("torso"):
+        dist, at = 2.6, tgt + Vector((0, 0.03, -0.38))
+    if v.startswith("whole"):               # the baby, head to foot
+        dist, at = 2.2, Vector((0, 0, sculpt.EYE_Z * 0.6))
     cam.location = at + d * dist
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = os.path.join(out, f"{tag}_{v}.png")

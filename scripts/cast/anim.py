@@ -112,7 +112,7 @@ def key_all(c, cam, f):
         ob.keyframe_insert("location", frame=f)
         ob.keyframe_insert("rotation_euler", frame=f)
     # loose scalp strands would poke through the helmet: they show only once it is well off his head
-    hs = bpy.data.objects.get("hec_hairstrands")
+    hs = bpy.data.objects.get("hecx_hair") or bpy.data.objects.get("hec_hairstrands")
     if hs:
         hm = h["helmet"][0]
         off = (hm.matrix_basis.translation - h["helmet_rest"][hm.name].translation).length

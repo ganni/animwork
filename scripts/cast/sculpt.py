@@ -1,4 +1,5 @@
-"""Andromache redesigned (a test: nothing in the film uses this yet).
+"""The sculpting kit, and Andromache's sculpt. sculpt_hector.py and sculpt_baby.py reuse the kit: they set the
+placement and the few shape settings below to their own (one character is built per Blender run).
 
 The film's heads are a deformed ball with a nose, lids and a mouth stuck on. This one is a single continuous
 surface sculpted as a signed distance field: skull, cheekbones, jaw, nose, lips, eyelids, neck, collarbones and
@@ -11,6 +12,20 @@ import bpy, math
 import numpy as np
 
 EYE_Z, EYE_Y = 1.545, -0.018            # where the origin sits in the old rig's rest space, metres
+SCALE = 1.0                             # size of the whole sculpt
+PRE = "andx_"                           # prefix of everything made for the character
+AT = {"andx_": (-0.018, 1.545, 1.0), "hecx_": (-0.018, 1.757, 1.06), "astx_": (-0.012, 0.583, 0.88)}   # y, z, size
+LIDS = (0.98, 0.68)                     # how far the upper and lower lids open
+LIPS = 1.0                              # fullness of the lips
+IRIS = ("#3a1d0c", "#8a5424", "#6a3a18", "#2c160b")      # from the pupil outward
+
+
+def become(pre, lids=None, lips=None, iris=None):
+    """Set the kit up for another character."""
+    global PRE, EYE_Y, EYE_Z, SCALE, LIDS, LIPS, IRIS
+    PRE = pre
+    EYE_Y, EYE_Z, SCALE = AT[pre]
+    LIDS, LIPS, IRIS = lids or LIDS, lips or LIPS, iris or IRIS
 
 # the eyes
 EX, EY, EZ, ER = 3.3, -5.6, 0.0, 1.95   # centre and radius of her left eyeball
@@ -21,8 +36,16 @@ NEUTRAL = dict(up=1.0, lo=1.0, droop=0.0, part=0.0, smile=0.0, brow_in=0.0, brow
 TENDER = dict(up=0.8, lo=0.8, droop=0.12, part=0.11, smile=0.3, brow_in=0.7, brow_up=0.1)
 
 
-def to_world(P):
-    return np.stack([P[:, 0] / 100, P[:, 1] / 100 + EYE_Y, P[:, 2] / 100 + EYE_Z], 1)
+def to_world(P, at=None):
+    """at: (y, z, size) of another character than the one the kit is set up for."""
+    y, z, s = at or (EYE_Y, EYE_Z, SCALE)
+    return np.stack([P[:, 0] * s / 100, P[:, 1] * s / 100 + y, P[:, 2] * s / 100 + z], 1)
+
+
+def from_world(W, at=None):
+    y, z, s = at or (EYE_Y, EYE_Z, SCALE)
+    W = np.asarray(W, float)
+    return np.stack([W[:, 0], W[:, 1] - y, W[:, 2] - z], 1) * 100 / s
 
 
 # ---------------------------------------------------------------- field primitives (P is (n, 3), float32)
@@ -93,8 +116,8 @@ def lid_lines(u, E):
     t = np.clip(u / EW, -1, 1)
     tilt = (0.12 - E["droop"]) * t
     k = np.clip(1 - t * t, 0, 1)
-    up = tilt + (0.98 * E["up"]) * k ** 0.66 * (1 - 0.1 * t)
-    lo = tilt - (0.68 * E["lo"]) * k ** 0.8 * (1 + 0.18 * t)
+    up = tilt + (LIDS[0] * E["up"]) * k ** 0.66 * (1 - 0.1 * t)
+    lo = tilt - (LIDS[1] * E["lo"]) * k ** 0.8 * (1 + 0.18 * t)
     c = E.get("close", 0.0)
     if c:                       # a blink: both margins meet a little below the middle, the upper lid doing most
         m = lo + (up - lo) * 0.28
@@ -117,8 +140,8 @@ def lip_curves(E):
 def lips(P, E):
     up, lo, _ = lip_curves(E)
     w = np.linspace(0, 1, 9)
-    u = chain(P, up, np.interp(w, [0, 0.35, 0.72, 1], [0.1, 0.29, 0.37, 0.31]), 0.08)
-    l = chain(P, lo, np.interp(w, [0, 0.35, 0.72, 1], [0.1, 0.35, 0.46, 0.45]), 0.08)
+    u = chain(P, up, LIPS * np.interp(w, [0, 0.35, 0.72, 1], [0.1, 0.29, 0.37, 0.31]), 0.08)
+    l = chain(P, lo, LIPS * np.interp(w, [0, 0.35, 0.72, 1], [0.1, 0.35, 0.46, 0.45]), 0.08)
     return u, l
 
 
@@ -158,7 +181,17 @@ def head(Q, E):
         d = cut(d, ellipsoid(Q, (0, -8.3, -7.1 - 0.5 * o), (1.1, 1.2, 0.05 + 0.6 * o)), 0.14)
     sm = max(E["smile"], 0.0)
     d = cut(d, ball(Q, (2.3 + 0.3 * sm, -8.2, -6.9 + 0.36 * sm), 0.12 + 0.1 * sm), 0.6)       # corner dimple
-    # lids: a thin shell over the eyeball, cut open between the two margins
+    d = lids(d, Q, E)
+    # ear
+    ear = ellipsoid(Q, (7.05, 1.0, -1.1), (0.55, 1.65, 2.8), -0.35)
+    ear = cut(ear, ellipsoid(Q, (7.65, 0.7, -0.7), (0.5, 1.0, 1.75), -0.35), 0.3)
+    ear = cut(ear, ball(Q, (7.35, 0.3, -1.2), 0.55), 0.3)
+    d = smin(d, ear, 0.35)
+    return d
+
+
+def lids(d, Q, E):
+    """Lids on the face d: a thin shell over the eyeball, cut open between the two margins."""
     e = np.array((EX, EY, EZ), np.float32)
     r = np.sqrt(((Q - e) ** 2).sum(1))
     d = smin(d, r - (ER + LID), 0.5)
@@ -174,13 +207,7 @@ def head(Q, E):
     open_ = np.maximum(Q[:, 2] - up, lo - Q[:, 2]) * 0.8
     open_ = np.maximum(open_, Q[:, 1] - (EY - 0.2))
     open_ = np.maximum(open_, (np.abs(uu) - EW + 0.12) * 0.7)      # nothing is cut past the corners
-    d = cut(d, open_, 0.1)          # (the lids stay solid behind: a hollow shell is too thin for the mesh)
-    # ear
-    ear = ellipsoid(Q, (7.05, 1.0, -1.1), (0.55, 1.65, 2.8), -0.35)
-    ear = cut(ear, ellipsoid(Q, (7.65, 0.7, -0.7), (0.5, 1.0, 1.75), -0.35), 0.3)
-    ear = cut(ear, ball(Q, (7.35, 0.3, -1.2), 0.55), 0.3)
-    d = smin(d, ear, 0.35)
-    return d
+    return cut(d, open_, 0.1)       # (the lids stay solid behind: a hollow shell is too thin for the mesh)
 
 
 def body(Q, arms=True):
@@ -439,7 +466,7 @@ def paint(P, E):
 
 
 def skin_material():
-    m = bpy.data.materials.new("andx_skin")
+    m = bpy.data.materials.new(PRE + "skin")
     m.use_nodes = True
     N, L = m.node_tree.nodes, m.node_tree.links
     b = next(n for n in N if n.type == "BSDF_PRINCIPLED")
@@ -484,7 +511,7 @@ def skin_material():
 def eye_material():
     """Painted on the eyeball by angle from the gaze: a shaded white, a dark limbal ring, a streaked iris that is
     lighter at the bottom (light crossing the cornea), the pupil."""
-    m = bpy.data.materials.new("andx_eye")
+    m = bpy.data.materials.new(PRE + "eye")
     m.use_nodes = True
     N, L = m.node_tree.nodes, m.node_tree.links
     b = next(n for n in N if n.type == "BSDF_PRINCIPLED")
@@ -518,8 +545,8 @@ def eye_material():
     L.new(cmb.outputs[0], ns.inputs["Vector"])
     wob = math_("ADD", rad, math_("MULTIPLY", math_("SUBTRACT", ns.outputs[0], 0.5), 0.05))
     rp = N.new("ShaderNodeValToRGB")
-    stops = [(0.0, "#030202"), (0.185, "#040302"), (0.21, "#3a1d0c"), (0.27, "#8a5424"), (0.36, "#6a3a18"),
-             (0.425, "#2c160b"), (0.455, "#1c100a"), (0.49, "#b9a596"), (0.56, "#d9cdc0"), (1.0, "#c9a595")]
+    stops = [(0.0, "#030202"), (0.185, "#040302"), (0.21, IRIS[0]), (0.27, IRIS[1]), (0.36, IRIS[2]),
+             (0.425, IRIS[3]), (0.455, "#1c100a"), (0.49, "#b9a596"), (0.56, "#d9cdc0"), (1.0, "#c9a595")]
     cr = rp.color_ramp
     for i, (p, c) in enumerate(stops):
         e = cr.elements[0] if i == 0 else cr.elements[1] if i == len(stops) - 1 else None
@@ -557,16 +584,16 @@ def eyes(gaze=None):
     from mathutils import Vector
     mat, out = eye_material(), []
     for s, sx in (("L", 1), ("R", -1)):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=ER / 100,
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=64, radius=ER * SCALE / 100,
                                              rotation=(0, 0, 0))
         ob = bpy.context.object
-        ob.name = "andx_eye" + s
+        ob.name = PRE + "eye" + s
         me = ob.data
         co = np.zeros(len(me.vertices) * 3, np.float32)
         me.vertices.foreach_get("co", co)
         co = co.reshape(-1, 3)
         co = np.stack([co[:, 0], -co[:, 2], co[:, 1]], 1)            # pole forward, so the iris is evenly meshed
-        rad = np.hypot(co[:, 0], co[:, 2]) / (ER / 100)
+        rad = np.hypot(co[:, 0], co[:, 2]) / (ER * SCALE / 100)
         co[:, 1] -= np.where(co[:, 1] < 0, 0.0012 * np.clip(1 - (rad / 0.5) ** 2, 0, 1), 0)
         me.vertices.foreach_set("co", co.reshape(-1))
         me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
@@ -689,7 +716,7 @@ def bust(E=None, h=0.14, lo=(-28, -14, -62), hi=(28, 15, 13), keys=True):
             return m
         P, F, ng = refine(f, P, F, where, h / 2 ** k)
         ngons += ng
-    ob = mesh("andx_bust", P, F, skin_material(), {"skin": paint(P, dict(E, tear=paint_E.get("tear", 1)))}, ngons)
+    ob = mesh(PRE + "bust", P, F, skin_material(), {"skin": paint(P, dict(E, tear=paint_E.get("tear", 1)))}, ngons)
     if keys:
         add_keys(ob, P, E)
     return ob
