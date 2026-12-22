@@ -1,8 +1,8 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 14:30, of which 2:35 in 3D.
+Books 1 and 2. Target 14:50, of which 2:35 in 3D.
 
-**On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector
+**On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ПРИАМ Priam · ИХ АЯКС Ajax · ДИОМЭД Diomedes
 
 ---
 
@@ -20,9 +20,6 @@ Achilles, sword half out of its sheath. Agamemnon facing him with the king's sta
 > A man is about to kill his king. His sword is halfway out, and one breath from now the greatest army of its time will have no commander, and there will be no story.
 
 Behind Achilles, where there was bare clay, a hand is painted in. White: a woman's hand. It closes on his hair.
-
-**NARRATOR**
-> Then someone takes hold of his hair from behind.
 
 (silence) The figures hold. The vase begins to turn backwards.
 
@@ -57,7 +54,7 @@ The turn goes on, over the plain, to a walled city.
 The kings' ships pass, each with its painted name. The vase slows at the last.
 
 **NARRATOR**
-> And the best of them is Achilles. His mother is a goddess. His father is a man. So he will die, like the rest.
+> And the best of them is Achilles, whose mother is a goddess and whose father is a man, so he will die, like the rest.
 
 ---
 
@@ -173,7 +170,7 @@ Agamemnon stands. His name brightens and stays bright. Red is added round his ey
 The painted crowd leans back. A space opens between the two men.
 
 **AS ACHILLES** (quiet at first)
-> What have the Trojans done to me? Did they drive off my cattle? Did they burn my corn? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. And my hands do the work, and when it comes to the sharing you take the great prize, and I go back to my ships with some small thing that I'm fond of.
+> What have the Trojans done to me? Did they drive off my cattle, did they burn my corn, with all those mountains between us, all those shadowy mountains, and a whole sea, roaring? We came for you, dog-face, for you and your brother, and my hands do the work, and when it comes to the sharing you take the great prize, and I go back to my ships with some small thing that I'm fond of.
 >
 > I'm going home.
 
@@ -249,16 +246,18 @@ The ring breaks up. Achilles walks one way, and everyone else the other. The vas
 > Agamemnon has sent two heralds for Briseis. They didn't want to come, and now they stand in front of him, ashamed, and can't bring themselves to say what it is.
 
 **AS ACHILLES** (kindly)
-> Come closer. It isn't you who have wronged me, it's the man who sent you. Patroclus, bring her out, and let them take her.
+> Come closer. I have no quarrel with you. The man who sent you has wronged me. Patroclus, bring her out, and let them take her.
 
 Patroclus gets up from beside him. He goes into the hut. He comes out with a young woman, and lets go of her arm.
 
-She walks between the heralds, away up the beach. We stay on Achilles' hands, then on her back, growing smaller. She turns her head once. `[staging: the look back]`
-
-(silence)
+She walks between the heralds, away up the beach. We stay on Achilles' hands, then on her back, growing smaller.
 
 **NARRATOR**
-> She went with them, and she didn't want to go. That is all Homer says. We won't hear her voice until the nineteenth book.
+> She goes with them, and she doesn't want to go.
+
+She turns her head once. `[staging: the look back]`
+
+(silence)
 
 ---
 
@@ -293,10 +292,12 @@ The mist does not move.
 >
 > I will go to him. Keep your anger, and keep out of the fighting.
 
-It thins. The hollow in the sand fills with water. He is alone.
+It thins, and goes back over the water.
 
 **NARRATOR**
 > A short life. They both know it. What is a life like that owed in return?
+
+The hollow in the sand fills with water. He is alone.
 
 ---
 
@@ -318,9 +319,14 @@ The two of them hold still, father and daughter. Then the vase turns back, past 
 
 ## 12. The nod
 
-VASE · Il. 1.493-611 · 1:10
+VASE · Il. 1.493-611 · 1:20
 
-Upward. Cloud, then the highest ridge, and Zeus alone on his throne. Thetis kneels in front of him. One hand goes round his knees, the other under his chin. **Hold this framing: it returns in Episodes 3, 4, 8 and 9.**
+Upward. Cloud, then the highest ridge.
+
+**NARRATOR**
+> On the twelfth day the gods come home from their feasting, and Thetis comes up out of the sea.
+
+Zeus, alone on his throne. Thetis kneels in front of him. One hand goes round his knees, the other under his chin. **Hold this framing: it returns in Episodes 3, 4, 8 and 9.**
 
 **NARRATOR**
 > This is how you beg, in this world: one hand on the knees, and the other under the chin. You will see it again.
@@ -347,7 +353,7 @@ The vase turns down, away from the light, to the dark beach and the sleeping shi
 
 ## 13. The dream
 
-VASE · Il. 2.1-335 · 1:15
+VASE · Il. 2.1-335 · 1:25
 
 Card: **ХАЙЛААН II**, *Хөлөг онгоцны жагсаалт*. Night grade. Rows of sleepers. Over one of them stands a thin figure with Nestor's white hair.
 
@@ -372,12 +378,12 @@ The same staff comes down across a common soldier's shoulders. **AS ODYSSEUS**, 
 They sit. One man is left standing: bent, lame, thin-haired.
 
 **AS THERSITES** (shrill, and not wrong)
-> What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. Let's go home, and leave him here to chew on his prizes.
+> What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. Let's go home, and leave him here to chew on his prizes. He has even robbed Achilles, who is a far better man than he is.
 
 The staff again. Laughter from the whole ring.
 
 **NARRATOR**
-> Achilles said the same, and a goddess came to him. Thersites gets a welt on his back, and sits down, and wipes away a tear, and the army laughs.
+> A welt comes up on his back, and he sits down, frightened, and wipes away a tear, and sick at heart as they are, they laugh at him.
 
 ---
 
@@ -410,10 +416,10 @@ VASE · Il. 2.685-694, 2.771-779 · 0:25
 
 The vase does not wait for them to meet. It goes on turning, past the last marching man. The sound thins to the sea.
 
-More ships, in good order. Men throwing a discus. Horses standing beside chariots with covers on them.
+More ships, in good order. Men throwing a discus. Horses eating clover, beside chariots with covers on them.
 
 **NARRATOR**
-> And there are fifty ships whose men haven't marched. They throw the discus along the edge of the sea, and their horses stand beside the chariots, eating clover.
+> And there are fifty ships whose men haven't marched.
 
 Achilles, lying on the sand, his back to us. The vase stops.
 
