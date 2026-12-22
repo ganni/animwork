@@ -1,6 +1,6 @@
 # Episode 6: Patroclus
 
-Books 16 and 17. Target 12:10, of which 3:30 in 3D.
+Books 16 and 17. Target 12:45, of which 3:30 in 3D.
 
 **On screen:** ПАТРОКЛ Patroclus · АХИЛЛЭС Achilles · ИХ АЯКС Ajax · ХЭКТОР Hector · САРПЭДОН Sarpedon · ГЛАВК Glaucus · ЗЕВС Zeus · ХЭРА Hera · ХИПНОС Sleep · АПОЛЛО Apollo · ЭВФОРБ Euphorbus · МЭНЭЛАЙ Menelaus · АНТИЛОХ Antilochus
 
@@ -25,7 +25,7 @@ Achilles is seated, seen from behind.
 > If you won't go, send me. Let me wear your armour. They might take me for you, and our men could get their breath.
 
 **NARRATOR**
-> So he begged, like the great child he was, and he didn't know what he was begging for. It was his own death.
+> So he begs, like the great child he is, and he doesn't know what he is begging for. It's his own death.
 
 (silence) Achilles gets up. He goes to the door, and stands looking out with one hand on the frame.
 
@@ -63,7 +63,7 @@ The torch goes in. Added red climbs the stern and runs along the rail.
 
 3D · Il. 16.130-256 · 1:15
 
-**Step-off**, from the painted fire to its light on a bronze breastplate. Hands buckling. Greaves, breastplate, sword, shield. Last, the helmet, lowered over Patroclus' head. From behind, he is Achilles.
+**Step-off**, from the painted fire to its light on a bronze breastplate. Patroclus stands still inside it, with his arms held out from his sides. Hands buckling. Greaves, breastplate, sword, shield. Last, the helmet, lowered over Patroclus' head. From behind, he is Achilles.
 
 **NARRATOR**
 > He takes everything but the spear. That was an ash tree on the top of a mountain, once, and it was cut for Achilles' father, and there is nobody else who can lift it.
@@ -75,7 +75,7 @@ A chest is opened. Cloaks, then under them a cup.
 **NARRATOR**
 > And Achilles goes to the chest that his mother packed for him when he left home, with shirts in it, and warm cloaks, and woollen rugs. At the bottom there's a cup that nobody drinks from but him.
 
-He rinses it, and washes his hands, and carries it out. Wine falls on the ground. From above: one man, alone, his face turned up.
+He rinses it, and washes his hands, and carries it out. Wine falls on the ground. We are behind him, low down: one man, alone, his head tipped back, and a great deal of sky.
 
 **AS ACHILLES**
 > Zeus, far away in your cold country. You heard me once before, so hear me again. I'm staying here. I'm sending my friend. Let him win, and put courage in his heart. And when he has driven them off the ships, let him come back to me, without a scratch, with all his armour on.
@@ -83,7 +83,7 @@ He rinses it, and washes his hands, and carries it out. Wine falls on the ground
 (silence) A cloud's shadow passes across the yard. `[staging: the cloud]`
 
 **NARRATOR**
-> And Zeus heard him. He gave him one half of it, and the other half he refused.
+> And Zeus hears him, and gives him one half of it, and refuses the other.
 
 He puts the cup back in the chest. Then he comes out again, and stands in front of the hut, to watch.
 
@@ -117,14 +117,11 @@ One Trojan chariot goes the other way, toward him. Sarpedon steps down from it. 
 > This is the man I love best, and now he is going to die. I could pick him up, out of all that, and put him down at home, in Lycia.
 
 **AS HERA**
-> A mortal man, whose fate was settled long ago? Do it, then. But the rest of us will not praise you. Half the men in front of that city have a god for a father, and they will all be wanting the same. If you are sorry for him, let him die, and then send Sleep and Death to take him home.
+> A mortal man, whose fate was settled long ago? Do it, then. But the rest of us will not praise you. Half the men in front of that city have a god for a father, and they will all be wanting the same. If you are sorry for him, let him die, and then send Sleep and Death to take him home, where his brothers can bury him, with a mound and a stone. That is what the dead are owed.
 
 (silence)
 
 Zeus says nothing. Drops begin to fall, down the whole height of the vase. They are red.
-
-**NARRATOR**
-> And Zeus lets it rain blood, for his son.
 
 The spear is thrown.
 
@@ -137,7 +134,7 @@ The spear is thrown.
 They fight over him until he can't be seen. Arrows, dust, men on top of men.
 
 **NARRATOR**
-> Then Apollo lifts him out from under it, and carries him a long way off, and washes him in the river, and dresses him in clothes that will never wear out. And he gives him to two brothers, twins, Sleep and Death.
+> Then Apollo lifts him out from under it, and carries him a long way off, and washes him in the river, and dresses him in clothes that will never wear out, and gives him to two brothers, twins, Sleep and Death.
 
 Two winged men, alike, carry a third between them. The vase goes dark blue-black and quiet. They fly right round it, over the sea.
 
@@ -163,7 +160,7 @@ The narrator drops the third person here, as Homer does. From now until his deat
 The wall of Troy. A hand on the corner of it. Apollo, above, puts his palm flat on the shield and pushes.
 
 **NARRATOR**
-> Three times you put your foot on the corner of that high wall, and three times he pushed you off it, with his own hands. And the fourth time, he shouted.
+> Three times you put your foot on the corner of that high wall, and three times he pushes you off it, with his own hands. And the fourth time, he shouts.
 
 **AS APOLLO**
 > Go back, Patroclus. This city isn't meant to fall to your spear. It won't fall to Achilles', and he is a far better man than you.
@@ -174,7 +171,7 @@ He goes back, a long way. Then he stops.
 
 ## 7. The helmet
 
-VASE · Il. 16.712-867 · 2:20
+VASE · Il. 16.712-867 · 2:45
 
 Patroclus throws a stone. Hector's driver goes over the front of the chariot, head first.
 
@@ -189,7 +186,7 @@ They drag the dead man between them, Hector by the head, Patroclus by the foot. 
 The painted sun, which has stood still, moves.
 
 **NARRATOR**
-> And when the sun went over, to the time when a man unyokes his oxen, you went at them again, Patroclus, three times, shouting, and each time you killed nine men. And the fourth time, there was the end of your life. He was coming to meet you through the crowd, and you didn't see him. He was wrapped in mist.
+> And when the sun goes over, to the time when a man unyokes his oxen, you go at them again, Patroclus, three times, shouting, and each time you kill nine men. And the fourth time, there is the end of your life. Apollo is coming to meet you through the crowd, wrapped in mist, and you don't see him.
 
 Behind Patroclus the clay is empty. An open hand is painted there. It comes down, flat, between his shoulders.
 
@@ -201,14 +198,14 @@ All sound stops.
 The helmet rolls along the border, a whole turn of the vase. It lies still. There is dust on the plume.
 
 **NARRATOR**
-> That had never been allowed to happen before, not while it was on the head of Achilles.
+> That has never been allowed to happen before, not while it was on the head of Achilles.
 >
 > And your spear breaks in your hand, all of it, the long, heavy spear. And your shield falls off your shoulder. And he undoes your armour. And you stand there.
 
 (silence)
 
 **NARRATOR**
-> And a boy throws a spear into your back, Euphorbus, and pulls it out again, and runs away. And you try to get back to your friends. And Hector sees you.
+> And a boy throws a spear into your back, Euphorbus, and pulls it out again, and runs away, and you try to get back to your friends. And Hector sees you.
 
 Hector's spear, low. He stands over him.
 
@@ -232,12 +229,12 @@ He puts his foot on him, and pulls out the spear.
 
 ## 8. The armour
 
-VASE · Il. 17.1-60, 17.183-208 · 0:35
+VASE · Il. 17.1-60, 17.183-208 · 0:45
 
 Card: **ХАЙЛААН XVII**, *Ахиллэсийн морьд уйлав*. Menelaus over the body, his shield in front of it.
 
 **NARRATOR**
-> And Menelaus stands over him, like a cow over her first calf, lowing, who never knew till now what it was to have one.
+> And Menelaus stands over him, like a cow over her first calf, lowing, who never knew till now what it was to have one. And the boy who threw the spear comes back for the armour, and Menelaus kills him.
 
 Hector, away from the battle, hands his own serpent shield to his men, to carry home, and puts on the sun.
 
@@ -250,10 +247,10 @@ Hector, away from the battle, hands his own serpent shield to his men, to carry 
 
 VASE · Il. 17.426-458 · 0:55
 
-A chariot at the edge of the fighting. Two horses, heads down to the ground, quite still. A small man pulls at the reins.
+A chariot at the edge of the fighting, and a small man pulling at the reins. The horses are out of the panel. The vase reaches them on the last words: two heads, down in the dust.
 
 **NARRATOR**
-> And away from it all, Achilles' horses are standing still, and they won't go back to the ships, and they won't go into the battle, not for the whip, not for a kind word, not for a curse. They stand like the stone on a grave, with their heads on the ground and their long manes in the dust, and the tears run down, because they miss their driver.
+> Away from it all, Achilles' horses are standing still, and they won't go back to the ships, and they won't go into the battle, not for the whip, not for a kind word, not for a curse. They stand like the stone on a grave, with their heads on the ground and their long manes in the dust, and the tears run down, because they miss their driver.
 
 **AS ZEUS**
 > Poor things, why did we give you to a man, when you will never grow old, and never die? Was it so that you could be unhappy along with them? Of everything that breathes and walks about on the earth, there is nothing sadder than a man.
@@ -268,16 +265,13 @@ VASE · Il. 17.384-397, 17.593-761 · 0:55
 
 Dark mist is brushed over the whole panel until only the body shows, and hands pulling at it from both sides.
 
-**NARRATOR**
-> And there is mist over everything, so thick that Ajax can't see his own people.
-
 **AS AJAX**
 > Father Zeus. Clear the sky. Let us see. Kill us, if you want to. Only do it in the light.
 
 The mist lifts in one breath. Sun, low now.
 
 **NARRATOR**
-> And Zeus is sorry for him, and the sun comes out. And they find Antilochus, Nestor's son, who is young, and a fast runner, and hasn't heard. He stands there, for a long time, with no voice, and his eyes fill up. Then he gives somebody his armour, and runs.
+> And Zeus is sorry for him. And they find Antilochus, Nestor's son, who is young, and a fast runner, and hasn't heard. He stands there, for a long time, with no voice, and his eyes fill up. Then he gives somebody his armour, and runs.
 
 Two men stoop, and lift the body onto their shoulders. Two others turn round behind them, and lock shields.
 
