@@ -21,7 +21,7 @@ Card: **ХАЙЛААН XI**, *Ахиллэс Патроклыг илгээв*. T
 **NARRATOR**
 > All that morning Agamemnon is terrible. He drives the Trojans back as far as their own walls, and kills two brothers who are begging him for their lives. Then a spear goes through his arm, and while the blood is warm he doesn't notice, and when the cut dries the pain comes, as sharp as a woman's when she is giving birth.
 
-His chariot passes. The king's staff has fallen over in it.
+His chariot passes. The king's staff has fallen over in it. `[staging: the staff]`
 
 **NARRATOR**
 > And that is what Hector has been told to wait for.
@@ -44,7 +44,7 @@ The last chariot goes past the stern of a ship. There is somebody standing up th
 A hut door opens behind him, and Patroclus comes out into the sun.
 
 **NARRATOR**
-> He came out, because he was called. And that, Homer says, was the beginning of evil for him.
+> He comes out, because he is called. And that is the beginning of evil for him.
 
 ---
 
@@ -77,7 +77,7 @@ Patroclus looks over his shoulder, at the light outside. The hand doesn't let go
 
 3D · Il. 11.804-848 · 0:40
 
-Patroclus running along the line of ships, as fast as he can. A man comes the other way, dragging one leg, with sweat pouring off his head and an arrow through his thigh.
+We are behind Patroclus, running along the line of ships, as fast as he can. A man comes the other way, dragging one leg, his head hanging and the sweat pouring off it, and an arrow through his thigh. We stay behind Patroclus.
 
 **AS THE WOUNDED MAN**
 > There's nobody left, Patroclus. Everyone who was any good is lying by the ships. Help me. Cut it out, and wash it, and put something on it. They say Achilles taught you how.
@@ -199,14 +199,14 @@ At each name, the small painted man looks up, and goes on with what he was doing
 
 3D · Il. 15.390-404 · 0:25
 
-**Step-off**, from the hut in the corner. Quiet. The wounded man is sitting up, and Patroclus is telling him something, with his hands, to make him laugh. `[staging: Homer says he was cheering him with talk]`
+**Step-off**, from the hut in the corner. Quiet. We see it from the bed, and Patroclus is dark against the open doorway. The wounded man is sitting up, and Patroclus is telling him something, with his hands, to make him laugh. `[staging: Homer says he was cheering him with talk]`
 
 The daylight in the doorway goes brown. Patroclus turns his head. He stands up, and hits both his thighs with the flat of his hands.
 
 **AS PATROCLUS**
 > I can't stay any longer. I know you still need somebody. I have to go to him. Perhaps he will listen. He might, to a friend.
 
-The door swings. The wounded man, the bowl, the root.
+The wounded man, the bowl, the root. Then the doorway, and Patroclus in it, black against the light, in the middle of a step.
 
 ---
 
@@ -214,10 +214,10 @@ The door swings. The wounded man, the bowl, the root.
 
 VASE · Il. 15.592-746 · 1:05
 
-**Return.** Ships from end to end of the panel. Under them, along the border, one small man is running, and he runs through the whole scene.
+**Return**, on that step. Ships from end to end of the panel. Under them, along the border, he is one small man, running, and he runs through the whole scene.
 
 **NARRATOR**
-> Ajax is striding from ship to ship, from one deck to the next, with a pike ten metres long, like a rider who gallops four horses down the road to town, and jumps from back to back, and people come out to stare.
+> Ajax is striding from ship to ship, from one deck to the next, with a pike as long as six men, like a rider who gallops four horses down the road to town, and jumps from back to back, and people come out to stare.
 >
 > And Hector gets his hand on one. It belonged to the first man who jumped ashore at Troy, who was the first to die there, and it never took him home.
 
