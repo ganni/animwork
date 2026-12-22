@@ -3,14 +3,16 @@
 // between them are laid on one timeline. Writes:
 //   test/audio/ep1-s3-4.wav   the narration track
 //   test/audio/ep1-s3-4.json  every cue with its start and end, for the animatic
-//   node iliad/test/make-scene.mjs
-import { mkdirSync, writeFileSync } from "node:fs";
+//   node iliad/test/make-scene.mjs                    the timeline as the voice makes it
+//   node iliad/test/make-scene.mjs --keep-times       another voice on the timeline there is: each sentence is read
+//                                                     just so fast that it fits, and the pictures can stay as they are
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { RATE, speak, concat, silence, wav, measure, gainTo } from "./kokoro.mjs";
+import { RATE, speak, concat, silence, wav, measure, loudTo } from "./kokoro.mjs";
 
-const VOICE = "af_heart:0.3+bm_george:0.7"; // heart30-george70, chosen 2026-12-21
+const VOICE = "af_heart:0.3+am_michael:0.7"; // heart30-michael70, chosen for now 2026-12-22; before it heart30-george70 (British: "a little too AI-ish")
 const SPEED = 0.85;
-const TARGET_LUFS = -16; // speech level for online video
+const TARGET_LUFS = -18.3; // what the sounds of both scenes were mixed to
 const QUIET_DB = -5;     // "(very quiet)": Kokoro can't whisper, so the prayer is only set lower
 
 // Spoken spellings for names Kokoro gets wrong. The script text stays as written.
@@ -47,9 +49,35 @@ const SENTENCE_GAP = 0.3; // between sentences of one line, as Sonsoo does withi
 const OUT = path.join(path.dirname(new URL(import.meta.url).pathname), "audio");
 mkdirSync(OUT, { recursive: true });
 
+const KEPT = process.argv.includes("--keep-times") ? JSON.parse(readFileSync(path.join(OUT, "ep1-s3-4.json"), "utf8")) : null;
+
+// The sentences of a line, each as long as it was before (the speed that does it is found in a few tries).
+async function fitted(text, spans) {
+  const texts = text.split(/(?<=[.!?])\s+/), out = { parts: [], phonemes: [] };
+  if (texts.length !== spans.length) throw new Error(`${texts.length} sentences, ${spans.length} times: ${text}`);
+  for (const [i, s] of texts.entries()) {
+    const n = Math.round((spans[i][1] - spans[i][0]) * RATE);
+    let speed = SPEED, best = null;
+    for (let k = 0; k < 6; k++) {
+      const r = await speak(s, VOICE, speed), x = r.parts[0];
+      if (r.parts.length !== 1) throw new Error(`read in ${r.parts.length} parts: ${s}`);
+      if (!best || Math.abs(x.length - n) < Math.abs(best.x.length - n)) best = { x, speed, phonemes: r.phonemes };
+      if (Math.abs(x.length - n) < 0.03 * RATE) break;
+      speed *= x.length / n;
+    }
+    const fit = new Float32Array(n);           // what is over or under is silence at the end
+    fit.set(best.x.subarray(0, n));
+    const lost = best.x.subarray(n).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    console.log(`${(best.x.length / RATE).toFixed(2)} s for ${(n / RATE).toFixed(2)} at speed ${best.speed.toFixed(3)}${lost > 0.01 ? `  CUT INTO (${lost.toFixed(3)})` : ""}  ${s.slice(0, 50)}`);
+    out.parts.push(fit);
+    out.phonemes.push(...best.phonemes);
+  }
+  return out;
+}
+
 const parts = [], cues = [];
 let t = 0;
-for (const cue of CUES) {
+for (const [at, cue] of CUES.entries()) {
   if (cue.pause) {
     parts.push(silence(cue.pause));
     cues.push({ ...cue, start: +t.toFixed(2), end: +(t + cue.pause).toFixed(2) });
@@ -58,7 +86,7 @@ for (const cue of CUES) {
   }
   let text = cue.say;
   for (const [name, spoken] of Object.entries(SAY)) text = text.replaceAll(name, spoken);
-  const { parts: sentences, phonemes } = await speak(text, VOICE, SPEED);
+  const { parts: sentences, phonemes } = KEPT ? await fitted(text, KEPT.cues[at].sentences) : await speak(text, VOICE, SPEED);
   const gain = cue.quiet ? 10 ** (QUIET_DB / 20) : 1;
   const start = t, spans = [];
   sentences.forEach((s, i) => {
@@ -73,7 +101,7 @@ for (const cue of CUES) {
 const all = concat(parts);
 const file = path.join(OUT, "ep1-s3-4.wav");
 writeFileSync(file, wav(all));
-gainTo(all, file, TARGET_LUFS);
+loudTo(all, file, TARGET_LUFS);
 writeFileSync(file, wav(all));
 writeFileSync(path.join(OUT, "ep1-s3-4.json"), JSON.stringify({ voice: VOICE, speed: SPEED, seconds: +t.toFixed(2), cues }, null, 2) + "\n");
 

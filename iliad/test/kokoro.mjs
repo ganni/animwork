@@ -86,6 +86,27 @@ export function measure(file) {
   return Number(all.at(-1)[1]);
 }
 
+// The target loudness even where a few sharp peaks stand in the way: those, and nothing else, are turned down for some
+// milliseconds (gainTo would keep the whole track low for the sake of one).
+export function loudTo(samples, file, target, ceiling = 0.95, reach = Math.round(0.005 * RATE)) {
+  const gain = 10 ** ((target - measure(file)) / 20), low = new Float32Array(samples.length).fill(1);
+  let peaks = 0;
+  for (let i = 0; i < samples.length; i++) {
+    samples[i] *= gain;
+    const need = ceiling / Math.abs(samples[i]);
+    if (need >= 1) continue;
+    peaks++;
+    for (let j = Math.max(0, i - reach); j <= Math.min(samples.length - 1, i + reach); j++) low[j] = Math.min(low[j], need);
+  }
+  let sum = reach;                             // the mean of low over the same reach: smooth, and never above what is needed
+  for (let i = 0; i <= reach; i++) sum += low[i] ?? 1;
+  for (let i = 0; i < samples.length; i++) {
+    samples[i] *= Math.min(1, sum / (2 * reach + 1));
+    sum += (low[i + reach + 1] ?? 1) - (low[i - reach] ?? 1);
+  }
+  return { gain, peaks };
+}
+
 // One plain gain (no compression) to reach the target loudness, never clipping.
 export function gainTo(samples, file, target) {
   let gain = 10 ** ((target - measure(file)) / 20);
