@@ -2,7 +2,7 @@
 
 Builds the set and the old cast, puts the sculpted ones on their rigs, animates one shot and renders it.
     blender -b --factory-startup -P scripts/cast/real.py -- --shot 10 [--frames 60,170 | --range 1,216]
-        [--res 960x540] [--samples 32] [--out real/shot10] [--no-cloth] [--pathtrace] [--save file.blend]
+        [--res 960x540] [--samples 32] [--out real/shot10] [--no-cloth] [--no-life] [--pathtrace] [--save file.blend]
 --frames poses and renders only those frames, without cloth: quick stills.
 """
 import bpy, os, sys, time
@@ -12,7 +12,7 @@ import look as surface
 import set as stage
 import sculpt_shot as SS
 import acting
-import city, sky
+import city, life, sky
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SETTLE = 40                          # frames the cloth hangs in the first pose before the shot starts
@@ -79,6 +79,10 @@ for f in ([1] + [s for s in stills if s > 1] if stills else range(1, shot.n + 1)
         shot.lights()
 print(f"ANIMATED {time.time() - T0:.0f} s", flush=True)
 
+if "--no-life" not in argv and "--old-set" not in argv:
+    scene.frame_set(1)
+    life.build(shot_no, shot.n, sun, acting.SPOT, 1 - SETTLE)
+    print(f"ALIVE {time.time() - T0:.0f} s", flush=True)
 if not stills and "--no-cloth" not in argv:
     # the poses hold still before frame 1, so the cloth can fall and come to rest before it is seen
     scene.frame_set(1 - SETTLE)

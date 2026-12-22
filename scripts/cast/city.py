@@ -16,6 +16,8 @@ EYE = Vector((3.7, 3.3, 1.0))                   # where the wide shot is taken f
 HILL = Vector((-92.0, -67.0))
 WALL = [(-66, 8), (-84, 4.5), (-102, -8), (-118, -27), (-131, -51), (-139, -79), (-141, -109), (-136, -139), (-123, -165)]
 
+TOWERS = []                                     # (foot, height) of each one built, for whoever stands watch on it
+
 
 def polar(az, d):
     """A place on the ground seen from EYE at this azimuth (degrees) and distance."""
@@ -331,6 +333,7 @@ def city_wall(B, r):
 
 def tower(B, M, r):
     s, h = 4.3, 14.0 + r.uniform(-0.6, 1.0)
+    TOWERS.append((M.translation.copy(), h))
     z = -1.0
     while z < h - 0.05:
         hh = min(r.uniform(0.65, 0.95), h - z)

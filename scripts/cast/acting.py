@@ -221,8 +221,7 @@ class S10:
         plant(h)
         plant(a)
         set_aside(h)                                   # his shield lies on the stones behind them, the helmet by it
-        h["shield"].matrix_world = Matrix.Translation(SPOT + AHEAD * 1.9 - RIGHT * 1.55 + UP * 0.1) \
-            @ Matrix.Rotation(math.radians(9), 4, "X")
+        h["shield"].matrix_world = Matrix.Translation(SPOT + AHEAD * 1.9 - RIGHT * 1.55 + UP * 0.014)
         h["spear"].matrix_world = Matrix.Translation((0, 0, -30))
         q = e(f, 124, 160)                             # reaching out, his shoulder comes round and he leans in
         for bone, twist, bend in (("spine", 8, 4), ("chest", 13, 4)):
@@ -272,7 +271,7 @@ class S10:
         # her head only goes part of the way down to him; her eyes do the rest
         low = A.eyes + ((boy - A.eyes).normalized() + body_facing(a) * 0.9 + anim.left(a) * 0.25) * 0.5
         him = H.eyes
-        A.turn((him - UP * 0.05).lerp(low, e(f, 8, 34)) if f < 100 else low.lerp(him, e(f, 124, 148)), 0.8 + 0.18 * e(f, 124, 148))
+        A.turn((him - UP * 0.05).lerp(low, e(f, 8, 34)) if f < 100 else low.lerp(him, e(f, 124, 148)), 0.8 + 0.05 * e(f, 124, 148))
         H.turn(boy.lerp(A.eyes, e(f, 58, 84)) + UP * 0.04, 0.8)
         lean = e(f, 169, 197)
         rotate(a, "head", (a["rig"].matrix_world.to_3x3().inverted() @ -AHEAD), 0)

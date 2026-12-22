@@ -107,6 +107,9 @@ def install(rig, path, prefix="and_"):
             _skin(o, rig, ["pelvis", "spine", "chest"] + ARMS)
         elif name.startswith("andx_veil"):
             _skin(o, rig, ["spine", "chest", "L_clav", "R_clav"])
+            ease = o.modifiers.new("ease", "CORRECTIVE_SMOOTH")     # or it breaks across her nape when she looks up
+            ease.factor, ease.iterations, ease.use_pin_boundary = 0.5, 24, False
+            o.modifiers.move(len(o.modifiers) - 1, 1)
         elif name.startswith("andx_chiton"):
             # the bones of the body under it, and the legs, but not the arms: a raised arm lifted the dress's side
             # off her like a blade
