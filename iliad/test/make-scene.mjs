@@ -55,8 +55,8 @@ const PIECES = { "ep1-s3-4": [
   { scene: 5, who: "NARRATOR", say: "Then the dogs." },
   { scene: 5, pause: 1.1 },
   { scene: 5, who: "NARRATOR", say: "Then the men." },
-  { scene: 5, pause: 1.5, picture: "The men fall. Fires: one, then three, then a row with no gaps. Nine small suns go over." },
-  { scene: 5, who: "NARRATOR", say: "In the camp they see no god, only a plague. And for nine days the fires for the dead don't go out." },
+  { scene: 5, pause: 2.1, picture: "The men fall. One of them lies on a pile of wood, his arrow in him. Fires: one, then three, then a row with no gaps. Nine small suns go over." },
+  { scene: 5, who: "NARRATOR", say: "In the camp they see no god, only a plague, and the fires for the dead." },
   { scene: 5, until: 40.7, picture: "The fires burn on, and the last suns go." },
 ], "ep1-s7": [
   { scene: 7, pause: 2.8, picture: "The panel from Scene 1, the same framing. This time it moves." },

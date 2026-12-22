@@ -20,7 +20,7 @@ const B = 1900, C = 4100, SEAT = B - 520, MEN = B + 1160, OLD = 438;            
 const T = {
   clay: 1.6, hears: say(1), comes: 4.9, rattle: 9.32, like: say(3) - 0.42, turn: say(3) + 1.62, sits: say(3) + 3.0,
   reach: say(3) + 3.25, draw: say(3) + 4.55, close: say(3) + 5.55, note: say(3) + 6.45, camp: say(5) - 0.5,
-  dogs: say(7) - 0.45, men: say(9) - 0.45, fire: say(9) + 2.75, suns: say(9) + 4.85, end: CUES.at(-1).end,
+  dogs: say(7) - 0.45, men: say(9) - 0.45, fire: say(9) + 2.75, lit: say(9) + 4.05, suns: say(9) + 5.85, end: CUES.at(-1).end,
 };
 const STEP = 0.66, U0 = -720, Y0 = 130, DU = 66, DOWN = 11, DY = (704 - Y0) / DOWN, ON = 54;     // eleven steps down the mountain, and on along the ground
 const hold = (k) => (k <= DOWN ? [U0 + DU * k, Y0 + DY * k] : [U0 + DU * DOWN + ON * (k - DOWN), 704]);
@@ -132,17 +132,19 @@ const man = (kind) => {
 const flying = () => line('M-330 0 H-70', 2.2, 'white-line') + '<g transform="translate(-104 0)">' + arrowAt(104) + '</g>';
 const stuck = (x, y, a, s) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ') translate(-86 0)">' + arrowAt(104).replace(/<path class="glaze" d="M88[^>]*\/>/, '') + '</g>';
 
-// ---- a pyre: logs, a man laid on them, and flames that never stand still
+// ---- a pyre: logs, one of the men who fell laid on them, his arrow still in him, and flames that never stand still
+// (he is there to be seen before it is lit: the arrows are the plague, and the fires are for the dead)
 const TONGUES = [[-54, 1.5, 0], [54, 1.45, 1], [-28, 2.2, 2], [30, 2.1, 3], [0, 2.9, 4], [-42, 1.1, 5], [16, 1.6, 6]];
-const pyre = () => {
+const pyre = (i) => {
   const ends = (y, xs) => xs.map((x) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="10.5"/><circle class="clay-line" stroke-width="1.6" cx="' + x + '" cy="' + y + '" r="5.5"/>').join('');
   const log = (y) => fill('M-78 ' + (y - 7) + ' H78 Q82 ' + y + ' 78 ' + (y + 7) + ' H-78 Q-82 ' + y + ' -78 ' + (y - 7) + ' Z') + line('M-66 ' + (y - 1) + ' H-20 M-6 ' + (y + 2) + ' H40 M50 ' + (y - 2) + ' H68', 1.6, 'clay-line');
   return ends(-10, [-64, -38, -12, 14, 40, 66]) + log(-28) + ends(-46, [-56, -28, 0, 28, 56]) +
-    fill('M-60 -60 C-40 -70 -10 -72 14 -69 C34 -68 52 -64 70 -60 L70 -56 L-60 -56 Z') + '<circle class="glaze" cx="-70" cy="-66" r="11"/>' +
+    '<g class="dead" transform="translate(80 -71) rotate(-90) scale(.56)">' + man(i % 2 ? 'open' : 'cap').replace('<g class="stk"/>', stuck(14, -186, 172, 0.95))
+      .replace('M14 -251 C17 -255 23 -255 27 -251 C23 -247 17 -247 14 -251 Z', 'M14 -252 C17 -248 23 -248 27 -252').replace('<circle class="clay" cx="21" cy="-251" r="1.8"/>', '') + '</g>' +      // (his eye closed)
     TONGUES.map(() => '<g class="fl"><path class="red" d="' + V.FLAME + '"/><path style="fill:#E07B2C" transform="translate(1 -1) scale(.72)" d="' + V.FLAME + '"/><path class="white" transform="translate(1 -1) scale(.40)" d="' + V.FLAME + '"/></g>').join('');
 };
-const PYRES = [[0, T.fire + 0.15], [1, T.fire + 1.0], [-1, T.fire + 1.25], ...Array.from({ length: 14 }, (_, i) => { const k = (i >> 1) + 2; return [i & 1 ? -k : k, T.fire + 1.75 + 0.17 * (k - 2) + 0.06 * (i & 1)]; })];
-const GAP = 158, SUNS = 9, SUN_GAP = 0.48, SUN_LONG = 3.15;
+const PYRES = [[0, T.lit], [1, T.lit + 0.85], [-1, T.lit + 1.1], ...Array.from({ length: 14 }, (_, i) => { const k = (i >> 1) + 2; return [i & 1 ? -k : k, T.lit + 1.6 + 0.17 * (k - 2) + 0.06 * (i & 1)]; })];
+const GAP = 158, SUNS = 9, SUN_GAP = 0.42, SUN_LONG = 3.15;
 
 const STARS = Array.from({ length: 210 }, (_, i) => [-1450 + hash(i) * 5000, -270 + hash(i, 1) * 930, 1.3 + 2.4 * hash(i, 2) ** 3, hash(i, 3)]);
 const star = (r) => (r > 2.5 ? '<path class="white" d="M0 -9 L1.7 -1.7 L9 0 L1.7 1.7 L0 9 L-1.7 1.7 L-9 0 L-1.7 -1.7 Z"/>' : '<circle class="white" r="' + r.toFixed(2) + '"/>');
@@ -164,7 +166,7 @@ const panel = (id, dark) => ({
     ...CROWD.map(([u, , kind], i) => ({ k: 'h' + i, u: MEN + u, s: 1.1, svg: man(kind) })),
     ...Object.keys(HITS).map((k) => ({ k: 'a_' + k, u: 0, s: 1.25, svg: flying() })),
     ...(dark ? Array.from({ length: SUNS }, (_, i) => ({ k: 's' + i, u: 0, y: 0, s: 1.6, svg: V.sun() })) : []),
-    ...(dark ? PYRES.map(([i]) => ({ k: 'p' + i, u: C + i * GAP, s: 1.12, svg: pyre() })) : []),
+    ...(dark ? PYRES.map(([i]) => ({ k: 'p' + i, u: C + i * GAP, s: 1.12, svg: pyre(i) })) : []),
     ...(dark ? Array.from({ length: 90 }, (_, i) => ({ k: 'e' + i, u: 0, y: 0, s: 1, svg: '<circle style="fill:' + (i % 3 ? '#E07B2C' : '#F1E6D2') + '" r="' + (1.6 + 1.6 * hash(i, 9)).toFixed(1) + '"/>' })) : []),
   ],
 });
@@ -291,17 +293,18 @@ function anim(t, F, w, dark) {
   // the fires, and the days
   PYRES.forEach(([i, a]) => {
     const f = F['p' + i], g = eo(seg(t, a, a + 0.8)), el = E['p' + i];
-    f.op = t >= T.fire && t > a - 0.3 ? 1 : 0; if (!f.op) return;
+    f.op = t >= T.fire && (!i || t > a - 0.3) ? 1 : 0; if (!f.op) return;
+    V.stride(legsOf(el), 0.12); setArm(el, 'a1', joint([14, -206], [30, -172], [14, -142])); el.querySelector('.a2').setAttribute('d', joint([-14, -208], [-24, -170], [-14, -132]));
     f.sx *= 0.87; f.sy *= i ? eio(seg(t, a - 0.3, a + 0.1)) : 1;                     // (the first is there when we come to it)
     el.querySelectorAll('.fl').forEach((e, j) => {
-      const [x, s, n] = TONGUES[j], v = t * (7 + 1.3 * (n % 3)) + n * 2.3 + i * 1.9, late = clamp(g * 1.6 - 0.12 * j);
+      const [x, s, n] = TONGUES[j], v = t * (7 + 1.3 * (n % 3)) + n * 2.3 + i * 1.9, from = a + 0.006 * (54 - x), late = i ? clamp(g * 1.6 - 0.12 * j) : eo(seg(t, from, from + 0.9));      // (the first catches at his feet)
       setT(e, 'translate(' + n1(x + 3 * Math.sin(v * 0.6)) + ' ' + (j > 4 ? -44 : -52) + ') rotate(' + n1(7 * Math.sin(v * 0.7 + 1)) + ') scale(' + (s * late * (1.02 - 0.12 * Math.sin(v + 1)) * (Math.sin(v * 0.31) > 0 ? 1 : -1)).toFixed(3) + ' ' + (s * late * (1.12 + 0.2 * Math.sin(v) + 0.12 * Math.sin(2.3 * v))).toFixed(3) + ')');
     });
   });
   for (let i = 0; i < 90; i++) {
-    const f = F['e' + i], long = 1.6 + 1.4 * hash(i, 1), at = (t - T.fire - 1 - 3 * hash(i, 2)) / long, p = at - Math.floor(at), n = Math.floor(at);
+    const f = F['e' + i], long = 1.6 + 1.4 * hash(i, 1), at = (t - T.lit - 0.85 - 3 * hash(i, 2)) / long, p = at - Math.floor(at), n = Math.floor(at);
     const k = Math.floor((hash(i + n * 7, 3) - 0.5) * 16.9);
-    f.op = t > T.fire + 1.4 + Math.abs(k) * 0.2 && at > 0 ? 0.95 * Math.min(1, p * 8) * (1 - p) : 0;
+    f.op = t > T.lit + 1.25 + Math.abs(k) * 0.2 && at > 0 ? 0.95 * Math.min(1, p * 8) * (1 - p) : 0;
     f.u = C + k * GAP + (hash(i, 4) - 0.5) * 90 + 26 * Math.sin(p * 5 + i) * p; f.y = 560 - 300 * p;
   }
   for (let i = 0; i < SUNS; i++) {
@@ -348,7 +351,7 @@ function rotation(t) {
   if (t < T.dogs) return B + 190 + 30 * eio(seg(t, T.camp, T.dogs));
   if (t < T.men) return B + 830 + 30 * seg(t, T.dogs, T.men);
   if (t < T.fire) return MEN + 190 + 430 * eio(seg(t, T.men + 0.9, T.fire));
-  return C + 150 * eio(seg(t, T.fire + 0.8, T.end + 3));
+  return C + 150 * eio(seg(t, T.lit + 0.6, T.end + 3));
 }
 // [scale, u at the middle, y at the middle]
 const SHOTS = [
@@ -369,8 +372,8 @@ function shot(t, rot) {
     return [s, X(u + 2, rot), Y0 + DY * Math.min(k, DOWN) - 34 - 238];
   }
   if (t >= T.fire) {
-    const p = eio(seg(t, T.fire + 0.7, T.fire + 4.4)), s = 2.55 * (0.735 / 2.55) ** p;
-    return [s, X(C, rot) + (960 - X(C, rot)) * p, lerp(578, 704 - 262 / 0.735, 1 - (1 - p) ** 1.6)];
+    const p = eio(seg(t, T.lit + 0.1, T.lit + 3.9)), near = lerp(3.7, 3.85, seg(t, T.fire, T.lit + 0.6)), s = near * (0.735 / near) ** p;      // first the dead man, then all the fires
+    return [s, X(C, rot) + (960 - X(C, rot)) * p, lerp(612, 704 - 262 / 0.735, 1 - (1 - p) ** 1.6)];
   }
   const [a, b, A, Z, how] = SHOTS.find(([, e]) => t < e), p = seg(t, a, b), q = p * p * (3 - 2 * p), v = A.map((x, i) => lerp(x, Z[i], q));
   return [v[0], how ? 960 : X(v[1], rot), v[2]];
@@ -420,6 +423,6 @@ kit.scene('s5', {
       if (w.dark) st.clipPath = dark ? 'none' : 'path("' + front(t, rot, 0) + '")';
       else w.wet.setAttribute('d', dark || t < 1.2 ? 'M0 0' : front(t, rot, 26));
     }
-    this.glow.style.opacity = t < T.fire ? 0 : (eio(seg(t, T.fire + 0.2, T.fire + 3.4)) * (0.80 + 0.06 * Math.sin(t * 9.1) + 0.05 * Math.sin(t * 14.7 + 1))).toFixed(3);
+    this.glow.style.opacity = t < T.lit ? 0 : (eio(seg(t, T.lit + 0.1, T.lit + 3.2)) * (0.80 + 0.06 * Math.sin(t * 9.1) + 0.05 * Math.sin(t * 14.7 + 1))).toFixed(3);
   },
 });

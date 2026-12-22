@@ -24,7 +24,7 @@ curve = lambda *k: np.interp(TC, [q[0] for q in k], [q[1] for q in k])
 # as in arrows.js
 COMES, STEP, DOWN = 4.9, 0.66, 11
 LIKE, TURN, SITS, REACH, DRAW, NOTE = say(3) - 0.42, say(3) + 1.62, say(3) + 3.0, say(3) + 3.25, say(3) + 4.55, say(3) + 6.45
-CAMP, DOGS, MEN, FIRE, SUNS = say(5) - 0.5, say(7) - 0.45, say(9) - 0.45, say(9) + 2.75, say(9) + 4.85
+CAMP, DOGS, MEN, FIRE, LIT, SUNS = say(5) - 0.5, say(7) - 0.45, say(9) - 0.45, say(9) + 2.75, say(9) + 4.05, say(9) + 5.85
 MULES = CAMP + 0.98, CAMP + 1.34
 HOUNDS = DOGS + 0.98, DOGS + 1.28
 FALLEN = [MEN + 1.0 + d for d in (0, 0.26, 0.48, 0.68, 0.90, 1.10)]
@@ -172,18 +172,18 @@ for i, t in enumerate(FALLEN):
         add(ring(1.1, (412 + 30 * i, 1, 0.16), (931, 0.6, 0.11), (2050, 0.35, 0.06)), 0.030, -0.35 + 0.12 * i, t + 0.70)
 
 # ---------------------------------------------------------------- the fires, and nine days
-burn = curve((0, 0), (FIRE - 0.05, 0), (FIRE + 0.6, 0.45), (FIRE + 1.5, 0.75), (FIRE + 3.6, 1.25), (FIRE + 5, 1.0), (LENGTH - 1.2, 0.8), (LENGTH, 0), (99, 0))
+burn = curve((0, 0), (LIT - 0.05, 0), (LIT + 0.6, 0.45), (LIT + 1.4, 0.75), (LIT + 3.4, 1.25), (LIT + 4.8, 1.0), (LENGTH - 1.2, 0.8), (LENGTH, 0), (99, 0))
 for ch in (0, 1):
     mix[:, ch] += noise(55, 340) * (0.65 + 0.35 * np.sin(2 * np.pi * (4.3 + 0.6 * ch) * T + 2 * np.sin(1.9 * T + ch))) * slow(burn) * 0.034
     mix[:, ch] += noise(500, 2400) * slow(burn) * 0.0042
-t = FIRE + 0.05
+t = LIT + 0.02
 while t < LENGTH - 0.3:
     n = int(0.03 * SR)
     add(band(rng.normal(0, 1, n), 1200, 6500) * np.exp(-np.arange(n) / SR / rng.uniform(0.001, 0.005)), 0.19 * rng.random() ** 3, rng.uniform(-0.8, 0.8), t)
     t += rng.exponential(0.035)
-add(puff(90, 700, 0.9, 0.35), 0.050, 0, FIRE + 0.1)                                  # the first one catches
+add(puff(90, 700, 0.9, 0.35), 0.050, 0, LIT)                                 # the first one catches
 for i in range(9):
-    add(far(string(A * (0.5 if i == 8 else 1), 3.2 if i == 8 else 2.2), 0.13, 6), 0.125 - 0.006 * i + 0.05 * (i == 8), -0.6 + 0.15 * i, SUNS + 0.48 * i + 0.35)
+    add(far(string(A * (0.5 if i == 8 else 1), 3.2 if i == 8 else 2.2), 0.13, 6), 0.125 - 0.006 * i + 0.05 * (i == 8), -0.6 + 0.15 * i, SUNS + 0.42 * i + 0.35)
 
 mix *= np.minimum(1, (LENGTH - T) / 0.9)[:, None]
 peak = float(np.abs(mix).max())

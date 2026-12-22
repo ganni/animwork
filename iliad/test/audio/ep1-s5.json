@@ -107,34 +107,30 @@
     },
     {
       "scene": 5,
-      "pause": 1.5,
-      "picture": "The men fall. Fires: one, then three, then a row with no gaps. Nine small suns go over.",
+      "pause": 2.1,
+      "picture": "The men fall. One of them lies on a pile of wood, his arrow in him. Fires: one, then three, then a row with no gaps. Nine small suns go over.",
       "start": 29.7,
-      "end": 31.2
+      "end": 31.8
     },
     {
       "scene": 5,
       "who": "NARRATOR",
-      "say": "In the camp they see no god, only a plague. And for nine days the fires for the dead don't go out.",
-      "start": 31.2,
-      "end": 40.13,
+      "say": "In the camp they see no god, only a plague, and the fires for the dead.",
+      "start": 31.8,
+      "end": 37.55,
       "sentences": [
         [
-          31.2,
-          35.15
-        ],
-        [
-          35.45,
-          40.13
+          31.8,
+          37.55
         ]
       ],
-      "phonemes": "ɪnðə kˈæmp ðeɪ sˈiː nˈoʊ ɡˈɑːd, ˈoʊnli ɐ plˈeɪɡ. ænd fɔːɹ nˈaɪn dˈeɪz ðə fˈaɪɚz fɚðə dˈɛd dˈoʊnt ɡˌoʊ ˈaʊt."
+      "phonemes": "ɪnðə kˈæmp ðeɪ sˈiː nˈoʊ ɡˈɑːd, ˈoʊnli ɐ plˈeɪɡ, ænd ðə fˈaɪɚz fɚðə dˈɛd."
     },
     {
       "scene": 5,
       "picture": "The fires burn on, and the last suns go.",
-      "pause": 0.575,
-      "start": 40.13,
+      "pause": 3.15,
+      "start": 37.55,
       "end": 40.7
     }
   ]
