@@ -96,7 +96,7 @@ VASE · Il. 16.155-166, 16.257-418 · 0:50
 **Return**, on his back. Out past him pours a pack of men. For a moment they have wolves' heads.
 
 **NARRATOR**
-> His men come out like wolves that have pulled down a stag on the mountain and eaten it, and go off in a pack, with their jaws all red, to lap at a black spring with their thin tongues, and their bellies are full, and they are still not afraid of anything.
+> The Myrmidons come out like wolves that have pulled down a stag on the mountain and eaten it, and go off in a pack, with their jaws all red, to lap at a black spring with their thin tongues, and their bellies are full, and they are still not afraid of anything.
 
 The sun shield, on the wrong man. A wave of heads turning.
 

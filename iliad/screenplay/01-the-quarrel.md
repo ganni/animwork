@@ -1,8 +1,8 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 14:30, of which 2:35 in 3D.
+Books 1 and 2. Target 14:50, of which 2:35 in 3D.
 
-**On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector
+**On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
 ---
 
@@ -14,15 +14,12 @@ Black. The sea, low.
 
 A vase turns out of the dark. Card: **ХАЙЛААН I**, *Ахиллэсийн хилэгнэл*. The panel comes to the front and the vase stops.
 
-Achilles, sword half out of its sheath. Agamemnon facing him with the king's staff. Nothing moves.
+Achilles, sword half out of its sheath. Agamemnon facing him with the king's staff, his chair behind him, and the army sitting in its ring. Nothing moves.
 
 **NARRATOR**
 > A man is about to kill his king. His sword is halfway out, and one breath from now the greatest army of its time will have no commander, and there will be no story.
 
 Behind Achilles, where there was bare clay, a hand is painted in. White: a woman's hand. It closes on his hair.
-
-**NARRATOR**
-> Then someone takes hold of his hair from behind.
 
 (silence) The figures hold. The vase begins to turn backwards.
 
@@ -47,12 +44,12 @@ Title: **ИЛИАД**. Then the episode title. The duduk, one phrase.
 The vase turns to a beach. Black ships, hauled up and propped. One of them has a cracked plank, and grass grows along the keel. `[staging: the grass]`
 
 **NARRATOR**
-> Nine years these ships have been on this beach, and at home the wives are sitting in their houses with the children, waiting.
+> Nine years the ships of the Achaeans, the Greeks, have been on this beach, and at home the wives are sitting in their houses with the children, waiting.
 
 The turn goes on, over the plain, to a walled city.
 
 **NARRATOR**
-> Across the plain is Troy, and they came over a woman. Paris, the king's son, was a guest in the house of King Menelaus, and when he left he took his host's wife, Helen, with him. And Menelaus has a brother, Agamemnon, who is the most powerful king of all.
+> Across the plain is Troy, King Priam's city, and they came because of a woman. Paris, Priam's son, was a guest in the house of King Menelaus, and when he left he took his host's wife, Helen, with him. And Menelaus has a brother, Agamemnon, who is the most powerful king of all.
 
 The kings' ships pass, each with its painted name. The vase slows at the last.
 
@@ -111,9 +108,6 @@ He stops. The staff goes into the sand. We see his hands lift, from behind.
 
 The ribbons on the staff stir. Then the wind drops completely.
 
-**NARRATOR**
-> Remember him: a father with a ransom, asking for his child. There will be another, before the end.
-
 ---
 
 ## 5. The arrows
@@ -132,7 +126,10 @@ He sits, away from the ships. He draws. One clear note from the bow.
 **NARRATOR**
 > The mules first. Then the dogs. Then the men.
 
-With each word an arrow crosses the panel and something falls. Fires are painted in along the bottom, one, then three, then a row with no gaps. They burn for nine days: nine small suns go over.
+With each word an arrow crosses the panel and something falls. Then one of the dead men, laid on a pile of wood, the arrow still in him. It is lit. Fires are painted in along the bottom, one, then three, then a row with no gaps. They burn for nine days: nine small suns go over.
+
+**NARRATOR** (over the fires)
+> In the camp they see no god, only a plague, and the fires for the dead.
 
 ---
 
@@ -143,21 +140,21 @@ VASE · Il. 1.53-187 · 2:45
 The fires thin out. The army sits in a ring. Achilles stands alone in the middle.
 
 **NARRATOR**
-> On the tenth day Achilles calls the whole army together, and asks if anyone can say why Apollo is so angry. And Calchas the prophet knows, and is afraid to say it.
+> On the tenth day of the plague Achilles calls the whole army together, and asks why Apollo is so angry. And Calchas the prophet knows, and is afraid to say it.
 
 **AS CALCHAS**
 > Swear to protect me first. A king can swallow his temper for a day, and still have it ready for you later.
 
 **AS ACHILLES**
-> Say it. While I'm alive, and can see the sun, nobody is going to lay a hand on you. Not even if you mean Agamemnon.
+> Say it. While I'm alive, nobody is going to lay a hand on you. Not even if you mean Agamemnon.
 
 **NARRATOR**
-> He means Agamemnon. The god is angry for his priest, and until the girl goes home, free, they will go on dying.
+> He means Agamemnon. Apollo sent the plague for his priest, and until the girl, Chryseis, goes home free, it won't stop.
 
 Agamemnon stands. His name brightens and stays bright. Red is added round his eyes.
 
 **AS AGAMEMNON**
-> Prophet of misery! You have never once told me anything good. I wanted that girl. I put her above my own wife.
+> Prophet of misery! I wanted that girl. I put her above my own wife.
 >
 > All right, I'll give her back. But you find me another prize, and find it now. I will not be the only man here who sits with nothing.
 
@@ -165,20 +162,20 @@ Agamemnon stands. His name brightens and stays bright. Red is added round his ey
 > A prize is the army's word on what a man is worth, spoken in front of everyone. To lose it in front of everyone is to be made small.
 
 **AS ACHILLES**
-> And where are we going to find one? Do you know of some great heap we have put by? Let her go, and when we take Troy you will get three times as much, four times.
+> And where are we going to find one? Let her go, and when we take Troy you will get three times as much, four times.
 
 **AS AGAMEMNON**
-> You keep yours, and I sit here with none? Give me one now. Or I will come and get one: Ajax's, or Odysseus', or yours.
+> Give me one now. Or I will come and get one: Ajax's, or Odysseus', or yours.
 
 The painted crowd leans back. A space opens between the two men.
 
 **AS ACHILLES** (quiet at first)
-> What have the Trojans done to me? Did they drive off my cattle? Did they burn my corn? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. And my hands do the work, and when it comes to the sharing you take the great prize, and I go back to my ships with some small thing that I'm fond of.
+> What have the Trojans done to me? Did they drive off my cattle? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. My hands do the work, and you take the great prize, and I go back to my ships with some small thing that I'm fond of.
 >
 > I'm going home.
 
 **AS AGAMEMNON** (enjoying the space he has)
-> Run, then. I won't go down on my knees to you. I have others who will honour me, and I have Zeus.
+> Run, then. I won't go down on my knees to you. I have others who will honour me, and I have Zeus. Go home with your ships, and be king of your Myrmidons.
 >
 > But Apollo is taking Chryseis from me. So I will come to your hut, myself, and take Briseis, your prize, so that you learn how much greater I am than you.
 
@@ -198,6 +195,9 @@ The panel from Scene 1, the same framing. This time it moves.
 The blade slides. Athena is painted in behind him in one stroke, helmet and spear, and her hand closes on his hair. His head jerks back. Everyone else on the vase is frozen.
 
 He turns. Her eyes are two points of bare white.
+
+**NARRATOR**
+> The goddess Athena. No one sees her but him.
 
 **AS ACHILLES**
 > Why are you here? To watch him insult me?
@@ -221,14 +221,17 @@ The crowd moves again. Achilles takes the speaker's staff, studded with gold.
 **AS ACHILLES**
 > You drunk, with your dog's eyes and your deer's heart!
 >
-> Do you see this staff? It left its stump up in the mountains, and the bronze stripped off its leaves and its bark, and it will never be green again. I swear on it: a day will come when every one of you wants Achilles, and your men will be falling in heaps under Hector's hands. And you will sit there and tear at your own heart, because you gave no honour to the best of the Achaeans.
+> Do you see this staff? It left its stump up in the mountains, and the bronze stripped off its leaves and its bark, and it will never be green again. I swear on it: a day will come when every one of you wants Achilles, and your men will be falling in heaps under the hands of Hector, Priam's son. And you will sit there and tear at your own heart, because you gave no honour to the best of the Achaeans.
 
 He throws it down. It hits the painted border and rolls. He sits.
 
 Nestor rises, white-haired, a hand out to each of them.
 
+**NARRATOR**
+> Then Nestor gets up, the oldest of the kings.
+
 **AS NESTOR**
-> How pleased Priam would be, if he could hear you two! I have known better men than you, and they listened to me. There were the men who fought the centaurs, up in the mountains, the strongest who ever grew on this earth, and they sent for me, all the way from Pylos.
+> How pleased Priam would be, if he could hear you two! I have known better men than you, men who fought the centaurs, up in the mountains, and they listened to me.
 >
 > So take it. You, leave him the girl. And you, don't set yourself against a king.
 
@@ -246,19 +249,21 @@ The ring breaks up. Achilles walks one way, and everyone else the other. The vas
 **Step-off.** Achilles, sitting by his hut, seen from behind: fair hair, bare forearms on his knees. Morning, grey. Beyond him two men are standing on the sand. They have been there for some time. `[staging: the morning, the wait]`
 
 **NARRATOR**
-> Agamemnon has sent two heralds for Briseis. They didn't want to come, and now they stand in front of him, ashamed, and can't bring themselves to say what it is.
+> Agamemnon hasn't come himself. He has sent two heralds for Briseis. They didn't want to come, and now they stand in front of Achilles, ashamed, and can't bring themselves to say why they are here.
 
 **AS ACHILLES** (kindly)
-> Come closer. It isn't you who have wronged me, it's the man who sent you. Patroclus, bring her out, and let them take her.
+> Come closer. My quarrel is with the man who sent you, and none of this is your doing. Patroclus, my friend, bring her out, and let them take her.
 
 Patroclus gets up from beside him. He goes into the hut. He comes out with a young woman, and lets go of her arm.
 
-She walks between the heralds, away up the beach. We stay on Achilles' hands, then on her back, growing smaller. She turns her head once. `[staging: the look back]`
-
-(silence)
+She walks between the heralds, away up the beach. We stay on Achilles' hands, then on her back, growing smaller.
 
 **NARRATOR**
-> She went with them, and she didn't want to go. That is all Homer says. We won't hear her voice until the nineteenth book.
+> She goes with them, and she doesn't want to go.
+
+She turns her head once. `[staging: the look back]`
+
+(silence)
 
 ---
 
@@ -274,29 +279,26 @@ Achilles at the water's edge, alone, a long way from the huts. The sea is grey t
 Far out, the surface goes smooth. A mist lifts off it and comes in against the wind.
 
 **NARRATOR**
-> Down in the deep, where she sits beside her old father, Thetis hears him.
+> Down in the deep, Thetis hears him.
 
 It reaches him and settles at his side. A hollow appears in the sand, as if someone has sat down. The hair moves at his temple: a hand is stroking it. `[staging: the hollow; the stroking hand is Homer's]`
 
 **AS THETIS**
-> Child, why are you crying? What is it that hurts? Don't hide it. Tell me, so we both know.
+> Child, why are you crying? Don't hide it. Tell me, so we both know.
 
 He talks. We hear only the sea, and watch his hands explain it. (silence)
 
 **AS ACHILLES** (hard again)
-> Zeus is in your debt. I've often heard you say so. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and have the good of their king.
+> Zeus is in your debt. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and have the good of their king.
 
 The mist does not move.
 
 **AS THETIS**
-> Oh, my child. Was it for this I brought you up? You should be sitting by your ships without tears, and without pain, because you have so little time, so very little.
+> Oh, my child. Was it for this I brought you up? You should be without tears, and without pain, because you have so little time, so very little.
 >
 > I will go to him. Keep your anger, and keep out of the fighting.
 
 It thins. The hollow in the sand fills with water. He is alone.
-
-**NARRATOR**
-> A short life. They both know it. What is a life like that owed in return?
 
 ---
 
@@ -318,9 +320,14 @@ The two of them hold still, father and daughter. Then the vase turns back, past 
 
 ## 12. The nod
 
-VASE · Il. 1.493-611 · 1:10
+VASE · Il. 1.493-611 · 1:20
 
-Upward. Cloud, then the highest ridge, and Zeus alone on his throne. Thetis kneels in front of him. One hand goes round his knees, the other under his chin. **Hold this framing: it returns in Episodes 3, 4, 8 and 9.**
+Upward, through cloud, to the highest ridge.
+
+**NARRATOR**
+> Zeus is away, feasting at the edge of the world. Twelve days later he comes home, and Thetis is there.
+
+Zeus, alone on his throne. Thetis kneels in front of him. One hand goes round his knees, the other under his chin. **Hold this framing: it returns in Episodes 3, 4, 8 and 9.**
 
 **NARRATOR**
 > This is how you beg, in this world: one hand on the knees, and the other under the chin. You will see it again.
@@ -334,7 +341,7 @@ Zeus doesn't move. (silence) She doesn't let go.
 > Promise me, and nod. Or say no, and I will know that of all the gods, I am the one who counts for least.
 
 **AS ZEUS** (with a sigh)
-> This is a bad business. You will have me fighting with Hera, and she is at me all day as it is. Go home, before she sees you. There, I will nod. And what I have nodded to, I never take back.
+> This is a bad business. You will have me fighting with my wife, and she is at me all day as it is. Go home, before Hera sees you. There, I will nod. And what I have nodded to, I never take back.
 
 His head goes down, slowly. The hair slides forward. At the lowest point, a deep sound, and the whole vase shakes: fine dust falls from the rim.
 
@@ -347,12 +354,12 @@ The vase turns down, away from the light, to the dark beach and the sleeping shi
 
 ## 13. The dream
 
-VASE · Il. 2.1-335 · 1:15
+VASE · Il. 2.1-335 · 1:25
 
 Card: **ХАЙЛААН II**, *Хөлөг онгоцны жагсаалт*. Night grade. Rows of sleepers. Over one of them stands a thin figure with Nestor's white hair.
 
 **NARRATOR**
-> That night Zeus sends Agamemnon a dream, and the dream says: arm your men, today you will take Troy. It's a lie. And he wakes up, with the voice still all round him, and believes it.
+> That night Zeus sends Agamemnon a dream. It looks like Nestor, and it says: arm your men, today you will take Troy. It's a lie. And Agamemnon wakes up, with the voice still all round him, and believes it.
 >
 > Only first he will test his army. He stands up, and tells them it's hopeless, and they may as well go home.
 
@@ -372,12 +379,12 @@ The same staff comes down across a common soldier's shoulders. **AS ODYSSEUS**, 
 They sit. One man is left standing: bent, lame, thin-haired.
 
 **AS THERSITES** (shrill, and not wrong)
-> What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. Let's go home, and leave him here to chew on his prizes.
+> What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. And now you've robbed Achilles, who is worth far more than you. Let's go home, and leave this king here to chew on his prizes.
 
 The staff again. Laughter from the whole ring.
 
 **NARRATOR**
-> Achilles said the same, and a goddess came to him. Thersites gets a welt on his back, and sits down, and wipes away a tear, and the army laughs.
+> Thersites gets a welt on his back, and sits down, and wipes away a tear, and sick at heart as they are, they laugh at him.
 
 ---
 
@@ -388,7 +395,7 @@ VASE · Il. 2.441-877 · 0:45
 The vase turns faster. The army stands, rank behind rank. Then ships, seen side-on, prow after prow, each with a painted name.
 
 **NARRATOR**
-> So they march, as many as the leaves, as many as the flies round the milk pails in spring. And here the singer stops, and asks the Muses for help. He could never name them all, he says, with ten tongues and ten mouths, and a heart of bronze.
+> So they march, as many as the leaves, as many as the flies round the milk pails in spring. The singer could never name them all, he says, with ten tongues and ten mouths, and a heart of bronze.
 
 The names pass, each brightening as it is spoken. A drum, one stroke to each.
 
@@ -410,15 +417,15 @@ VASE · Il. 2.685-694, 2.771-779 · 0:25
 
 The vase does not wait for them to meet. It goes on turning, past the last marching man. The sound thins to the sea.
 
-More ships, in good order. Men throwing a discus. Horses standing beside chariots with covers on them.
+More ships, in good order. Men throwing a discus. Horses standing beside chariots with covers on them, eating clover. Painted above the men: МИРМИДОН.
 
 **NARRATOR**
-> And there are fifty ships whose men haven't marched. They throw the discus along the edge of the sea, and their horses stand beside the chariots, eating clover.
+> And there are fifty ships whose men haven't marched. They are the Myrmidons, the army of Achilles.
 
 Achilles, lying on the sand, his back to us. The vase stops.
 
 **NARRATOR**
-> And he lies there, in his anger. He will get up again, the singer says. Soon.
+> Achilles lies there, in his anger. He will get up again, the singer says. Soon.
 
 The sea. The duduk, the same phrase as the title, left unfinished.
 
