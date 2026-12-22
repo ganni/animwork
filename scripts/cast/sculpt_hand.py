@@ -223,7 +223,7 @@ def replace(rig, prefix, pre, style):
         a, b_ = at(f"{s}_forearm"), at(f"{s}_hand")
         t = (W - a) @ (b_ - a) / ((b_ - a) @ (b_ - a))
         off = np.linalg.norm(W - a - t[:, None] * (b_ - a), axis=1)
-        i = np.nonzero((t > 0.93) & (t < 1.4) & (off < r1 * 1.25))[0]
+        i = np.nonzero((t > 0.93) & (t < 1.4) & (off < r1 * (1.25 if style == "baby" else 1.7)))[0]
         W[i] = a + (b_ - a) * 0.9 + (W[i] - a - t[i, None] * (b_ - a)) * 0.3
         for kb in (me.shape_keys.key_blocks if me.shape_keys else ()):
             X = np.empty(W.size, np.float32)

@@ -146,6 +146,23 @@ def _keep_part(body, group, inside):
 ARMS = [f"{s}_{b}" for s in "LR" for b in ("clav", "upperarm", "forearm")]
 
 
+def _tuck(o):
+    """Draw the skin that is always under the cuirass 1.5 cm inward: bending, it came through beside the collar."""
+    keys = o.data.shape_keys.key_blocks if o.data.shape_keys else []
+    X = np.empty(len(o.data.vertices) * 3, np.float32)
+    o.data.vertices.foreach_get("co", X)
+    P = S.from_world(X.reshape(-1, 3), S.AT["hecx_"])
+    neck = np.linalg.norm((P - (0, -0.3, -15.6)) / (8.3, 9.0, 7.9), axis=1)
+    k = S.sstep(1.02, 1.16, neck) * S.sstep(15.5, 13.5, np.abs(P[:, 0])) * (P[:, 2] < -17)
+    mid = np.stack([P[:, 0] * 0.5, np.full(len(P), 3.4), np.minimum(P[:, 2], -30.0)], 1)
+    d = mid - P
+    d *= (1.5 * k / np.maximum(np.linalg.norm(d, axis=1), 1e-6))[:, None] * S.AT["hecx_"][2] / 100
+    for data in [o.data.vertices] + [kb.data for kb in keys]:
+        data.foreach_get("co", X)
+        data.foreach_set("co", (X.reshape(-1, 3) + d).reshape(-1).astype(np.float32))
+    o.data.update()
+
+
 def install_hector(c, path):
     """Hector's sculpt on his old rig. His hands, bracers, skirt, cloak, helmet and arms are kept, and his old legs."""
     ch, O = c["hector"], bpy.data.objects
@@ -169,6 +186,7 @@ def install_hector(c, path):
     new = _append(path, "hecx_")
     for name, o in new.items():
         if name.startswith("hecx_bust"):
+            _tuck(o)
             _skin(o, rig, ["pelvis", "spine", "chest"] + ARMS, "hecx_")
         elif name.startswith("hecx_cuirass"):
             _skin(o, rig, ["pelvis", "spine", "chest"], "hecx_", head=False)
@@ -182,7 +200,9 @@ def install_hector(c, path):
             X = X.reshape(-1, 3)
             t = (X - a) @ (w - a) / ((w - a) @ (w - a))
             r = X - a - t[:, None] * (w - a)
-            X = X + r * (0.04 + 0.13 * S.sstep(0.75, 1.0, t))[:, None]
+            X = X + r * (0.04 + 0.1 * S.sstep(0.75, 1.0, t))[:, None]
+            # and ending well short of it: at full length it swallowed the wrist
+            X = X - (t - 0.41)[:, None] * 0.24 * (w - a)
             o.data.vertices.foreach_set("co", X.reshape(-1).astype(np.float32))
             _bone_attach(o, rig, name[-1] + "_forearm")
         else:
@@ -223,9 +243,10 @@ def aim_eyes(rig, new, target, limit=26.0, pre="andx_"):
     """Turn the eyeballs toward a world point. Returns how far below level they look, degrees."""
     H = head_matrix(rig)
     pitch = 0.0
+    ex, ey, ez = S.SOCKET.get(pre, (S.EX, S.EY, S.EZ))
     for s, sx in (("L", 1), ("R", -1)):
         e = new[pre + "eye" + s]
-        c = Vector(S.to_world(np.array([(sx * S.EX, S.EY, S.EZ)], float), S.AT[pre])[0])
+        c = Vector(S.to_world(np.array([(sx * ex, ey, ez)], float), S.AT[pre])[0])
         want = (H.inverted() @ Vector(target)) - c
         q = Vector((0, -1, 0)).rotation_difference(want)
         q.angle = min(q.angle, math.radians(limit))

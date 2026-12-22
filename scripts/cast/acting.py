@@ -72,6 +72,15 @@ class Actor:
             kb.keyframe_insert("value", frame=f)
         for s in "LR":
             self.new[self.pre + "eye" + s].keyframe_insert("rotation_euler", frame=f)
+        lash, brim = self.new.get(self.pre + "lashes"), self.new.get(self.pre + "brim")
+        if lash and "follow" in lash.modifiers:
+            shut = lash.modifiers["follow"].node_group.nodes.get("shut")
+            if shut:                                    # (the boy's were made before lashes could fold)
+                shut.outputs[0].default_value = close
+                shut.outputs[0].keyframe_insert("default_value", frame=f)
+        if brim:                                        # no water stands on a closed eye
+            brim.hide_render = close > 0.6
+            brim.keyframe_insert("hide_render", frame=f)
 
     def breathe(self, f, rate=78, deep=1.0, phase=0.0):
         k = math.sin(2 * math.pi * f / rate + phase)
@@ -163,13 +172,18 @@ def backlight(at, fill=1.0, rim=1.0, side=-1.7, glint=0.35):
     O = bpy.data.objects
     bpy.data.objects.remove(O["shot_key"])
     r = O["shot_rim"].data                                  # a hard edge on hair turns to white specks: keep it soft
-    r.energy, r.specular_factor = r.energy * 0.35 * rim, 0.15
+    r.energy, r.specular_factor = r.energy * 0.7 * rim, 0.15
     O["sun"].data.specular_factor = 0.35
+    # the light is behind them, so expose for the faces and let the evening glow
+    O["sun"].data.energy *= 1.6
+    s = bpy.context.scene
+    s.view_settings.exposure = 0.38
+    s.eevee.shadow_ray_count = 3                            # the big soft light's shadow was grain on her neck
     b = O["shot_fill"]
-    O["shot_eye"].data.energy *= glint                      # a point of light in the eyes; more of it makes skin look wet
+    O["shot_eye"].data.energy *= glint * 2.5                # a point of light in the eyes; more of it makes skin look wet
     b.location = Vector(at) - AHEAD * 2.6 + RIGHT * side + UP * 1.1
     b.rotation_euler = (Vector(at) - b.location).to_track_quat("-Z", "Y").to_euler()
-    b.data.energy, b.data.size, b.data.color = 95 * fill, 2.2, (1.0, 0.80, 0.62)
+    b.data.energy, b.data.size, b.data.color = 70 * fill, 2.2, (1.0, 0.80, 0.62)
     b.data.use_shadow, b.data.specular_factor = True, 0.6
     # it is for the people: on the paving it made a pool, like a stage
     skip = bpy.data.collections.get("not_filled") or bpy.data.collections.new("not_filled")
@@ -194,6 +208,9 @@ class S10:
         stand(c["hector"], SPOT - RIGHT * 0.35, RIGHT, -20)
         stand(c["andromache"], SPOT + RIGHT * 0.35, -RIGHT, 38)
         self.home = {k: c[k]["rig"].location.copy() for k in ("hector", "andromache")}
+        for n, o in self.a.new.items():
+            if n.startswith("andx_tear"):              # the drop itself was one white pixel; its wet track is enough
+                o.hide_render = True
 
     def lights(self):
         backlight(SPOT + UP * 1.5, rim=2.2)
@@ -224,7 +241,7 @@ class S10:
         h["shield"].matrix_world = Matrix.Translation(SPOT + AHEAD * 1.9 - RIGHT * 1.55 + UP * 0.014)
         h["spear"].matrix_world = Matrix.Translation((0, 0, -30))
         q = e(f, 124, 160)                             # reaching out, his shoulder comes round and he leans in
-        for bone, twist, bend in (("spine", 8, 4), ("chest", 13, 4)):
+        for bone, twist, bend in (("spine", 8, 5), ("chest", 13, 7)):
             rotate(h, bone, (0, 0, 1), twist * q)
             rotate(h, bone, (1, 0, 0), bend * q)
         if close:                                      # feet are out of frame: how near they stand is set at the chest
@@ -271,7 +288,8 @@ class S10:
         # her head only goes part of the way down to him; her eyes do the rest
         low = A.eyes + ((boy - A.eyes).normalized() + body_facing(a) * 0.9 + anim.left(a) * 0.25) * 0.5
         him = H.eyes
-        A.turn((him - UP * 0.05).lerp(low, e(f, 8, 34)) if f < 100 else low.lerp(him, e(f, 124, 148)), 0.8 + 0.05 * e(f, 124, 148))
+        A.turn((him - UP * 0.05).lerp(low, e(f, 8, 34)) if f < 100 else low.lerp(him, e(f, 124, 148)),
+               0.8 - 0.14 * e(f, 124, 148) - 0.2 * e(f, 172, 204))     # her eyes do the rest; and shut, her head comes down
         H.turn(boy.lerp(A.eyes, e(f, 58, 84)) + UP * 0.04, 0.8)
         lean = e(f, 169, 197)
         rotate(a, "head", (a["rig"].matrix_world.to_3x3().inverted() @ -AHEAD), 0)
@@ -282,11 +300,14 @@ class S10:
         # ---- his hand comes up to her cheek
         q = e(f, 118, 169)                             # slowly: any faster and he grabs her
         if q > 0:
-            out, back = A.dir(1, 0, 0), A.dir(0.05, 0.74, 0.66)
-            palm = A.at(6.7, -2.6, -5.6) + out * (0.018 + 0.05 * (1 - q))
+            # the heel of the hand under her jaw, the fingers long over her ear, the thumb on her cheek: held any
+            # higher the hand hides the face it is there to touch
+            out, back = A.dir(0.96, 0.28, -0.1).normalized(), A.dir(0.3, 0.52, 0.8)
+            palm = A.at(6.2, -1.4, -7.4) + out * (0.019 + 0.05 * (1 - q))
             H.hand_to("R", palm - back * 0.085 + out * 0.012, back, -out, q, pole=-UP - AHEAD * 0.35)
             stroke = math.sin((f - 169) * 0.16) * e(f, 169, 177)
-            hand.pose_hand(h, "R", 0.3 - 0.12 * q, thumb=0.12 + 0.18 * stroke, spread=0.35)
+            hand.pose_hand(h, "R", 0.3, thumb=0.1 + 0.12 * stroke, spread=0.35 + 0.25 * q,
+                           fingers=[0.3 - q * k for k in (0.25, 0.2, 0.14, 0.06)])
             if f in (145, 170):
                 print("REACH", f, "short by", round((wpos(h, "R_hand") - (palm - back * 0.085 + out * 0.012)).length, 3), flush=True)
 
@@ -314,8 +335,8 @@ class S10:
         else:
             if not st.get("cut"):
                 st["cut"], cam.aim = True, None
-            mid = SPOT + UP * 1.55 + RIGHT * 0.02
-            cam.set(mid - AHEAD * (1.62 - 0.2 * e(f, self.cut, self.n)) - UP * 0.02, mid, 52, focus=A.eyes, fstop=2.8)
+            mid = SPOT + UP * 1.6 + RIGHT * 0.03
+            cam.set(mid - AHEAD * (1.86 - 0.2 * e(f, self.cut, self.n)) - UP * 0.02, mid, 52, focus=A.eyes, fstop=2.8)
 
 
 class S04:

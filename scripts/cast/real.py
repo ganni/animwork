@@ -38,14 +38,19 @@ shots.upd()
 shots.stash_props(c)
 shots.stash_faces(c)
 root = anim.ROOT
-c["andromache"]["new"] = SS.install(c["andromache"]["rig"], os.path.join(root, "andromache_redesign_v2.blend"))
+c["andromache"]["new"] = SS.install(c["andromache"]["rig"], os.path.join(root, opt("--her", "andromache_sculpt.blend")))
 c["andromache"]["cloth"] = []
-c["hector"]["new"] = SS.install_hector(c, os.path.join(root, "hector_sculpt.blend"))
+c["hector"]["new"] = SS.install_hector(c, os.path.join(root, "hector_sculpt_v2.blend"))
 c["astyanax"]["new"] = SS.install_baby(c, os.path.join(root, "astyanax_sculpt.blend"))
 for m in bpy.data.materials:                     # the open sky in a wet eye turned brown irises blue
     if m.name[:5] in SS.JOINS and "eye" in m.name:
         b = next(q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED")
-        b.inputs["Coat Weight"].default_value, b.inputs["Specular IOR Level"].default_value = 0.45, 0.25
+        b.inputs["Coat Weight"].default_value, b.inputs["Specular IOR Level"].default_value = 0.14, 0.12
+        for n in m.node_tree.nodes:              # and its white is never white: it sits in the shade of the lids
+            if n.type == "VALTORGB":
+                for el in n.color_ramp.elements:
+                    if el.position > 0.47:
+                        el.color = (*(v * k for v, k in zip(el.color[:3], (0.62, 0.5, 0.42))), 1)
 print(f"CAST {time.time() - T0:.0f} s", flush=True)
 
 res = tuple(int(v) for v in opt("--res", "960x540").split("x"))

@@ -258,6 +258,45 @@ def brows_lashes(skin, E, seed=5):
     return out
 
 
+def soft_brows(skin, E, count, color, wide=1.0, radius=0.00004, long=1.0):
+    """In place of the brows brows_lashes() made, finer ones: short hairs lying flat, upright at the inner end and
+    thinning to nothing at the outer one."""
+    old = bpy.data.objects.get(S.PRE + "brows")
+    if old:
+        bpy.data.objects.remove(old)
+    rng = np.random.default_rng(5)
+    tree = BVHTree.FromObject(skin, bpy.context.evaluated_depsgraph_get())
+    zs, bi, bu = BROW["z"], E["brow_in"], E["brow_up"]
+    line = S.curve([(1.2, 0, zs[0] + 0.6 * bi + 0.5 * bu), (2.5, 0, zs[1] + 0.28 * bi + 0.6 * bu),
+                    (3.75, 0, zs[2] + 0.5 * bu - 0.1 * bi), (4.95, 0, zs[3] + 0.3 * bu - 0.15 * bi)], 60)
+    B, K = [], 6
+    for sx in (1, -1):
+        for _ in range(count):
+            t = rng.random() ** 0.85
+            if rng.random() < 0.55 * S.sstep(0.14, 0.0, t) + 0.3 * S.sstep(0.7, 1.0, t):
+                continue
+            p, q = line[int(t * 58)], line[int(t * 58) + 1]
+            tg = (q - p) / np.linalg.norm(q - p)
+            w = wide * np.interp(t, [0, 0.2, 0.55, 0.85, 1], [0.2, 0.24, 0.19, 0.09, 0.03])
+            s = np.clip(rng.normal(0, 0.55), -1.2, 1.2)
+            x, z = p[0] - tg[2] * s * w, p[2] + tg[0] * s * w
+            lean = np.interp(t, [0, 0.15, 0.45, 1], [1.25, 0.75, 0.25, 0.0]) - 0.4 * s * (t > 0.2) + rng.normal(0, 0.12)
+            d = (tg[0] * math.cos(lean) - tg[2] * math.sin(lean), tg[2] * math.cos(lean) + tg[0] * math.sin(lean))
+            ln = long * np.interp(t, [0, 0.3, 1], [0.36, 0.5, 0.32]) * rng.uniform(0.65, 1.15)
+            pts = []
+            for k in range(K):
+                f = k / (K - 1)
+                o = Vector(S.to_world(np.array([(sx * (x + d[0] * ln * f), -20.0, z + d[1] * ln * f - 0.06 * f * f)]))[0])
+                loc, nr, *_ = tree.ray_cast(o, Vector((0, 1, 0)))
+                pts.append(S.from_world([loc])[0] + np.array(nr) * (0.004 + 0.03 * long * math.sin(math.pi * min(f + 0.1, 1))))
+            B.append(pts)
+    m = hair_material(S.PRE + "browhair", *color, 0.7, 0.08)
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Alpha"].default_value = 0.6           # a strand is never drawn thinner than a pixel, so thin it this way
+    m.surface_render_method = "DITHERED"
+    return curves(S.PRE + "brows", np.array(B), radius, m, taper=0.15)
+
+
 def tears(on_skin, E):
     """Water brimming along the lower lids, and one tear on her left cheek."""
     # mostly see-through with a sharp glint; no transmission, which cost more than the rest of her together
@@ -294,7 +333,7 @@ def ride(skin, objs):
     bpy.context.view_layer.update()
     for o in objs:
         if o.type == "CURVES" and o.name[5:].startswith(("brow", "lash", "brim", "tear", "baby", "beard", "stache")):
-            strands.follow(o, skin)
+            strands.follow(o, skin, fold=0.0046 if o.name[5:].startswith("lash") else 0.0)
     no_fine_shadows(objs)
 
 

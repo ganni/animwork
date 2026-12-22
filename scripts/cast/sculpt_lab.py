@@ -25,6 +25,8 @@ scene = bpy.context.scene
 t = time.time()
 who = opt("--who", "andromache")
 if who == "andromache":
+    if "--first-face" not in argv:
+        import sculpt_andromache
     skin = sculpt.bust(E, h=float(opt("--h", "0.14")))
     sculpt.eyes(gaze=(-60, -200, 25))
 else:
@@ -35,9 +37,12 @@ print("SCULPT", len(skin.data.vertices), "verts", round(time.time() - t, 1), "s"
 if "hair" in parts or "cloth" in parts:
     import sculpt_dress
     if "hair" in parts:
-        sculpt_dress.hair(E)
         # brows, lashes and tears are grown on the neutral face and then ride on it as the keys move it
-        sculpt_dress.brows_lashes(skin, sculpt.NEUTRAL)
+        if "--first-face" in argv:
+            sculpt_dress.hair(E)
+            sculpt_dress.brows_lashes(skin, sculpt.NEUTRAL)
+        else:
+            sculpt_andromache.dress_face(skin, sculpt.NEUTRAL)
         sculpt_dress.ride(skin, list(bpy.data.objects))
     if "--cloth-from" in argv:          # reuse the simulated cloth of an earlier build
         with bpy.data.libraries.load(opt("--cloth-from", ""), link=False) as (src, dst):

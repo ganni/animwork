@@ -239,7 +239,7 @@ def scalp_hair(seed=4):
     # hair does not grow through the ears
     ear = (np.abs(P[..., 0]) > 6.4) & (np.abs(P[..., 1] - 1.0) < 2.4) & (P[..., 2] < 1.6)
     P = P[ear.mean(1) < 0.25]
-    m = D.hair_material("hecx_hair", "#0b0604", "#38231a", 0.42, 0.28)
+    m = D.hair_material("hecx_hair", "#0b0604", "#38231a", 0.6, 0.05)      # (any shinier, and the low sun behind him turns the curls to white specks)
     return D.curves("hecx_hair", P, 0.00026, m, taper=0.35)
 
 
@@ -261,7 +261,7 @@ def beard(skin, seed=6):
             ar[v] += p.area / len(p.vertices)
     w = k * ar[near]
     stache = (P[near, 2] > -6.7) & (np.abs(P[near, 0]) < 2.7) & (P[near, 1] < -7.0)
-    m = D.hair_material("hecx_beard", "#0d0704", "#3a2418", 0.46, 0.25)
+    m = D.hair_material("hecx_beard", "#0d0704", "#3a2418", 0.6, 0.05)
     out = []
     for name, sel, count, locks, ln in (("beard", ~stache, 15000, 300, 1.75), ("stache", stache, 3200, 40, 1.35)):
         ids, ww = near[sel], w[sel]
@@ -435,12 +435,17 @@ BOX = ((-34, -14, -80), (34, 17, 14))
 
 def build(parts=("skin", "hair", "armour"), draft=False):
     """draft: a coarser skin without expression keys, for quick looks."""
+    # eyes the size of real ones (set here, not at the top: chryses_real.py borrows this head and keeps its own)
+    (S.EX, S.EY, S.EZ), S.ER, S.EW, S.LID = S.SOCKET["hecx_"], 1.6, 1.52, 0.19
+    S.LIDS, S.lids = (0.62, 0.42), S.real_lids
     skin = S.bust(h=0.34 if draft else 0.17, lo=BOX[0], hi=BOX[1], keys=not draft)
+    S.fine_skin(skin.data.materials[0], pores=0.34, rough=0.55, spec=0.32)
     S.eyes()
     if "hair" in parts:
         scalp_hair()
         beard(skin)
         D.brows_lashes(skin, S.NEUTRAL)
+        D.soft_brows(skin, S.NEUTRAL, 520, ("#150d08", "#33221a"), wide=1.5, radius=0.00006, long=1.15)
         if not draft:
             D.ride(skin, list(bpy.data.objects))
     if "armour" in parts:

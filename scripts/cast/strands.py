@@ -135,8 +135,10 @@ def grow(name, shell, center, count, length, flow, mat, radius=0.0007, points=7,
     return ob
 
 
-def _follow_group(surface):
-    """Geometry nodes: shift every strand by how far its anchor vertex on `surface` has moved from rest."""
+def _follow_group(surface, fold=0.0):
+    """Geometry nodes: shift every strand by how far its anchor vertex on `surface` has moved from rest. fold: how far
+    the tips drop, in metres, when the group's value node "shut" is 1 (lashes point up from an open lid, and down
+    from a closed one)."""
     g = bpy.data.node_groups.new("strand_follow_" + surface.name, "GeometryNodeTree")
     g.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
     g.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
@@ -156,12 +158,25 @@ def _follow_group(surface):
     L.new(si.outputs[0], sub.inputs[0]); L.new(rest.outputs["Attribute"], sub.inputs[1])
     sp = N.new("GeometryNodeSetPosition")
     L.new(gi.outputs["Geometry"], sp.inputs["Geometry"])
-    L.new(sub.outputs[0], sp.inputs["Offset"])
+    off = sub.outputs[0]
+    if fold:
+        shut = N.new("ShaderNodeValue"); shut.name = "shut"
+        shut.outputs[0].default_value = 0.0
+        k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"
+        L.new(shut.outputs[0], k.inputs[0])
+        L.new(N.new("GeometryNodeSplineParameter").outputs["Factor"], k.inputs[1])
+        sc = N.new("ShaderNodeVectorMath"); sc.operation = "SCALE"
+        sc.inputs[0].default_value = (0, -0.1 * fold, -fold)
+        L.new(k.outputs[0], sc.inputs["Scale"])
+        ad = N.new("ShaderNodeVectorMath"); ad.operation = "ADD"
+        L.new(off, ad.inputs[0]); L.new(sc.outputs[0], ad.inputs[1])
+        off = ad.outputs[0]
+    L.new(off, sp.inputs["Offset"])
     L.new(sp.outputs[0], go.inputs[0])
     return g
 
 
-def follow(ob, surface):
+def follow(ob, surface, fold=0.0):
     """Make strands `ob` (still at rest, in world space) ride on `surface` as its shape keys move it, e.g. a
     beard opening with the jaw. Each strand is pinned to the evaluated surface vertex nearest its root."""
     from mathutils.kdtree import KDTree
@@ -189,7 +204,7 @@ def follow(ob, surface):
     a = hc.attributes.new("anchor", "INT", "CURVE"); a.data.foreach_set("value", anchor)
     r = hc.attributes.new("rest", "FLOAT_VECTOR", "CURVE"); r.data.foreach_set("vector", rest.reshape(-1))
     md = ob.modifiers.new("follow", "NODES")
-    md.node_group = _follow_group(surface)
+    md.node_group = _follow_group(surface, fold)
     return ob
 
 

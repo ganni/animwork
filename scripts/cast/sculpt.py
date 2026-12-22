@@ -15,6 +15,7 @@ EYE_Z, EYE_Y = 1.545, -0.018            # where the origin sits in the old rig's
 SCALE = 1.0                             # size of the whole sculpt
 PRE = "andx_"                           # prefix of everything made for the character
 AT = {"andx_": (-0.018, 1.545, 1.0), "hecx_": (-0.018, 1.757, 1.06), "astx_": (-0.012, 0.583, 0.88)}   # y, z, size
+SOCKET = {"andx_": (3.14, -5.66, 0.0), "hecx_": (3.2, -5.72, 0.0)}   # the centre of the left eyeball, for those who differ from EX, EY, EZ
 LIDS = (0.98, 0.68)                     # how far the upper and lower lids open
 LIPS = 1.0                              # fullness of the lips
 IRIS = ("#3a1d0c", "#8a5424", "#6a3a18", "#2c160b")      # from the pupil outward
@@ -208,6 +209,25 @@ def lids(d, Q, E):
     open_ = np.maximum(open_, Q[:, 1] - (EY - 0.2))
     open_ = np.maximum(open_, (np.abs(uu) - EW + 0.12) * 0.7)      # nothing is cut past the corners
     return cut(d, open_, 0.1)       # (the lids stay solid behind: a hollow shell is too thin for the mesh)
+
+
+def real_lids(d, Q, E):
+    """lids() at the scale of a real eye (set EX to LID to match), with a fuller fold of skin over the upper lid."""
+    e = np.array((EX, EY, EZ), np.float32)
+    r = np.sqrt(((Q - e) ** 2).sum(1))
+    d = smin(d, r - (ER + LID), 0.42)
+    uu = Q[:, 0] - EX
+    d = smin(d, ellipsoid(Q, (EX - 1.62, -7.0, -0.12), (0.42, 0.42, 0.3)), 0.35)     # the inner corner
+    up0 = lid_lines(uu, dict(E, up=0.5 + 0.5 * E["up"], close=0.62 * E.get("close", 0.0)))[0] + 0.33
+    fold = np.sqrt((np.clip(np.abs(uu - 0.08) - 1.25, 0, None)) ** 2 + (Q[:, 2] - up0) ** 2)
+    d = d + 0.085 * np.exp(-(fold / 0.11) ** 2) * sstep(EY, EY - 0.5, Q[:, 1])
+    lo0 = lid_lines(uu, E)[1] - 0.42
+    d = d + 0.035 * np.exp(-((Q[:, 2] - lo0) / 0.13) ** 2) * np.exp(-((uu + 0.35) / 1.0) ** 2) * (Q[:, 1] < EY)
+    up, lo = lid_lines(uu, E)
+    o = np.maximum(Q[:, 2] - up, lo - Q[:, 2]) * 0.8
+    o = np.maximum(o, Q[:, 1] - (EY - 0.2))
+    o = np.maximum(o, (np.abs(uu) - EW + 0.1) * 0.7)
+    return cut(d, o, 0.08)
 
 
 def body(Q, arms=True):
@@ -506,6 +526,30 @@ def skin_material():
     return m
 
 
+def fine_skin(m, pores=0.22, rough=0.52, spec=0.36):
+    """A skin_material() with pores that show, uneven oil, and the fine down that catches a low sun at the edge."""
+    N, L = m.node_tree.nodes, m.node_tree.links
+    b = next(n for n in N if n.type == "BSDF_PRINCIPLED")
+    rest = next(n for n in N if n.type == "ATTRIBUTE")
+    bp = next(n for n in N if n.type == "BUMP")
+    vo = N.new("ShaderNodeTexVoronoi")
+    vo.feature, vo.inputs["Scale"].default_value = "SMOOTH_F1", 9.0
+    L.new(rest.outputs["Vector"], vo.inputs["Vector"])
+    bp2 = N.new("ShaderNodeBump")
+    bp2.inputs["Strength"].default_value, bp2.inputs["Distance"].default_value = pores, 0.0007
+    L.new(vo.outputs["Distance"], bp2.inputs["Height"])
+    L.new(bp.outputs[0], bp2.inputs["Normal"])
+    L.new(bp2.outputs[0], b.inputs["Normal"])
+    rr = b.inputs["Roughness"].links[0].from_node
+    rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = rough, 0.36     # (wetter, the lid rims drew white lines)
+    b.inputs["Specular IOR Level"].default_value = spec
+    b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value = 0.14, 0.35
+    b.inputs["Sheen Tint"].default_value = (1.0, 0.8, 0.66, 1)
+    b.inputs["Subsurface Weight"].default_value = 0.35
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.3, 0.16)
+    return m
+
+
 # ---------------------------------------------------------------- eyes
 
 def eye_material():
@@ -681,9 +725,27 @@ def add_keys(ob, P, E0=None):
     Pf = P[face]
     ob.shape_key_add(name="Basis", from_mix=False)
     W0 = to_world(P)
+    ed = np.empty(len(ob.data.edges) * 2, np.int32)
+    ob.data.edges.foreach_get("vertices", ed)
+    ed = ed.reshape(-1, 2)
+    at = np.full(len(P), -1)
+    at[face] = np.arange(len(Pf))
+    ed = at[ed[(at[ed] >= 0).all(1)]]
+    cnt = np.maximum(np.bincount(ed.reshape(-1), minlength=len(Pf)), 1)[:, None]
     for name, over in KEYS.items():
         E1 = dict(E0, **over)
         Q = walk(lambda p: field(p, E1), warp(Pf, E0, E1), 0.4, 5)
+        # a few points inside the lids find the wrong side of a closed eye and stand out of the skin as flakes:
+        # whatever moves quite differently from its neighbours goes with them instead
+        M = Q - Pf
+        for _ in range(30):
+            mean = np.stack([np.bincount(ed[:, 0], M[ed[:, 1], k], len(Pf)) + np.bincount(ed[:, 1], M[ed[:, 0], k], len(Pf))
+                             for k in range(3)], 1) / cnt
+            odd = np.linalg.norm(M - mean, axis=1) > 0.045
+            if not odd.any():
+                break
+            M[odd] = mean[odd]
+        Q = (Pf + M).astype(np.float32)
         W = W0.copy()
         W[face] = to_world(Q)
         kb = ob.shape_key_add(name=name, from_mix=False)
