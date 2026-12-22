@@ -19,16 +19,17 @@ const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
 const T = {
   chest: CUES[1].start - 0.1, them: say(1) + 3.35, down: say(1) + 5.55, hilt: say(1, 1) - 0.5, slide: say(1, 1) + 1.7,
   wide: CUES[2].start - 0.55, stop: CUES[2].start + 0.15, brush: CUES[2].start + 0.6, reach: CUES[2].start + 1.75, grab: CUES[2].start + 2.4,
-  turn: CUES[3].start + 0.1, eyes: CUES[3].start + 0.75, why: CUES[4].start - 0.05, insult: say(4, 1) - 0.35,
-  came: CUES[6].start - 0.2, leave: say(6, 1) - 0.45, call: say(6, 2) - 0.4, gifts: say(6, 3) - 0.35,
-  god: CUES[8].start - 0.2, angry: CUES[8].end - 1.7, home: CUES[9].start + 0.1, click: CUES[9].start + 0.95, after: CUES[9].start + 1.6, end: CUES.at(-1).end,
+  turn: CUES[3].start + 0.1, eyes: CUES[3].start + 0.75, alone: say(4, 1) - 0.3, why: CUES[6].start - 0.05, insult: say(6, 1) - 0.35,
+  came: CUES[8].start - 0.2, leave: say(8, 1) - 0.45, call: say(8, 2) - 0.4, gifts: say(8, 3) - 0.35,
+  god: CUES[10].start - 0.2, angry: CUES[10].end - 1.7, home: CUES[11].start + 0.1, click: CUES[11].start + 0.95, after: CUES[11].start + 1.6, end: CUES.at(-1).end,
 };
 const still = (t) => (t < T.stop ? t : t < T.click ? T.stop : t - T.click + T.stop);
 const pale = (t) => eio(seg(t, T.stop + 0.1, T.stop + 0.7)) * (1 - seg(t, T.click, T.click + 0.12));
 
 // ---------------------------------------------------------------- who stands where
 const FACE = 2600, ACH = -110, ATH = -232, AGA = 235, S = 1.1;
-const MEN = [[452, 'dots'], [504, 'star'], [556, 'crescent']];
+const EM = ['star', 'dots', 'crescent'];                               // the army sits in its ring, as in scenes 1, 6 and 8 (iliad/ep1/boards.js)
+const MEN = [...[-742, -662, -582, -502].map((u, i) => [u, EM[i % 3], false]), ...[470, 550, 630, 710].map((u, i) => [u, EM[i % 3], true])];
 const X = (u, rot = 0) => V.CX + V.R * Math.sin(clamp((u - rot) / V.R, -1.5, 1.5));
 const toAch = (u, x) => (X(u) + x * S * Math.cos(u / V.R) - X(ACH)) / (S * Math.cos(ACH / V.R));        // a point of someone's drawing, in his
 
@@ -76,6 +77,9 @@ const hold = () => fill('', 'lock', 'fill:#F6DB8C;stroke:#17110E;stroke-width:2.
   '<g class="fst">' + fill('M-8 -8 Q-3 -12 3 -10 L9 -7 Q13 0 9 7 L2 10 Q-5 11 -9 6 Z', 'white', 'stroke:#17110E;stroke-width:1.5') + line('M0 -5.5 L10 -4 M0 -0.5 L11 0.5 M0 4.5 L9.5 5', 1.3) + fill('M-6 -8 Q0 -14 6 -9 Q3 -5 -3 -4 Z', 'white', 'stroke:#17110E;stroke-width:1.2') + '</g>' +
   '<g class="opn">' + fill('M-9 -5 Q-4 -9 2 -8 L20 -7 Q23 -5 20 -3.6 L10 -2.6 L23 -1 Q26 1 23 2.6 L10 2.4 L20 5.4 Q22 7.6 19 8.4 L3 7.6 Q-6 8 -9 5 Z', 'white', 'stroke:#17110E;stroke-width:1.3;stroke-linejoin:round') + fill('M-3 -7 Q3 -17 9 -17 Q11 -14 7 -8 Z', 'white', 'stroke:#17110E;stroke-width:1.2') + '</g>';
 
+const sitter = (em) => V.bareable('x', em, { kneel: true, noSpear: true, noHelm: true })
+  .replace('<g class="w-up">', '<g class="w-up" transform="translate(0 44)">').replace('<g class="w-legs">', '<g class="w-legs" style="opacity:0">').replace('class="w-kneel" style="opacity:0"', 'class="w-kneel"');
+const throne = () => V.seated().split('<path class="glaze" d="M-30 -190')[0];
 const king = () => V.king().replace(/^(<path[^>]*\/><circle[^>]*\/><circle[^>]*\/>)/, '<g class="kst">$1</g>');
 const bird = () => fill('M-34 2 C-20 -9 -2 -12 14 -8 C20 -14 28 -15 34 -11 L48 -8 L34 -5 C28 4 8 9 -10 6 L-36 9 Z') + '<circle class="clay" cx="29" cy="-10" r="1.6"/>' + line('M-26 4 L-10 1 M14 -6 Q18 -2 16 3', 1.4, 'clay-line') +
   '<g class="wg">' + fill('M-12 -6 C-22 -30 -44 -48 -70 -52 C-60 -44 -58 -40 -60 -36 C-50 -34 -48 -30 -50 -26 C-40 -24 -38 -20 -38 -16 C-28 -10 -14 0 6 -2 Z') + line('M-54 -44 L-14 -12 M-46 -32 L-12 -9', 1.4, 'clay-line') + '</g>' +
@@ -108,16 +112,16 @@ const PANEL = {
   cap: '',
   figs: () => [
     { k: 'defs', u: 0, svg: halo('s7-halo') },
-    ...MEN.map(([u, em], i) => ({ k: 'm' + i, u, flip: true, s: 1, svg: V.warrior('', 'up', em) })),
+    ...MEN.map(([u, em, flip], i) => ({ k: 'm' + i, u, flip, s: 0.98, svg: sitter(em) })), { k: 'thr', u: AGA + 30, flip: true, svg: throne() },
     { k: 'b0', u: 0, y: 330, s: 0.8, svg: bird() }, { k: 'b1', u: 0, y: 352, s: 0.8, svg: bird() },
     ...GIFTS.map(([u, y, s], i) => ({ k: 'g' + i, u, y, s, svg: gift() })),
     { k: 'aga', u: AGA, flip: true, svg: king() }, { k: 'ath', u: ATH, svg: athena() }, { k: 'ach', u: ACH, svg: achilles() }, { k: 'hold', u: ACH, svg: hold() },
-    { k: 'i1', u: -338, y: 480, s: 1, svg: V.inscr('АФИНА') }, { k: 'i2', u: 8, y: 470, s: 1, svg: V.inscr('АХИЛЛЭС') }, { k: 'i3', u: 322, y: 470, s: 1, svg: V.inscr('АГАМЭМНОН') },
+    { k: 'i1', u: -338, y: 480, s: 1, svg: V.inscr('АФИНА') }, { k: 'i2', u: 8, y: 470, s: 1, svg: V.inscr('АХИЛЛЭС') }, { k: 'i3', u: 372, y: 424, s: 1, svg: V.inscr('АГАМЭМНОН') },
     { k: 'face', u: FACE, s: 0.84, svg: face() },
   ],
 };
-const HALOED = /^(m\d|aga|ath|ach|b\d)$/;
-const AMBIENT = ['m0', 'm1', 'm2', 'b0', 'b1', 'aga', 'i3'];
+const HALOED = /^(m\d|thr|aga|ath|ach|b\d)$/;
+const AMBIENT = [...MEN.map((_, i) => 'm' + i), 'b0', 'b1', 'thr', 'aga', 'i3'];
 const CLAY = [227, 167, 58], PAINTS = [['--ground', [23, 17, 14]], ['--main', [154, 51, 36]], ['--second', [241, 230, 210]]];
 
 // ---------------------------------------------------------------- how they move
@@ -179,7 +183,7 @@ const snakes = (els, t, at) => els.forEach((e, i) => {                 // the sn
 function anim(t, F, w) {
   const E = w.el, ft = still(t), gone = t >= T.click, here = t >= T.brush && !gone, p = pale(t);
   // those for whom it has stopped
-  MEN.forEach((_, i) => { F['m' + i].r = 0.8 * Math.sin(ft * 1.3 + i * 1.9); F['m' + i].u += 3 * Math.sin(ft * 0.8 + i * 2.3); });
+  MEN.forEach((_, i) => { F['m' + i].r = 0.8 * Math.sin(ft * 1.3 + i * 1.9); });
   const beat = (T.stop - 0.17 - ft) / 2.3, q = 1 - (((beat % 1) + 1) % 1), up = q < 0.18 ? eo(q / 0.18) : q < 0.28 ? 1 - ((q - 0.18) / 0.10) ** 2 : 0;      // he beats the ground with his staff; it stops in the air
   setT(E.aga.querySelector('.kst'), 'translate(0 ' + n1(-20 * up) + ') rotate(' + n1(-3 * up) + ' 55 -162)');
   F.aga.r = -1.6 * up + 0.7 * Math.sin(ft * 1.7);
@@ -190,7 +194,7 @@ function anim(t, F, w) {
   });
   AMBIENT.forEach((k) => PAINTS.forEach(([v, c]) => E[k].style.setProperty(v, 'rgb(' + c.map((x, i) => Math.round(lerp(x, CLAY[i], 0.62 * p))).join(',') + ')')));      // (the paint pales, and does not let through what is behind it)
   // the two for whom it has not
-  const fist = sword(t, E.ach), head = drawAchilles(t, E.ach), lean = 1.6 * speaks(t, 6) * Math.sin(t * 1.5) - 3 * head.pull;
+  const fist = sword(t, E.ach), head = drawAchilles(t, E.ach), lean = 1.6 * speaks(t, 8) * Math.sin(t * 1.5) - 3 * head.pull;
   F.ath.op = here ? 1 : 0; F.hold.op = here && t >= T.reach - 0.1 ? 1 : 0;
   if (here) {
     const b = clamp((t - T.brush) / 0.95), dry = t > T.brush + 1.15;
@@ -205,10 +209,11 @@ function anim(t, F, w) {
   }
   const near = (...shots) => shots.some(([a, b]) => t >= a && t < b);             // a name that the edge of the picture would cut is left out of that shot
   F.i1.op = here && !near([T.insult, T.came], [T.leave, T.call], [T.god, T.click]) ? seg(t, T.brush + 1.0, T.brush + 1.5) : 0;
-  F.i2.op = near([T.hilt, T.wide], [T.leave, T.gifts], [T.home, T.after]) ? 0 : 1;
-  name(E.i1, speaks(t, 6)); name(E.i2, Math.max(speaks(t, 4), speaks(t, 8))); name(E.i3, 0);
+  F.i2.op = near([T.them, T.down], [T.hilt, T.wide], [T.leave, T.gifts], [T.home, T.after]) ? 0 : 1;
+  F.i3.op = near([T.gifts, T.god]) ? 0 : 1;
+  name(E.i1, speaks(t, 8)); name(E.i2, Math.max(speaks(t, 6), speaks(t, 10))); name(E.i3, 0);
   // her eyes
-  F.face.op = t >= T.eyes && t < T.why ? 1 : 0;
+  F.face.op = t >= T.eyes && t < T.alone ? 1 : 0;
   if (F.face.op) {
     const o = eo(seg(t, T.eyes + 0.35, T.eyes + 0.75)), n = eio(seg(t, T.eyes + 0.55, T.eyes + 1.5)), el = E.face;
     el.querySelectorAll('.eye').forEach((e) => e.setAttribute('d', 'M-19 0 Q-2 ' + n1(-1.5 - 17 * o) + ' 19 -1 Q2 ' + n1(1.5 + 13 * o) + ' -19 0 Z'));
@@ -226,19 +231,20 @@ function anim(t, F, w) {
 const WIDE = [1.75, 0, 540];
 const SHOTS = [
   [0, T.chest, WIDE, [1.80, 0, 540]],
-  [T.chest, T.them, [3.3, -88, 508], [4.6, -92, 484]],
-  [T.them, T.down, [2.55, 300, 520], [2.7, 296, 516]],
+  [T.chest, T.them, [3.7, -122, 500], [4.6, -96, 484]],
+  [T.them, T.down, [2.5, 352, 514], [2.62, 348, 508]],
   [T.down, T.hilt, [4.6, -92, 436], [4.9, -92, 434]],
   [T.hilt, T.wide, [5.0, -150, 560], [5.4, -156, 546]],
   [T.wide, T.grab, [2.15, -84, 512], [2.3, -112, 505]],
   [T.grab, T.eyes, [4.0, -146, 446], [4.3, -146, 442]],
-  [T.eyes, T.why, [3.3, FACE, 498], [4.0, FACE, 503]],
-  [T.why, T.insult, [3.0, -150, 478], [3.1, -148, 476]],
+  [T.eyes, T.alone, [3.3, FACE, 498], [4.0, FACE, 503]],
+  [T.alone, T.why, [1.42, 0, 520], [1.47, 0, 520]],                    // no one sees her but him: the whole camp, pale, and the two of them
+  [T.why, T.insult, [3.2, -160, 474], [3.3, -158, 472]],
   [T.insult, T.came, [4.7, -112, 440], [4.95, -112, 438]],
   [T.came, T.leave, [3.7, -218, 452], [3.9, -214, 450]],
   [T.leave, T.call, [5.0, -164, 548], [5.3, -164, 546]],
-  [T.call, T.gifts, [3.2, 262, 500], [3.45, 256, 494]],
-  [T.gifts, T.god, [2.35, -28, 556], [2.6, -20, 570]],
+  [T.call, T.gifts, [2.8, 306, 498], [2.95, 302, 492]],
+  [T.gifts, T.god, [2.4, -8, 556], [2.6, -8, 570]],
   [T.god, T.home, [4.3, -140, 446], [4.6, -130, 442]],
   [T.home, T.after, [5.3, -160, 556], [5.4, -160, 556]],
   [T.after, 1e9, WIDE, [1.70, 0, 540]],
@@ -247,11 +253,11 @@ const SHOTS = [
 kit.scene('s7', {
   init(kit) {
     const w = this.w = V.bookWorld(kit, 's7', PANEL);
-    w.label.parentElement.remove(); w.ornU = [-640, 660];
+    w.label.parentElement.remove(); w.ornU = [-900, 940];
     w.figs.forEach((f) => { if (HALOED.test(f.k)) w.el[f.k].setAttribute('filter', 'url(#s7-halo)'); });
   },
   render(t) {
-    const w = this.w, F = {}, rot = w.rot = t >= T.eyes && t < T.why ? FACE : 0;
+    const w = this.w, F = {}, rot = w.rot = t >= T.eyes && t < T.alone ? FACE : 0;
     w.figs.forEach((f) => { const s = f.s ?? S; F[f.k] = { u: f.u, y: f.y ?? 704, sx: f.flip ? -s : s, sy: s, op: 1, r: 0 }; });
     anim(t, F, w);
     w.figs.forEach((f) => { const g = F[f.k]; V.place(w.el[f.k], g.u - rot, g.y, g.sx, g.sy, Math.abs(g.u - rot) > 1370 ? 0 : g.op, g.r); });

@@ -24,8 +24,8 @@ curve = lambda *k: np.interp(TC, [q[0] for q in k], [q[1] for q in k])
 # as in hand.js
 CHEST, HILT, SLIDE = at(1) - 0.1, say(1, 1) - 0.5, say(1, 1) + 1.7
 STOP, BRUSH, REACH, GRAB = at(2) + 0.15, at(2) + 0.6, at(2) + 1.75, at(2) + 2.4
-TURN, EYES, WHY = at(3) + 0.1, at(3) + 0.75, at(4) - 0.05
-LEAVE, GIFTS, HOME, CLICK = say(6, 1) - 0.45, say(6, 3) - 0.35, at(9) + 0.1, at(9) + 0.95
+TURN, EYES, NAMED = at(3) + 0.1, at(3) + 0.75, say(4) - 0.05                          # NAMED: the narrator says who she is
+LEAVE, GIFTS, HOME, CLICK = say(8, 1) - 0.45, say(8, 3) - 0.35, at(11) + 0.1, at(11) + 0.95
 
 
 def band(x, lo, hi, slope=4):
@@ -144,11 +144,11 @@ add(puff(600, 2600, 0.42, 0.22, 1.2), 0.026, 0.0, GRAB + 0.08)                  
 add(puff(250, 1600, 0.36, 0.45), 0.018, 0, TURN - 0.02)                              # he turns
 
 # ---------------------------------------------------------------- her eyes; and, as long as she is there, a thread of sound that nobody else hears
-glow = smooth(curve((0, 0), (EYES + 0.3, 0), (EYES + 1.3, 1), (WHY - 0.1, 1), (WHY + 0.5, 0.36), (CLICK - 0.25, 0.26), (CLICK - 0.02, 0), (99, 0)), 0.25) * np.where(TC < CLICK, 1, 0)
+glow = smooth(curve((0, 0), (EYES + 0.3, 0), (EYES + 1.1, 1), (NAMED - 0.1, 1), (NAMED + 0.6, 0.36), (CLICK - 0.25, 0.26), (CLICK - 0.02, 0), (99, 0)), 0.25) * np.where(TC < CLICK, 1, 0)
 for ch in (0, 1):
     for f, a, b in ((523.3, 0.5, 0.21), (784.9, 0.8, 0.33), (1174.7, 0.5, 0.27), (1567.0, 0.28, 0.41)):
         mix[:, ch] += np.sin(2 * np.pi * (f + 0.7 * ch) * T + 1.2 * np.sin(2 * np.pi * b * T + ch)) * slow(glow) * a * (0.75 + 0.25 * np.sin(2 * np.pi * b * 1.7 * T + f)) * 0.012
-    mix[:, ch] += noise(40, 110) * slow(np.minimum(1, glow * 1.4) * (TC < WHY + 0.6)) * 0.050
+    mix[:, ch] += noise(40, 110) * slow(np.minimum(1, glow * 1.4) * smooth(np.where(TC < NAMED + 0.3, 1.0, 0.0), 0.8)) * 0.050
 add(thud(44, 1.3), 0.17, 0, EYES + 0.38)                                             # they open
 
 # ---------------------------------------------------------------- her hand on his; the gifts; the click

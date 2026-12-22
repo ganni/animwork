@@ -1,7 +1,7 @@
 {
   "voice": "af_heart:0.3+am_michael:0.7",
   "speed": 0.85,
-  "seconds": 55.37,
+  "seconds": 59.18,
   "cues": [
     {
       "scene": 7,
@@ -37,25 +37,50 @@
     },
     {
       "scene": 7,
-      "pause": 3.4,
+      "pause": 1.6,
       "picture": "He turns. Her eyes are two points of bare white.",
       "start": 20.2,
-      "end": 23.6
+      "end": 21.8
+    },
+    {
+      "scene": 7,
+      "who": "NARRATOR",
+      "say": "The goddess Athena. No one sees her but him.",
+      "start": 21.8,
+      "end": 27.05,
+      "sentences": [
+        [
+          21.8,
+          24.2
+        ],
+        [
+          24.5,
+          27.05
+        ]
+      ],
+      "phonemes": "ðə ɡˈɑːdəs æθˈiːnə. nˈoʊwˈʌn sˈiːz hɜː bˌʌt hˌɪm."
+    },
+    {
+      "scene": 7,
+      "pause": 0.35,
+      "picture": "The whole camp, pale and still, and the two of them.",
+      "start": 27.05,
+      "end": 27.4
     },
     {
       "scene": 7,
       "who": "ACHILLES",
       "say": "Why are you here? To watch him insult me?",
-      "start": 23.6,
-      "end": 28.6,
+      "start": 27.4,
+      "end": 32.4,
       "sentences": [
         [
-          23.6,
-          25.67
+          27.4,
+          29.48
         ],
         [
-          25.97,
-          28.6
+          29.78,
+          32.4
         ]
       ],
       "phonemes": "wˌaɪ ɑːɹ juː hˈɪɹ? tə wˈɑːtʃ hˌɪm ˈɪnsʌlt mˌiː?"
@@ -63,31 +88,31 @@
     {
       "scene": 7,
       "pause": 0.7,
-      "start": 28.6,
-      "end": 29.3
+      "start": 32.4,
+      "end": 33.1
     },
     {
       "scene": 7,
       "who": "ATHENA",
       "say": "I came to stop you, if you will listen. Leave the sword. Call him anything you like. One day they will bring you gifts three times as great, because of this insult.",
-      "start": 29.3,
-      "end": 44.45,
+      "start": 33.1,
+      "end": 48.25,
       "sentences": [
         [
-          29.3,
-          32.7
+          33.1,
+          36.5
         ],
         [
-          33,
-          35.1
+          36.8,
+          38.9
         ],
         [
-          35.4,
-          38.12
+          39.2,
+          41.93
         ],
         [
-          38.42,
-          44.45
+          42.23,
+          48.25
         ]
       ],
       "phonemes": "aɪ kˈeɪm tə stˈɑːp juː, ɪf juː wɪl lˈɪsən. lˈiːv ðə sˈoːɹd. kˈɔːl hˌɪm ˈɛnɪθˌɪŋ juː lˈaɪk. wˈʌn dˈeɪ ðeɪ wɪl bɹˈɪŋ juː ɡˈɪfts θɹˈiː tˈaɪmz æz ɡɹˈeɪt, bɪkˈʌz ʌv ðɪs ˈɪnsʌlt."
@@ -95,19 +120,19 @@
     {
       "scene": 7,
       "pause": 0.7,
-      "start": 44.45,
-      "end": 45.15
+      "start": 48.25,
+      "end": 48.95
     },
     {
       "scene": 7,
       "who": "ACHILLES",
       "say": "When a god speaks, a man has to listen, however angry he is.",
-      "start": 45.15,
-      "end": 50.37,
+      "start": 48.95,
+      "end": 54.18,
       "sentences": [
         [
-          45.15,
-          50.37
+          48.95,
+          54.18
         ]
       ],
       "phonemes": "wˌɛn ɐ ɡˈɑːd spˈiːks, ɐ mˈæn hɐz tə lˈɪsən, haʊˈɛvɚɹ ˈæŋɡɹi hiː ɪz."
@@ -116,8 +141,8 @@
       "scene": 7,
       "pause": 5,
       "picture": "The sword goes home. One click. She is gone, and the clay where she stood is empty.",
-      "start": 50.37,
-      "end": 55.37
+      "start": 54.18,
+      "end": 59.18
     }
   ]
 }
