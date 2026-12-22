@@ -96,8 +96,9 @@ if not stills and "--no-cloth" not in argv:
             continue
         for g, pin, colliders in ch.get("cloth", []):
             lib.live_cloth(g, pin, colliders, 1 - SETTLE, shot.n)
-    for f in range(1 - SETTLE, shot.n + 1):
-        scene.frame_set(f)
+    # baked, not just played: a render starts its own copy of the cloth, which unbaked swings for the first frames
+    scene.frame_start, scene.frame_end = 1 - SETTLE, shot.n
+    bpy.ops.ptcache.bake_all(bake=True)
     print(f"CLOTH {time.time() - T0:.0f} s", flush=True)
 if "--save" in argv:
     bpy.ops.wm.save_as_mainfile(filepath=opt("--save", ""))

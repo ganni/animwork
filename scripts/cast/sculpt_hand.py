@@ -223,8 +223,9 @@ def replace(rig, prefix, pre, style):
         a, b_ = at(f"{s}_forearm"), at(f"{s}_hand")
         t = (W - a) @ (b_ - a) / ((b_ - a) @ (b_ - a))
         off = np.linalg.norm(W - a - t[:, None] * (b_ - a), axis=1)
-        i = np.nonzero((t > 0.93) & (t < 1.4) & (off < r1 * (1.25 if style == "baby" else 1.7)))[0]
-        W[i] = a + (b_ - a) * 0.9 + (W[i] - a - t[i, None] * (b_ - a)) * 0.3
+        stop = 0.78 if style == "man" else 0.93             # (his under the bracer, which ends short of the wrist)
+        i = np.nonzero((t > stop) & (t < 1.4) & (off < r1 * (1.25 if style == "baby" else 1.7)))[0]
+        W[i] = a + (b_ - a) * (stop - 0.03) +(W[i] - a - t[i, None] * (b_ - a)) * 0.3
         for kb in (me.shape_keys.key_blocks if me.shape_keys else ()):
             X = np.empty(W.size, np.float32)
             kb.data.foreach_get("co", X)

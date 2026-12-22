@@ -298,17 +298,18 @@ class S10:
         rotate(h, "head", h["rig"].matrix_world.to_3x3().inverted() @ RIGHT.cross(UP), -5.0 * e(f, 176, 206))
 
         # ---- his hand comes up to her cheek
-        q = e(f, 118, 169)                             # slowly: any faster and he grabs her
+        q = e(f, 110, 144)                             # up from his side while it is still out of frame
+        near = e(f, 130, 176)                          # and then slowly to her: any faster and he grabs her
         if q > 0:
             # the heel of the hand under her jaw, the fingers long over her ear, the thumb on her cheek: held any
             # higher the hand hides the face it is there to touch
             out, back = A.dir(0.96, 0.28, -0.1).normalized(), A.dir(0.3, 0.52, 0.8)
-            palm = A.at(6.2, -1.4, -7.4) + out * (0.019 + 0.05 * (1 - q))
+            palm = A.at(6.2, -1.4, -7.4) + out * (0.019 + 0.05 * (1 - near)) - (UP * 0.17 + RIGHT * 0.07) * (1 - near)
             H.hand_to("R", palm - back * 0.085 + out * 0.012, back, -out, q, pole=-UP - AHEAD * 0.35)
-            stroke = math.sin((f - 169) * 0.16) * e(f, 169, 177)
-            hand.pose_hand(h, "R", 0.3, thumb=0.1 + 0.12 * stroke, spread=0.35 + 0.25 * q,
-                           fingers=[0.3 - q * k for k in (0.25, 0.2, 0.14, 0.06)])
-            if f in (145, 170):
+            stroke = math.sin((f - 176) * 0.16) * e(f, 176, 184)
+            hand.pose_hand(h, "R", 0.3, thumb=0.1 + 0.12 * stroke, spread=0.35 + 0.25 * near,
+                           fingers=[0.3 - near * k for k in (0.25, 0.2, 0.14, 0.06)])
+            if f in (145, 177):
                 print("REACH", f, "short by", round((wpos(h, "R_hand") - (palm - back * 0.085 + out * 0.012)).length, 3), flush=True)
 
         ground_helmet(h, SPOT + AHEAD * 0.75 - RIGHT * 1.1, st, 40)
@@ -355,8 +356,14 @@ class S04:
                 o.hide_render = True
 
     def lights(self):
-        # Hector stands on the left, so her light comes past him on the right
-        backlight(SPOT + UP * 1.5, 0.9, side=2.3, glint=0.15)
+        # her light comes from the left, the side she turns to, past Hector's back: from in front it flattened her, and
+        # with nothing but the sky to light her she went grey
+        backlight(SPOT + UP * 1.5, 0.9, side=2.3, glint=0.05)
+        at, f = SPOT + UP * 1.52, bpy.data.objects["shot_fill"]
+        f.location = at - AHEAD * 1.25 - RIGHT * 2.0 + UP * 0.85
+        f.rotation_euler = (at - f.location).to_track_quat("-Z", "Y").to_euler()
+        f.data.energy, f.data.size, f.data.color = 98, 1.1, (1.0, 0.78, 0.58)
+        bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.62
 
     def frame(self, c, f, u, cam, st):
         H, A = self.h, self.a
@@ -372,12 +379,12 @@ class S04:
         for k in ("shield", "spear"):
             h[k].matrix_world = Matrix.Translation((0, 0, -30))
         chest_at(a, SPOT, st, 0.4)
-        chest_at(h, SPOT - AHEAD * 0.75 - RIGHT * 0.4, st, 0.3)
+        chest_at(h, SPOT - AHEAD * 0.75 - RIGHT * 0.46, st, 0.3)       # (just out of frame: his helmet alone was a blob)
         him = H.eyes
         boy = SPOT + RIGHT * 0.75 - AHEAD * 0.25 + UP * 1.0          # in the nurse's arms, out of frame
         down, back = e(f, 66, 90), e(f, 118, 140)
-        for k in (0.97, 0.7):                          # (one look() only gets the head three quarters of the way)
-            A.turn(him.lerp(him.lerp(boy, 0.66), down * (1 - back)) - UP * 0.02, k)
+        for k in (0.97, 0.55):                         # (one look() only gets the head three quarters of the way)
+            A.turn(him.lerp(him.lerp(boy, 0.66), down * (1 - back)) - UP * 0.13, k)      # chin down; her eyes go up to him
         H.turn(A.eyes, 0.8)
         axis = a["rig"].matrix_world.to_3x3().inverted() @ A.dir(0, -1, 0)
         rotate(a, "head", axis, beats(f, (1, 0), (40, 4), (90, -2), (150, 5)))
@@ -385,7 +392,7 @@ class S04:
         eye = 0.032 * beats(f, (1, 1), (14, 1), (17, -1), (34, -1), (37, 1), (142, 1), (145, -1))
         look = (him + H.dir(1, 0, 0) * eye).lerp(boy, e(f, 58, 65) * (1 - e(f, 110, 117)))
         A.feel(f, look, close=blink(f, 24, 60, 112), up=beats(f, (1, 0.84), (40, 0.92), (90, 0.8), (140, 0.94)),
-               smile=beats(f, (1, -0.1), (36, -0.15), (56, -0.35), (100, -0.3), (140, -0.4)),
+               smile=beats(f, (1, 0.0), (36, -0.05), (56, -0.15), (100, -0.08), (140, -0.12)),     # (more reads as sour)
                brow_in=beats(f, (1, 0.45), (40, 0.8), (90, 0.7), (140, 1.0)),
                brow_up=beats(f, (1, 0.0), (40, 0.25), (90, 0.05), (140, 0.3)),
                part=beats(f, (1, 0.03), (28, 0.05), (36, 0.16), (46, 0.13), (56, 0.0), (120, 0.0), (140, 0.1)),
@@ -395,8 +402,8 @@ class S04:
         if st.get("at") is None:
             st["at"] = at.copy().freeze()
         aim = Vector(st["at"]).lerp(at, 0.5)
-        loc = Vector(st["at"]) - AHEAD * (1.5 - 0.2 * e(f, 1, self.n)) + RIGHT * 0.16 + UP * 0.02
-        cam.set(loc, aim - RIGHT * 0.09 - UP * 0.03, 66, focus=A.eyes, fstop=2.0)
+        loc = Vector(st["at"]) - AHEAD * (1.5 - 0.2 * e(f, 1, self.n)) + RIGHT * 0.16 + UP * 0.1
+        cam.set(loc, aim - RIGHT * 0.075 - UP * 0.03, 70, focus=A.eyes, fstop=2.0)
 
 
 SHOTS = {4: S04, 10: S10}
