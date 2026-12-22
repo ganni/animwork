@@ -135,3 +135,25 @@ Each scene has a number and title, then one line: world, Homer reference, length
 References are to book and line, checked against A. T. Murray's line-numbered translation and Samuel Butler's, both in the public domain.
 
 Timing assumes about 145 spoken English words a minute, close to the pace of the channel's Mongolian retellings (about 880 characters a minute). Recheck against the Mongolian text.
+
+## How we work
+
+One episode at a time, published before the next one is built. Agreed on 2026-12-22, with additions from the 23rd. The state of each scene is in the episode's `STATUS.md`.
+
+1. **Timing first.** Make a rough cut of the whole episode with the current narrator: simple boards for the vase, grey shapes for 3D. Watch it once without stopping, collect all the notes, and fix them in one round. Then lock the words: after that a line changes only if it is wrong or confusing. A rough Mongolian read of the 3D scenes comes before their half-size render, so that the shots leave room for both languages.
+2. **Gates for every 3D scene,** with one round of notes at each of the first three. Don't go back a gate unless something is broken.
+   - Grey: plain shapes, real voice, camera and timing.
+   - One finished still for each camera angle.
+   - Three seconds of the hardest movement. Cloth and hands that look right in a still often fail here.
+   - The whole scene at half size (960x540), rendered once. After it, only mistakes are fixed.
+   - Full size comes once, when the whole episode is approved.
+3. **Design around faces.** Backs, hands, silhouettes, distance, the listener.
+4. **A cast kit, not single sculpts.** One body serves several people: Chryses for Priam and Nestor, Andromache for Helen and Briseis, Hector or Achilles for Patroclus. Places are built once too. On the vase, each character's look is in `ep1/cast.js`, and the rough board grows into the finished scene.
+5. **Prove a new place or light on one still** before planning scenes around it. Achilles from behind comes first (Episode 1), then the firelit hut (Episode 4).
+6. **Prepare once, then replay.** Bake the character's movement and cloth once, as the shore does, instead of rebuilding them for every render. Where the camera can stay still, render the background once and redraw only the person (not tried yet; scene 10 of Episode 1 is the test).
+7. **Let the computer check movement** before anyone watches it: sliding feet, creeping hems, boiling cloth, jumps at cuts. A mistake found twice becomes a check.
+8. **One 3D render at a time,** the long ones overnight. Vase scenes can be made beside it. Render shot by shot, make the film, and delete the frames: the disk is nearly full.
+
+**Two sessions.** Only one edits the scripts; the other sends it the changes. Each commits its own files.
+
+**Backup.** Push after every finished step. `renders/` and the character files are not in git: copy them to an external drive.

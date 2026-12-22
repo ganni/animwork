@@ -271,7 +271,7 @@ She turns her head once. `[staging: the look back]`
 
 3D · Il. 1.348-430 · 1:15
 
-Achilles at the water's edge, alone, a long way from the huts. The sea is grey to the horizon. He sits down on the wet sand, and cries, and then holds out both his hands to the water.
+Achilles, sitting on the wet sand at the water's edge, alone, a long way from the huts. The sea is grey to the horizon. He cries, and then holds out both his hands to the water.
 
 **AS ACHILLES**
 > Mother. You gave me a short life. Zeus owed me some honour, at least, to go with it. He has given me none, not even a little.
