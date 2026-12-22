@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 14:50, of which 2:35 in 3D.
+Books 1 and 2. Target 15:05, of which 2:35 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ПРИАМ Priam · ИХ АЯКС Ajax · ДИОМЭД Diomedes
 
@@ -115,7 +115,7 @@ The ribbons on the staff stir. Then the wind drops completely.
 
 ## 5. The arrows
 
-VASE · Il. 1.43-53 · 0:25
+VASE · Il. 1.43-53 · 0:40
 
 **Return.** The old man's shape goes black, and clay comes up behind him.
 
@@ -130,6 +130,9 @@ He sits, away from the ships. He draws. One clear note from the bow.
 > The mules first. Then the dogs. Then the men.
 
 With each word an arrow crosses the panel and something falls. Fires are painted in along the bottom, one, then three, then a row with no gaps. They burn for nine days: nine small suns go over.
+
+**NARRATOR**
+> In the camp they see no god, only a plague, and the fires for the dead.
 
 ---
 

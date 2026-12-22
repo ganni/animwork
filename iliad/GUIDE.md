@@ -59,7 +59,7 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 |---|---|---|
 | What lives there | Gods, armies, battles, assemblies, crowds, tales told inside the story | People alone or nearly alone: a shore, a hut, a gate, a loom |
 | How it feels | Public, fixed, already legend | Private, happening now |
-| Share | About 80 min | About 44 min |
+| Share | About 81 min | About 44 min |
 
 **Why it divides this way.** On the vase these people are famous. Off it, they are only people. The story steps off the vase when fame stops helping someone.
 
