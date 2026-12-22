@@ -20,7 +20,7 @@ shift 4
 CLAY=$ROOT/renders/iliad/father
 SOUND=$ROOT/renders/iliad/shore/shore_sound_mix.wav
 LEAD=${LEAD:-0}               # so many seconds more of the still vase first, to see this scene on its own (LEAD=1.2)
-FADE=$(( LEAD + 52.6 ))
+FADE=${FADE:-$(( LEAD + 52.6 ))}               # when it goes dark; FADE=99: never, for film.sh, where the vase comes back
 D=6.7084                      # shot 1: 161 frames
 IN=()
 for s in $@; do               # shots 2 to 5

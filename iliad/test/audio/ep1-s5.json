@@ -1,0 +1,116 @@
+{
+  "voice": "af_heart:0.3+am_michael:0.7",
+  "speed": 0.85,
+  "seconds": 40.7,
+  "cues": [
+    {
+      "scene": 5,
+      "pause": 2.6,
+      "picture": "Return. The old man's shape goes black, and clay comes up behind him.",
+      "start": 0,
+      "end": 2.6
+    },
+    {
+      "scene": 5,
+      "who": "NARRATOR",
+      "say": "And Apollo hears him, and comes down from the top of Olympus with rage in his heart, and the arrows rattle on his shoulder at every step.",
+      "start": 2.6,
+      "end": 13.22,
+      "sentences": [
+        [
+          2.6,
+          13.22
+        ]
+      ],
+      "phonemes": "ænd ɐpˈɑːloʊ hˈɪɹz hˌɪm, ænd kˈʌmz dˌaʊn fɹʌmðə tˈɑːp ʌv əlˈɪmpəs wɪð ɹˈeɪdʒ ɪn hɪz hˈɑːɹt, ænd ðɪ ˈæɹoʊz ɹˈæɾəl ˌɔn hɪz ʃˈoʊldɚɹ æɾ ˈɛvɹi stˈɛp."
+    },
+    {
+      "scene": 5,
+      "pause": 0.3,
+      "start": 13.22,
+      "end": 13.53
+    },
+    {
+      "scene": 5,
+      "who": "NARRATOR",
+      "say": "He comes like the night.",
+      "start": 13.53,
+      "end": 15.78,
+      "sentences": [
+        [
+          13.53,
+          15.78
+        ]
+      ],
+      "phonemes": "hiː kˈʌmz lˈaɪk ðə nˈaɪt."
+    },
+    {
+      "scene": 5,
+      "pause": 5.6,
+      "picture": "The night goes over the vase. He sits, away from the ships. He draws. One clear note from the bow.",
+      "start": 15.78,
+      "end": 21.38
+    },
+    {
+      "scene": 5,
+      "who": "NARRATOR",
+      "say": "The mules first.",
+      "start": 21.38,
+      "end": 23.55,
+      "sentences": [
+        [
+          21.38,
+          23.55
+        ]
+      ],
+      "phonemes": "ðə mjˈuːlz fˈɜːst."
+    },
+    {
+      "scene": 5,
+      "pause": 1.1,
+      "start": 23.55,
+      "end": 24.65
+    },
+    {
+      "scene": 5,
+      "who": "NARRATOR",
+      "say": "Then the dogs.",
+      "start": 24.65,
+      "end": 26.78,
+      "sentences": [
+        [
+          24.65,
+          26.78
+        ]
+      ],
+      "phonemes": "ðˈɛn ðə dˈɑːɡz."
+    },
+    {
+      "scene": 5,
+      "pause": 1.1,
+      "start": 26.78,
+      "end": 27.88
+    },
+    {
+      "scene": 5,
+      "who": "NARRATOR",
+      "say": "Then the men.",
+      "start": 27.88,
+      "end": 29.7,
+      "sentences": [
+        [
+          27.88,
+          29.7
+        ]
+      ],
+      "phonemes": "ðˈɛn ðə mˈɛn."
+    },
+    {
+      "scene": 5,
+      "pause": 11,
+      "picture": "The men fall. Fires: one, then three, then a row with no gaps. Nine small suns go over.",
+      "start": 29.7,
+      "end": 40.7
+    }
+  ]
+}

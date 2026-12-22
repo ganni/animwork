@@ -6,6 +6,7 @@
 //   node iliad/test/make-scene.mjs                    the timeline as the voice makes it
 //   node iliad/test/make-scene.mjs --keep-times       another voice on the timeline there is: each sentence is read
 //                                                     just so fast that it fits, and the pictures can stay as they are
+//   node iliad/test/make-scene.mjs ep1-s5             another piece (PIECES), with files of its own
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { RATE, speak, concat, silence, wav, measure, loudTo } from "./kokoro.mjs";
@@ -23,7 +24,7 @@ const SAY = {
 };
 
 // say: a line, with who speaks it. pause: seconds of picture only, with what we see.
-const CUES = [
+const PIECES = { "ep1-s3-4": [
   { scene: 3, pause: 3.0, picture: "The crowd of the army parts. An old man walks through the gap; behind him, the cart." },
   { scene: 3, who: "NARRATOR", say: "One day an old man walks into the camp, Chryses, a priest of Apollo, with a ransom too large to count. The Achaeans took his daughter when they sacked a town, and she was given to Agamemnon." },
   { scene: 3, pause: 1.6, picture: "He holds the staff out to all of them." },
@@ -43,13 +44,27 @@ const CUES = [
   { scene: 4, pause: 3.0, picture: "The ribbons on the staff stir. Then the wind drops completely." },
   { scene: 4, who: "NARRATOR", say: "Remember him: a father with a ransom, asking for his child. There will be another, before the end." },
   { scene: 4, pause: 2.0 },
-];
+], "ep1-s5": [
+  { scene: 5, pause: 2.6, picture: "Return. The old man's shape goes black, and clay comes up behind him." },
+  { scene: 5, who: "NARRATOR", say: "And Apollo hears him, and comes down from the top of Olympus with rage in his heart, and the arrows rattle on his shoulder at every step." },
+  { scene: 5, pause: 0.3 },
+  { scene: 5, who: "NARRATOR", say: "He comes like the night." },
+  { scene: 5, pause: 5.6, picture: "The night goes over the vase. He sits, away from the ships. He draws. One clear note from the bow." },
+  { scene: 5, who: "NARRATOR", say: "The mules first." },
+  { scene: 5, pause: 1.1 },
+  { scene: 5, who: "NARRATOR", say: "Then the dogs." },
+  { scene: 5, pause: 1.1 },
+  { scene: 5, who: "NARRATOR", say: "Then the men." },
+  { scene: 5, pause: 11.0, picture: "The men fall. Fires: one, then three, then a row with no gaps. Nine small suns go over." },
+] };
+const PIECE = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "ep1-s3-4", CUES = PIECES[PIECE];
+if (!CUES) throw new Error(`no piece ${PIECE}: ${Object.keys(PIECES).join(", ")}`);
 const SENTENCE_GAP = 0.3; // between sentences of one line, as Sonsoo does within a paragraph
 
 const OUT = path.join(path.dirname(new URL(import.meta.url).pathname), "audio");
 mkdirSync(OUT, { recursive: true });
 
-const KEPT = process.argv.includes("--keep-times") ? JSON.parse(readFileSync(path.join(OUT, "ep1-s3-4.json"), "utf8")) : null;
+const KEPT = process.argv.includes("--keep-times") ? JSON.parse(readFileSync(path.join(OUT, `${PIECE}.json`), "utf8")) : null;
 
 // The sentences of a line, each as long as it was before (the speed that does it is found in a few tries).
 async function fitted(text, spans) {
@@ -99,12 +114,13 @@ for (const [at, cue] of CUES.entries()) {
 }
 
 const all = concat(parts);
-const file = path.join(OUT, "ep1-s3-4.wav");
+const file = path.join(OUT, `${PIECE}.wav`);
 writeFileSync(file, wav(all));
 loudTo(all, file, TARGET_LUFS);
 writeFileSync(file, wav(all));
-writeFileSync(path.join(OUT, "ep1-s3-4.json"), JSON.stringify({ voice: VOICE, speed: SPEED, seconds: +t.toFixed(2), cues }, null, 2) + "\n");
+writeFileSync(path.join(OUT, `${PIECE}.json`), JSON.stringify({ voice: VOICE, speed: SPEED, seconds: +t.toFixed(2), cues }, null, 2) + "\n");
 
 const scene = (n) => cues.filter((c) => c.scene === n).reduce((s, c) => s + c.end - c.start, 0);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-console.log(`scene 3 ${mmss(scene(3))} (script 1:05)   scene 4 ${mmss(scene(4))} (script 0:40)   total ${mmss(t)}   ${measure(file)} LUFS`);
+const SCRIPT = { 3: "1:05", 4: "0:40", 5: "0:25" };
+console.log([...new Set(CUES.map((c) => c.scene))].map((n) => `scene ${n} ${mmss(scene(n))} (script ${SCRIPT[n]})`).join("   "), `  total ${mmss(t)}   ${measure(file)} LUFS`);

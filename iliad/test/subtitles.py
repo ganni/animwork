@@ -1,8 +1,8 @@
-"""English subtitles for Episode 1, scenes 3 and 4, as one film (join.sh), timed by the narration.
+"""English subtitles for Episode 1, scenes 3 and 4, as one film (join.sh), timed by the narration; --arrows: and scene 5 (film.sh).
 
-    <Blender's python> iliad/test/subtitles.py OUT.srt
+    <Blender's python> iliad/test/subtitles.py OUT.srt [--arrows]
 
-Each sentence's time is known (audio/ep1-s3-4.json). A long one is split at its commas, and each part begins where the voice
+Each sentence's time is known (audio/ep1-s3-4.json, ep1-s5.json). A long one is split at its commas, and each part begins where the voice
 is heard to pause nearest to where that part should come. A role the narrator takes is in quotation marks.
 """
 import json, os, re, sys, wave
@@ -12,17 +12,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "iliad"))
 import cut
 
-AUDIO = os.path.join(HERE, "audio", "ep1-s3-4")
 ROW, SPEED = 42, 20                                     # letters in a row, two rows at most; letters a second that can be read
-cues = json.load(open(AUDIO + ".json"))["cues"]
-shore = next(c["start"] for c in cues if c["scene"] == 4)
-JOIN = int(shore * cut.FPS) / cut.FPS                   # where the shore begins in the film
 
-with wave.open(AUDIO + ".wav") as w:
-    SR = w.getframerate()
-    said = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
-HOP = SR // 100
-loud = np.sqrt(np.convolve((said[:len(said) // HOP * HOP].reshape(-1, HOP) ** 2).mean(1), np.ones(5) / 5, "same"))      # every 10 ms
+
+def load(name):
+    """The cues of a piece, and how loud its voice is every 10 ms."""
+    path = os.path.join(HERE, "audio", name)
+    with wave.open(path + ".wav") as w:
+        hop = w.getframerate() // 100
+        said = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
+    return json.load(open(path + ".json"))["cues"], np.sqrt(np.convolve((said[:len(said) // hop * hop].reshape(-1, hop) ** 2).mean(1), np.ones(5) / 5, "same"))
+
+
+first = load("ep1-s3-4")
+shore = next(c["start"] for c in first[0] if c["scene"] == 4)
+JOIN = int(shore * cut.FPS) / cut.FPS                   # where the shore begins in the film
+BACK = JOIN + 1244 / cut.FPS                            # and where the vase comes back (film.sh)
 
 
 def film(t):
@@ -62,7 +67,7 @@ def split(text):
     return best[1]
 
 
-def pause(t, a, b):
+def pause(loud, t, a, b):
     """The end of the quietest moment within 0.7 s of t, between a and b."""
     i, j = int(max(t - 0.7, a + 0.4) * 100), int(min(t + 0.7, b - 0.4) * 100)
     k = i + int(np.argmin(loud[i:j] * (1 + 0.6 * np.abs(np.arange(i, j) / 100 - t))))
@@ -72,9 +77,8 @@ def pause(t, a, b):
 
 
 subs = []                                               # [start, end, text] in the film
-for c in cues:
-    if not c.get("say"):
-        continue
+pieces = [(*first, film)] + ([(*load("ep1-s5"), lambda t: BACK + t)] if "--arrows" in sys.argv else [])
+for c, loud, at in ((c, loud, at) for cues, loud, at in pieces for c in cues if c.get("say")):
     text = re.split(r"(?<=[.?!]) ", c["say"].replace("'", "’"))
     times = [list(s[:2]) for s in c["sentences"]]
     assert len(text) == len(times), (len(text), len(times), c["say"])
@@ -91,8 +95,8 @@ for c in cues:
         parts, done, start = split(s), 0, a
         for i, p in enumerate(parts):
             done += len(p)
-            end = b if i == len(parts) - 1 else pause(a + (b - a) * done / sum(map(len, parts)), start, b)
-            subs.append([film(start + 1e-6), film(end - 1e-6), rows(p)])
+            end = b if i == len(parts) - 1 else pause(loud, a + (b - a) * done / sum(map(len, parts)), start, b)
+            subs.append([at(start + 1e-6), at(end - 1e-6), rows(p)])
             start = end
 for i, s in enumerate(subs):                            # each stays long enough to be read, and leaves a blink before the next
     stop = subs[i + 1][0] - 0.08 if i + 1 < len(subs) else s[1] + 1
