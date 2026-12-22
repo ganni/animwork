@@ -1,18 +1,18 @@
 # The Iliad: outline
 
-Nine episodes, 120:10 in all, 41:40 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 124:15 in all, 43:50 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D |
 |---|---|---|---|---|
-| 1 | The quarrel | 1-2 | 14:30 | 2:35 |
+| 1 | The quarrel | 1-2 | 14:50 | 2:35 |
 | 2 | The duel and the broken truce | 3-5 | 11:10 | 2:20 |
-| 3 | Hector's farewell | 6-7 | 11:05 | 5:30 |
-| 4 | The embassy | 8-10 | 11:30 | 4:10 |
+| 3 | Hector's farewell | 6-7 | 12:05 | 6:20 |
+| 4 | The embassy | 8-10 | 12:20 | 4:50 |
 | 5 | The wall falls | 11-15 | 11:00 | 3:15 |
-| 6 | Patroclus | 16-17 | 12:10 | 3:30 |
-| 7 | Grief and the shield | 18-19 | 13:15 | 5:10 |
-| 8 | The death of Hector | 20-22 | 16:55 | 5:00 |
-| 9 | Priam | 23-24 | 18:35 | 10:10 |
+| 6 | Patroclus | 16-17 | 12:45 | 3:30 |
+| 7 | Grief and the shield | 18-19 | 13:55 | 5:10 |
+| 8 | The death of Hector | 20-22 | 17:25 | 5:30 |
+| 9 | Priam | 23-24 | 18:45 | 10:20 |
 
 Lengths come from the English scripts at about 145 spoken words a minute, plus room for picture and silence. They need checking again against the Mongolian narration.
 
@@ -35,8 +35,8 @@ Lengths come from the English scripts at about 145 spoken words a minute, plus r
 | 9 | Briseis | 3D | 1.318-348 | 0:40 |
 | 10 | The mother | 3D | 1.348-430 | 1:15 |
 | 11 | The daughter | Vase | 1.430-492 | 0:25 |
-| 12 | The nod | Vase | 1.493-611 | 1:10 |
-| 13 | The dream | Vase | 2.1-335 | 1:15 |
+| 12 | The nod | Vase | 1.493-611 | 1:20 |
+| 13 | The dream | Vase | 2.1-335 | 1:25 |
 | 14 | The ships | Vase | 2.441-877 | 0:45 |
 | 15 | The one who stayed | Vase | 2.685-694, 2.771-779 | 0:25 |
 
@@ -65,11 +65,11 @@ Left out: Sarpedon and Hector in Book 5 (5.454-710), and Diomedes wounding Ares 
 
 | # | Scene | World | Homer | Length |
 |---|---|---|---|---|
-| 1 | Soft heart. Menelaus is about to spare a man, and Agamemnon won't have it | Vase | 6.37-118 | 0:55 |
+| 1 | Soft heart. Menelaus is about to spare a man, and Agamemnon won't have it | Vase | 6.37-118 | 1:05 |
 | 2 | The leaves. Diomedes and Glaucus, guest and host | Vase | 6.119-236 | 1:20 |
 | 3 | The women at the gate. No wine. Athena refuses the robe | 3D | 6.237-311 | 1:05 |
 | 4 | Paris at home, polishing his armour | 3D | 6.312-368 | 1:15 |
-| 5 | The farewell | 3D | 6.369-502 | 3:10 |
+| 5 | The farewell | 3D | 6.369-502 | 4:00 |
 | 6 | The horse let loose | Vase | 6.503-7.16 | 0:35 |
 | 7 | The challenge. Hector against Ajax | Vase | 7.17-282 | 1:35 |
 | 8 | The gifts. A sword for a belt, then both armies wash their dead | Vase | 7.274-432 | 1:10 |
@@ -85,11 +85,11 @@ Scene 5 is built on the finished 65-second film (`out/hector_andromache_3d.mp4`)
 | 1 | The scales | Vase | 8.1-79, 8.133-135, with the wall from 7.433-441 and 9.348-355 | 1:10 |
 | 2 | A thousand fires | Vase | 8.485-565 | 1:10 |
 | 3 | The list. Agamemnon in tears, then the gifts | Vase | 9.1-181 | 1:20 |
-| 4 | The lyre. The offer, the answer, the two fates | 3D | 9.182-431 | 3:00 |
+| 4 | The lyre. The offer, the answer, the two fates | 3D | 9.182-431 | 3:40 |
 | 5 | The man who came too late. Phoenix's story | Vase | 9.432-605 | 1:15 |
 | 6 | Ajax gets closest | 3D | 9.606-668 | 1:10 |
 | 7 | The answer | Vase | 9.669-713 | 0:25 |
-| 8 | The wolf. Dolon, and the white horses | Vase | 10.1-579 | 1:40 |
+| 8 | The wolf. Dolon, and the white horses | Vase | 10.1-579 | 1:50 |
 | 9 | First light | Vase | 11.1-14 | 0:20 |
 
 Left out: Diomedes going back for Nestor in the rout (8.80-171).
@@ -125,8 +125,8 @@ From Scene 5 on, the hut where Patroclus is nursing the wounded man is painted i
 | 4 | The wrong man. The Trojans think it is Achilles | Vase | 16.155-166, 16.257-418 | 0:50 |
 | 5 | The son of Zeus. Sarpedon dies, and Sleep and Death carry him home | Vase | 16.419-683 | 1:45 |
 | 6 | Three times at the wall | Vase | 16.684-711 | 0:45 |
-| 7 | The helmet. Apollo's hand, Euphorbus, Hector | Vase | 16.712-867 | 2:20 |
-| 8 | The armour. Hector puts it on | Vase | 17.1-60, 17.183-208 | 0:35 |
+| 7 | The helmet. Apollo's hand, Euphorbus, Hector | Vase | 16.712-867 | 2:45 |
+| 8 | The armour. Hector puts it on | Vase | 17.1-60, 17.183-208 | 0:45 |
 | 9 | The horses weep | Vase | 17.426-458 | 0:55 |
 | 10 | The light. Ajax prays, the body is lifted | Vase | 17.384-397, 17.593-761 | 0:55 |
 
@@ -142,7 +142,7 @@ From Scene 5 on, the hut where Patroclus is nursing the wounded man is painted i
 | 4 | The advice. Polydamas is right, and nobody listens | Vase | 18.243-313 | 1:10 |
 | 5 | The promise. Achilles' hands on his friend's chest | 3D | 18.314-355 | 0:55 |
 | 6 | The forge | Vase | 18.369-477 | 0:55 |
-| 7 | The shield | Vase | 18.478-608 | 2:35 |
+| 7 | The shield | Vase | 18.478-608 | 3:15 |
 | 8 | The peace, which hardly matters to him now | Vase | 19.1-275 | 1:05 |
 | 9 | Briseis speaks | 3D | 19.282-339 | 1:20 |
 | 10 | The horse | Vase | 19.349-424 | 1:05 |
@@ -165,7 +165,7 @@ Scene 7 is the showpiece of the vase world: the shield is a vase inside the vase
 | 8 | Nobody | 3D | 22.294-305 | 0:35 |
 | 9 | The gap at the throat | Vase | 22.306-366 | 2:05 |
 | 10 | The dust | Vase | 22.367-436 | 1:05 |
-| 11 | The bath | 3D | 22.437-515 | 1:50 |
+| 11 | The bath | 3D | 22.437-515 | 2:20 |
 
 Left out: Achilles against Aeneas (20.75-352).
 
@@ -182,7 +182,7 @@ Left out: Achilles against Aeneas (20.75-352).
 | 5 | The road. Priam, Hecuba, Hermes | Vase | 24.141-467 | 2:35 |
 | 6 | The hut | 3D | 24.468-676 | 6:50 |
 | 7 | Before dawn. Cassandra sees him first | Vase | 24.677-718 | 0:50 |
-| 8 | Three women mourn | 3D | 24.719-776 | 1:45 |
+| 8 | Three women mourn | 3D | 24.719-776 | 1:55 |
 | 9 | The burial | Vase | 24.777-804 | 1:05 |
 
 Scene 4 of Episode 1 and Scene 6 here must rhyme: the same old man's walk, the same staging of the request.
