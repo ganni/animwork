@@ -40,7 +40,7 @@ VASE · Il. 3.1-120 · 1:20
 **AS PARIS** (pleasantly)
 > Yes, that's fair. Only don't blame me for being handsome, nobody chooses that. Sit them all down, and I will fight him, and whoever wins can take Helen home. The rest of you swear to be friends.
 
-Spears go into the ground, point down, a whole forest of them.
+Spears go into the ground, butt down, points up, a whole forest of them.
 
 **NARRATOR**
 > And on both sides they take off their armour and lay it on the grass, and they are happy. They think it's over.
@@ -70,7 +70,10 @@ The top of the wall. Old men sit along it in a row, like cicadas on a branch.
 Her arm moves along the line, and the names brighten where she points: ОДИССЭЙ, ИХ АЯКС.
 
 **NARRATOR**
-> She names them, one after another, and then she goes on looking. There are two she can't find, her own brothers. Perhaps they are ashamed to be seen, she says, because of what people say about me.
+> She names them, one after another, and then she goes on looking. There are two she can't find, her own brothers.
+
+**AS HELEN**
+> Perhaps they never came. Or perhaps they are ashamed to be seen, because of what people say about me.
 
 The vase turns away from her, over the whole width of the sea, to a green hill with two graves in it. `[staging: the graves]`
 
@@ -97,13 +100,16 @@ He takes hold of the horsehair crest, swings Paris round, and drags him.
 
 **NARRATOR**
 > And the strap cuts into that soft neck, and he would have had him, and the war would have been over.
->
+
+A woman's white hand is painted in at the strap, and is gone again.
+
+**NARRATOR**
 > The strap breaks.
 
 Menelaus staggers back. The helmet in his hands is empty. A wisp of mist goes over the wall.
 
 **NARRATOR**
-> Aphrodite has taken Paris home, and put him in his bedroom, with the perfume. And Menelaus goes up and down the lines like a wild animal, looking for him, and no Trojan would have hidden him. They all hated him like death.
+> Aphrodite has taken Paris home, and put him in his bedroom, with the perfume. And Menelaus goes up and down the lines like a wild animal, looking for him, and no Trojan would hide him. They all hate him like death.
 
 ---
 
@@ -111,12 +117,12 @@ Menelaus staggers back. The helmet in his hands is empty. A wisp of mist goes ov
 
 3D · Il. 3.383-447 · 1:25
 
-**Step-off**, from the small black Helen in the corner of the panel. Wind. She is standing in a crowd of women on the wall, and an old servant with wool on her fingers is pulling at her dress.
+**Step-off**, from the small black Helen in the corner of the panel. Wind. The women of Troy are all round her on the wall, but we see only the nearest shoulders and veils, and an old servant with wool on her fingers is pulling at her dress.
 
 **AS THE OLD WOMAN**
 > Come along, dear, Paris wants you. He's on the bed, and he's shining. You would never think he had been fighting a man. You would think he was just off to a dance, or just back from one.
 
-Helen turns. The old woman's neck is smooth and young, and lit from nowhere. We see her see it.
+Helen turns. The old woman's neck is smooth and young, and lit from nowhere. We see her see it, and then we stay on that neck while she speaks.
 
 **AS HELEN**
 > It's you. Where are you going to take me this time? Have you found another man you like, in some other town? Go and sit with him yourself. Stop being a goddess, and fuss over him, until he makes you his wife, or his slave. I'm not going to that bed. The women here will all talk about me, and I have enough to bear.
@@ -129,7 +135,7 @@ The wind stops. The other women go on chatting, and there is no sound.
 **NARRATOR**
 > And Helen is afraid, and goes, without a word, and none of the women sees her leave.
 
-A bedroom. She sits down, and turns her face away from him. All we see of Paris is a sandal, quite clean. `[staging: the sandal]`
+A bedroom, seen from the bed. She sits down with her back to us, and doesn't turn round. All we see of Paris is a sandal, quite clean, at the edge of the frame. `[staging: the sandal]`
 
 **AS HELEN**
 > So you're back from the war. I wish you had died in it. You used to say you were the better man. Well, go and call him out again. No, don't. He would kill you.
@@ -229,7 +235,7 @@ Diomedes goes straight through the crowd.
 **NARRATOR**
 > And he jumps, and cuts her, on the wrist, just above the palm of the hand.
 
-A few drops fall, as clear as water. She screams, and her arms open.
+A few drops fall, as clear as water. `[staging: the colour. Homer calls it ichor, 5.340]` She screams, and her arms open.
 
 **AS DIOMEDES**
 > Keep out of the war, daughter of Zeus! Isn't it enough for you to make fools of women?
