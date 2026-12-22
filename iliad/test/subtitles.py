@@ -1,6 +1,7 @@
 """English subtitles for Episode 1, scenes 3 and 4, as one film (join.sh), timed by the narration; --arrows: and scene 5 (film.sh).
 
     <Blender's python> iliad/test/subtitles.py OUT.srt [--arrows]
+    <Blender's python> iliad/test/subtitles.py OUT.srt --only ep1-s7        one piece by itself, from its beginning
 
 Each sentence's time is known (audio/ep1-s3-4.json, ep1-s5.json). A long one is split at its commas, and each part begins where the voice
 is heard to pause nearest to where that part should come. A role the narrator takes is in quotation marks.
@@ -78,6 +79,8 @@ def pause(loud, t, a, b):
 
 subs = []                                               # [start, end, text] in the film
 pieces = [(*first, film)] + ([(*load("ep1-s5"), lambda t: BACK + t)] if "--arrows" in sys.argv else [])
+if "--only" in sys.argv:
+    pieces = [(*load(sys.argv[sys.argv.index("--only") + 1]), lambda t: t)]
 for c, loud, at in ((c, loud, at) for cues, loud, at in pieces for c in cues if c.get("say")):
     text = re.split(r"(?<=[.?!]) ", c["say"].replace("'", "’"))
     times = [list(s[:2]) for s in c["sentences"]]

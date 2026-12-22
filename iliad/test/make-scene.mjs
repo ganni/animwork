@@ -55,7 +55,20 @@ const PIECES = { "ep1-s3-4": [
   { scene: 5, who: "NARRATOR", say: "Then the dogs." },
   { scene: 5, pause: 1.1 },
   { scene: 5, who: "NARRATOR", say: "Then the men." },
-  { scene: 5, pause: 11.0, picture: "The men fall. Fires: one, then three, then a row with no gaps. Nine small suns go over." },
+  { scene: 5, pause: 1.5, picture: "The men fall. Fires: one, then three, then a row with no gaps. Nine small suns go over." },
+  { scene: 5, who: "NARRATOR", say: "In the camp they see no god, only a plague. And for nine days the fires for the dead don't go out." },
+  { scene: 5, until: 40.7, picture: "The fires burn on, and the last suns go." },
+], "ep1-s7": [
+  { scene: 7, pause: 2.8, picture: "The panel from Scene 1, the same framing. This time it moves." },
+  { scene: 7, who: "NARRATOR", say: "And the heart in that rough chest is split in two: cut through them all and kill him, or hold it down? And while he is still deciding, the sword is already coming out." },
+  { scene: 7, pause: 4.6, picture: "The blade slides. Everyone else is frozen. Athena is painted in behind him in one stroke, and her hand closes on his hair. His head jerks back." },
+  { scene: 7, pause: 3.4, picture: "He turns. Her eyes are two points of bare white." },
+  { scene: 7, who: "ACHILLES", say: "Why are you here? To watch him insult me?" },
+  { scene: 7, pause: 0.7 },
+  { scene: 7, who: "ATHENA", say: "I came to stop you, if you will listen. Leave the sword. Call him anything you like. One day they will bring you gifts three times as great, because of this insult." },
+  { scene: 7, pause: 0.7 },
+  { scene: 7, who: "ACHILLES", say: "When a god speaks, a man has to listen, however angry he is." },
+  { scene: 7, pause: 5.0, picture: "The sword goes home. One click. She is gone, and the clay where she stood is empty." },
 ] };
 const PIECE = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "ep1-s3-4", CUES = PIECES[PIECE];
 if (!CUES) throw new Error(`no piece ${PIECE}: ${Object.keys(PIECES).join(", ")}`);
@@ -92,7 +105,11 @@ async function fitted(text, spans) {
 
 const parts = [], cues = [];
 let t = 0;
-for (const [at, cue] of CUES.entries()) {
+for (const [at, { until, ...cue }] of CUES.entries()) {
+  if (until) {                             // a pause that lasts to a fixed moment, so that a line before it can change and the pictures stay
+    cue.pause = +(until - t).toFixed(3);
+    if (cue.pause <= 0) throw new Error(`the lines run past ${until} s: ${t.toFixed(2)}`);
+  }
   if (cue.pause) {
     parts.push(silence(cue.pause));
     cues.push({ ...cue, start: +t.toFixed(2), end: +(t + cue.pause).toFixed(2) });
@@ -122,5 +139,5 @@ writeFileSync(path.join(OUT, `${PIECE}.json`), JSON.stringify({ voice: VOICE, sp
 
 const scene = (n) => cues.filter((c) => c.scene === n).reduce((s, c) => s + c.end - c.start, 0);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-const SCRIPT = { 3: "1:05", 4: "0:40", 5: "0:25" };
+const SCRIPT = { 3: "1:05", 4: "0:40", 5: "0:25", 7: "0:45" };
 console.log([...new Set(CUES.map((c) => c.scene))].map((n) => `scene ${n} ${mmss(scene(n))} (script ${SCRIPT[n]})`).join("   "), `  total ${mmss(t)}   ${measure(file)} LUFS`);
