@@ -2,7 +2,8 @@
 
 Conventions: metres, Z up, characters face -Y, so a character's left is +X.
 """
-import bpy, bmesh, math
+import bpy, bmesh, math, os, struct
+import numpy as np
 from mathutils import Vector, Matrix
 
 scene = bpy.context.scene
@@ -409,10 +410,12 @@ def simulate_cloth(ob, pin, colliders, frames=48, mass=0.25, bend=0.4, tension=1
     return ob
 
 
-def live_cloth(ob, pin, colliders, start, end, mass=0.2, bend=0.25, tension=12.0, thickness=0.014, quality=12):
+def live_cloth(ob, pin, colliders, start, end, mass=0.2, bend=0.25, tension=12.0, thickness=0.014, quality=12,
+               hits=5, alone=False):
     """Turn a rigged garment into cloth for a shot: vertices where pin(rest_co) is true follow the rig
     (the armature modifier runs before the cloth), the rest swings and collides with the moving body.
-    The sim runs as frames are rendered in order from `start`."""
+    The sim runs as frames are rendered in order from `start`. hits: how carefully it looks for touching.
+    alone: it touches only its own colliders, not everything on stage that anything collides with."""
     vg = ob.vertex_groups.get("pin") or ob.vertex_groups.new(name="pin")
     for v in ob.data.vertices:
         w = pin(v.co)
@@ -436,10 +439,68 @@ def live_cloth(ob, pin, colliders, start, end, mass=0.2, bend=0.25, tension=12.0
     s.vertex_group_mass = "pin"
     s.pin_stiffness = 2.0
     cl.collision_settings.distance_min = thickness
-    cl.collision_settings.collision_quality = 5
+    cl.collision_settings.collision_quality = hits
     cl.collision_settings.use_self_collision = False
+    if alone:
+        own = bpy.data.collections.new(ob.name + "_touches")
+        for c in colliders:
+            own.objects.link(c)
+        cl.collision_settings.collection = own
     cl.point_cache.frame_start, cl.point_cache.frame_end = start, end
     return cl
+
+
+def calm_cloth(ob, n, path, cut=None, sigma=2.5):
+    """Replace a garment's baked cloth by a smoothed recording of it (frames 1 to n, a .pc2 file at path).
+    A light cloth on a small body boils: its folds jump about from frame to frame. What is smoothed is how far each point
+    has fallen from where the bones carry it, so the garment still follows every move of the body. cut: the last
+    frame before the camera cuts; the two sides are kept apart, as the solver feels a jump one frame early."""
+    s = bpy.context.scene
+    late = [m for m in ob.modifiers if m.type in ("SOLIDIFY", "SUBSURF", "NODES")]
+    was = [m.show_viewport for m in late]
+    for m in late:
+        m.show_viewport = False
+    twin = ob.copy()                                    # the same garment, only carried by the bones
+    s.collection.objects.link(twin)
+    for m in [m for m in twin.modifiers if m.type != "ARMATURE"]:
+        twin.modifiers.remove(m)
+    count = len(ob.data.vertices)
+
+    def points(o):
+        e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        a = np.empty(count * 3, np.float32)
+        e.vertices.foreach_get("co", a)
+        return a.reshape(-1, 3)
+    carried, fallen = np.empty((n, count, 3), np.float32), np.empty((n, count, 3), np.float32)
+    for f in range(1, n + 1):
+        s.frame_set(f)
+        carried[f - 1], fallen[f - 1] = points(twin), points(ob)
+    bpy.data.objects.remove(twin)
+    off = fallen - carried
+    for a, b in ([(0, cut), (cut, n)] if cut else [(0, n)]):
+        part = off[a:b].copy()
+        if b < n:
+            part[-1] = part[-2]                         # already pulled towards the other side of the cut
+        m = len(part)
+        at = np.clip(np.arange(m)[:, None] + np.arange(-2, 3), 0, m - 1)
+        part = np.stack([np.median(part[i], axis=0) for i in at])
+        r = int(3 * sigma)
+        w = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+        at = np.clip(np.arange(m)[:, None] + np.arange(-r, r + 1), 0, m - 1)
+        off[a:b] = np.stack([np.tensordot(w / w.sum(), part[i], 1) for i in at])
+    out = (carried + off).astype("<f4")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as fh:
+        fh.write(struct.pack("<12siiffi", b"POINTCACHE2\0", 1, count, 1.0, 1.0, n))
+        fh.write(out.tobytes())
+    i = next(i for i, m in enumerate(ob.modifiers) if m.type == "CLOTH")
+    ob.modifiers.remove(ob.modifiers[i])
+    mc = ob.modifiers.new("recorded", "MESH_CACHE")
+    mc.cache_format, mc.filepath, mc.frame_start, mc.interpolation = "PC2", path, 1, "NONE"
+    ob.modifiers.move(len(ob.modifiers) - 1, i)
+    for m, v in zip(late, was):
+        m.show_viewport = v
+    return fallen, out
 
 
 def tube(name, pts, radii, mat, closed_caps=True, res=6, bevel_res=4):

@@ -225,10 +225,29 @@ def install_baby(c, path):
                   "astx_")
         else:
             _bone_attach(o, rig, "head")
-    # the old tunic was cut for another body, and tore on this one
+    # a loose gown, live: in the fitted tunic every joint showed, and he looked like a jointed doll
+    import sculpt_dress
     O["ast_tunic"].hide_render = True
-    new["astx_tunic"] = t = sculpt_tunic.make(O["ast_tunic"].data.materials[0])
-    _skin(t, rig, ["pelvis", "spine", "chest"] + [b for b in ARMS if "arm" not in b and "hand" not in b] + [f"{s}_{b}" for s in "LR" for b in ("thigh", "shin", "foot")], "astx_")
+    linen = sculpt_dress.cloth_material("astx_linen", "#d9cbb0", "#b8a688", [(1.0, 1.7, "#8c3b2e"), (2.2, 2.5, "#8c3b2e")],
+                                        rough=0.85, through=0.12)
+    new["astx_gown"] = g = sculpt_tunic.gown(rig, linen)
+    col = sculpt_tunic.dummy()
+    _skin(col, rig, ["pelvis", "spine", "chest"] + ARMS + [f"{s}_{b}" for s in "LR" for b in ("thigh", "shin", "foot")], "astx_")
+    # his mother's arm, for the skirt to fall over
+    hers = c["andromache"]["rig"]
+    rods = []
+    for b, r in (("L_forearm", 0.036), ("L_upperarm", 0.046)):
+        bone = hers.data.bones[b]
+        bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=r, depth=bone.length)
+        o = bpy.context.object
+        o.name, o.hide_render = "astx_rod_" + b, True
+        o.matrix_world = bone.matrix_local @ Matrix.Translation((0, bone.length / 2, 0)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+        _bone_attach(o, hers, b)
+        rods.append(o)
+    ch["cloth"] = [(g, lambda co: 0.0, [col] + rods)]
+    ch["cloth_kw"] = dict(mass=0.12, bend=0.06, tension=9.0, thickness=0.005, quality=6, hits=2, alone=True)
+    for k in ("hector", "andromache"):               # and nobody else's cloth feels him
+        c[k]["cloth_kw"] = dict(alone=True)
     sculpt_hand.replace(rig, "ast_", "astx_", "baby")
     bpy.context.view_layer.update()
     return new

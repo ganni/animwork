@@ -15,7 +15,7 @@ EYE_Z, EYE_Y = 1.545, -0.018            # where the origin sits in the old rig's
 SCALE = 1.0                             # size of the whole sculpt
 PRE = "andx_"                           # prefix of everything made for the character
 AT = {"andx_": (-0.018, 1.545, 1.0), "hecx_": (-0.018, 1.757, 1.06), "astx_": (-0.012, 0.583, 0.88)}   # y, z, size
-SOCKET = {"andx_": (3.14, -5.66, 0.0), "hecx_": (3.2, -5.72, 0.0)}   # the centre of the left eyeball, for those who differ from EX, EY, EZ
+SOCKET = {"andx_": (3.14, -5.66, 0.0), "hecx_": (3.2, -5.72, 0.0), "astx_": (2.75, -5.95, 0.0)}   # the centre of the left eyeball, for those who differ from EX, EY, EZ
 LIDS = (0.98, 0.68)                     # how far the upper and lower lids open
 LIPS = 1.0                              # fullness of the lips
 IRIS = ("#3a1d0c", "#8a5424", "#6a3a18", "#2c160b")      # from the pupil outward
@@ -32,6 +32,7 @@ def become(pre, lids=None, lips=None, iris=None):
 EX, EY, EZ, ER = 3.3, -5.6, 0.0, 1.95   # centre and radius of her left eyeball
 LID = 0.21                              # lid thickness
 EW = 1.75                               # half the width of the eye opening
+MOUTH = (-10.5, -4.6)                   # the heights between which skin moves with the lips (a baby's sit higher)
 
 NEUTRAL = dict(up=1.0, lo=1.0, droop=0.0, part=0.0, smile=0.0, brow_in=0.0, brow_up=0.0)
 TENDER = dict(up=0.8, lo=0.8, droop=0.12, part=0.11, smile=0.3, brow_in=0.7, brow_up=0.1)
@@ -703,7 +704,7 @@ def warp(P, E0, E1):
     Q[:, 0] -= np.sign(x) * 0.18 * (E1["brow_in"] - E0["brow_in"]) * wb * sstep(3.2, 1.2, ax) * sstep(0.1, 0.9, ax)
     # mouth: every point near the lips follows the nearest parts of their curves
     C0, C1 = (np.concatenate(lip_curves(e)) for e in (E0, E1))
-    m = (P[:, 1] < -5.5) & (ax < 4.2) & (z > -10.5) & (z < -4.6)
+    m = (P[:, 1] < -5.5) & (ax < 4.2) & (z > MOUTH[0]) & (z < MOUTH[1])
     if m.any() and np.abs(C1 - C0).max() > 1e-6:
         p = P[m].copy()
         sgn = np.sign(p[:, 0])
@@ -774,7 +775,7 @@ def bust(E=None, h=0.14, lo=(-28, -14, -62), hi=(28, 15, 13), keys=True):
             m = (c[:, 1] < -5.0) & (np.abs(c[:, 0]) < hw) & (c[:, 2] > z0) & (c[:, 2] < z1)
             if k:
                 eye = (np.abs(np.abs(c[:, 0]) - EX) < EW + 0.4) & (np.abs(c[:, 2]) < 1.65)
-                m &= eye | ((np.abs(c[:, 0]) < 2.7) & (c[:, 2] < -3.4))
+                m &= eye | ((np.abs(c[:, 0]) < 2.7) & (c[:, 2] < MOUTH[1] + 1.2))
             return m
         P, F, ng = refine(f, P, F, where, h / 2 ** k)
         ngons += ng

@@ -41,7 +41,7 @@ root = anim.ROOT
 c["andromache"]["new"] = SS.install(c["andromache"]["rig"], os.path.join(root, opt("--her", "andromache_sculpt.blend")))
 c["andromache"]["cloth"] = []
 c["hector"]["new"] = SS.install_hector(c, os.path.join(root, "hector_sculpt_v2.blend"))
-c["astyanax"]["new"] = SS.install_baby(c, os.path.join(root, "astyanax_sculpt.blend"))
+c["astyanax"]["new"] = SS.install_baby(c, os.path.join(root, "astyanax_sculpt_v2.blend"))
 for m in bpy.data.materials:                     # the open sky in a wet eye turned brown irises blue
     if m.name[:5] in SS.JOINS and "eye" in m.name:
         b = next(q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED")
@@ -92,15 +92,24 @@ if not stills and "--no-cloth" not in argv:
     # the poses hold still before frame 1, so the cloth can fall and come to rest before it is seen
     scene.frame_set(1 - SETTLE)
     for k, ch in c.items():
-        if k == "astyanax" or ch["rig"].matrix_world.translation.z < -20:
+        if ch["rig"].matrix_world.translation.z < -20:
             continue
         for g, pin, colliders in ch.get("cloth", []):
-            lib.live_cloth(g, pin, colliders, 1 - SETTLE, shot.n)
+            # the bake sees what the viewport sees: cloth and bodies must be posed again, or it falls on the rest pose
+            for m in [m for o in [g] + list(colliders) for m in o.modifiers if m.type in ("ARMATURE", "CORRECTIVE_SMOOTH")]:
+                m.show_viewport = True
+            lib.live_cloth(g, pin, colliders, 1 - SETTLE, shot.n, **ch.get("cloth_kw", {}))
     # baked, not just played: a render starts its own copy of the cloth, which unbaked swings for the first frames
     scene.frame_start, scene.frame_end = 1 - SETTLE, shot.n
     bpy.ops.ptcache.bake_all(bake=True)
+    for g in [o for o in scene.objects if any(m.type == "CLOTH" for m in o.modifiers)]:
+        lib.calm_cloth(g, shot.n, os.path.join(root, "renders", "real", "cloth", f"shot{shot_no:02d}_{g.name}.pc2"),
+                       getattr(shot, "cut", None), sigma=2.5 if g.name == "astx_gown" else 1.5)
     print(f"CLOTH {time.time() - T0:.0f} s", flush=True)
 if "--save" in argv:
+    for im in bpy.data.images:                  # the painted sky lives in memory only: unpacked, it is saved blank
+        if im.source == "GENERATED" and im.is_dirty:
+            im.pack()
     bpy.ops.wm.save_as_mainfile(filepath=opt("--save", ""))
 
 out = os.path.join(root, "renders", opt("--out", f"real/shot{shot_no:02d}"))

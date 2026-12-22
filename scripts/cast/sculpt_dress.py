@@ -258,7 +258,7 @@ def brows_lashes(skin, E, seed=5):
     return out
 
 
-def soft_brows(skin, E, count, color, wide=1.0, radius=0.00004, long=1.0):
+def soft_brows(skin, E, count, color, wide=1.0, radius=0.00004, long=1.0, xs=(1.2, 2.5, 3.75, 4.95)):
     """In place of the brows brows_lashes() made, finer ones: short hairs lying flat, upright at the inner end and
     thinning to nothing at the outer one."""
     old = bpy.data.objects.get(S.PRE + "brows")
@@ -267,8 +267,8 @@ def soft_brows(skin, E, count, color, wide=1.0, radius=0.00004, long=1.0):
     rng = np.random.default_rng(5)
     tree = BVHTree.FromObject(skin, bpy.context.evaluated_depsgraph_get())
     zs, bi, bu = BROW["z"], E["brow_in"], E["brow_up"]
-    line = S.curve([(1.2, 0, zs[0] + 0.6 * bi + 0.5 * bu), (2.5, 0, zs[1] + 0.28 * bi + 0.6 * bu),
-                    (3.75, 0, zs[2] + 0.5 * bu - 0.1 * bi), (4.95, 0, zs[3] + 0.3 * bu - 0.15 * bi)], 60)
+    line = S.curve([(xs[0], 0, zs[0] + 0.6 * bi + 0.5 * bu), (xs[1], 0, zs[1] + 0.28 * bi + 0.6 * bu),
+                    (xs[2], 0, zs[2] + 0.5 * bu - 0.1 * bi), (xs[3], 0, zs[3] + 0.3 * bu - 0.15 * bi)], 60)
     B, K = [], 6
     for sx in (1, -1):
         for _ in range(count):

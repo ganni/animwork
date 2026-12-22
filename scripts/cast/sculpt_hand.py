@@ -86,7 +86,7 @@ def field(P, J, st, wrist):
         d = smin(d, chain(P, [np.array((0, 0.045 * s, -0.09)), w1 + y * r1, w2 + y * r2], [0.058, r1 * 0.9, r2 * 0.92], 0.02), 0.04)
     d = smin(d, ball(P, w1 + np.array((r1 * 0.35, r1 * 0.75, 0.03)), r1 * 0.42), 0.03) if b else d       # the wrist bone
     if not b:
-        d = d + 0.022 * np.exp(-((P[:, 2] - 0.005) / 0.022) ** 2)                           # the fold at a baby's wrist
+        d = d + 0.012 * np.exp(-((P[:, 2] - 0.005) / 0.03) ** 2) * sstep(0.03, -0.05, P[:, 0])       # the fold at a baby's wrist, inside only
     # lines of the palm
     for A, B, C in (((-0.02, -0.17, -0.33), (-0.05, -0.02, -0.27), (-0.05, 0.02, -0.08)),
                     ((-0.05, -0.15, -0.36), (-0.06, 0.0, -0.32), (-0.05, 0.13, -0.27))):
@@ -161,7 +161,8 @@ def replace(rig, prefix, pre, style):
     L /= 0.85                                               # the bones' own unit (hand.py: knuckle 0.45 + finger 0.4)
     J = {n: [p / L for p in v] for n, v in J.items()}
     arm = (loc(el) / L)
-    wrist = ((np.zeros(3), r1 * 0.99 / L), (arm * top, r2 * 0.95 / L))
+    # (the baby's goes into his arm at a slant: nearly the same size, its end showed as a ring round the forearm)
+    wrist = ((np.zeros(3), r1 * 0.99 / L), (arm * top, r2 * (0.74 if style == "baby" else 0.95) / L))
     f = lambda P: field(P, J, st, wrist)[0].astype(np.float32)
     lo = np.array((-0.36, -0.42, -1.0))
     hi = np.maximum(np.array((0.30, 0.34, 0.02)), arm * top + 0.32)

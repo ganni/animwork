@@ -283,6 +283,25 @@ class S10:
         hand.pose_hand(a, "L", 0.3, spread=0.4)
         hand.pose_hand(a, "R", 0.28, spread=0.5)
 
+        # ---- the boy: one hand on his father's arm until he is lifted away, then reaching after him, then down in his
+        # lap; the other finds his mother's dress and holds on. His head goes where he looks, and his feet are never still
+        gone = e(f, 34, 62)
+        me, lap = wpos(b, "chest"), wpos(b, "pelvis") + bf * 0.14 + UP * 0.07
+        out = me + (wpos(h, "chest") - me).normalized() * 0.2 + bf * 0.03 + UP * 0.02
+        near_ = me + bf * 0.13 - bl * 0.05 - UP * 0.05
+        rh = near_.lerp(out, gone).lerp(lap - bl * 0.03, e(f, 78, 112))
+        rh += UP * 0.012 * math.sin(f * 0.21) + bl * 0.01 * math.sin(f * 0.13)
+        shots.reach(b, "R", rh, pole_world=-bl - UP * 0.8)
+        hand.pose_hand(b, "R", beats(f, (1, 0.45), (34, 0.4), (62, 0.12), (84, 0.2), (112, 0.42)), spread=0.35 * gone)
+        dress = me + bf * 0.13 + bl * 0.13 + UP * 0.02          # where her dress is, just in front of his shoulder
+        lh = (me + bf * 0.15 + bl * 0.05 - UP * 0.03).lerp(dress, e(f, 30, 66))
+        shots.reach(b, "L", lh, pole_world=bl - UP * 0.8)
+        hand.pose_hand(b, "L", beats(f, (1, 0.3), (40, 0.12), (66, 0.7)), spread=0.3 * (1 - e(f, 50, 66)))
+        for s, w, ph in (("L", 0.19, 0.0), ("R", 0.23, 1.9)):
+            rotate(b, f"{s}_shin", (1, 0, 0), 9 * math.sin(f * w + ph) * (0.4 + 0.6 * math.sin(f * 0.05 + ph) ** 2))
+            rotate(b, f"{s}_foot", (1, 0, 0), 12 * math.sin(f * w + ph + 0.9))
+        B.turn(H.eyes.lerp(A.eyes, e(f, 64, 86)), 0.5)
+
         # ---- heads: she is lost in the boy, then finds his eyes; he has been watching her
         boy = B.eyes
         # her head only goes part of the way down to him; her eyes do the rest
@@ -327,7 +346,7 @@ class S10:
                smile=beats(f, (1, 0.25), (70, 0.3), (130, 0.1), (190, 0.35)),
                brow_in=beats(f, (1, 0.3), (80, 0.6), (150, 0.9)), brow_up=0.05,
                up=beats(f, (1, 1.0), (150, 0.92), (200, 0.75)), lo=beats(f, (1, 0.95), (180, 0.78)), droop=0.08)
-        B.feel(f, H.eyes.lerp(A.eyes, e(f, 30, 44)), close=blink(f, 26, 88, 140), smile=beats(f, (1, 0.2), (60, 0.6)),
+        B.feel(f, H.eyes.lerp(A.eyes, e(f, 60, 70)), close=blink(f, 26, 88, 140), smile=beats(f, (1, 0.35), (34, 0.5), (60, 1.0)),
                part=beats(f, (1, 0.1), (90, 0.04)))
 
         if not close:
