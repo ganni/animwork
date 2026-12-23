@@ -18,7 +18,7 @@ const FRAMES = Math.round(seconds * FPS);
 
 function assemble(dir) {
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, ...["people.js", "people_fine.js", "cast.js"].map((f) => path.join(ROOT, "iliad", "ep1", f))].map(read).join("\n") + `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\n`);
+  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, ...["people.js", "people_fine.js", "cast.js", "intro_figs.js", "bodies.js"].map((f) => path.join(ROOT, "iliad", "ep1", f))].map(read).join("\n") + `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\n`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
   copyFileSync(path.join(HERE, "dream.js"), path.join(dir, "dream.js"));
   const spec = JSON.parse(read(`${KIT}/books.json`));
