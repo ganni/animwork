@@ -116,7 +116,7 @@ const PANEL = {
     { k: 'hun', u: ZU - 16, y: 490, s: 1, svg: HUNDRED }, ...ECHO.flatMap((d, i) => [{ k: 'ez' + i, u: d + ZU, y: TOP, s: 1, svg: ghost(zeus()) }, { k: 'et' + i, u: d + TU, y: STEP, s: 1, flip: true, svg: ghost(CAST.thetis()) }]),
     ...OUTS.map(([n, u, s], i) => ({ k: 'gd' + i, u, y: TOP + 24, s, svg: ghost(n === 'poseidon' ? CAST.agamemnon({ no: ['kst'] }) : CAST[n]({ no: ['bow', 'na'] })) })),
     { k: 'pek', u: -330, y: 700, s: 1.12, svg: CAST.head('hera') }, { k: 'rdg', u: 0, s: 1, svg: '<g transform="scale(1 .806)">' + ridge() + '</g>' }, { k: 'fly', u: 0, y: 330, s: 0.72, flip: true, svg: flier() }, { k: 'thr', u: ZU, y: TOP, s: 1, svg: '<g transform="scale(1.22)">' + CAST.zeus().match(/<g class="throne">[\s\S]*?<g class="w-up">/)[0].replace('<g class="w-up">', '') + '</g>' },
-    { k: 'zeu', u: ZU, y: TOP, s: 1, svg: zeus({ no: ['throne'] }) }, { k: 'eag', u: ZU - 83, y: 383, s: 0.66, svg: EAGLE }, { k: 'the', u: TU, y: STEP, s: 1, flip: true, svg: CAST.thetis() }, { k: 'div', u: 200, y: STEP, s: 1, svg: CAST.thetis() },
+    { k: 'zeu', u: ZU, y: TOP, s: 1, svg: zeus({ no: ['throne'] }) }, { k: 'eag', u: ZU - 83, y: 383, s: 0.66, svg: EAGLE }, { k: 'the', u: TU, y: STEP, s: 1, flip: true, svg: CAST.thetis() }, { k: 'div', u: 160, y: STEP, s: 1, svg: CAST.thetis() },
     { k: 'hes', u: -262, y: 704, s: 1, svg: CAST.hera(HERA) }, ...NAGS.flatMap(([u, y, flip, s], i) => [{ k: 'n' + i, u, y: y + EYE * s, s, flip, svg: ghost(CAST.head('hera', { frown: true })) }, { k: 'x' + i, u: u + (flip ? -30 : 30), y: y + 9, s: 0.62, flip, svg: scratch(TALK, 3.6).replace('#17110E', BROWN) }]),
     ...CLOUDS.map(([u, y, s], i) => ({ k: 'cl' + i, u, y, s, svg: cloud(i, 6) })), ...RISE.map(([u, y, s], i) => ({ k: 'ri' + i, u, y, s, svg: cloud(i + 10, 5) })),
     word('izeu', -186, 470, 'ЗЕВС'), word('ithe', 240, 474, 'ТЭТИС'), word('ihes', -352, 480, 'ХЭРА'),
@@ -160,6 +160,34 @@ function beg(el, o) {
   CAST.nod(el, up * p);
 }
 
+// Thetis leaves: she bends her knees, springs up, and dives over the edge of the ridge, behind the cloud. Her body is drawn anew for every picture:
+// it lies along the way her head has gone (at first only half as bent as the way), so it curves like a dolphin's. q: seconds since the cut; 0, 0 where she stands
+const DIVE = { s0: 222, up: 214, over: 54, down: 128, turn: 2.85 };      // (straight up, a quick turn over, so that she stays under the border, and a wide one down)
+function diver(q, headSvg) {
+  const low = go(q, 0.02, 0.19) * (1 - go(q, 0.2, 0.3)), p = clamp((q - 0.27) / 0.88), s = DIVE.s0 + 735 * (0.5 * p + 0.5 * p ** 2.2), fl = go(q, 0.3, 0.55), half_ = Math.PI / 2, angle = (x) => { const d = x - DIVE.up, a = d / DIVE.over; return a < half_ ? Math.max(0, a) : Math.min(DIVE.turn, half_ + (d - half_ * DIVE.over) / DIVE.down); };
+  const neck = [0, -DIVE.up], steps = Math.ceil((s - DIVE.up) / 3), step = (s - DIVE.up) / steps; for (let i = 0; i < steps; i++) { const a = angle(DIVE.up + (i + 0.5) * step); neck[0] += step * Math.sin(a); neck[1] -= step * Math.cos(a); }
+  // the line of her back, from the neck (k 0) to the ankles (k 222): where it is, and how it leans
+  const lag = lerp(0.5, 0.86, clamp((s - 290) / 150)), LEN = 222, N = 37, C = [neck], A = [], bend = (k) => low * (k < 74 ? 0.62 * (1 - k / 110) : k < 146 ? -0.46 : 0.3);
+  for (let i = 0; i <= N; i++) { const k = i * 6; A.push(angle(s - lag * k) + bend(k)); if (i < N) C.push([C[i][0] - 6 * Math.sin(A[i]), C[i][1] + 6 * Math.cos(A[i])]); }
+  if (p === 0) { const [dx, dy] = C[N]; C.forEach((c) => { c[0] -= dx; c[1] -= dy; }); }
+  const at = (k) => { const x = clamp(k / 6, 0, N - 1e-6), i = Math.floor(x), f = x - i, a = lerp(A[i], A[i + 1], f), over = k < 0 ? k : Math.max(0, k - LEN); return [lerp(C[i][0], C[i + 1][0], f) - over * Math.sin(a), lerp(C[i][1], C[i + 1][1], f) + over * Math.cos(a), a]; };
+  const M = (x, k) => { const [u, v, a] = at(k); return [u + x * Math.cos(a), v + x * Math.sin(a)]; }, P = ([x, y]) => n1(x) + ' ' + n1(y), path = (list, shut) => 'M' + list.map(P).join(' L') + (shut ? ' Z' : ''), span = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(lerp(a, b, i / n)));
+  const wave = (k, w = 1) => w * Math.sin(q * 17 - k * 0.035), W = [[20, 13], [28, 22], [44, 22], [74, 17.5], [100, 22], [150, lerp(27, 22, fl)], [214, lerp(38, 27, fl)]], half = (k) => { let i = 0; while (i < W.length - 2 && k > W[i + 1][0]) i++; const f = clamp((k - W[i][0]) / (W[i + 1][0] - W[i][0])); return lerp(W[i][1], W[i + 1][1], f * f * (3 - 2 * f)); }, sway = (k) => fl * 7 * clamp((k - 90) / 120) * wave(k), B = (x, k) => M(x + sway(k), k);
+  const skin = 'stroke:#17110E;stroke-width:1.7;stroke-linejoin:round', white = 'white-line';
+  const arm = (x, a) => { const [u, v, b] = at(33), S = M(x, 33), dir = (d) => [Math.sin(b + d * RAD), -Math.cos(b + d * RAD)], d1 = dir(a[0]), d2 = dir(a[0] + a[1]), E = [S[0] + 43 * d1[0], S[1] + 43 * d1[1]], H = [E[0] + 41 * d2[0], E[1] + 41 * d2[1]], T_ = [H[0] + 25 * d2[0], H[1] + 25 * d2[1]], o = (Q, d, r) => [Q[0] - d[1] * r, Q[1] + d[0] * r], m = [d1[0] + d2[0], d1[1] + d2[1]].map((z) => z / 2);
+    return fill(path([o(S, d1, 9.4), o(E, m, 7.6), o(H, d2, 4.9), o([H[0] + 9 * d2[0], H[1] + 9 * d2[1]], d2, 6.4), T_, o([H[0] + 9 * d2[0], H[1] + 9 * d2[1]], d2, -5.6), o(H, d2, -4.9), o(E, m, -7.6), o(S, d1, -9.4)], true), 'white', skin) + line(path([o([H[0] - 5 * d2[0], H[1] - 5 * d2[1]], d2, 5), o([H[0] - 5 * d2[0], H[1] - 5 * d2[1]], d2, -5)]), 2.4, 'red-line'); };
+  const swing = (a, b, c) => mix(mix(a, b, go(q, 0, 0.18)), c, go(q, 0.18, 0.33)), foot = (x) => { const [, , a] = at(LEN), [u, v] = B(x, LEN - 12), tip = lerp(90, 168, go(q, 0.27, 0.42)); return '<g transform="translate(' + n1(u) + ' ' + n1(v) + ') rotate(' + n1(a / RAD + tip - 90) + ')">' + fill('M-6 -8 C-6 2 -9 8 -8 12 L20 12 C27 11.6 26 8 20 7 C14 5 9 1 6 -8 Z', 'white', skin) + '</g>'; };
+  const curls = (k0, c = 13) => { const w = half(k0) - 4, n = Math.max(2, Math.round(2 * w / c)), g = 2 * w / n; return span(0, n - 1, n - 1, (i) => { const x = -w + i * g, z = (a, b) => P(B(x + a * g, k0 + b * g)); return 'M' + z(0, 0) + ' C' + z(0.24, -0.66) + ' ' + z(0.86, -0.66) + ' ' + z(0.8, -0.16) + ' M' + z(0, 0) + ' Q' + z(0.5, 0.16) + ' ' + z(1, 0); }).join(' '); };
+  const dolphin = (x, k, turn) => { const [, , a] = at(k); return '<g transform="translate(' + P(B(x, k)) + ') rotate(' + n1(a / RAD + turn) + ') scale(.84)"><path class="white" d="M-13 3 C-8 -7 5 -9 13 -1 L20 -6 L18 3 L20 8 L12 4 C4 6 -4 5 -13 3 Z M-2 -5 L3 -11 L6 -4 Z"/></g>'; };
+  const veil = (k, f) => M(lerp(-6, -(17 + 0.2 * k + fl * 0.2 * k), f) + wave(k, (0.02 + 0.06 * fl) * k), k + 6 * f), tail = span(0, 6, 6, (i) => veil(i % 2 ? 150 : 168, i / 6));
+  const robe = path([...span(20, 214, 34, (k) => B(half(k), k)), ...span(1, -1, 14, (x) => x).map((x, i) => B(x * half(214), 214 + (i % 2 ? 3.4 : -0.6))), ...span(214, 20, 34, (k) => B(-half(k), k))], true), [hx, hy, ha] = at(0), H = M(4, 0);
+  return '<defs><clipPath id="s12-sea"><rect x="-400" y="-700" width="1200" height="758"/></clipPath></defs><g clip-path="url(#s12-sea)">' + arm(14, swing([128, -40], [205, -20], [-13, 1])) + foot(-7) + foot(9) +
+    fill(path([...span(6, 150, 18, (k) => veil(k, 1)).reverse(), ...span(6, 150, 18, (k) => veil(k, 0)), ...tail], true), 'white', skin) + line([0.3, 0.55, 0.8].map((f) => path(span(12, 146, 16, (k) => veil(k, f)))).join(' '), 1.2) + line(path(span(0, 6, 6, (i) => veil(i % 2 ? 140 : 156, i / 6))), 2, 'red-line') +
+    fill(path([M(-9, -8), M(-9, 14), M(-15, 26), M(15, 26), M(9, 14), M(9, -8)], true), 'white') + fill(robe, 'glaze', 'stroke:var(--ground);stroke-width:1.5;stroke-linejoin:round') +
+    line([-0.45, 0.1, 0.6].map((x) => path(span(80, 132, 8, (k) => B(x * half(k), k)))).join(' ') + ' ' + [34, 46, 58].map((k) => path(span(-0.85, 0.85, 6, (x) => B(x * half(k), k + 7 * (1 - x * x))))).join(' '), 1.25, white) + line(curls(152) + ' ' + curls(174) + ' ' + curls(197), 2.1, white) + dolphin(-4, 116, -12) + dolphin(11, 131, 12) + line(path(span(-1, 1, 6, (x) => B(x * half(74), 74))), 3.2, white) +
+    '<g transform="translate(' + P(H) + ') rotate(' + n1(ha / RAD + 2 + 9 * fl - 10 * low) + ') scale(1.04)">' + headSvg + '</g>' + arm(-7, swing([140, -46], [214, -16], [-6, 4])) + '</g>';
+}
+
 function anim(t, F, w) {
   const E_ = w.el, br = Math.sin(t * 2.1);
   // ---- the ridge: the clouds, the peaks behind it (they stand farther off, so they turn less)
@@ -192,8 +220,9 @@ function anim(t, F, w) {
   beg(H, { p: kn, knee: k1, chin: k2, bow: bow * (1 - back), u: th.u, y: th.y, grip, up: -17 - 3.5 * me * Math.sin(t * 1.9) - 5 * between(t, T.promise, T.promise + 1.8, 0.4) + 12 * low - 7 * between(t, T.never, T.low + 1.2, 0.6) });
   if (turnH) CAST.nod(H, -8, 1);
   // she is gone: from the ridge, head first, into the sea
-  const dv = F.div, q = seg(t, T.seen + 0.05, T.seen + 1.15); dv.op = on(t, T.seen, T.seen + 1.2) ? 1 - go(t, T.seen + 1.0, T.seen + 1.18) : 0;
-  if (dv.op) { CAST.kneel(E_.div, 0); dv.u = 150 + 330 * q; dv.y = STEP - 150 * Math.sin(Math.PI * Math.min(1, q * 0.86)) + 210 * q * q; dv.r = 8 + 118 * q ** 1.3; CAST.reach(E_.div, 'na', [44, -258], { side: -1 }); CAST.reach(E_.div, 'fa', [58, -250], { side: -1 }); CAST.nod(E_.div, -8); }
+  const dv = F.div; dv.op = on(t, T.seen, T.seen + 1.2) ? 1 : 0; this.face ??= E_.div.querySelector('.hd').innerHTML;
+  if (dv.op) { E_.div.innerHTML = diver(t - T.seen, this.face); dv.sx = dv.sy = TK; }
+  const wet = Math.max(0, t - T.seen - 0.86); if (wet && t < T.quarrel) { F.cl2.y += 9 * Math.exp(-wet * 3.4) * Math.sin(wet * 13); F.cl2.sy *= 1 - 0.1 * Math.exp(-wet * 3.4) * Math.sin(wet * 13); }        // (the cloud gives way where she goes through)
 
   // ---- "you will see it again": the two of them, scratched all round the vase
   ECHO.forEach((d, i) => { const a = T.again + 0.05 + 0.5 * (i >> 1), p = go(t, a, a + 0.5) * (1 - go(t, T.father - 0.2, T.father)), o = [0.9, 0.62][i >> 1] * p; F['ez' + i].op = F['et' + i].op = t < T.father + 0.1 ? o : 0; if (o) { CAST.nod(E_['ez' + i], 0); CAST.mane(E_['ez' + i], 0); CAST.use(E_['ez' + i], 'na', 'fist', P0); beg(E_['et' + i], { d }); } });
@@ -210,7 +239,8 @@ function anim(t, F, w) {
   });
   // ---- Hera behind the cloud: first her crown, then her eye; and she goes down again. Then she comes out
   const pk = go(t, T.hera + 0.15, T.hera + 0.7) * (1 - go(t, T.nod + 0.35, T.nod + 0.7)); F.pek.op = on(t, T.hera, T.nod + 0.8) ? 1 : 0; F.pek.y = lerp(752, 638, pk) + EYE * 1.12; F.pek.u = -338; CAST.nod(E_.pek, 2 * Math.sin(t * 2));
-  const hs = go(t, T.seen + 0.25, T.seen + 1.25), hr = E_.hes; F.hes.op = on(t, T.seen, T.quarrel) ? 1 : 0; F.hes.u = lerp(-388, -254, hs); F.hes.y = lerp(780, TOP + 4, hs); CAST.use(hr, 'na', 'fist', [-20, -146], { side: 1 }); CAST.use(hr, 'fa', 'open', mix([34, -140], [40, -150], hs)); CAST.nod(hr, 4 - 8 * go(t, T.seen + 1.2, T.seen + 1.6));
+  // Hera climbs the last three steps behind him: each one lifts her and shifts her weight
+  const climb = 3 * seg(t, T.seen + 0.18, T.seen + 1.32), stair = Math.min(2, Math.floor(climb)), hs = (stair + eio(climb - stair)) / 3, hr = E_.hes; F.hes.op = on(t, T.seen, T.quarrel) ? 1 : 0; F.hes.u = lerp(-388, -254, (hs + climb / 3) / 2); F.hes.y = lerp(780, TOP + 4, hs); F.hes.r = climb < 3 ? (stair % 2 ? -1 : 1) * 2.8 * Math.sin(Math.PI * (climb - stair)) + 3 * Math.sin(Math.PI * climb / 3) : 0; CAST.use(hr, 'na', 'fist', [-20, -146], { side: 1 }); CAST.use(hr, 'fa', 'open', mix([34, -140], [40, -150], hs)); CAST.nod(hr, 4 - 8 * go(t, T.seen + 1.2, T.seen + 1.6));
 
   // ---- twelve days: twelve suns go by, and each burns as it passes
   SUNS.forEach((u, i) => { const o = F['s' + i], near = Math.exp(-(((u - w.rot) / 230) ** 2)); o.y = 470 - 52 * near; o.sx = o.sy = 0.78 + 0.5 * near; o.r = t * 40; o.op = t < T.feast - 0.15 ? 0 : (0.45 + 0.55 * near) * (1 - go(t, T.home + 0.1, T.home + 0.6)); });
@@ -283,7 +313,7 @@ const SHOTS = [
   [T.bad, 0, [3.3, -14, 428], [3.5, -14, 426]], [T.wife, 0, [2.75, -14, 436], [2.65, -14, 436]],
   [T.look, 0, [2.3, -70, 494], [2.1, -110, 496]], [T.nod, 0, [3.2, 0, 432], [3.5, 0, 428]], [T.never, 0, [4.7, 78, 444], [5.0, 74, 442]], [T.take, 0, [6.0, -16, 384], [6.4, -16, 382]],
   [T.down - 0.2, 0, [3.5, -8, 420], [3.9, -8, 430]], [T.low + 0.02, 0, [0.60, 0, 420], [0.62, 0, 420]],
-  [T.seen, 0, [1.9, -20, 500], [2.0, -70, 498]],
+  [T.seen, 0, [1.9, 44, 500], [1.9, 40, 500]], [T.seen + 1.1, 0, [1.9, 40, 500], [2.0, -70, 498]],        // (first the dive, then the pair that is left)
   [T.quarrel, HL, [2.35, HL + 4, 520], [2.5, HL + 4, 510]], [T.heph, HL - 330, [2.0, HL - 400, 530], [2.15, HL - 110, 520], HL - 110, 2.0], [T.heph + 2.0, HL - 110, [2.15, HL - 110, 520], [2.35, HL - 100, 512]],
   [T.puff - 0.12, HL, [3.9, HL - 34, 474], [4.2, HL - 34, 470]], [T.laugh, HL, [1.62, HL, 530], [1.48, HL, 526]], [T.dark, HL, [1.48, HL, 526], [1.78, BE, 540], BE, T.end - T.dark - 0.12],
 ];
