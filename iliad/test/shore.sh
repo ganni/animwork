@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Episode 1, scene 4, "The shore", put together: the painted Chryses becomes the man on the shore, and the five shots follow.
 #
-#   1. the vase:   node iliad/test/father/build.mjs --clay        (the last frame of the scene before)
+#   1. the vase:   node iliad/test/father/build.mjs --clay, then iliad/vase3d/film.py --clay        (the last frame of the scene before)
 #   2. the shots:  scripts/iliad/shore_shot.py (step, step --matte 60:120, walk, pray, alone) and ribbon_shot.py
 #   3. the sound:  scripts/iliad/shore_sound.py
 #   4. this:       iliad/test/shore.sh OUT.mp4 WIDTH STEP MATTE WALK PRAY RIBBONS ALONE
@@ -27,7 +27,7 @@ for s in $@; do               # shots 2 to 5
   if [[ -d $s ]]; then f=($s/[0-9]#.png); IN+=(-framerate 24 -start_number $(( 10#${f[1]:t:r} )) -i $s/%04d.png); else IN+=(-i $s); fi
 done
 ffmpeg -hide_banner -loglevel error -y \
-  -loop 1 -framerate 24 -t $D -i $CLAY/clay-with.png -loop 1 -framerate 24 -t $D -i $CLAY/clay-without.png \
+  -loop 1 -framerate 24 -t $D -i $CLAY/clay-with-3d.png -loop 1 -framerate 24 -t $D -i $CLAY/clay-without-3d.png \
   -framerate 24 -start_number 60 -i $STEP/%04d.png -framerate 24 -start_number 60 -i $MATTE/%04d.png $IN -i $SOUND \
   -filter_complex "
     [3]format=rgba,tpad=stop_mode=clone:stop=-1,trim=end=$D,split[m1][m2];

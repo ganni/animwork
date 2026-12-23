@@ -2,10 +2,10 @@
 # Episode 1, scenes 3 to 5, as one film: "The father", "The shore", "The arrows". (join.sh makes one of the first two alone.)
 #
 #   iliad/test/film.sh OUT.mp4 WIDTH SHORE.mp4 MATTE
-#   the father:  node iliad/test/father/build.mjs --render, and scripts/iliad/father_sound.py
+#   the father:  node iliad/test/father/build.mjs --render, iliad/vase3d/film.py --film father, and scripts/iliad/father_sound.py
 #   the shore:   FADE=99 iliad/test/shore.sh, at the same width
 #   MATTE:       folder of frames 0876 to 0918 of the old man alone: shore_shot.py -- --shot alone --matte --frames 876:918
-#   the arrows:  node iliad/test/arrows/build.mjs --render, and scripts/iliad/arrows_sound.py
+#   the arrows:  node iliad/test/arrows/build.mjs --render, iliad/vase3d/film.py --film arrows, and scripts/iliad/arrows_sound.py
 #
 # The return, in seconds from its beginning (51.833 in the shore: frame 1244 there, 0 in arrows.js):
 #   0.0-0.5   the light drains from him, to the vase's black glaze
@@ -16,11 +16,11 @@ ROOT=${0:A:h:h:h}
 R=$ROOT/renders/iliad
 OUT=$1 W=$2 SHORE=$3 MATTE=$4 H=$(( $2 * 9 / 16 ))
 BACK=1244 AT=51833                                  # the frame, and the same in whole milliseconds (adelay takes no fractions)
-END=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $R/arrows/arrows.mp4)
+END=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $R/arrows/arrows_3d.mp4)
 SRT=${OUT:r}.srt
 PY=(/Applications/Blender.app/Contents/Resources/*/python/bin/python3*(N))
 $PY[1] $ROOT/iliad/test/subtitles.py $SRT --arrows
-ffmpeg -hide_banner -loglevel error -y -i $R/father/father.mp4 -i $SHORE -framerate 24 -start_number 876 -i $MATTE/%04d.png -i $R/arrows/arrows.mp4 \
+ffmpeg -hide_banner -loglevel error -y -i $R/father/father_3d.mp4 -i $SHORE -framerate 24 -start_number 876 -i $MATTE/%04d.png -i $R/arrows/arrows_3d.mp4 \
   -i $R/father/father_sound_mix.wav -i $R/shore/shore_sound_mix.wav -i $R/arrows/arrows_sound_mix.wav -i $SRT -filter_complex "
     [0:v]scale=${W}:${H}:flags=area:in_color_matrix=bt709:out_color_matrix=bt709:in_range=tv:out_range=tv,fade=t=in:st=0:d=0.5,format=yuv420p,setsar=1[a];
     [1:v]split[s0][s1];
