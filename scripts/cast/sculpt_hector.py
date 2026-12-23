@@ -13,6 +13,8 @@ D.BROW.update(color=("#120b07", "#2c1c12"), z=(1.55, 2.0, 2.15, 1.3), count=620,
 D.LASH = 0.62
 D.SK, D.SR = np.array((0, 0.9, 3.2)), np.array((7.3, 9.2, 8.1))       # his skull, as in head()
 
+STACHE, SWEEP = 1.35, 1.0               # the length of the moustache, and how far it is brushed aside
+
 # the rig's joints in sculpt units
 SHO, ELB, WRI = (20.3, 2.6, -30.1), (25.9, 3.6, -54.9), (29.4, 1.7, -77.9)
 
@@ -253,17 +255,18 @@ def beard(skin, seed=6):
     me.vertices.foreach_get("normal", nr)
     nr = nr.reshape(-1, 3)
     near = np.nonzero((P[:, 1] < 1.5) & (P[:, 2] < 1.5) & (P[:, 2] > -14) & (np.abs(P[:, 0]) < 8.2))[0]
-    k = beard_mask(P[near])
+    C = S.CALM(P[near]) if S.CALM else P[near]                 # where it grows is a matter of the calm face
+    k = beard_mask(C)
     # even cover: weight by the skin area each vertex stands for (the face mesh is finer round the mouth)
     ar = np.zeros(len(P))
     for p in me.polygons:
         for v in p.vertices:
             ar[v] += p.area / len(p.vertices)
     w = k * ar[near]
-    stache = (P[near, 2] > -6.7) & (np.abs(P[near, 0]) < 2.7) & (P[near, 1] < -7.0)
+    stache = (C[:, 2] > -6.7) & (np.abs(C[:, 0]) < 2.7) & (C[:, 1] < -7.0)
     m = D.hair_material("hecx_beard", "#0d0704", "#3a2418", 0.6, 0.05)
     out = []
-    for name, sel, count, locks, ln in (("beard", ~stache, 15000, 300, 1.75), ("stache", stache, 3200, 40, 1.35)):
+    for name, sel, count, locks, ln in (("beard", ~stache, 15000, 300, 1.75), ("stache", stache, 3200, 40, STACHE)):
         ids, ww = near[sel], w[sel]
         pick = rng.choice(ids, count, p=ww / ww.sum())
         cid = rng.choice(ids, locks, p=ww / ww.sum())
@@ -274,7 +277,7 @@ def beard(skin, seed=6):
         if name == "beard":
             flow = np.stack([-0.12 * x / 6, -0.35 + 0 * x, -1 + 0 * x], 1)
         else:
-            flow = np.stack([np.sign(x) * (0.55 + 0.25 * np.abs(x)), -0.15 + 0 * x, -0.8 + 0 * x], 1)
+            flow = np.stack([np.sign(x) * (0.55 + 0.25 * np.abs(x)) * SWEEP, -0.15 + 0 * x, -0.8 + 0 * x], 1)
         flow = flow + rng.normal(0, 0.2, (locks, 3))[own]
         t = flow - n0 * (flow * n0).sum(1)[:, None]
         t /= np.maximum(np.linalg.norm(t, axis=1), 1e-6)[:, None]
@@ -292,6 +295,8 @@ def beard(skin, seed=6):
             lift = (0.42 if name == "beard" else 0.25) * math.sin(math.pi * 0.5 * min(1, v * 1.5))
             Q[:, j] = r0 + (tgt - r0) * 0.5 * v ** 1.5 + t * (L * v)[:, None] \
                 + n0 * (lift + a * (1 + np.sin(ang)))[:, None] + s * (a * np.cos(ang))[:, None]
+        if S.CLEAR:                                            # none hangs across an open mouth
+            Q = Q[~S.CLEAR(Q.reshape(-1, 3)).reshape(count, K).any(1)]
         out.append(D.curves("hecx_" + name, Q, 0.0002, m, taper=0.3))
     return out
 

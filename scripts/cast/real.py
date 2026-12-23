@@ -38,9 +38,11 @@ shots.upd()
 shots.stash_props(c)
 shots.stash_faces(c)
 root = anim.ROOT
-c["andromache"]["new"] = SS.install(c["andromache"]["rig"], os.path.join(root, opt("--her", "andromache_sculpt.blend")))
+faces = getattr(acting.SHOTS[shot_no], "faces", {})         # (some shots need them laughing)
+c["andromache"]["new"] = SS.install(c["andromache"]["rig"],
+                                    os.path.join(root, opt("--her", faces.get("andromache", "andromache_sculpt.blend"))))
 c["andromache"]["cloth"] = []
-c["hector"]["new"] = SS.install_hector(c, os.path.join(root, "hector_sculpt_v2.blend"))
+c["hector"]["new"] = SS.install_hector(c, os.path.join(root, faces.get("hector", "hector_sculpt_v2.blend")))
 c["astyanax"]["new"] = SS.install_baby(c, os.path.join(root, "astyanax_sculpt_v2.blend"))
 for m in bpy.data.materials:                     # the open sky in a wet eye turned brown irises blue
     if m.name[:5] in SS.JOINS and "eye" in m.name:

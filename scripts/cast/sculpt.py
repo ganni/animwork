@@ -33,6 +33,9 @@ EX, EY, EZ, ER = 3.3, -5.6, 0.0, 1.95   # centre and radius of her left eyeball
 LID = 0.21                              # lid thickness
 EW = 1.75                               # half the width of the eye opening
 MOUTH = (-10.5, -4.6)                   # the heights between which skin moves with the lips (a baby's sit higher)
+MOUTH_FINE = (2.7, -8.4)                # half the width of the finely meshed mouth, and its lower end
+CALM = None                             # for a face sculpted in another expression (sculpt_laugh.py): points to where they sit on the calm one
+CLEAR = None                            # and which points are in front of its open mouth, where no hair may hang
 
 NEUTRAL = dict(up=1.0, lo=1.0, droop=0.0, part=0.0, smile=0.0, brow_in=0.0, brow_up=0.0)
 TENDER = dict(up=0.8, lo=0.8, droop=0.12, part=0.11, smile=0.3, brow_in=0.7, brow_up=0.1)
@@ -757,8 +760,10 @@ def add_keys(ob, P, E0=None):
 
 
 def set_face(ob, E):
+    kb = ob.data.shape_keys.key_blocks
     for k, v in key_values(dict(NEUTRAL, **E)).items():
-        ob.data.shape_keys.key_blocks[k].value = float(np.clip(v, 0, 1))
+        if k in kb:                                     # (a laughing face has no smile to add)
+            kb[k].value = float(np.clip(v, 0, 1))
 
 
 def bust(E=None, h=0.14, lo=(-28, -14, -62), hi=(28, 15, 13), keys=True):
@@ -770,12 +775,12 @@ def bust(E=None, h=0.14, lo=(-28, -14, -62), hi=(28, 15, 13), keys=True):
     P, F = nets(f, lo, hi, h)
     P = relax(f, P, F, h)
     ngons = []
-    for k, (hw, z0, z1) in enumerate(((6.6, -9.0, 2.6), (5.6, -8.4, 1.7))):          # the face, then eyes and mouth
+    for k, (hw, z0, z1) in enumerate(((6.6, min(-9.0, MOUTH_FINE[1] - 0.6), 2.6), (5.6, MOUTH_FINE[1], 1.7))):  # the face, then eyes and mouth
         def where(c, hw=hw, z0=z0, z1=z1, k=k):
             m = (c[:, 1] < -5.0) & (np.abs(c[:, 0]) < hw) & (c[:, 2] > z0) & (c[:, 2] < z1)
             if k:
                 eye = (np.abs(np.abs(c[:, 0]) - EX) < EW + 0.4) & (np.abs(c[:, 2]) < 1.65)
-                m &= eye | ((np.abs(c[:, 0]) < 2.7) & (c[:, 2] < MOUTH[1] + 1.2))
+                m &= eye | ((np.abs(c[:, 0]) < MOUTH_FINE[0]) & (c[:, 2] < MOUTH[1] + 1.2))
             return m
         P, F, ng = refine(f, P, F, where, h / 2 ** k)
         ngons += ng

@@ -81,6 +81,29 @@ def _skin(o, rig, names, pre="andx_", head=True, damp=None):
     o.modifiers.move(len(o.modifiers) - 1, 0)
 
 
+def calm_hem(ob, grid=(144, 88), turns=260):
+    """The veil's corners bunched into curls as it was draped, and its hem looked torn. Ease them out: the further a
+    point is from the crown the more it is smoothed, the edges only along themselves so they stay edges."""
+    n, k = grid
+    if len(ob.data.vertices) != n * k:
+        return
+    P = np.empty(n * k * 3, np.float32)
+    ob.data.vertices.foreach_get("co", P)
+    P = P.reshape(n, k, 3).astype(float)
+    a, b = np.meshgrid(np.linspace(-72, 72, n), np.linspace(0, 88, k), indexing="ij")
+    far = np.hypot(np.maximum(np.abs(a) - 8, 0), np.maximum(b - 13, 0))
+    w = (S.sstep(38, 72, far) * 0.5)[..., None]
+    for _ in range(turns):
+        # past its end each line of cloth goes on much as it was going, or it would shrink back from the hem (but not
+        # quite as it was going: the corners stayed sharp as thorns)
+        g = 0.93
+        I = np.concatenate([P[:1] + g * (P[:1] - P[1:2]), P, P[-1:] + g * (P[-1:] - P[-2:-1])], 0)
+        J = np.concatenate([P[:, :1] + g * (P[:, :1] - P[:, 1:2]), P, P[:, -1:] + g * (P[:, -1:] - P[:, -2:-1])], 1)
+        P = P + w * ((I[:-2] + I[2:] + J[:, :-2] + J[:, 2:]) / 4 - P)
+    ob.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
+    ob.data.update()
+
+
 def install(rig, path, prefix="and_"):
     """Append her from path and bind her to rig (in its rest pose). Returns {name: object}."""
     scene = bpy.context.scene
@@ -106,6 +129,7 @@ def install(rig, path, prefix="and_"):
         if name.startswith("andx_bust"):
             _skin(o, rig, ["pelvis", "spine", "chest"] + ARMS)
         elif name.startswith("andx_veil"):
+            calm_hem(o)
             _skin(o, rig, ["spine", "chest", "L_clav", "R_clav"])
             ease = o.modifiers.new("ease", "CORRECTIVE_SMOOTH")     # or it breaks across her nape when she looks up
             ease.factor, ease.iterations, ease.use_pin_boundary = 0.5, 24, False
@@ -207,8 +231,15 @@ def install_hector(c, path):
             _bone_attach(o, rig, name[-1] + "_forearm")
         else:
             _bone_attach(o, rig, "head")
+    # the old helmet was made for the cartoon's head, a third too big for this one (sculpt_helmet.py makes the new)
+    for o in ch["helmet"]:
+        o.hide_render = True
+    ch["helmet"] = list(_append(os.path.join(os.path.dirname(path), "hector_helmet.blend"), "hecx_").values())
+    for o in ch["helmet"]:
+        _bone_attach(o, rig, "head")
     sculpt_hand.replace(rig, "hec_", "hecx_", "man")
     bpy.context.view_layer.update()
+    ch["helmet_rest"] = {o.name: o.matrix_basis.copy() for o in ch["helmet"]}
     return new
 
 

@@ -300,7 +300,7 @@ class S10:
         for s, w, ph in (("L", 0.19, 0.0), ("R", 0.23, 1.9)):
             rotate(b, f"{s}_shin", (1, 0, 0), 9 * math.sin(f * w + ph) * (0.4 + 0.6 * math.sin(f * 0.05 + ph) ** 2))
             rotate(b, f"{s}_foot", (1, 0, 0), 12 * math.sin(f * w + ph + 0.9))
-        B.turn(H.eyes.lerp(A.eyes, e(f, 64, 86)), 0.5)
+        B.turn(H.eyes.lerp(A.eyes, e(f, 64, 86)) - UP * 0.1, 0.36)     # (his eyes go the rest of the way up)
 
         # ---- heads: she is lost in the boy, then finds his eyes; he has been watching her
         boy = B.eyes
@@ -425,4 +425,63 @@ class S04:
         cam.set(loc, aim - RIGHT * 0.075 - UP * 0.03, 70, focus=A.eyes, fstop=2.0)
 
 
-SHOTS = {4: S04, 10: S10}
+class S07:
+    """The crest has made the boy cry, and they laugh, both of them: he under the helmet that did it, she against his
+    shoulder, her hand on his bronze. The boy's curls are close to us, out of focus: it is him they look at."""
+    n = 96
+    faces = dict(andromache="andromache_laugh.blend", hector="hector_laugh.blend")
+
+    def setup(self, c):
+        anim.meeting_setup(c, self.n, andro=("idle", 4.0), nurse=("idle", 4.0))
+        self.h, self.a, self.b = (Actor(c, k) for k in ("hector", "andromache", "astyanax"))
+        stand(c["hector"], SPOT - RIGHT * 0.24, -AHEAD, 34)
+        stand(c["andromache"], SPOT + RIGHT * 0.24, -AHEAD, -38)
+        self.home = {k: c[k]["rig"].location.copy() for k in ("hector", "andromache")}
+        for n, o in self.a.new.items():
+            if "tear" in n or "brim" in n:
+                o.hide_render = True
+
+    def lights(self):
+        backlight(SPOT + UP * 1.55, 1.25, rim=2.2, side=-1.4)
+
+    def frame(self, c, f, u, cam, st):
+        H, A, B = self.h, self.a, self.b
+        h, a, b = H.ch, A.ch, B.ch
+        c["nurse"]["rig"].location = (0, 0, -50)
+        for k, at in self.home.items():
+            c[k]["rig"].location = at
+        upd()
+        set_aside(h)
+        for k in ("shield", "spear"):
+            h[k].matrix_world = Matrix.Translation((0, 0, -30))
+        # laughing shakes the ribs: quick and small, over a slow sway
+        shake = math.sin(f * 1.15) * (0.55 + 0.45 * math.sin(f * 0.11))
+        rotate(h, "spine", (1, 0, 0), -4)
+        rotate(h, "chest", (1, 0, 0), -3 + 1.1 * shake)
+        rotate(a, "spine", (1, 0, 0), 5)
+        rotate(a, "chest", (1, 0, 0), 3 + 0.9 * math.sin(f * 1.3 + 1.0))
+        chest_at(h, SPOT - RIGHT * 0.21, st, 0.3)
+        chest_at(a, SPOT + RIGHT * 0.13 - AHEAD * 0.09, st, 0.3)
+        baby_curl(b)
+        boy = SPOT - AHEAD * 0.95 + RIGHT * 0.05 + UP * 1.01      # (up on the nurse's shoulder, she is below the frame)
+        put_baby(b, boy, UP, AHEAD)
+        him = B.eyes
+        A.hand_to("R", wpos(h, "chest") - AHEAD * 0.15 + RIGHT * 0.07 - UP * 0.02, -RIGHT * 0.75 + UP * 0.55 + AHEAD * 0.12, AHEAD, 1.0,
+                  pole=RIGHT * 0.4 - UP)
+        hand.pose_hand(a, "R", 0.2, thumb=0.1, spread=0.05, fingers=[0.12, 0.17, 0.22, 0.28])
+        # turned a little to each other as well as to him: straight on, a laugh is a mask
+        for k in (0.9, 0.5):
+            H.turn(him + UP * 0.2 + RIGHT * 0.3, k)
+            A.turn(him + UP * 0.12 - RIGHT * 0.34, k)
+        for w, deg in ((H, -4), (A, 11)):               # heads leaning together
+            axis = w.rig.matrix_world.to_3x3().inverted() @ w.dir(0, -1, 0)
+            rotate(w.ch, "head", axis, deg)
+        H.feel(f, him, close=0.0, up=1.2)
+        A.feel(f, him, close=0.0, up=1.2)
+        B.feel(f, H.eyes + UP * 0.2, brow_in=0.6)
+        mid = (H.at(0, -4, -3) + A.at(0, -4, -3)) / 2
+        cam.set(mid - AHEAD * 1.8 - UP * 0.02, mid + UP * 0.01, 52, focus=A.eyes.lerp(H.eyes, 0.5), fstop=4.0)
+        print("HEADS", f, "his", [round(v, 2) for v in H.eyes], "hers", [round(v, 2) for v in A.eyes], "boy", [round(v, 2) for v in him], flush=True)
+
+
+SHOTS = {4: S04, 7: S07, 10: S10}

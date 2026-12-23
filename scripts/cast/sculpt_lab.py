@@ -27,12 +27,21 @@ who = opt("--who", "andromache")
 if who == "andromache":
     if "--first-face" not in argv:
         import sculpt_andromache
+    if "--laugh" in argv:               # the same face, laughing: a model of its own, for the shots that need it
+        import sculpt_laugh
+        sculpt_laugh.open_up(float(opt("--laugh", "1")))
     skin = sculpt.bust(E, h=float(opt("--h", "0.14")))
     sculpt.eyes(gaze=(-60, -200, 25))
 else:
     import importlib
-    skin = importlib.import_module("sculpt_" + who).build(parts, draft="--draft" in argv)
+    who = importlib.import_module("sculpt_" + who)
+    if "--laugh" in argv:
+        import sculpt_laugh
+        sculpt_laugh.open_up(float(opt("--laugh", "1")))
+    skin = who.build(parts, draft="--draft" in argv)
     parts = []
+if "--laugh" in argv:
+    sculpt_laugh.teeth()
 print("SCULPT", len(skin.data.vertices), "verts", round(time.time() - t, 1), "s", flush=True)
 if "hair" in parts or "cloth" in parts:
     import sculpt_dress

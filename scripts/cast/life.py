@@ -169,7 +169,7 @@ def cloth_and_hair(ng):
     garment(O["andx_chiton"], ng, lambda p: np.clip((0.62 - p[:, 2]) / 0.55, 0, 1) ** 1.5, 0.05, 0.012, 14, 11)
     garment(O["hec_cloak"], ng, lambda p: np.clip((1.40 - p[:, 2]) / 1.1, 0, 1) ** 1.4, 0.16, 0.040, 9)
     garment(O["hec_skirt"], ng, lambda p: np.clip((0.95 - p[:, 2]) / 0.35, 0, 1) ** 1.5, 0.025, 0.008, 20, 16)
-    plume, helm = O["hec_plume"], O["hec_helmet"]
+    plume, helm = O.get("hecx_plume") or O["hec_plume"], O.get("hecx_helmet") or O["hec_helmet"]
     p = points(plume)
     mid = sum((Vector(b) for b in helm.bound_box), Vector()) / 8
     r = np.linalg.norm(p - np.array(plume.matrix_world.inverted() @ helm.matrix_world @ mid), axis=1)
