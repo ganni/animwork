@@ -5,7 +5,7 @@ Rough cut, 2026-12-23: `renders/iliad/ep1/ep1_rough_v15.mp4`, 17:11, half size, 
 | # | Scene | World | Starts | Length | Script | State |
 |---|---|---|---|---|---|---|
 | 1 | The sword | Vase | 0:00 | 0:38 | 0:35 | Made, with sound, verdict awaited |
-| 2 | The wrath | Vase | 0:38 | 1:21 | 1:05 | Rough |
+| 2 | The wrath | Vase | 0:38 | 1:21 | 1:05 | Made, with sound (`renders/iliad/ep1_wrath_dev.mp4`), verdict awaited; not in the cut yet, v15 still shows the rough one |
 | 3 | The father | Vase | 1:59 | 1:11 | 1:05 | Made, with sound |
 | 4 | The shore | 3D | 3:11 | 0:52 | 0:40 | Made at half size, with sound |
 | 5 | The arrows | Vase | 4:02 | 0:41 | 0:25 | Made, with sound, verdict awaited |
@@ -20,10 +20,10 @@ Rough cut, 2026-12-23: `renders/iliad/ep1/ep1_rough_v15.mp4`, 17:11, half size, 
 | 14 | The ships | Vase | 15:44 | 0:54 | 0:45 | Made, with sound; the user loves it |
 | 15 | The one who stayed | Vase | 16:39 | 0:32 | 0:25 | Rough |
 
-Made: 14:51. Still to make: 2:19 on the vase (scenes 2, 11 and 15), nothing in 3D.
+Made: 16:12. Still to make: 0:58 on the vase (scenes 11 and 15), nothing in 3D.
 
 - Looks: 23 people, each with their own black shape. `people.js` drew them first; `people_fine.js` draws them again on the same joints, with muscles, folds, real hands and faces, and is loaded after it. `cast.js` is what moves them. Every vase scene, finished or rough, takes its people from there: a change to one of them is a change in all scenes, which then have to be rendered again.
-- Still in the plain hand, because only rough scenes show them: Helen, Paris, and the sleeping Achilles of 15. They are redrawn when their scenes are made. Since scene 13 Thersites is in the finer hand (`P.thersites`: he stands or sits on the ground, `.welt` is the mark on his back), and `P.agamemnon({ bust: true })` is the king from the hips up, for a bed.
+- Still in the plain hand, because only a rough scene shows him: the sleeping Achilles of 15. Helen, Paris and Peleus are in the finer hand since scene 2. Since scene 13 Thersites is in the finer hand (`P.thersites`: he stands or sits on the ground, `.welt` is the mark on his back), and `P.agamemnon({ bust: true })` is the king from the hips up, for a bed.
 - The gods since scene 12: Zeus sits (`P.zeus`, his throne can be left out), and his locks hang when he nods (`CAST.mane`); Thetis stands or kneels (`CAST.kneel`); `CAST.sitter(name)` is a god on a stool; `CAST.head(name)` only a head, its zero still at the feet.
 - The army is `CAST.soldier(i)`: eight heads, eight shields, no two men beside each other alike, and the same man in the same place in 1, 6, 7 and 8. He sits, stands, walks, and lies dead (`CAST.fallen(i)`, eyes shut).
 - An arm in the finer hand is an outline with lines in it, not a line that can be given two ends: move it with `CAST.reach` or `CAST.lay`, never by setting `d`.
@@ -49,7 +49,8 @@ Made: 14:51. Still to make: 2:19 on the vase (scenes 2, 11 and 15), nothing in 3
 - Scene 12 is in `iliad/test/nod/`: `build.mjs --render`, `film.py --film nod`, then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/nod_sound.py`). Its begging picture comes back in Episodes 3, 4, 8 and 9 (framing in `GUIDE.md`, "Look"). Beyond the script: the throne is empty at first; twelve suns go by; "if I ever did anything for you" shows the hundred arms she once fetched to save him (Il. 1.396); a spindle over Achilles, whose thread breaks; the gods stand with their backs to her; Hera's voice comes from four heads round his ear, and then the real Hera is behind the cloud. His silence is kept at its full length, almost without sound. It ends on a dark beach with two sleeping men, where 13 begins.
 - Scene 13 is in `iliad/test/dream/`: `build.mjs --render`, `film.py --film dream`, then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/dream_sound.py`). Beyond the script: Zeus' dream is a smoke that takes Nestor's shape, and at "It's a lie" the real Nestor lies on the beach and snores; the four letters ТРОЙ go round the king's head from his waking on, each with its own note, and fall on the ground when Odysseus takes the staff; the king looks between his fingers whether they will go; the men stand like corn, and the wind goes through the ears; Achilles is an outline that grows while the king shrinks on his chair; the welt swells. The ring is silent on "sick at heart", close on four faces, and then they laugh.
 - After a change to `unroll.mjs`, compare a few pictures of the 3D film with the flat one, not only the movement: from v11 on Athena's arm in scene 1 was black instead of white, because the tool and the scene used the same class name. And the gold on Olympus' white ground came out as bare clay, because the tool took every colour for the nearest of black, red, white and clay (mended in `vase.c` with scene 12; the scenes on orange clay are the same to the pixel).
-- Next: the user's notes on this cut and on scenes 1, 6, 8, 9, 10, 12 and 13; then the last three vase scenes (2, 11, 15).
+- Scene 2 is in `iliad/test/wrath/`: `build.mjs --render --parts 4`, `film.py --film wrath`, then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/wrath_sound.py`). It begins on scene 1's last picture. Beyond the script: the men fall as they arrive; their souls are small white winged warriors who go down through the meander; Zeus' eagle passes over the dead; the title is painted on a black field of the vase; a man cuts nine strokes in a ship; the wives' spindles stop at "waiting"; at the end Achilles walks in where the first man walked in. To put it into the cut: "wrath" in `FILMS` and in `ORDER` (in place of 2) of `build.mjs`.
+- Next: the user's notes on this cut and on scenes 1, 2, 6, 8, 9, 10, 12 and 13; then the last two vase scenes (11, 15).
 - Scene 14 is in `iliad/test/ships/` (`renders/iliad/ep1_ships_dev.mp4`): `build.mjs --export`, `film.py --film ships`, then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/ships_sound.py`). The walking bodies, the ship, the horses and the chariot are in `bodies.js`. New in the finer hand: Diomedes, and the men of Troy (`BODY.trojan`): soft caps, a Thracian, a horse's tail, and shields with a white toothed rim, where the Achaeans' rim is red.
 
 ## Making it again
