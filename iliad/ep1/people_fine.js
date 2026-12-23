@@ -358,6 +358,41 @@
     return who(1.2, '<g transform="scale(1.1 1)">' + legs(0.6) + '</g>' + up(broad(1.4, pleats('glaze') + bare() + L('M-13.6 -148.4 Q2 -145.6 17.6 -148.4', 5.4, 'red-line')) + neck(4, 6, -230, 28) + head(6, -230, 0, 0.98, face({ nose: 0.6, bump: 1, heavy: 1, eye: 1.24 }) + crop() + beard('glaze', 24, true)) + tower + arm('na', [40, -202], [33, -170], [40, -148], 15, 'fist')), lift(0.6));
   };
 
+  // ================================================================ Diomedes: the youngest of the kings. No beard; the plain cap of bull's hide, without a crest, that young men wear (10.257);
+  // two spears; on his shield the star of late summer, the brightest of them all (5.5). O.no: ['spr'] takes his spears away
+  const harvestStar = () => Array.from({ length: 16 }, (_, i) => at(0, 0, i * 22.5, i % 2 ? '<path class="red" d="M-2.6 -13 L0 -29 L2.6 -13 Z"/>' : W('M-5.6 -11 L0 -40 L5.6 -11 Z') + L('M0 -14 V-34', 0.9, 'glaze-line'))).join('') + dot(0, 0, 13.4, 'white') + dot(0, 0, 9.4, 'glaze') + rosette(0, 0, 6.6, 'white');
+  const diomedes = () => {
+    O.greaves = true;
+    const HIDE = 'fill:#8A4F1D;' + INK, short = hairy('M-3 -37 C-14 -37 -20 -29 -18 -15 C-14 -10.6 -9 -12 -6 -18 Z') + [[-14.6, -14], [-17.6, -23], [-9, -13.6]].map(([x, y], i) => curl(x, y, 4, 'glaze', i)).join('');
+    const cap = F('M-20.6 -27 C-25 -48 -14 -64.6 4 -65.4 C18 -65.8 27.4 -56.6 26.6 -43.6 C15 -48.6 3 -45.6 -4.6 -37.6 C-7.6 -33 -9.6 -27.6 -10.6 -21 Z', 'hide', HIDE) + F('M-16.4 -40 C-15 -47 -9.6 -50.6 -5.4 -48.4 C-3.4 -52 1.6 -52.6 2.4 -49 C-1.6 -46.4 -5 -43.6 -7.4 -40 C-10 -37.6 -14.6 -36 -16.4 -40 Z M8 -61.6 C13 -62.4 19 -58.6 20.4 -54 C16.4 -54.8 14 -52.6 11 -55 C8 -56 6 -59.4 8 -61.6 Z', 'white') +
+      L('M-19.6 -26 C-14 -26 -13 -23 -10.6 -21 C-9.6 -28 -7.6 -33 -4.6 -37.6 C3 -45.6 15 -48.6 26.8 -43.4', 3, 'glaze-line') + L('M-7.6 -31 C-6 -20 -1 -8 8 -2', 3.6, 'glaze-line') + L('M-7.6 -31 C-6 -20 -1 -8 8 -2', 1.4, 'white-line') + L('M3 -64.6 C-3 -58 -7.6 -50 -9.4 -41', 1, 'glaze-line');
+    const spears = part('spr', '<g transform="rotate(-8 -45 -214)">' + LANCE + '</g><g transform="rotate(2 -45 -214)">' + LANCE + '</g>');
+    return who(1.02, legs(1.08) + up(spears + arm('fa', [-14, -207], [-37, -185], [-44.6, -214], 10.8, 'fist') + pleats('white') + '<g transform="translate(2 0) scale(.96 1) translate(-2 0)">' + cuirass() + '</g>' + L('M-14 -148.4 Q2 -145.6 18 -148.4', 5.4, 'red-line') + neck(4, 6, -230, 16) + head(6, -230, 3, 1.02, face({ nose: -0.4, frown: true, eye: 1.5, heavy: 0.5 }) + short + cap) +
+      disc(harvestStar()).replace('class="shd"', 'class="shd" transform="translate(6 8)"')), lift(1.08));
+  };
+  P.harvestStar = harvestStar;
+
+  // ================================================================ the men of Troy and their allies, "many, from far away, each with his own tongue" (2.803): heads and shields for BODY.trojan.
+  // The soft cap is Priam's; the Thracians tie their hair on the crown (4.533); the helmet has a horse's tail and no crest (3.337). Their shields have a toothed white rim, the Achaeans' a red one
+  const softCap = (c, l, b, dots) => F('M28 -43 C28 -58 23 -69 13 -78 C20 -82 29 -79 31 -71 C39 -82 29 -94 13 -92 C-10 -88 -24 -68 -24 -45 C-24 -33 -24 -22 -27 -4 L-10 -8 C-10 -22 -6 -32 1 -37 C10 -43 19 -45 28 -43 Z', c, c === 'glaze' ? RIM : INK) + L('M-18 -40 C-17 -60 -6 -76 11 -84 M-10 -46 C-8 -58 0 -69 10 -76 M-20 -30 C-20 -22 -20 -16 -22 -10', 1.1, l) + L('M-23 -40 C-8 -53 15 -54 28.8 -45.6', 5, 'glaze-line') + L('M-23 -40 C-8 -53 15 -54 28.6 -45.6', 3.1, b) + (dots ? [[-13, -58], [-2, -67], [11, -62], [5, -80], [-18, -22]].map(([x, y]) => dot(x, y, 2.3, dots)).join('') : '');
+  const longHair = () => [[[-14, -34], [-36, 9], 5.4], [[-9, -30], [-27, 15], 5.4], [[-5, -24], [-17, 16], 5]].map(([a, b, w]) => lock(a, b, w, 'glaze', 'clay-line', 2.4)).join('');
+  const T_HEADS = [
+    () => longHair() + face({ nose: 0.6 }) + beard('glaze', 12) + softCap('red', 'glaze-line', 'white-line', 'white'),
+    () => face({ nose: 0.4, bump: 1 }) + crop('glaze', false) + F('M-8 -57 C-15 -66 -14 -80 -3 -84 C9 -86 15 -74 8 -58 Z') + L('M-5 -60 C-10 -68 -8 -76 -2 -80 M1 -60 C-1 -68 1 -76 3 -81 M5 -60 C7 -67 8 -73 7 -78', 1.1) + L('M-9.4 -57.4 Q0 -61.6 9.6 -58', 5, 'glaze-line') + L('M-9 -57.4 Q0 -61.4 9.2 -58', 3, 'red-line') + beard('glaze', 22),        // a Thracian
+    () => longHair() + face({ nose: -0.8, eye: 1.42 }) + softCap('white', 'glaze-line', 'red-line', 'red'),                               // a boy
+    () => face({ nose: 0.4 }) + beard('glaze', 11) + F('M6 -76 C-14 -82 -36 -70 -40 -46 C-43 -26 -38 -8 -46 14 C-34 10 -27 -4 -27 -22 C-28 -42 -18 -60 4 -66 Z') + L('M-2 -74 C-20 -74 -33 -60 -35 -42 C-36 -24 -34 -8 -40 8 M-1 -70 C-16 -68 -28 -56 -30 -40 C-31 -24 -30 -12 -34 2', 1.2) + F('M28.6 -43 C28 -58 18 -67 6 -68 C-10 -68 -22 -56 -21.6 -38 C-21 -26 -22 -14 -24 -4 L-11 -6 C-9 -16 -8 -28 -2 -35 C6 -42 18 -45 28.6 -43 Z', 'bronze', 'fill:' + WARM + ';' + INK) + L('M-18 -36 C-6 -48 12 -50 28 -46.6 M-15 -32 C-16 -22 -17 -14 -19 -8', 1.2, 'glaze-line') + dot(5, -70.4, 4.4) + dot(5, -70.4, 2, 'red'),       // a horse's tail
+    () => longHair() + face({ nose: 1, bump: 1 }) + L('M9 -23.4 q5 3.4 10 2', 1.05) + beard('white', 18) + softCap('red', 'glaze-line', 'white-line'),
+    () => longHair() + face({ nose: 0.2 }) + beard('glaze', 9) + softCap('glaze', 'clay-line', 'red-line', 'white'),
+  ];
+  const T_SIGNS = [
+    () => W('M-19 32 C-20 14 -16 0 -6 -14 L-9 -30 L0 -23 L6 -33 L10 -20 C17 -13 24 -3 30 9 C32 15 27 20 22 17 C15 13 8 11 3 11 C5 18 9 25 11 32 Z') + dot(9, -9, 2.2, 'glaze') + G('M26.4 12 l-1.6 1.4 M-13 30 C-14 14 -9 0 0 -12 M-15 16 l-6 -3 M-13 6 l-6 -4 M-9 -4 l-5 -5 M-6 -13 l-4 -6 M4 9 C10 6 12 1 11 -4', 1.5) + L('M-17.6 14 L-25 9 M-14.4 3 L-21 -3 M-9.6 -7 L-15 -13', 2.6, 'white-line'),         // a horse: "tamers of horses"
+    () => W('M-34 10 C-22 6 -14 2 -8 -3 C-14 -14 -16 -24 -13 -35 C-6 -26 4 -18 8 -8 C16 -10 22 -14 28 -20 L38 -22 L30 -16 C24 -6 14 2 4 5 C6 14 2 24 -6 32 C-7 22 -8 14 -8 8 C-16 11 -26 13 -34 10 Z') + G('M-11 -29 C-6 -20 -2 -12 1 -6 M-6 -26 C0 -18 3 -13 5 -8 M-5 27 C-3 20 -2 13 -2 7', 1.2) + dot(28.4, -18.6, 1, 'red'),       // a crane (3.3)
+    () => Array.from({ length: 3 }, (_, i) => at(0, 0, i * 120, L('M0 -4 C-3 -14 -12 -18 -16 -26 C-18 -34 -8 -39 -2 -34 C3 -29 -2 -23 -7 -26', 5, 'white-line'))).join('') + dot(0, 0, 7, 'white') + dot(0, 0, 3, 'red'),
+    () => Array.from({ length: 6 }, (_, i) => at(0, 0, i * 60, W('M0 -9 C-8 -17 -7 -29 0 -37 C7 -29 8 -17 0 -9 Z') + L('M0 -14 V-30', 1.4, 'red-line'))).join('') + dot(0, 0, 6.4, 'white') + dot(0, 0, 2.8, 'glaze'),       // a flower
+  ];
+  P.trojanHead = (i) => T_HEADS[i % 6]();
+  P.trojanDisc = (i) => '<circle class="glaze" r="58" style="stroke:var(--accent);stroke-width:2.2;paint-order:stroke"/><circle class="white-line" stroke-width="8" r="50.4"/>' + Array.from({ length: 28 }, (_, k) => at(0, 0, k * 360 / 28, '<path class="glaze" d="M-4.4 -54.8 L0 -47.6 L4.4 -54.8 Z"/>')).join('') + '<circle class="clay-line" stroke-width="1.2" r="43.6"/>' + T_SIGNS[[0, 3, 2, 1, 3, 0, 1, 2][i % 8]]();
+
   // ================================================================ laurel, for the seer and the god
   const leaf = (x, y, a, k = 1, c = 'white') => at(x, y, a, F('M-9.6 0 C-5 -5.2 4 -5 9.6 0 C4 5 -5 5.2 -9.6 0 Z', c, c === 'glaze' ? RIM.replace('2.6', '1.8') : 'stroke:var(--ground);stroke-width:1.2;stroke-linejoin:round') + L('M-7.4 0 H6.4', 0.9, ln(c)), k);
   const wreath = (c = 'red-line') => L('M27 -46 C13 -55.6 -8 -53 -20.4 -36', 2.6, c) + [[-19, -28, 96], [-22, -38, 130], [-14.6, -45, 146], [-12, -54, 158], [-2.4, -52.4, 172], [1, -61, 184], [9, -54, 190], [14, -61.4, 204], [20, -52, 212], [27, -55, 232]].map(([x, y, a]) => leaf(x, y, a + 180, 0.86)).join('');
@@ -539,7 +574,7 @@
     return who(i ? 0.98 : 1.03, up(robe + neck(2, 3, -228, 15) + head(3, -228, 2, 1.02, face({ nose: -0.6, eye: 1.4 }) + CURLY + rings + '<circle style="fill:' + GOLD + ';stroke:var(--ground);stroke-width:1" cx="-1" cy="-17" r="3"/>' + (i ? '' : beard('glaze', 6)))));
   };
 
-  const mine = { achilles, agamemnon, nestor, hector, priam, heraldOld, heraldBoy, patroclus, menelaus, odysseus, thersites, ajax, calchas, chryses, apollo, chryseis, briseis, athena, zeus, thetis, hera, hephaestus };
+  const mine = { achilles, agamemnon, nestor, hector, priam, heraldOld, heraldBoy, patroclus, menelaus, odysseus, thersites, ajax, diomedes, calchas, chryses, apollo, chryseis, briseis, athena, zeus, thetis, hera, hephaestus };
   P.host = (i, o = {}) => { O = o; try { return host(i); } finally { O = {}; } }; P.sitter = sitter; P.palmette = palmette; P.stool = stool; P.head = (name, o) => cutOut(P[name]({ plain: true, ...o }), 'class="hd"');
   for (const [k, f] of Object.entries(mine)) P[k] = (o = {}) => { O = o; try { return f(); } finally { O = {}; } };
   const oldSize = P.size; P.size = (k) => (mine[k] ? (P[k](), size) : oldSize(k));
