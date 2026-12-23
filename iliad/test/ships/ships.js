@@ -51,9 +51,19 @@ const SIGN = [
   BODY.emblem(4),
 ];
 const CAPTAIN = FLEET.map(([, , who]) => CAST[who]());
-const COLS = (n) => (n > 12 ? 10 : 4);
-const small = FLEET.map(([, n], i) => Array.from({ length: n }, (_, j) => { const c = COLS(n), row = Math.floor(j / c), col = j % c, k = 1.06 - 0.032 * row; return { x: -300 - 34 * col * (n > 12 ? 1 : 1.2) - (row % 2) * 13, y: 688 - 23.4 * row, k, row, ph: hash(j, i) * 6, at: (col + row * 0.6 + hash(j, i + 9) * 1.6) / (c + 7) }; }).sort((a, b) => b.row - a.row));
-const TINY = BODY.little();
+const DRESS = [{ sail: 'r', band: 'wn' }, {}, { sail: 'w', band: 'rn' }, { band: 'wn' }, { sail: 'm', band: 'gn' }, { cheeks: true, sail: 'w', band: 'gn' }];       // no two ships alike; Odysseus' have red cheeks (2.637)
+// how many small ships sail in each row, from the nearest to the farthest: the farther, the smaller and the closer together, as far as the eye goes
+const ROWS = { 100: [6, 8, 10, 12, 14, 16, 17, 17], 90: [6, 8, 10, 11, 13, 14, 14, 14], 80: [6, 8, 10, 12, 14, 15, 15], 60: [6, 8, 10, 11, 12, 13], 12: [5, 7] };
+const small = FLEET.map(([, n], i) => {
+  const out = []; let y = 692;
+  ROWS[n].forEach((c, row) => {
+    const k = 1.5 * 0.865 ** row, gap = 40 * k, from = -296 - 16 * hash(row, i + 21) - (row % 2) * 0.5 * gap;
+    for (let col = 0; col < c; col++) { const j = row * 40 + col; out.push({ x: from - gap * (col + 0.34 * (hash(j, i + 3) - 0.5)), y: y + 7 * k * (hash(j, i + 5) - 0.5), base: y, k, row, ph: hash(j, i) * 6, at: 0.86 * (col / c) + 0.1 * hash(j, i + 9) }); }
+    y -= 21.5 * k;
+  });
+  return out.sort((a, b) => b.row - a.row || a.y - b.y);
+});
+const TINY = DRESS.map((d) => BODY.little({ sail: d.sail, band: d.band }));       // each fleet under the sails of its own leader
 
 // ---------------------------------------------------------------- the army: a chariot, then twelve men and as many behind them, round and round the vase
 const ROUND = 2 * Math.PI * 880 / 3, GAP = 600, STEP = (ROUND - GAP) / 12;
@@ -112,7 +122,7 @@ const PANEL = {
     { k: 'pb', u: B, s: 1, svg: CAST.border() },
     RAW('leaves'), RAW('back'), RAW('front'), RAW('pail'),
     ...V.troy('s14-tw', GATE - 420, GATE + 900, 6, { tower: [GATE - 180, GATE + 180] }),
-    { k: 'arch', u: GATE, s: 1.85, svg: V.scaean(false).replace(/<path class="red"[^>]*>/, '') + '<g class="lf-a"><path class="red" d="M-52 0 V-100 A52 52 0 0 1 -1 -152 V0 Z" style="' + INK + '"/>' + [-40, -16].flatMap((x) => [-24, -54, -84].map((y) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>')).join('') + '</g><g class="lf-b"><path class="red" d="M52 0 V-100 A52 52 0 0 0 1 -152 V0 Z" style="' + INK + '"/>' + [40, 16].flatMap((x) => [-24, -54, -84].map((y) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>')).join('') + '</g>' },
+    { k: 'arch', u: GATE, s: 2, svg: V.scaean(false).replace(/<path class="red"[^>]*>/, '') + '<g class="lf-a"><path class="red" d="M-52 0 V-100 A52 52 0 0 1 -1 -152 V0 Z" style="' + INK + '"/>' + [-40, -16].flatMap((x) => [-24, -54, -84].map((y) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>')).join('') + '</g><g class="lf-b"><path class="red" d="M52 0 V-100 A52 52 0 0 0 1 -152 V0 Z" style="' + INK + '"/>' + [40, 16].flatMap((x) => [-24, -54, -84].map((y) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>')).join('') + '</g>' },
     RAW('singer'), RAW('fleet'), RAW('ship'), RAW('sea'), RAW('line'), RAW('rise'), { k: 'out', u: 0, raw: true, svg: '<g class="s14-troj"></g>' },
     ...FLEET.map(([nm], i) => over('nm' + i, FL(i) + SHIP, 366, nm)), over('ih', GATE - 40, 352, 'ХЭКТОР'),
   ],
@@ -156,6 +166,11 @@ kit.scene('s14', {
         const o = go(t, T.tongues - 0.05 + 0.17 * i, T.tongues + 0.2 + 0.17 * i) * (1 - go(t, 16.75, 17.4)), [x, y] = CROWN[i], r = lerp(0.6, 1, o); if (o <= 0) continue;
         q += put(SG + 2 + x * r, 474 + y * r, 0.5, 0.5, rot, BODY.scratched(7) + says(i + 1), 0, o);
       }
+      if (t < 15.4) {                                                 // the army of his song walks past behind him, as small as it is in a song
+        const z = 0.3, M = 40 * (t - CUT), gone = 1 - go(t, 14.5, 15.3); let few = '';
+        for (let k = Math.floor((-470 - M) / 31); k <= Math.ceil((470 - M) / 31); k++) few += put(SG - 30 + 31 * k + M, 704, z, z, rot, BODY.soldier(mod(k * 5, 24), { d: (M + 31 * k) / z + 20 * hash(k, 8), t: t + k }));
+        q = '<g opacity="' + n1(gone) + '">' + few + '</g>' + q;
+      }
       q = put(SG, 704, 1.02, 1.02, rot, BODY.singer({ t, nod: -5 + 2.5 * Math.sin(t * 1.9), over: own })) + q;
       if (heart > 0) { let rays = ''; for (let i = 0; i < 12; i++) { const a = i * 30 * RAD, r = 19.5 + 1.5 * Math.sin(t * 7.2 + i), l = r + (i % 2 ? 4 : 7); rays += 'M' + n1(r * Math.cos(a)) + ' ' + n1(r * Math.sin(a)) + ' L' + n1(l * Math.cos(a)) + ' ' + n1(l * Math.sin(a)) + ' '; } q += put(SG + 6, 704 - 186 * 1.02, heart * beat, heart * beat, rot, '<g style="fill:none;stroke:' + GOLD + ';stroke-width:2.4;stroke-linecap:round"><path d="' + rays + '"/></g>' + HEART); }
     }
@@ -169,12 +184,13 @@ kit.scene('s14', {
         const hit = t > T.name[i] ? Math.exp(-(t - T.name[i]) * 4) : 0, bob = 4 * Math.sin(t * 1.9 + i) - 9 * hit * Math.sin((t - T.name[i]) * 9), r = 1.2 * Math.sin(t * 1.6 + i) + 1.6 * hit * Math.sin((t - T.name[i]) * 9);
         const here = small[i], rows = Math.max(...here.map((h) => h.row)) + 1, full = n > 12 ? 1.05 : 0.55, x0 = lerp(-270, here.reduce((m, h) => Math.min(m, h.x), 0) - 26, seg(t, T.many[i], T.many[i] + full));
         for (let k = rows - 1; k >= 0; k--) {
-          const o = go(t, T.many[i] - 0.15, T.many[i] + 0.3) * ends; if (o <= 0) break;
-          let d = ''; for (let x = x0; x <= -262; x += 7) d += (d ? 'L' : 'M') + n1(X(u + SHIP + x + 50, rot)) + ' ' + n1(691 - 23.4 * k + 1.5 * Math.sin(x * 0.42 + t * 3 + k * 2)); fleet += '<path class="glaze-line" stroke-width="1.1" opacity="' + (0.6 * o).toFixed(2) + '" d="' + d + '"/>';
-          here.filter((h) => h.row === k).forEach((h) => { const p = seg(t, T.many[i] - 0.1 + full * h.at, T.many[i] + 0.12 + full * h.at); if (p > 0) fleet += put(u + SHIP + h.x + 50, h.y + 1.6 * Math.sin(t * 2.2 + h.ph) - 9 * (1 - eo(p)), h.k * 0.96, h.k * 0.96, rot, TINY, 3 * Math.sin(t * 1.8 + h.ph), p * ends); });
+          const base = here.find((h) => h.row === k).base, o = go(t, T.many[i] - 0.15, T.many[i] + 0.3) * ends; if (o <= 0) break;
+          const left = Math.max(x0, here.reduce((m, h) => (h.row === k ? Math.min(m, h.x) : m), 0) - 16 * here.find((h) => h.row === k).k);
+          let d = ''; for (let x = left; x <= -262; x += 7) d += (d ? 'L' : 'M') + n1(X(u + SHIP + x + 50, rot)) + ' ' + n1(base + 3 + 1.5 * Math.sin(x * 0.42 + t * 3 + k * 2)); fleet += '<path class="glaze-line" stroke-width="1.1" opacity="' + (0.6 * o).toFixed(2) + '" d="' + d + '"/>';
+          here.filter((h) => h.row === k).forEach((h) => { const p = seg(t, T.many[i] - 0.1 + full * h.at, T.many[i] + 0.12 + full * h.at); if (p > 0) fleet += put(u + SHIP + h.x + 50, h.y + 1.6 * Math.sin(t * 2.2 + h.ph) - 9 * (1 - eo(p)), h.k * 0.96, h.k * 0.96, rot, TINY[i], 3 * Math.sin(t * 1.8 + h.ph), p * ends); });
         }
         const pop = 1 + 0.16 * hit;
-        q += put(u + SHIP, 646 + bob, -1, 1, rot, BODY.ship({ t, i, emblem: '<g transform="scale(' + pop.toFixed(3) + ')">' + SIGN[i] + '</g>', captain: CAPTAIN[i], rail: t > T.rise && i === 5 ? [] : Array.from({ length: 10 }, (_, k) => k + i) }), -r, ends);
+        q += put(u + SHIP, 646 + bob, -1, 1, rot, BODY.ship({ t, i, ...DRESS[i], emblem: '<g transform="scale(' + pop.toFixed(3) + ')">' + SIGN[i] + '</g>', captain: CAPTAIN[i], rail: t > T.rise && i === 5 ? [] : Array.from({ length: 10 }, (_, k) => k + i) }), -r, ends);
       });
       for (const [u, o] of [[FL(0) - 560, 0.2], [FL(1) - 600, 1.3], [FL(2) - 590, 0.8], [FL(4) - 420, 0.1], [FL(5) - 400, 1.2]]) { const p = mod(t + o, 2.3) / 2.3, h = Math.sin(Math.PI * p); if (h > 0.06 && Math.abs(u - rot) < half + 200) far += put(u + 190 * p, 716 - 118 * h, -0.8, 0.8, rot, BODY.dolphin(), Math.atan2(-118 * Math.PI * Math.cos(Math.PI * p), 190) / RAD, ends); }
       for (const [y, o, wd] of [[684, 0, 4.6], [698, 27, 3.6]]) { const d = V.sea(34 * t + o, y, rot, Math.max(SG + 96, rot - half - 60), Math.min(FL(5) + 900, rot + half + 60)); far += '<path class="clay-line" stroke-width="' + (wd + 4.4) + '" opacity="' + n1(ends) + '" d="' + d + '"/><path class="sea" style="stroke-width:' + wd + '" opacity="' + n1(ends) + '" d="' + d + '"/>'; }
@@ -199,16 +215,18 @@ kit.scene('s14', {
     // ---- out of Troy
     const open = go(t, 46.1, 47.2); w.el.arch.querySelector('.lf-a').setAttribute('transform', 'translate(' + n1(-52) + ' 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(52 0)'); w.el.arch.querySelector('.lf-b').setAttribute('transform', 'translate(52 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(-52 0)');
     if (t > 46.4) {
-      // behind the wall each is seen only through the arch; as he comes out, what is taller than the arch (his spear, his crest) comes over the stone
-      this.door.setAttribute('d', 'M' + n1(X(GATE - 96, rot)) + ' 1200 L' + Array.from({ length: 25 }, (_, i) => n1(X(GATE + 96 * Math.sin((i * 7.5 - 90) * RAD), rot)) + ' ' + n1(519 - 96 * Math.cos((i * 7.5 - 90) * RAD))).join(' L') + ' V1200 Z');
-      const out = (u, svg) => { const o = go(GATE - u, -72, -22); return (o < 1 ? '<g clip-path="url(#s14-door)">' + svg + '</g>' : '') + (o > 0 ? '<g opacity="' + n1(o) + '">' + svg + '</g>' : ''); };
+      // the right half of the arch is before them and hides them, the left half is behind them: so they come out of the wall. They pass under the arch
+      // with their spears lowered and their heads bent, and raise both when they are outside (up: how far each has)
+      this.door.setAttribute('d', 'M' + n1(X(GATE - 1300, rot)) + ' 1200 V0 H' + n1(X(GATE, rot)) + ' L' + Array.from({ length: 13 }, (_, i) => n1(X(GATE + 103 * Math.sin(i * 7.5 * RAD), rot)) + ' ' + n1(504 - 103 * Math.cos(i * 7.5 * RAD))).join(' L') + ' V1200 Z');
+      const up = (u) => go(GATE - u, 14, 142);
       for (let k = 7; k >= 0; k--) {
         const u = hecU(t) + 118 + 96 * k, i = [0, 3, 1, 2, 5, 4, 7, 6][k], z = 0.95 * CAST.tall(i); if (u > GATE + 230) continue;
-        q += out(u, put(u, 704, -z, z, rot, BODY.trojan(i, { d: (30000 - u) / z + 16 * hash(k, 7), t: t + k })));
+        const p = up(u); q += put(u, 704, -z, z, rot, BODY.trojan(i, { d: (30000 - u) / z + 16 * hash(k, 7), t: t + k, ...(p < 1 ? { lean: lerp(7, 1, p), spear: [lerp(-47, -83, p), 168, 128] } : {}) }));
       }
       const g = seg(t, T.light - 0.05, T.light + 1.15), glow = Math.sin(Math.PI * g), ray = (n, a, b) => { let d = ''; for (let i = 0; i < n; i++) { const x = (i * 360 / n + 14 * g - 7) * RAD, l = i % 2 ? b * 0.42 : i % 4 ? b : b * 0.76; d += 'M' + n1(a * Math.cos(x)) + ' ' + n1(a * Math.sin(x)) + ' L' + n1(l * Math.cos(x)) + ' ' + n1(l * Math.sin(x)) + ' '; } return d; };
       const shine = glow > 0.01 ? '<path d="M-17 -38 C-8 -50 12 -51 27 -43" pathLength="1" stroke-dasharray=".34 2" stroke-dashoffset="' + n1(0.34 - 1.34 * g) + '" style="fill:none;stroke:#FFFAF0;stroke-width:4.4;stroke-linecap:round"/><g transform="translate(6 -51) scale(' + n1(glow) + ')"><path d="' + ray(8, 5, 34) + '" style="fill:none;stroke:#FFFAF0;stroke-width:1.7;stroke-linecap:round"/><path d="M0 -20 L3.4 -3.4 L15 0 L3.4 3.4 L0 20 L-3.4 3.4 L-15 0 L-3.4 -3.4 Z" style="fill:#FFFAF0"/></g>' : '';
-      const u = hecU(t); q += out(u, put(u, 704, -1.06, 1.06, rot, BODY.hector({ d: (30000 - u) / 1.06, t, over: shine })));
+      const u = hecU(t), p = up(u); q += put(u, 704, -1.06, 1.06, rot, BODY.hector({ d: (30000 - u) / 1.06, t, over: shine, ...(p < 1 ? { lean: lerp(15, 2, p), head: lerp(9, -2, p), spear: [lerp(-32, -80, p), 172, 136] } : {}) }));
+      q = '<g clip-path="url(#s14-door)">' + q + '</g>';
     }
     if (this.last !== q) { this.troj.innerHTML = q; this.last = q; }
     F.ih.u = hecU(48.45 + 0.12 * Math.log(1 + Math.exp((t - 48.45) / 0.12))) - 264;       // (his name stands beside the tower until he is past it, and then goes with him)
