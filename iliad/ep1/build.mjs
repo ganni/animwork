@@ -3,7 +3,9 @@
 //
 //   node iliad/ep1/voice.mjs                       first: the narration of the scenes that have none
 //   node iliad/ep1/build.mjs --stills 6 [2,30.5]   s6-2.png ... to look at (without times: six, spread over the scene)
-//   node iliad/ep1/build.mjs --render [6 7]        s6.mp4 ... silent, 960x540, 24 fps; all the boards without numbers
+//   node iliad/ep1/build.mjs --render [6 7]        s6.mp4 ... silent, flat, 960x540, 24 fps; all the boards without numbers
+//   node iliad/ep1/build.mjs --export [6 7]        only their folders export/s6 ..., for the 3D vase
+//   $PY iliad/vase3d/film.py --film board6         s6_3d.mp4: the same on the 3D vase, which is what --join takes
 //   <Blender's python> iliad/ep1/sound.py [6 7]    sound/s6.wav ... simple sound under the narration
 //   node iliad/ep1/build.mjs --join                NAME.mp4 and NAME.srt, with a scene number and a clock for notes
 import { spawn, spawnSync } from "node:child_process";
@@ -13,13 +15,18 @@ import path from "node:path";
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
 const OUT = path.join(ROOT, "renders", "iliad", "ep1"), FPS = 24, DRAWN = 12;      // boards are drawn at half the rate
-const NAME = "ep1_rough_v5";
-const BOARDS = [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+const NAME = "ep1_rough_v12";
+const BOARDS = [1, 2, 6, 8, 9, 10, 11, 12, 13, 14, 15];
 const FILMS = {                                                        // finished scenes: each stands in ORDER in place of its boards, with its .srt beside it
+  sword: { file: path.join(ROOT, "renders", "iliad", "ep1_sword_dev.mp4"), scenes: [[1, 0, "The sword"]] },
   arrows: { file: path.join(ROOT, "renders", "iliad", "ep1_father_shore_arrows_dev.mp4"), scenes: [[3, 0, "The father"], [4, 71.29, "The shore"], [5, 123.125, "The arrows"]] },
+  assembly: { file: path.join(ROOT, "renders", "iliad", "ep1_assembly_dev.mp4"), scenes: [[6, 0, "The assembly"]] },
   hand: { file: path.join(ROOT, "renders", "iliad", "ep1_hand_dev.mp4"), scenes: [[7, 0, "The hand"]] },
+  staff: { file: path.join(ROOT, "renders", "iliad", "ep1_staff_dev.mp4"), scenes: [[8, 0, "The staff"]] },
+  briseis: { file: path.join(ROOT, "renders", "iliad", "ep1_briseis_dev.mp4"), scenes: [[9, 0, "Briseis"]] },
+  mother: { file: path.join(ROOT, "renders", "iliad", "mother", "mother_dev.mp4"), scenes: [[10, 0, "The mother"]] },      // (scene 9 ends by turning into its first picture)
 };
-const ORDER = [1, 2, "arrows", 6, "hand", 8, 9, 10, 11, 12, 13, 14, 15];
+const ORDER = ["sword", 2, "arrows", "assembly", "hand", "staff", "briseis", "mother", 11, 12, 13, 14, 15];
 const read = (f) => readFileSync(f, "utf8"), voice = (n) => JSON.parse(read(path.join(OUT, "voice", `s${n}.json`)));
 const run = (cmd, ...a) => runFor(0, cmd, ...a);
 const runFor = (limit, cmd, ...a) => new Promise((ok, fail) => {
@@ -49,7 +56,7 @@ const pool = async (jobs, n) => { const q = [...jobs]; await Promise.all(Array.f
 function assemble(n) {                                                 // a folder for each scene, so that they can be drawn side by side
   const dir = path.join(OUT, "export", `s${n}`), v = voice(n);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "shared.js"), read(`${KIT}/shared.js`) + "\n" + read(`${KIT}/books.js`) + "\n" + read(path.join(HERE, "cast.js")) + `\nwindow.EP = ${JSON.stringify(Object.fromEntries(BOARDS.map((b) => [b, voice(b)])))};\n`);
+  writeFileSync(path.join(dir, "shared.js"), read(`${KIT}/shared.js`) + "\n" + read(`${KIT}/books.js`) + "\n" + read(path.join(HERE, "people.js")) + "\n" + read(path.join(HERE, "people_fine.js")) + "\n" + read(path.join(HERE, "cast.js")) + `\nwindow.EP = ${JSON.stringify(Object.fromEntries(BOARDS.map((b) => [b, voice(b)])))};\n`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
   copyFileSync(path.join(HERE, "boards.js"), path.join(dir, "boards.js"));
   const spec = JSON.parse(read(`${KIT}/books.json`));
@@ -65,10 +72,12 @@ if (what === "--stills") {
   const n = wanted[0], v = voice(n), dir = assemble(n), times = rest[1] ? rest[1].split(",") : Array.from({ length: 6 }, (_, i) => ((i + 0.5) * v.seconds / 6).toFixed(1));
   mkdirSync(path.join(OUT, "stills"), { recursive: true });
   await pool(times.map((t) => () => render(dir, "--still", t, path.join(OUT, "stills", `s${n}-${t}.png`))), 3);
+} else if (what === "--export") {
+  (wanted.length ? wanted : BOARDS).forEach(assemble);
 } else if (what === "--render") {
   const jobs = (wanted.length ? wanted : BOARDS).flatMap((n) => {
     const dir = assemble(n), len = voice(n).seconds, k = Math.max(1, Math.round(len / 30)), cut = (i) => Math.round(len * DRAWN * i / k) / DRAWN;
-    const since = Math.max(made(path.join(HERE, "boards.js")), made(path.join(HERE, "cast.js")), made(path.join(OUT, "voice", `s${n}.json`)));
+    const since = Math.max(made(path.join(HERE, "boards.js")), made(path.join(HERE, "cast.js")), made(path.join(HERE, "people.js")), made(path.join(HERE, "people_fine.js")), made(path.join(OUT, "voice", `s${n}.json`)));
     return Array.from({ length: k }, (_, i) => {
       const part = path.join(dir, `part${i}.mp4`), done = made(part) > since && Math.abs(seconds(part) - cut(i + 1) + cut(i)) < 0.1;      // (kept from a render that stopped halfway)
       return { n, i, k, go: async () => { if (!done) await render(dir, part, "--from", String(cut(i)), "--to", String(cut(i + 1))); } };
@@ -93,9 +102,10 @@ if (what === "--stills") {
   let at = 0;
   const font = "/Users/suren/codes/bookish/tools/fonts/AlegreyaSans.ttf";
   order.forEach((n, i) => {
-    const film = FILMS[n], file = film ? film.file : path.join(OUT, `s${n}.mp4`), len = frames(film ? film.seconds : voice(n).seconds);
+    const film = FILMS[n], file = film ? film.file : path.join(OUT, `s${n}_3d.mp4`), len = frames(film ? film.seconds : voice(n).seconds);
     ins.push("-i", file);
     if (!existsSync(file)) throw new Error(`no ${file}`);
+    if (!film && Math.abs(seconds(file) - len) > 0.15) throw new Error(`${path.basename(file)}: ${seconds(file)} s, its narration ${len} s: draw it again (vase3d/film.py)`);
     v.push(`[${ins.filter((x) => x === "-i").length - 1}:v]scale=960:540,fps=${FPS},tpad=stop_mode=clone:stop_duration=1,trim=end=${len},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v${i}]`);
     if (film) {
       a.push(`[${ins.filter((x) => x === "-i").length - 1}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=end=${len},asetpts=PTS-STARTPTS[a${i}]`);
@@ -132,4 +142,4 @@ if (what === "--stills") {
     "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", path.join(OUT, `${NAME}.mp4`));
   marks.forEach(([s, name]) => console.log(stamp(s).slice(3, 8), name));
   console.log(stamp(at).slice(3, 8), "end", path.join(OUT, `${NAME}.mp4`));
-} else console.log("--stills N [t,t], --render [N ...], --join");
+} else console.log("--stills N [t,t], --render [N ...], --export [N ...], --join");

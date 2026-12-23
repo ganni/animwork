@@ -1,5 +1,5 @@
 // Episode 1, scene 3, "The father", on the vase, for real (iliad/test/animatic has the first rough boards).
-// Drawn with the black-figure kit (bookish/the-iliad/motion: shared.js + books.js) and timed by the narration
+// Drawn with the black-figure kit (bookish/the-iliad/motion: shared.js + books.js) and the people of iliad/ep1/cast.js, and timed by the narration
 // (window.CUES, seconds). One turn of the vase holds three pictures:
 //   u    0   the assembly: Chryses walks in through the men, asks, and is refused
 //   u 1500   how it began: his daughter is led out of a burning town and given to Agamemnon
@@ -28,28 +28,19 @@ const HALO = '<defs><filter id="halo" filterUnits="userSpaceOnUse" x="-460" y="-
 const line = (d, w, c = 'glaze-line') => '<path class="' + c + '" stroke-width="' + w + '" d="' + d + '"/>';
 const fill = (d, c = 'glaze') => '<path class="' + c + '" d="' + d + '"/>';
 
-// The old man: the kit's Priam (the two fathers rhyme), with his own staff, two jointed arms and feet.
+// The old man of iliad/ep1/people.js, with a staff, two arms and feet that move.
 const chryses = () => {
-  const body = V.priam('x').replace(/^<path class="glaze-line"[^>]*\/>/, '')
-    .replace(/<path class="arm"[^>]*\/><circle class="glaze" cx="102"[^>]*\/>/, '').replace('class="x-bow"', 'class="bow"');
   const foot = (k) => '<path class="glaze ' + k + '" d="M-8 1 C-4 -9 8 -11 18 -5 C24 -2 30 -1 31 1 Z"/>';
-  return foot('fa') + foot('fb') + '<g class="free"><path class="arm" d=""/><path class="glaze-line palm" stroke-width="5" stroke-linecap="round" d="M0 0 q9 5 20 -4 M4 2 q8 1 15 -9"/></g>' +
-    body + '<g class="staff">' + line('M0 0 L0 -300', 6) + line('M0 -8 L0 -262', 1, 'clay-line') +
+  return foot('fa') + foot('fb') + '<g class="bow">' + CAST.chryses({ plain: true, no: ['na', 'fa', 'kst', 'foot'] }) + '</g>' +
+    '<g class="free">' + CAST.arm('fl', [18, -196], [40, -158], [68, -140], 9.6, 'open') + '</g><g class="staff">' + line('M0 0 L0 -300', 6) + line('M0 -8 L0 -262', 1, 'clay-line') +
     '<circle class="glaze" cx="0" cy="-304" r="6"/><path class="red-line r0" stroke-width="3.4"/><path class="red-line r1" stroke-width="3.4"/>' +
     [-292, -282, -272].map((y) => '<circle class="white" cx="0" cy="' + y + '" r="5"/>').join('') + '</g>' +
-    '<path class="arm hand" d=""/><circle class="glaze fist" r="7"/>';
+    CAST.arm('nr', [18, -198], [42, -158], [66, -178], 10.6, 'fist');
 };
 // The poses of his staff: where its foot is, how it leans, how far up he holds it.
-const PLEAD = { x: 62, y: -34, a: 15, l: 182 }, FINAL = { x: 94, y: 0, a: -3.9, l: 186 };
+const PLEAD = { x: 54, y: -34, a: 15, l: 182 }, FINAL = { x: 94, y: 0, a: -3.9, l: 186 };
 const mixPose = (a, b, p) => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), a: lerp(a.a, b.a, p), l: lerp(a.l, b.l, p) });
-const SHOULDER = [12, -203];
-// An arm of two bones from the shoulder to (x, y), the elbow hanging.
-function arm(x, y, a = 66, b = 57) {
-  const [sx, sy] = SHOULDER, dx = x - sx, dy = y - sy, d = clamp(Math.hypot(dx, dy), 12, a + b - 0.5);
-  const base = Math.atan2(dy, dx), bend = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
-  const ex = sx + a * Math.cos(base + bend), ey = sy + a * Math.sin(base + bend);
-  return 'M' + sx + ' ' + sy + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
-}
+const SHOULDER = [16, -197], BONES = [50, 45];
 // A ribbon tied under the wool: it hangs, and the wind (w: -1 to 1) lifts it.
 function ribbon(i, w, t) {
   const p = [];
@@ -61,17 +52,13 @@ function ribbon(i, w, t) {
   return 'M' + p.join(' L');
 }
 
-const soldier = (em) => V.warrior('', 'up', em).replace(/(<path class="glaze" d="M-41\.5[^>]*\/><path class="glaze" d="M-39 -352[^>]*\/>)<path class="arm"[^>]*\/>/,
-  '<g class="spr">$1</g><path class="arm spa" d=""/>');
+const soldier = (m) => CAST.soldier(m, { stand: true });
 // The man who leads her away has her wrist where the others have a spear.
-const taker = () => V.warrior('', 'up', 'dots').replace(/<path class="glaze" d="M-41\.5[^>]*\/><path class="glaze" d="M-39 -352[^>]*\/><path class="arm"[^>]*\/>/,
-  '<path class="arm" d="M-6 -212 L-34 -178 L-60 -160"/><circle class="glaze" cx="-61" cy="-159" r="7"/>');
+const TAKER = 1, taker = () => CAST.soldier(TAKER, { stand: true, spear: false });
 
 const throne = () => V.seated().split('<path class="glaze" d="M-30 -190')[0];
-const KSTAFF = /^(<path[^>]*\/><circle[^>]*\/><circle[^>]*\/>)/;
-const king = () => V.king().replace(KSTAFF, '<g class="kst">$1</g>');
-const kingSeated = () => fill('M97 -300 L103 -300 L103 0 L97 0 Z') + '<circle class="glaze" cx="100" cy="-306" r="10"/><circle class="red-line" stroke-width="3" cx="100" cy="-306" r="5"/>' +
-  '<path class="glaze" d="M-30 -190' + V.seated().split('<path class="glaze" d="M-30 -190')[1] + '<path class="arm" d="M10 -176 L52 -148 L98 -166"/><circle class="glaze" cx="100" cy="-167" r="8"/>';
+const KING = 1.1 * CAST.size('agamemnon'), GIRL = 1.1 * CAST.size('chryseis');
+const king = () => CAST.agamemnon({ plain: true }), kingSeated = () => CAST.agamemnon({ plain: true, seated: true });
 
 const tripod = (x, y, s, gold) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + line('M-20 -34 L-28 0 M0 -30 L0 0 M20 -34 L28 0', 5) +
   fill('M-34 -74 C-34 -42 -18 -30 0 -30 C18 -30 34 -42 34 -74 Z', gold ? 'white' : 'glaze') + fill('M-33 -66 L33 -66 L32 -58 L-32 -58 Z', 'red') +
@@ -95,11 +82,9 @@ const mule = () => '<g transform="scale(.72 .68)">' + V.horse('mu').replace(/<pa
   fill('M158 -256 C146 -286 146 -304 154 -316 C164 -302 170 -282 172 -260 Z') + fill('M170 -260 C164 -288 168 -306 178 -314 C184 -300 184 -280 182 -260 Z')) + '</g>';
 
 // His daughter. Her hair is drawn twice, black and white: she grows old at the loom.
-const HAIR = 'M-12 -230 C-4 -248 20 -250 26 -232 C14 -238 0 -236 -6 -226 C-8 -210 -10 -196 -14 -184 C-20 -170 -30 -160 -40 -150 C-38 -170 -30 -190 -24 -206 C-20 -216 -16 -224 -12 -230 Z';
-const girl = (k) => V.woman(k).replace('d="' + HAIR + '"/>', 'd="' + HAIR + '"/><path class="old" style="opacity:0;fill:#D9D0C0;stroke:#17110E;stroke-width:1.6" d="' + HAIR + '"/>');
-const bend = (g, pts) => { g.firstChild.setAttribute('d', 'M' + pts[0] + ' ' + pts[1] + ' C' + pts.slice(2).map((v) => v.toFixed(1)).join(' ')); g.lastChild.setAttribute('cx', pts[6]); g.lastChild.setAttribute('cy', pts[7]); };
+const girl = () => CAST.chryseis({ plain: true, ages: true, no: ['fa'], add: CAST.arm('fr', [18, -186], [36, -158], [28, -130], 8.5, 'open', true) });
 const mixPts = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
-const HELD = [8, -180, 18, -178, 30, -168, 40, -161], WEAVE = [8, -180, 28, -178, 44, -200, 54, -226], REACH = [8, -180, 30, -190, 52, -224, 62, -258], REST = [8, -180, 16, -150, 20, -120, 18, -98];
+const HELD = [51, -190], WEAVE = [54, -216], REACH = [52, -238], REST = [30, -132];         // where her hand is
 
 // The loom: the web grows down from the beam, the threads hang under it with their weights.
 const loom = () => {
@@ -120,31 +105,31 @@ const wall = () => fill('M-150 0 L-150 -206 L-128 -206 L-128 -222 L-104 -222 L-1
   line('M-144 -40 H-6 M-144 -80 H-12 M-144 -120 H-36 M-144 -160 H-26 M-120 -200 V-162 M-84 -158 V-122 M-60 -198 V-162 M-120 -118 V-82 M-60 -118 V-82 M-90 -78 V-42 M-40 -78 V-42 M-120 -38 V-4 M-60 -38 V-4', 1.8, 'clay-line');
 
 // ---------------------------------------------------------------- who stands where
-// The men along his way step aside for him and close again behind; [home, emblem].
-const WAY = [[-1590, 'star'], [-1545, 'dots'], [-1500, 'crescent'], [-1260, 'dots'], [-1215, 'star'], [-1010, 'crescent'], [-965, 'star'], [-920, 'dots'], [-760, 'star'], [-715, 'crescent'], [-670, 'dots'], [-530, 'crescent'], [-485, 'star']];
-// The men before him: they stand in the way until one man says no, and then behind that man.
-const FRONT = [[50, 'dots', 500], [98, 'crescent', 548], [146, 'star', 596]];
-const REAR = [[640, 'dots'], [688, 'crescent']];
+// The men along his way step aside for him and close again behind; [home, which man of CAST.soldier].
+const WAY = [[-1590, 2], [-1545, 7], [-1500, 4], [-1260, 1], [-1215, 6], [-1010, 3], [-965, 0], [-920, 5], [-760, 9], [-715, 10], [-670, 12], [-530, 15], [-485, 8]];
+// The men before him (scene 1 shows the same three): they stand in the way until one man says no, and then behind that man.
+const FRONT = [[50, 1, 500], [98, 2, 548], [146, 3, 596]];
+const REAR = [[640, 4], [688, 7]];
 const AGA = 345, AGA_UP = 262;
 const FIRE = [[1030, -216, 1.25], [1062, -202, 0.9], [1096, -126, 1.15], [985, -202, 0.8], [1124, -88, 0.8], [1158, 0, 1.0]];
 const PANEL = {
   cap: '', turns: [[0, 1]],
   figs: () => [
     { k: 'defs', u: 0, svg: HALO },
-    ...REAR.map(([u, em], i) => ({ k: 'b' + i, u, flip: true, s: 1, svg: soldier(em) })),
-    ...FRONT.map(([u, em], i) => ({ k: 'f' + i, u, flip: true, s: 1, svg: soldier(em) })),
-    ...WAY.map(([u, em], i) => ({ k: 'w' + i, u, s: 1, svg: soldier(em) })),
+    ...REAR.map(([u, m], i) => ({ k: 'b' + i, u, flip: true, s: CAST.tall(m), svg: soldier(m) })),
+    ...FRONT.map(([u, m], i) => ({ k: 'f' + i, u, flip: true, s: CAST.tall(m), svg: soldier(m) })),
+    ...WAY.map(([u, m], i) => ({ k: 'w' + i, u, s: CAST.tall(m), svg: soldier(m) })),
     { k: 'cart', u: 0, s: 1, svg: cart() }, { k: 'mule', u: 0, s: 1, svg: mule() },
-    { k: 'thr', u: AGA, flip: true, svg: throne() }, { k: 'ags', u: AGA, flip: true, svg: kingSeated() }, { k: 'aga', u: AGA, flip: true, svg: king() },
+    { k: 'thr', u: AGA, flip: true, s: KING, svg: throne() }, { k: 'ags', u: AGA, flip: true, s: KING, svg: kingSeated() }, { k: 'aga', u: AGA, flip: true, s: KING, svg: king() },
     { k: 'chr', u: -190, svg: chryses() },
     { k: 'ic', u: 0, y: 500, s: 1, svg: V.inscr('ХРИСЭС') }, { k: 'ia', u: 361, y: 474, s: 1, svg: V.inscr('АГАМЭМНОН') },
     // the burning town
-    { k: 'wall', u: 1130, s: 1.12, svg: wall() }, { k: 'dead', u: 1318, s: 0.92, svg: V.fallen() },...FIRE.map(([u, y, s], i) => ({ k: 'fl' + i, u, y: 704 + y * 1.12, s, svg: V.flame('') })),
-    { k: 'aga2', u: 1850, flip: true, svg: king() }, { k: 'gir', u: 1440, svg: girl(ID + '-gir') }, { k: 'tak', u: 1550, s: 1.1, svg: taker() },
+    { k: 'wall', u: 1130, s: 1.12, svg: wall() }, { k: 'dead', u: 1296, s: 0.92, svg: CAST.fallen(6) }, ...FIRE.map(([u, y, s], i) => ({ k: 'fl' + i, u, y: 704 + y * 1.12, s, svg: V.flame('') })),
+    { k: 'aga2', u: 1850, flip: true, s: KING, svg: king() }, { k: 'gir', u: 1440, s: GIRL, svg: girl() }, { k: 'tak', u: 1550, s: 1.1, svg: taker() },
     { k: 'ig', u: 1355, y: 480, s: 1, svg: V.inscr('ХРИСЭИС') }, { k: 'ia2', u: 1945, y: 480, s: 1, svg: V.inscr('АГАМЭМНОН') },
     // his house
     { k: 'cl', u: LOOM - 330, s: 1.12, svg: column() }, { k: 'cr', u: LOOM + 330, s: 1.12, svg: column() },
-    { k: 'loom', u: LOOM + 20, s: 1.06, svg: loom() }, { k: 'old', u: LOOM, svg: girl(ID + '-old') },
+    { k: 'loom', u: LOOM + 20, s: 1.06, svg: loom() }, { k: 'old', u: LOOM, svg: girl() },
     { k: 'io', u: LOOM - 235, y: 480, s: 1, svg: V.inscr('ХРИСЭИС') },
   ],
 };
@@ -165,7 +150,7 @@ function man(el, F, u, was, lift, idle) {                             // one sol
   F.y = 704 + V.stride(legs(el), 1 + go * (Math.cos(u * 0.085) - 1)) - 7 * lift;
   F.r = idle;
   setT(el.querySelector('.spr'), 'translate(' + (-2 * lift).toFixed(2) + ' ' + (-40 * lift).toFixed(2) + ')');
-  el.querySelector('.spa').setAttribute('d', 'M-6 -214 L' + (-32 - 2 * lift).toFixed(1) + ' ' + (-194 - 26 * lift).toFixed(1) + ' L' + (-44 - 2 * lift).toFixed(1) + ' ' + (-220 - 40 * lift).toFixed(1));
+  CAST.reach(el, 'fa', [-44.6 - 2 * lift, -214 - 40 * lift], { side: -1 });
 }
 
 function drawChryses(el, F, t) {
@@ -183,17 +168,16 @@ function drawChryses(el, F, t) {
   P.a += 0.55 * Math.sin(t * 2.3) * out * calm;                        // his arm is old
   const a = P.a * Math.PI / 180, hx = P.x + P.l * Math.sin(a), hy = P.y - P.l * Math.cos(a);
   setT(el.querySelector('.staff'), 'translate(' + P.x.toFixed(2) + ' ' + P.y.toFixed(2) + ') rotate(' + P.a.toFixed(2) + ')');
-  el.querySelector('.hand').setAttribute('d', arm(hx, hy));
-  const fist = el.querySelector('.fist'); fist.setAttribute('cx', hx.toFixed(1)); fist.setAttribute('cy', hy.toFixed(1));
   const w = -0.34 * walking * (1 + 0.3 * Math.sin(t * 3)) - 0.10 * out * calm - 0.95 * bump(t, T.afraid + 0.75, T.afraid + 3.5);
   el.querySelector('.r0').setAttribute('d', ribbon(0, clamp(w, -1, 1), t)); el.querySelector('.r1').setAttribute('d', ribbon(1, clamp(w * 0.86, -1, 1), t));
   // his other hand opens: "only let me have my child back"
   const open = eio(seg(t, T.child + 0.1, T.child + 1.3)) * (1 - eio(seg(t, T.staff + 0.3, T.staff + 1.5)));
   const fx = lerp(26, 70, open), fy = lerp(-140, -146, open) + 1.5 * Math.sin(t * 1.9) * open;
-  const free = el.querySelector('.free'); free.style.opacity = open > 0.02 ? 1 : 0;
-  free.firstChild.setAttribute('d', arm(fx, fy, 60, 54)); setT(free.lastChild, 'translate(' + fx.toFixed(1) + ' ' + fy.toFixed(1) + ') rotate(' + lerp(60, -4, open).toFixed(1) + ')');
+  el.querySelector('.free').style.opacity = open > 0.02 ? 1 : 0;
   const bow = 9 * walking * (1 - out) - 4 * out * (1 - seg(t, T.child, T.child + 1)) + 5 * open + 7 * eio(seg(t, T.hears + 0.2, T.hears + 1.8)) + (9 - 0) * eio(seg(t, T.bow + 0.1, T.bow + 1.5));
-  setT(el.querySelector('.bow'), 'rotate(' + bow.toFixed(2) + ' 0 -176)');
+  const last = eio(seg(t, T.bow + 0.1, T.bow + 1.5)), lean = 0.3 * bow * (1 - 0.85 * last), sh = [SHOULDER[0] - SHOULDER[1] * Math.tan(lean * Math.PI / 180), SHOULDER[1]];                   // the robe leans from the ground up, and the head bows; at the end he stands as the man on the shore does
+  setT(el.querySelector('.bow'), 'skewX(' + (-lean).toFixed(2) + ')'); setT(el.querySelector('.lean'), 'translate(' + (-4 * last).toFixed(2) + ' ' + (7 * last).toFixed(2) + ') rotate(' + (0.6 * bow).toFixed(2) + ' 2 -212)');
+  CAST.reach(el, 'nr', [hx - 4, hy], { a: sh, l: BONES }); CAST.reach(el, 'fl', [fx, fy], { a: sh, l: [42, 38], turn: lerp(60, -4, open) });
   const g = Math.sin((u + 190) / 112 * 2 * Math.PI + 1.2);
   setT(el.querySelector('.fa'), 'translate(' + lerp(16, 6 + 27 * g, walking).toFixed(1) + ' ' + (-5 * walking * Math.max(0, Math.cos((u + 190) / 112 * 2 * Math.PI + 1.2))).toFixed(1) + ')');
   setT(el.querySelector('.fb'), 'translate(' + lerp(-6, 6 - 27 * g, walking).toFixed(1) + ' ' + (-5 * walking * Math.max(0, -Math.cos((u + 190) / 112 * 2 * Math.PI + 1.2))).toFixed(1) + ')');
@@ -239,17 +223,18 @@ function anim(t, F, w) {
   // Agamemnon: seated; he stands, comes down one step, and is the only thing that moves
   const up = eio(seg(t, T.no + 1.0, T.no + 1.5)), step = eio(seg(t, T.no + 1.7, T.no + 3.1));
   F.ags.op = 1 - seg(up, 0.5, 0.62); F.ags.u = AGA - 6 * up; F.ags.y = 704 - 8 * up;
-  F.aga.op = seg(up, 0.38, 0.5); F.aga.sy = 1.1 * lerp(0.84, 1, eo(up)); F.aga.u = lerp(AGA - 50, AGA_UP, step);
+  F.aga.op = seg(up, 0.38, 0.5); F.aga.sy = KING * lerp(0.84, 1, eo(up)); F.aga.u = lerp(AGA - 50, AGA_UP, step);
   F.aga.y = 704 - 5 * Math.abs(Math.sin(step * Math.PI * 2));
   const strike = bump(t, T.aga - 0.55, T.aga - 0.05), point = eio(seg(t, T.go + 0.2, T.go + 0.9)) * (1 - 0.35 * eio(seg(t, T.bow - 0.5, T.bow + 0.6)));
-  setT(E.aga.querySelector('.kst'), 'translate(0 ' + (-16 * strike).toFixed(2) + ') rotate(' + (57 * point).toFixed(2) + ' 55 -162)');
+  setT(E.aga.querySelector('.kst'), 'translate(0 ' + (-13 * strike).toFixed(2) + ') rotate(' + (57 * point).toFixed(2) + ' 84 -176)');
+  CAST.reach(E.aga, 'na', [80, -176 - 13 * strike]);
   F.ia.op = seg(t, T.no + 3.2, T.no + 3.9); name(E.ia, Math.max(speaks(t, 7), speaks(t, 9)));
 
   // the town: she is taken by the wrist, and given
   const p = seg(t, T.turn, T.back), go = 170 * p, trail = 14 * Math.sin(p * 21);
   F.tak.u = 1545 + go; F.gir.u = F.tak.u - 112; F.gir.r = -4 + 1.2 * Math.sin(p * 21 + 1);
   F.tak.y = 704 + 1.1 * V.stride(legs(E.tak), Math.cos(F.tak.u * 0.075)); F.gir.y = 704 - 2.5 * Math.abs(Math.sin(p * 21)); F.tak.r = 0.03 * trail;
-  bend(w.find('gir-arm'), HELD);
+  CAST.reach(E.gir, 'fr', HELD); CAST.reach(E.tak, 'fa', [-60, -166], { side: -1 });
   F.ig.u = F.gir.u - 82; F.ig.op = seg(t, T.turn + 1.4, T.turn + 2.0); name(E.ig, 0); name(E.ia2, 0);
   F.ia2.op = seg(t, T.back - 1.6, T.back - 1.0);
   FIRE.forEach(([, , s], i) => {
@@ -262,10 +247,10 @@ function anim(t, F, w) {
   const way = [[0, 0.16, -20, 105], [0.20, 0.48, 105, -125], [0.52, 0.80, -125, 95], [0.84, 1.08, 95, -40]];
   let x = -20, dir = 1, move = 0;
   way.forEach(([a, b, from, to]) => { if (s >= a && s > 0) { const q = eio(seg(s, a, b)); x = lerp(from, to, q); dir = Math.sign(to - from); move = Math.sin(Math.PI * q); } });
-  const tired = 1 - 0.05 * years;
-  F.old.u = LOOM + x; F.old.sx = 1.1 * dir; F.old.sy = 1.1 * tired; F.old.r = dir * (7.5 * years + (t < T.loom ? 3.5 * eio(seg(t, T.mine + 0.5, T.mine + 2.2)) : 0));
+  const tired = 1 - 0.05 * years, tall = lerp(GIRL, 1.08, clamp(years * 3));        // (she is a girl when it begins)
+  F.old.u = LOOM + x; F.old.sx = tall * dir; F.old.sy = tall * tired; F.old.r = dir * (7.5 * years + (t < T.loom ? 3.5 * eio(seg(t, T.mine + 0.5, T.mine + 2.2)) : 0));
   F.old.y = 704 - 3 * move * Math.abs(Math.sin(x * 0.09));
-  bend(w.find('old-arm'), t < T.loom ? mixPts(WEAVE, REST, eio(seg(t, T.mine + 0.3, T.mine + 1.7))) 
+  CAST.reach(E.old, 'fr', t < T.loom ? mixPts(WEAVE, REST, eio(seg(t, T.mine + 0.3, T.mine + 1.7))) 
     : mixPts(REST, mixPts(WEAVE, REACH, 0.5 + 0.5 * Math.sin(t * 5.2)), eio(clamp((158 - Math.abs(x + 64 * dir - 20)) / 34))));   // (only while there is web before her)
   E.old.querySelector('.old').style.opacity = clamp(years * 1.15 - 0.1).toFixed(3);
   const web = lerp(46, 214, years);

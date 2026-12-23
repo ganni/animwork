@@ -1,5 +1,5 @@
 // Episode 1, scene 5, "The arrows", on the vase. Drawn with the black-figure kit (bookish/the-iliad/motion: shared.js + books.js)
-// and timed by its narration (window.CUES, seconds). It begins under the last second of the shore (iliad/test/film.sh).
+// and the people of iliad/ep1/cast.js, and timed by its narration (window.CUES, seconds). It begins under the last second of the shore (iliad/test/film.sh).
 //
 // "He comes like the night": the vase is drawn twice, by day (black figures on clay) and by night (clay figures on black, with
 // stars), and the night is brushed over the day like glaze, a stroke with each of his steps, and with each of his arrows.
@@ -31,7 +31,7 @@ function apollo(t) {                                                   // where 
 // What each of his steps does to the arrows on his shoulder.
 const shake = (t) => { const q = (t - T.comes) / STEP, k = Math.floor(q); if (k < 1 || k > 16) return 0; const s = (q - k) * STEP; return Math.exp(-s * 8) * Math.sin(s * 62); };
 const HITS = { m0: T.camp + 0.98, m1: T.camp + 1.34, d0: T.dogs + 0.98, d1: T.dogs + 1.28 };
-const CROWD = [[0, 'L', 'open', 0], [150, 'R', 'cap', 0.26], [480, 'L', 'star', 0.48], [600, 'R', 'open', 0.68], [950, 'L', 'dots', 0.90], [1080, 'R', 'cap', 1.10]];     // (room for each to lie)
+const CROWD = [[0, 'L', 4, 0], [150, 'R', 3, 0.26], [480, 'L', 1, 0.48], [600, 'R', 7, 0.68], [950, 'L', 2, 0.90], [1080, 'R', 6, 1.10]], ARMED = [1, 2];     // (where, which way he looks, which man of CAST.soldier, when; room for each to lie)
 CROWD.forEach((c, i) => { HITS['h' + i] = T.men + 1.0 + c[3]; });
 
 // How far round the vase the night has come: strokes of [begin, end, to].
@@ -56,13 +56,10 @@ function taper(p, q, a, b, c = 'glaze') {
   return '<path class="' + c + '" d="M' + r(p, a, 1) + ' L' + r(q, b, 1) + ' A' + b + ' ' + b + ' 0 0 0 ' + r(q, b, -1) + ' L' + r(p, a, -1) + ' A' + a + ' ' + a + ' 0 0 0 ' + r(p, a, 1) + ' Z"/>';
 }
 const setT = (el, s) => el.setAttribute('transform', s);
-const joint = (S, E, H) => 'M' + n1(S[0]) + ' ' + n1(S[1]) + ' L' + n1(E[0]) + ' ' + n1(E[1]) + ' L' + n1(H[0]) + ' ' + n1(H[1]);
 const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
-// An arm that passes before the body, parted from it by a thin edge of the other colour (as the red-figure painters did).
-const armOver = (k) => '<path class="arm ' + k + 'u" style="stroke:var(--accent);stroke-width:16"/><path class="arm ' + k + '"/>';
-const setArm = (el, k, d) => ['.' + k + 'u', '.' + k].forEach((c) => { const e = el.querySelector(c); if (e) e.setAttribute('d', d); });
+const limb = (k, hand = 'fist') => CAST.arm(k, [0, 0], [30, 0], [60, 0], 12, hand);       // (CAST.lay puts it where it belongs)
 
-// ---- Apollo: the short tunic of one who walks and shoots, long hair, laurel, the quiver on his back and the silver bow.
+// ---- Apollo, of people.js, with a quiver that rattles, a bow that bends, and his cloak: a piece of the night, with its stars.
 const QA = [-4, -150], QB = [-48, -252], QD = [(QB[0] - QA[0]) / 111, (QB[1] - QA[1]) / 111], QN = [-QD[1], QD[0]];
 const arrowAt = (len) => line('M0 0 H' + (len - 12), 2.6) + fill('M' + (len - 16) + ' -5 L' + len + ' 0 L' + (len - 16) + ' 5 Z') + fill('M2 -6 L24 -1.2 V1.2 L2 6 L8 0 Z', 'red');
 const quiver = () => {
@@ -76,24 +73,14 @@ const quiver = () => {
   return '<g class="qv">' + s + fill('M' + at(0, -7) + ' L' + at(108, -13) + ' L' + at(108, 13) + ' L' + at(0, 7) + ' Z') + fill('M' + at(96, -12.4) + ' L' + at(108, -13) + ' L' + at(108, 13) + ' L' + at(96, 12.4) + ' Z', 'red') +
     line([20, 38, 56, 74].map((d) => 'M' + at(d, -7 - d * 0.03) + ' L' + at(d + 9, 0) + ' L' + at(d, 7 + d * 0.03)).join(' '), 1.8, 'clay-line') + '</g>';
 };
-const LEAVES = [[-13, -230, -84], [-12.5, -239, -26], [-5, -240.5, -58], [-1.5, -247, -4], [6, -243.5, -30], [11, -248, 24], [16.5, -242, -2], [23, -243, 50], [25, -234, 24]];
-const youth = () => '<g class="hd" transform="translate(4 -22)">' +
-  fill('M-13 -236 C-24 -216 -32 -196 -42 -172 C-34 -175 -29 -181 -26 -188 C-26 -178 -28 -168 -33 -158 C-22 -166 -14 -184 -9 -206 Z') +
-  fill('M-12 -236 C-2 -250 20 -248 26 -230 L31.5 -220 L26 -217 C26 -207 22 -201 14 -199 L12 -188 L-10 -188 C-16 -210 -18 -226 -12 -236 Z') +
-  line('M11 -226 C14 -230 21 -230 24 -226 C20 -222.5 14 -222.5 11 -226 Z M-4 -214 C-10 -200 -18 -184 -28 -172 M-8 -222 C-16 -206 -24 -190 -34 -176 M20 -208 Q23 -210.5 26.5 -208.5 M24.5 -216 Q22.5 -217 22.5 -219', 1.6, 'clay-line') + line('M8.5 -231.5 Q16 -233 25 -228', 2.6, 'clay-line') + '<circle class="clay" cx="19" cy="-226" r="1.8"/>' +
-  line('M-14 -228 C-8 -240 14 -246 26 -233', 2.4, 'red-line') + LEAVES.map(([x, y, a]) => '<path class="white" d="M-6 0 Q-1 -3.6 6 0 Q-1 3.6 -6 0 Z" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"/>').join('') + '</g>';
-const torso = () => fill('M-24 -146 C-28 -180 -30 -206 -22 -219 C-6 -228 14 -227 26 -216 C30 -200 26 -172 25 -146 Z') +
-  line('M-14 -210 C-16 -186 -16 -166 -15 -150 M4 -216 C3 -190 4 -168 5 -150 M18 -210 C19 -190 17 -168 16 -150', 1.6, 'clay-line') + line('M-20 -216 C-4 -196 10 -176 24 -158', 5, 'red-line') + line('M-24 -150 H25', 5, 'red-line');
+const body = (...no) => CAST.apollo({ plain: true, no: ['qv', 'cloak', 'bow', 'na', ...no] });
+const CLOAK = [[0.22, 0.5], [0.38, 0.25], [0.46, 0.72], [0.6, 0.42], [0.72, 0.75], [0.78, 0.2], [0.92, 0.5]];         // its stars: how far down it, how far across
 const bow = (g) => '<g class="bow">' + line('', 6.5, 'white-line b0') + line('', 1.7, 'white-line b1') + '</g>';
-const skirt = () => fill('M-25 -152 L26 -152 C34 -128 40 -106 44 -88 Q4 -76 -40 -88 C-36 -108 -30 -130 -25 -152 Z') + fill('M42 -96 L44 -88 Q4 -76 -40 -88 L-38 -97 Q4 -86 42 -96 Z', 'red') +
-  line('M-12 -148 L-20 -96 M2 -148 L0 -92 M14 -148 L22 -95', 1.6, 'clay-line');
-const LEGS = V.warrior('', 'up', 'dots').match(/<g class="w-legs">.*(?=<\/g>)/)[0];                 // (without the end of the whole warrior)
-const walker = () => '<path class="red cape"/><path class="clay-line capef" stroke-width="1.6"/>' + '<path class="arm a2"/><circle class="glaze f2" r="7"/>' + quiver() + LEGS + skirt() + torso() + youth() + bow() + armOver('a1') + '<circle class="glaze f1" r="7.5"/>';
-const sitter = () => taper([-4, -84], [44, -64], 18, 12) + taper([44, -64], [18, -8], 11, 6) + fill('M10 -10 L24 -10 L46 -1 L44 2 L8 2 Z') +
-  '<g class="up">' + '<path class="arm a2"/><circle class="glaze f2" r="7"/>' + quiver() + torso() + youth() + '</g>' +
-  taper([-2, -90], [66, -88], 20, 13) + taper([66, -88], [60, -10], 12, 6.5) + fill('M53 -10 L67 -10 L90 -1 L88 2 L51 2 Z') + line('M62 -72 C70 -54 70 -34 66 -18', 1.8, 'clay-line') +
-  fill('M-34 -99 L22 -106 L56 -103 Q62 -90 56 -73 L-26 -68 Z') + fill('M49 -103.5 L56 -103 Q62 -90 56 -73 L49 -72.5 Q54 -90 49 -103.5 Z', 'red') + line('M-14 -98 L-12 -72 M6 -101 Q12 -88 8 -71 M28 -103 Q34 -90 29 -72', 1.6, 'clay-line') +
-  '<g class="up2">' + bow() + '<g class="nock">' + arrowAt(104) + '</g>' + armOver('a1') + '<circle class="glaze f1" r="7.5"/>' + armOver('a3') + '<circle class="glaze f3" r="7.5"/></g>';
+const walker = () => '<path class="clay cape" style="stroke:var(--ground);stroke-width:2.8;stroke-linejoin:round"/><path class="glaze-line capef" stroke-width="1.3"/>' +
+  CLOAK.map((_, i) => '<path class="white st" d="M0 -5.5 L1.4 -1.4 L5.5 0 L1.4 1.4 L0 5.5 L-1.4 1.4 L-5.5 0 L-1.4 -1.4 Z"/>').join('') + limb('far') + quiver() + body() + bow() + limb('near');
+const sitter = () => CAST.sitLeg([-4, -84], [42, -70], [20, -12]) +
+  '<g class="up">' + quiver() + body('w-legs', 'skirt') + '</g>' + CAST.sitLeg([-6, -90], [66, -90], [60, -12]) + CAST.lap('white') +
+  '<g class="up2">' + bow() + '<g class="nock">' + arrowAt(104) + '</g>' + limb('near') + limb('far') + '</g>';
 // The silver bow: its grip at G, the string held at H; p is how far it is drawn.
 function setBow(g, G, H, p, tilt = 0) {
   const c = Math.cos(tilt), s = Math.sin(tilt), at = (x, y) => n1(G[0] + x * c - y * s) + ' ' + n1(G[1] + x * s + y * c), tx = -17 - 17 * p, ty = 88 - 11 * p;
@@ -105,11 +92,11 @@ const seatRock = () => fill('M-86 0 L-80 -30 L-62 -44 L-58 -66 L-30 -72 L12 -70 
 
 // ---- the old man, as the shore left him: his staff stands in the sand beside him, and his arms hang
 const oldMan = () => {
-  const body = V.priam('x').replace(/^<path class="glaze-line"[^>]*\/>/, '').replace(/<path class="arm"[^>]*\/><circle class="glaze" cx="102"[^>]*\/>/, '');
+  const him = CAST.chryses({ plain: true, no: ['na', 'fa', 'kst', 'foot'] });
   const foot = (x) => '<path class="glaze" transform="translate(' + x + ' 0)" d="M-8 1 C-4 -9 8 -11 18 -5 C24 -2 30 -1 31 1 Z"/>';
   const staff = '<g transform="translate(100 -6) rotate(3.4) scale(.91)">' + line('M0 0 L0 -300', 6) + line('M0 -8 L0 -262', 1, 'clay-line') + '<circle class="glaze" cx="0" cy="-304" r="6"/>' +
     line('M4 -268 C10 -250 9 -230 7 -206', 3.4, 'red-line') + line('M-4 -268 C-10 -252 -9 -234 -7 -214', 3.4, 'red-line') + [-292, -282, -272].map((y) => '<circle class="white" cx="0" cy="' + y + '" r="5"/>').join('') + '</g>';
-  return foot(-10) + foot(14) + staff + body + '<path class="arm" d="M14 -202 L36 -160 L40 -112"/><circle class="glaze" cx="40" cy="-108" r="7"/>';
+  return foot(-10) + foot(14) + staff + him + CAST.arm('na', [16, -198], [32, -158], [36, -118], 10.6, 'fist');
 };
 
 // ---- the camp
@@ -123,12 +110,7 @@ const dog = () => {
     '<g class="dh">' + fill('M34 -84 C42 -98 50 -112 60 -120 C70 -126 82 -124 88 -118 L110 -111 C114 -108 112 -103 106 -102 L88 -100 C82 -92 74 -80 62 -66 Z') + fill('M62 -119 C54 -125 48 -132 46 -139 C56 -139 68 -132 74 -122 Z') +
     fill('M86 -101 L105 -98 C107 -95 104 -92 100 -92 L84 -94 Z') + '<circle class="clay" cx="83" cy="-114" r="2.4"/>' + line('M44 -84 L62 -72', 5, 'red-line') + '</g><g class="stk"/>';
 };
-const man = (kind) => {
-  const armed = kind === 'star' || kind === 'dots';
-  const cap = kind === 'cap' ? fill('M-16 -258 C-14 -284 6 -292 16 -286 C28 -280 30 -268 31 -258 Z', 'red') + line('M-18 -257 H33', 4) : '<path class="red-line" stroke-width="4" d="M-12 -264 C0 -272 16 -272 26 -264"/>';
-  const s = armed ? V.warrior('', 'up', kind) : V.bareable('x', 'star', { noShield: true, noSpear: true, noHelm: true, cap }).replace(/<path class="arm" d="M-6 -214[^"]*"\/>/, '<path class="arm a2"/>');
-  return s + (armed ? '' : armOver('a1').replace('width:16', 'width:15')) + '<g class="stk"/>';
-};
+const man = (m) => CAST.soldier(m, ARMED.includes(m) ? { stand: true } : { stand: true, bare: true, hand: 'open' }) + '<g class="stk"/>';
 const flying = () => line('M-330 0 H-70', 2.2, 'white-line') + '<g transform="translate(-104 0)">' + arrowAt(104) + '</g>';
 const stuck = (x, y, a, s) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ') translate(-86 0)">' + arrowAt(104).replace(/<path class="glaze" d="M88[^>]*\/>/, '') + '</g>';
 
@@ -139,8 +121,7 @@ const pyre = (i) => {
   const ends = (y, xs) => xs.map((x) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="10.5"/><circle class="clay-line" stroke-width="1.6" cx="' + x + '" cy="' + y + '" r="5.5"/>').join('');
   const log = (y) => fill('M-78 ' + (y - 7) + ' H78 Q82 ' + y + ' 78 ' + (y + 7) + ' H-78 Q-82 ' + y + ' -78 ' + (y - 7) + ' Z') + line('M-66 ' + (y - 1) + ' H-20 M-6 ' + (y + 2) + ' H40 M50 ' + (y - 2) + ' H68', 1.6, 'clay-line');
   return ends(-10, [-64, -38, -12, 14, 40, 66]) + log(-28) + ends(-46, [-56, -28, 0, 28, 56]) +
-    '<g class="dead" transform="translate(80 -71) rotate(-90) scale(.56)">' + man(i % 2 ? 'open' : 'cap').replace('<g class="stk"/>', stuck(14, -186, 172, 0.95))
-      .replace('M14 -251 C17 -255 23 -255 27 -251 C23 -247 17 -247 14 -251 Z', 'M14 -252 C17 -248 23 -248 27 -252').replace('<circle class="clay" cx="21" cy="-251" r="1.8"/>', '') + '</g>' +      // (his eye closed)
+    '<g class="dead" transform="translate(80 -71) rotate(-90) scale(.56)">' + CAST.soldier([3, 4, 2, 7, 5, 6, 1, 0][((i % 8) + 8) % 8], { stand: true, bare: true, dead: 'laid' }) + stuck(14, -186, 172, 0.95) + '</g>' +
     TONGUES.map(() => '<g class="fl"><path class="red" d="' + V.FLAME + '"/><path style="fill:#E07B2C" transform="translate(1 -1) scale(.72)" d="' + V.FLAME + '"/><path class="white" transform="translate(1 -1) scale(.40)" d="' + V.FLAME + '"/></g>').join('');
 };
 const PYRES = [[0, T.lit], [1, T.lit + 0.85], [-1, T.lit + 1.1], ...Array.from({ length: 14 }, (_, i) => { const k = (i >> 1) + 2; return [i & 1 ? -k : k, T.lit + 1.6 + 0.17 * (k - 2) + 0.06 * (i & 1)]; })];
@@ -163,7 +144,7 @@ const panel = (id, dark) => ({
     { k: 'rock', u: SEAT, s: 1.25, svg: seatRock() }, { k: 'sit', u: SEAT, s: 1.25, svg: sitter() }, { k: 'is', u: SEAT - 170, y: 540, s: 1.1, svg: V.inscr('АПОЛЛО') },
     { k: 'm1', u: B + 410, flip: true, s: 1.05, svg: mule(id + '-m1k') }, { k: 'm0', u: B, s: 1.05, svg: mule(id + '-m0k') },
     { k: 'd1', u: B + 985, flip: true, s: 1.08, svg: dog() }, { k: 'd0', u: B + 775, flip: true, s: 1.08, svg: dog() },
-    ...CROWD.map(([u, , kind], i) => ({ k: 'h' + i, u: MEN + u, s: 1.1, svg: man(kind) })),
+    ...CROWD.map(([u, , m], i) => ({ k: 'h' + i, u: MEN + u, s: 1.1, svg: man(m) })),
     ...Object.keys(HITS).map((k) => ({ k: 'a_' + k, u: 0, s: 1.25, svg: flying() })),
     ...(dark ? Array.from({ length: SUNS }, (_, i) => ({ k: 's' + i, u: 0, y: 0, s: 1.6, svg: V.sun() })) : []),
     ...(dark ? PYRES.map(([i]) => ({ k: 'p' + i, u: C + i * GAP, s: 1.12, svg: pyre(i) })) : []),
@@ -174,7 +155,6 @@ const HALOED = /^(apo|chr|sit|m\d|d\d|h\d)$/;
 
 // ---------------------------------------------------------------- how they move
 const legsOf = (el) => [el.querySelector('.wl-a'), el.querySelector('.wl-b')];
-const fist = (el, c, p) => { const f = el.querySelector(c); f.setAttribute('cx', n1(p[0])); f.setAttribute('cy', n1(p[1])); };
 function rattle(el, t, amp) {
   const j = shake(t) * amp;
   setT(el.querySelector('.qv'), 'rotate(' + (2.6 * j).toFixed(2) + ' -10 -160)');
@@ -186,15 +166,16 @@ function walk(el, F, t, dark) {
   F.u = u; F.y = y + 0.9 * V.stride(legsOf(el), 1 + go * (0.62 + 0.2 * seg(q, 10, 12)) * (Math.cos(Math.PI * q) - 1) );
   F.sx = 1.25 * (turned < 0.5 ? -1 : 1) * Math.max(0.12, Math.abs(2 * turned - 1));      // he hears him, and turns
   F.r = 3.5 * seg(q, 0, 0.6) * go; F.op = dark && t < T.sits ? 1 : 0;
-  const sw = Math.cos(Math.PI * q) * go, G = [64 + 5 * sw, -158 + 2 * sw], H = [-38 + 13 * sw, -142 + 5 * Math.abs(sw)];
-  setArm(el, 'a1', joint([12, -204], [36, -164], G)); fist(el, '.f1', G);
-  el.querySelector('.a2').setAttribute('d', joint([-10, -204], [-36 + 4 * sw, -176], H)); fist(el, '.f2', H);
+  const sw = Math.cos(Math.PI * q) * go, G = [74 + 5 * sw, -164 + 2 * sw], H = [-44 + 13 * sw, -140 + 5 * Math.abs(sw)];
+  CAST.lay(el, 'near', [25, -206], [44, -170], G); CAST.lay(el, 'far', [-18, -206], [-40 + 4 * sw, -174], H);
   setBow(el.querySelector('.bow'), G, null, 0, 0.16 + 0.05 * sw);
   rattle(el, t, 1);
   const w = 0.35 + 0.65 * seg(q, 0, 1) * go, f = (s, k) => (5 + 9 * w) * s * Math.sin(t * 6.2 - 4 * s + k);        // his cloak, behind him
   const P = (s, k) => n1(-18 - (30 + 62 * w) * s + f(s, k) * 0.35) + ' ' + n1(-216 + (128 - 44 * w) * s + f(s, k)), Q = (s) => n1(-6 - (24 + 40 * w) * s) + ' ' + n1(-208 + (138 - 16 * w) * s + f(s, 1.1));
   el.querySelector('.cape').setAttribute('d', 'M18 -218 L' + [0, 0.25, 0.5, 0.75, 1].map((s) => P(s, 0)).join(' L') + ' L' + [1, 0.75, 0.5, 0.25, 0].map(Q).join(' L') + ' Z');
-  el.querySelector('.capef').setAttribute('d', [0.35, 0.7].map((m) => 'M' + [0.15, 0.4, 0.65, 0.92].map((s) => { const a = P(s, 0).split(' ').map(Number), b = Q(s).split(' ').map(Number); return n1(lerp(a[0], b[0], m)) + ' ' + n1(lerp(a[1], b[1], m)); }).join(' L')).join(' '));
+  const on = (s, m) => { const a = P(s, 0).split(' ').map(Number), b = Q(s).split(' ').map(Number); return n1(lerp(a[0], b[0], m)) + ' ' + n1(lerp(a[1], b[1], m)); };
+  el.querySelector('.capef').setAttribute('d', [0.35, 0.7].map((m) => 'M' + [0.15, 0.4, 0.65, 0.92].map((s) => on(s, m)).join(' L')).join(' '));
+  el.querySelectorAll('.st').forEach((e, i) => setT(e, 'translate(' + on(...CLOAK[i]) + ') scale(' + (0.75 + 0.35 * hash(i, 11)).toFixed(2) + ')'));
 }
 
 const LOOSED = [T.note, HITS.m0 - 0.42, HITS.m1 - 0.42];
@@ -217,12 +198,10 @@ function sit(el, F, t) {
   const lean = lerp(5, -3, p) + (shot !== undefined ? -2 : 0);
   [el.querySelector('.up'), el.querySelector('.up2')].forEach((g) => setT(g, 'translate(-4 58) rotate(' + lean.toFixed(2) + ' 0 -150)'));
   const low = t < T.reach + 0.4 ? 1 - eio(seg(t, T.reach - 0.1, T.reach + 0.4)) : 0, g2 = mix(G, [86, -166], low);
-  setArm(el, 'a1', joint([14, -204], mix([60, -198], [46, -166], low), g2)); fist(el, '.f1', g2);
-  el.querySelector('.a2').setAttribute('d', ''); fist(el, '.f2', [-300, 900]);
-  setArm(el, 'a3', joint([-8, -204], E, H)); fist(el, '.f3', H);
+  CAST.lay(el, 'near', [25, -205], mix([64, -198], [50, -168], low), g2); CAST.lay(el, 'far', [-17, -205], E, H);
   setBow(el.querySelector('.up2 .bow'), g2, string, p, 0.10 * low + off * 0.01);
   const nk = el.querySelector('.nock'); nk.style.opacity = arrow; setT(nk, 'translate(' + n1(H[0]) + ' ' + n1(H[1]) + ') rotate(' + (ang + (p > 0 ? 1.1 : 0)).toFixed(1) + ')');
-  setT(el.querySelector('.hd'), 'translate(4 -22) rotate(' + (3 * p).toFixed(2) + ' 6 -196)');
+  CAST.nod(el, 3 * p);
   el.querySelectorAll('.qa').forEach((a, i) => { a.style.opacity = i === 3 && t > T.reach + 0.62 ? 0 : 1; });
   F.y = 704; F.r = 0;
 }
@@ -249,18 +228,19 @@ function fallDog(w, k, F, t, i) {
   el.querySelector('.stk').innerHTML = t >= h ? stuck(16, -66, 164, 0.8) : '';
 }
 function fallMan(w, i, F, t) {
-  const [, face, kind] = CROWD[i], k = 'h' + i, h = HITS[k], el = w.el[k], away = face === 'R';
+  const [, face, m] = CROWD[i], armed = ARMED.includes(m), k = 'h' + i, h = HITS[k], el = w.el[k], away = face === 'R';
   const run = away ? clamp((Math.min(t, h) - T.men - 0.35) / 0.3) : 0, far = away ? 95 * Math.max(0, Math.min(t, h) - T.men - 0.45) : 0;
   const hit = eo(seg(t, h, h + 0.1)), q = seg(t, h + 0.16, h + 0.72), down = q * q * (1.5 - 0.5 * q);
   F.sx = away ? 1.1 : -1.1; F.u += far + 20 * hit + 16 * down;
   const st = away ? Math.cos((far) * 0.075) : 1;
   const bob = V.stride(legsOf(el), lerp(1 + run * (st - 1), 0.35, down));
   F.r = 7 * hit * (1 - q) + 87 * down + 2.4 * bump(t, h + 0.72, h + 0.92) * -1 + 3 * run * (1 - hit) + 0.7 * Math.sin(t * 1.4 + i * 2) * (1 - hit);
-  F.y = 704 + bob - (kind === 'star' || kind === 'dots' ? 30 : 27) * down;
-  if (el.querySelector('.a1')) {
+  F.y = 704 + bob - (armed ? 30 : 27) * down;
+  CAST.shut(el, seg(t, h + 0.8, h + 1.0));
+  if (!armed) {
     const up = away ? 0.5 + 0.5 * run : (i ? eio(seg(t, T.men + 0.2, T.men + 0.7)) : 0.6 + 0.4 * eio(seg(t, T.men, T.men + 0.5))), fl = down;           // an arm before the face, or both flung wide
-    setArm(el, 'a1', joint([16, -208], mix(mix([34, -170], [46, -214], up), [44, -240], fl), mix(mix([44, -132], [58, -262], up), [66, -286], fl)));
-    el.querySelector('.a2').setAttribute('d', joint([-14, -208], mix([-32, -172], [-46, -226], fl), mix([-30, -134], [-60, -274], fl)));
+    CAST.lay(el, 'na', [23, -206], mix(mix([38, -172], [50, -214], up), [46, -238], fl), mix(mix([44, -138], [58, -256], up), [62, -278], fl));
+    CAST.lay(el, 'fa', [-14, -207], mix([-31, -176], [-42, -224], fl), mix([-28, -142], [-54, -262], fl));
   }
   el.querySelector('.stk').innerHTML = t >= h ? stuck(away ? -16 : 14, -186, away ? 8 : 172, 0.95) : '';
 }
@@ -294,7 +274,7 @@ function anim(t, F, w, dark) {
   PYRES.forEach(([i, a]) => {
     const f = F['p' + i], g = eo(seg(t, a, a + 0.8)), el = E['p' + i];
     f.op = t >= T.fire && (!i || t > a - 0.3) ? 1 : 0; if (!f.op) return;
-    V.stride(legsOf(el), 0.12); setArm(el, 'a1', joint([14, -206], [30, -172], [14, -142])); el.querySelector('.a2').setAttribute('d', joint([-14, -208], [-24, -170], [-14, -132]));
+    V.stride(legsOf(el), 0.12); CAST.lay(el, 'na', [23, -206], [34, -172], [12, -146]);
     f.sx *= 0.87; f.sy *= i ? eio(seg(t, a - 0.3, a + 0.1)) : 1;                     // (the first is there when we come to it)
     el.querySelectorAll('.fl').forEach((e, j) => {
       const [x, s, n] = TONGUES[j], v = t * (7 + 1.3 * (n % 3)) + n * 2.3 + i * 1.9, from = a + 0.006 * (54 - x), late = i ? clamp(g * 1.6 - 0.12 * j) : eo(seg(t, from, from + 0.9));      // (the first catches at his feet)

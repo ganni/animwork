@@ -4,13 +4,12 @@
 //   node iliad/test/father/build.mjs --stills 5,40.5,71.25     father-5.png ... to look at
 //   node iliad/test/father/build.mjs --clay                    clay-with.png, clay-without.png: its last frame, and that without him
 //   node iliad/test/father/build.mjs --render [--parts 3]      father.mp4, silent, 24 fps, up to the frame before the shore
-import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, renameSync, writeFileSync, copyFileSync } from "node:fs";
 import path from "node:path";
+import { render, run } from "../draw.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion";
-const RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
 const OUT = path.join(ROOT, "renders", "iliad", "father"), FPS = 24;
 const read = (f) => readFileSync(f, "utf8");
 const { cues } = JSON.parse(read(path.join(HERE, "..", "audio", "ep1-s3-4.json")));
@@ -18,7 +17,7 @@ const END = cues.find((c) => c.scene === 4).start, FRAMES = Math.floor(END * FPS
 
 function assemble(dir, extra = "") {
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "shared.js"), read(`${KIT}/shared.js`) + "\n" + read(`${KIT}/books.js`) + `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\n${extra}`);
+  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, path.join(ROOT, "iliad", "ep1", "people.js"), path.join(ROOT, "iliad", "ep1", "people_fine.js"), path.join(ROOT, "iliad", "ep1", "cast.js")].map(read).join("\n") + `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\n${extra}`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
   copyFileSync(path.join(HERE, "father.js"), path.join(dir, "father.js"));
   const spec = JSON.parse(read(`${KIT}/books.json`));
@@ -28,9 +27,6 @@ function assemble(dir, extra = "") {
   writeFileSync(path.join(dir, "scenes.json"), JSON.stringify(spec, null, 2));
   return dir;
 }
-const run = (cmd, ...a) => new Promise((ok, fail) => spawn(cmd, a, { stdio: ["ignore", "ignore", "pipe"] })
-  .on("exit", (c) => (c ? fail(new Error(`${cmd} ${a.join(" ")}: exit ${c}`)) : ok())).stderr.on("data", (d) => /rror/.test(d) && process.stderr.write(d)));
-const render = (...a) => run("node", RENDERER, ...a).catch(() => run("node", RENDERER, ...a));     // (Chrome sometimes fails to start beside another)
 
 const [what, value] = process.argv.slice(2), dir = assemble(path.join(OUT, "export"));
 if (what === "--stills") {

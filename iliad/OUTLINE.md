@@ -1,10 +1,10 @@
 # The Iliad: outline
 
-Nine episodes, 124:15 in all, 43:50 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 124:15 in all, 43:10 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D |
 |---|---|---|---|---|
-| 1 | The quarrel | 1-2 | 14:50 | 2:35 |
+| 1 | The quarrel | 1-2 | 14:50 | 1:55 |
 | 2 | The duel and the broken truce | 3-5 | 11:10 | 2:20 |
 | 3 | Hector's farewell | 6-7 | 12:05 | 6:20 |
 | 4 | The embassy | 8-10 | 12:20 | 4:50 |
@@ -32,7 +32,7 @@ Lengths come from the English scripts at about 145 spoken words a minute, plus r
 | 6 | The assembly | Vase | 1.53-187 | 2:45 |
 | 7 | The hand | Vase | 1.188-222 | 0:45 |
 | 8 | The staff. Nestor tries to make peace | Vase | 1.223-305 | 1:15 |
-| 9 | Briseis | 3D | 1.318-348 | 0:40 |
+| 9 | Briseis | Vase | 1.318-348 | 0:40 |
 | 10 | The mother | 3D | 1.348-430 | 1:15 |
 | 11 | The daughter | Vase | 1.430-492 | 0:25 |
 | 12 | The nod | Vase | 1.493-611 | 1:20 |

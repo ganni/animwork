@@ -414,8 +414,9 @@ def s15(s):
     s.duduk(s.E(1) + 0.15, s.end - s.E(1) - 0.2, 0.9, 0.36)                           # the same phrase, left unfinished
 
 
-for n in [int(a) for a in sys.argv[1:]] or [1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]:
-    scene = Scene(n)
-    scene.music = []
-    globals()[f"s{n}"](scene)
-    scene.write()
+if __name__ == "__main__":                                                            # (scripts/iliad/sword_sound.py takes its tools from here; scene 1 is made there)
+    for n in [int(a) for a in sys.argv[1:]] or [2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]:
+        scene = Scene(n)
+        scene.music = []
+        globals()[f"s{n}"](scene)
+        scene.write()

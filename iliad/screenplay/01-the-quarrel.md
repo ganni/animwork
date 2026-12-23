@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 14:50, of which 2:35 in 3D.
+Books 1 and 2. Target 14:50, of which 1:55 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
@@ -244,9 +244,9 @@ The ring breaks up. Achilles walks one way, and everyone else the other. The vas
 
 ## 9. Briseis
 
-3D · Il. 1.318-348 · 0:40
+VASE · Il. 1.318-348 · 0:40
 
-**Step-off.** Achilles, sitting by his hut, seen from behind: fair hair, bare forearms on his knees. Morning, grey. Beyond him two men are standing on the sand. They have been there for some time. `[staging: the morning, the wait]`
+Agamemnon, in his chair, puts out an arm. Two heralds with white cloaks bow to him. They turn and walk, past ship after ship. They go slower and slower. `[staging: the walk]`
 
 **NARRATOR**
 > Agamemnon hasn't come himself. He has sent two heralds for Briseis. They didn't want to come, and now they stand in front of Achilles, ashamed, and can't bring themselves to say why they are here.
@@ -254,16 +254,18 @@ The ring breaks up. Achilles walks one way, and everyone else the other. The vas
 **AS ACHILLES** (kindly)
 > Come closer. My quarrel is with the man who sent you, and none of this is your doing. Patroclus, my friend, bring her out, and let them take her.
 
-Patroclus gets up from beside him. He goes into the hut. He comes out with a young woman, and lets go of her arm.
+Patroclus gets up from beside him. He goes into the hut, and he is lost in the black of the doorway. Out of the black comes a white face. He leads her out, and lets go of her arm.
 
-She walks between the heralds, away up the beach. We stay on Achilles' hands, then on her back, growing smaller.
+She walks between the heralds, and the vase turns with them. We stay a moment on Achilles' hands. Then he goes round the edge of the vase.
 
 **NARRATOR**
 > She goes with them, and she doesn't want to go.
 
-She turns her head once. `[staging: the look back]`
+She turns her head once. Where he was, there is only the edge. `[staging: the look back]`
 
 (silence)
+
+**Step-off.** Achilles, painted from behind, sitting by a painted sea. The clay goes grey, and the sea is wet.
 
 ---
 

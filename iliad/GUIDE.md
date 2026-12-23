@@ -74,6 +74,12 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 
 **Vase.** The existing black-figure kit in `~/codes/bookish/the-iliad/motion/`: ochre clay, black glaze, added red and white, background `#17110E`. Women's skin is in added white. Each book opens with its existing panel as a card (`ХАЙЛААН I` to `ХАЙЛААН XXIV`). Books 11 to 18 are one day, so the painted sun crosses the sky through Episodes 5 to 7.
 
+**Each place has its own clay** (approved 2026-12-23), as the potters' cities had. The camp, and everywhere not named here: orange. Troy: pale cream with purple-red, as in Corinth. Olympus: white ground, as on the vases for the dead. Night that a god brings: black, with clay figures. The colour never changes under a picture: it changes at a cut, or the vase turns past a painted border to its other side. The one exception is the sunrise that opens the assembly (Episode 1, scene 6). Where Troy and the camp meet, the border stands between them. In code: `CAST.grounds` and `CAST.border` in `ep1/cast.js`.
+
+**The vase is a real one** (approved 2026-12-23). A vase scene is still drawn flat, in the kit, as before; as a last step `iliad/vase3d/` wraps each picture round a clay amphora and lights it: glaze that shines, brush streaks, fine cracks, a floor, handles. The scene's code doesn't change for it. `zsh iliad/vase3d/build.sh` once, then `film.py --stills NAME t,t` to look and `film.py --film NAME` for the film (about 4 seconds of work for each second of film, at 1280 wide). What a scene needs beside its own picture (a flame in the dark, a stretch of bare shoulder, the night's edge) is in `SCENES` in `unroll.mjs`.
+
+**What is only spoken of is scratched** in the clay, thin and without glaze; what happens is painted.
+
 **3D.** The look reached in the farewell film: low sun, long shadows, cool light in the shade, strand hair. Eevee. Few people, few objects, real distance between them.
 
 **Type.** Forum for titles, Alegreya Sans for text, Cormorant Garamond for captions, as in the vase intro.
@@ -148,7 +154,7 @@ One episode at a time, published before the next one is built. Agreed on 2026-12
    - The whole scene at half size (960x540), rendered once. After it, only mistakes are fixed.
    - Full size comes once, when the whole episode is approved.
 3. **Design around faces.** Backs, hands, silhouettes, distance, the listener.
-4. **A cast kit, not single sculpts.** One body serves several people: Chryses for Priam and Nestor, Andromache for Helen and Briseis, Hector or Achilles for Patroclus. Places are built once too. On the vase, each character's look is in `ep1/cast.js`, and the rough board grows into the finished scene.
+4. **A cast kit, not single sculpts.** One body serves several people: Chryses for Priam and Nestor, Andromache for Helen and Briseis, Hector or Achilles for Patroclus. Places are built once too. On the vase, each character is known from the black shape alone: the drawings are in `ep1/people_fine.js` (those not redrawn yet in `ep1/people.js`), what moves them is in `ep1/cast.js`, all side by side in `ep1/lineup.sh`. Every scene, rough or finished, takes its people from there, and the rough board grows into the finished scene.
 5. **Prove a new place or light on one still** before planning scenes around it. Achilles from behind comes first (Episode 1), then the firelit hut (Episode 4).
 6. **Prepare once, then replay.** Bake the character's movement and cloth once, as the shore does, instead of rebuilding them for every render. Where the camera can stay still, render the background once and redraw only the person (not tried yet; scene 10 of Episode 1 is the test).
 7. **Let the computer check movement** before anyone watches it: sliding feet, creeping hems, boiling cloth, jumps at cuts. A mistake found twice becomes a check.
