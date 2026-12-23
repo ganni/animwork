@@ -21,7 +21,7 @@ static void mk(Tex*t,uint8_t*src,int w,int h,int ch,int lv){ for(int i=1;i<t->lv
 void set_static(uint8_t*p,int w,int h){mk(&S,p,w,h,3,6);} void set_detail(uint8_t*p,int w,int h){mk(&N,p,w,h,4,6);} void set_dyn(uint8_t*p,int w,int h,int ch){mk(&D,p,w,h,ch,4);}
 // ---- places round the vase: each has its own clay (pal 0: the camp's); night: the colours change about
 typedef struct{float lo,hi;int night,pal;}Zone;static Zone Z[8];static int nZ=0;
-typedef struct{float SL[4][4],LK[4][3],clay[3],red[3],white[3];}Pal;static Pal PL[4];
+typedef struct{float SL[4][4],LK[4][3],clay[3],red[3],white[3],PT[4][3];}Pal;static Pal PL[4];
 static float *FR=0,*FW=0;static int nF=0;static float F0,F1;      // the brushed front of the night: its u, and the u to which it is still wet, for every v from F0 on in steps of F1
 void set_zones(const float*z,int n){nZ=n;for(int i=0;i<n;i++){Z[i].lo=z[i*4];Z[i].hi=z[i*4+1];Z[i].night=(int)z[i*4+2];Z[i].pal=(int)z[i*4+3];}}
 void set_palette(int i,const float*p){memcpy(&PL[i],p,sizeof(Pal));}
@@ -109,7 +109,9 @@ static V3 surf(V3 pr,V3 Vw,float si,V3 hnm,int id,const U*u,float px,float rn,fl
  if(id!=1){sg=1;sr=sw=0;}
  V3 cs=wet>0?v(mix(clay.x,.102f,.6f*wet),mix(clay.y,.025f,.6f*wet),mix(clay.z,.007f,.6f*wet)):clay;V3 al=add(add(mul(cs,cl(1-sg-sr-sw)),mul(gl,sg)),add(mul(red,sr),mul(wht,sw)));
  if(A>0){float w4[4]={G0,R0,W0,1-G0-R0-W0};const float A4[4][3]={{gl.x,gl.y,gl.z},{red.x,red.y,red.z},{wht.x,wht.y,wht.z},{clay.x,clay.y,clay.z}};float o3[3];
-   for(int k=0;k<3;k++){float r=0;for(int i=0;i<4;i++){float q=mn(A4[i][k]/pal->LK[i][k],i==3?1.f:2.2f);r+=w4[i]*(i==0?mix(1,q,w4[0]*w4[0]):q);}o3[k]=dec(cl(CC[k]))*r;}V3 pa=add(add(mul(clay,w4[3]),mul(gl,w4[0])),add(mul(red,w4[1]),mul(wht,w4[2])));float pure=mx(ss(.88f,.99f,w4[3]),ss(.88f,.99f,w4[0]));pa=v(mix(o3[0],pa.x,pure),mix(o3[1],pa.y,pure),mix(o3[2],pa.z,pure));al=add(mul(pa,A),mul(al,1-A));}
+   for(int k=0;k<3;k++){float r=0;for(int i=0;i<4;i++){float q=mn(A4[i][k]/pal->LK[i][k],i==3?1.f:2.2f);r+=w4[i]*(i==0?mix(1,q,w4[0]*w4[0]):q);}o3[k]=dec(cl(CC[k]))*r;}V3 pa=add(add(mul(clay,w4[3]),mul(gl,w4[0])),add(mul(red,w4[1]),mul(wht,w4[2])));
+   float off=0;for(int k=0;k<3;k++){float m=0;for(int i=0;i<4;i++)m+=w4[i]*pal->PT[i][k];off=mx(off,fabsf(CC[k]-m));}      // how far the colour is from anything the four slips can make: gold on a white ground is not clay
+   float pure=mx(ss(.88f,.99f,w4[3])*(1-ss(.09f,.16f,off)),ss(.88f,.99f,w4[0]));pa=v(mix(o3[0],pa.x,pure),mix(o3[1],pa.y,pure),mix(o3[2],pa.z,pure));al=add(mul(pa,A),mul(al,1-A));}
  // lighting
  float nk=dot(N0,Lk),dk=cl((nk+.10f)/1.10f);float sh=nk>-.1f?shade_sm(pr,id==1?N0:N0,38,rn):0;dk*=mix(sh,1,.04f);
  float dr=cl((dot(N0,nrm(v(.93f,.12f,-.12f)))+.15f)/1.15f),up=N0.y*.5f+.5f;

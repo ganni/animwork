@@ -62,7 +62,7 @@ SLIPS = [(("17110E", "9A3324", "F1E6D2", "E3A73A"), (.72, .288, .062), (.205, .0
 def palettes():
     for i, (paint, clay, red, white) in enumerate(SLIPS):
         c = np.array([hexed(h) for h in paint]); solve = np.linalg.inv(np.vstack([c.T, np.ones(4)]))       # colour -> how much of each slip
-        L.set_palette(i, P(np.concatenate([solve.ravel(), light(c).ravel(), clay, red, white]).astype(np.float32)))
+        L.set_palette(i, P(np.concatenate([solve.ravel(), light(c).ravel(), clay, red, white, c.ravel()]).astype(np.float32)))
 
 
 L.set_static.argtypes = L.set_detail.argtypes = [ctypes.c_void_p] + [ctypes.c_int] * 2
