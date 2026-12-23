@@ -4,9 +4,10 @@ He is sculpted already seated, not bent into it: knees up, forearms on them, hea
 the hips, the knees and the wrists. A big young man of 1.86 m, fair hair to the shoulder blades, no beard, bare arms, an
 undyed linen tunic; the red cloak of his figure on the vase has come off his shoulders and lies round him on the sand.
 
-    blender -b --factory-startup -P scripts/iliad/achilles.py -- [--parts skin,tunic,cloak,hair [--reuse]] [--draft] [--look back,right,left,front,hand]
-saves renders/cache/achilles_sit.blend (objects achx_*; he faces -Y, sits on z = 0 with his hips over the origin, metres)
-and, with --look, renders tests of him into renders/iliad/achilles/. The picture itself is achilles_still.py.
+    blender -b --factory-startup -P scripts/iliad/achilles.py -- [--parts skin,tunic,cloak,hair [--reuse]] [--draft] [--arms knees] [--look back,right,left,front,hand]
+saves renders/cache/achilles.blend (objects achx_*; he faces -Y, sits on z = 0 with his hips over the origin, metres) and,
+with --look, renders tests of him into renders/iliad/achilles/. His arms are held out free there: achilles_move.py lays them
+on his knees, and moves them. With --arms knees they are sculpted on the knees, for good (achilles_sit.blend, the first still).
 
 Centimetres here, x to his left, y backward, z up, the ground at 0. The tools are the farewell film's (scripts/cast) and
 Chryses' (chryses_real.py); nothing in those files is changed.
@@ -36,8 +37,11 @@ V3 = lambda *a: np.array(a, np.float32)
 HIP, KNEE, ANK = V3(10.0, 0.0, 10.5), V3(20.0, -33.5, 39.0), V3(14.5, -61.5, 8.0)
 SHO, NECK = V3(21.6, 0.5, 55.0), V3(0, 1.0, 59.0)
 # each arm in the left arm's terms (the right is mirrored): elbow, wrist, where the fingers point, where the back of the hand looks
-ARMS = {"L": dict(elb=V3(25.5, -26.0, 46.0), wri=V3(12.5, -48.5, 46.5), to=(-0.30, -0.62, -0.72), back=(0.15, -0.70, 0.55), curl=(26, 34, 22), fan=(0, 4, 9, 15)),
-        "R": dict(elb=V3(25.0, -27.5, 47.0), wri=V3(16.0, -51.8, 47.0), to=(-0.12, -0.56, -0.82), back=(0.10, -0.80, 0.50), curl=(17, 27, 17), fan=(0, 5, 8, 13))}
+KNEES = {"L": dict(elb=V3(25.5, -26.0, 46.0), wri=V3(12.5, -48.5, 46.5), to=(-0.30, -0.62, -0.72), back=(0.15, -0.70, 0.55), curl=(26, 34, 22), fan=(0, 4, 9, 15)),
+         "R": dict(elb=V3(25.0, -27.5, 47.0), wri=V3(16.0, -51.8, 47.0), to=(-0.12, -0.56, -0.82), back=(0.10, -0.80, 0.50), curl=(17, 27, 17), fan=(0, 5, 8, 13))}
+# held out clear of everything, thumbs up, half way between all he does with them: the one that can move (achilles_move.py)
+FREE = {s: dict(elb=V3(31.5, -25.4, 50.8), wri=V3(31.5, -50.6, 56.5), to=(0.0, -0.975, 0.22), back=(1.0, 0.0, 0.15), curl=(13, 18, 11), fan=(0, 2, 4, 7)) for s in "LR"}
+ARMS = KNEES if ("--arms", "knees") in zip(sys.argv, sys.argv[1:]) else FREE
 HAND = 21.6                                 # the hand's unit in cm: knuckles at 0.45 of it, the longest finger 0.4
 BOW, YAW = math.radians(23), math.radians(-13)      # his head: down, and turned to his right
 
@@ -152,10 +156,13 @@ def arm(Q, A):
     d = smin(d, muscle(Q, a, e, up, 0.55, (0.7, -2.0), (2.9, 3.0, 8.4)), 1.5)        # biceps, on the inner side
     d = smin(d, muscle(Q, a, e, up, 0.46, (-1.8, 1.0), (3.4, 2.9, 9.0)), 1.6)        # triceps, below
     d = smin(d, ball(Q, tuple(e + (e - w) / np.linalg.norm(e - w) * 2.4 + V3(0.2, 0.4, -0.8)), 1.7), 1.4)       # point of the elbow
-    d = smin(d, chain(Q, [e, e + (w - e) * 0.3, e + (w - e) * 0.68, w], [3.7, 3.8, 2.95, 2.55], 1.2), 1.6)
-    d = smin(d, muscle(Q, e, w, up, 0.24, (1.1, 1.5), (2.5, 2.4, 7.2)), 1.4)         # the forearm's two bellies
-    d = smin(d, muscle(Q, e, w, up, 0.28, (-0.9, -1.5), (2.7, 2.6, 7.4)), 1.4)
-    return smin(d, muscle(Q, e, w, up, 0.80, (0.3, 1.3), (1.0, 1.0, 6.0)), 1.2)      # the outer bone, near the wrist
+    T = np.linspace(0, 1, 24)                                                       # (tapering all the way: with few points it had rings)
+    d = smin(d, chain(Q, [e + (w - e) * t for t in T], [CR.curve_at([(0, 3.6), (0.2, 3.75), (0.45, 3.25), (0.72, 2.6), (0.9, 2.42), (1, 2.45)], t) + 0.12 for t in T]), 1.6)      # (hard joints: soft ones swell, and showed as stripes)
+    d = smin(d, muscle(Q, e, w, up, 0.24, (1.2, 1.6), (2.4, 2.3, 8.6)), 1.6)         # the forearm's two bellies
+    d = smin(d, muscle(Q, e, w, up, 0.27, (-0.9, -1.6), (2.6, 2.5, 8.8)), 1.6)
+    d = smin(d, muscle(Q, e, w, up, 0.13, (2.0, 0.9), (1.7, 1.6, 6.4)), 1.8)         # the muscle that starts above the elbow, on the thumb's side
+    d = smin(d, chain(Q, [e + (w - e) * t + V3(0, 0, -1.7) for t in (0.05, 0.4)] + [w + V3(0, 0, -1.3)], [1.2, 0.95, 0.8]), 1.3)        # the bone along the underside
+    return smin(d, muscle(Q, e, w, up, 0.94, (0.6, 1.9), (0.85, 0.85, 1.6)), 0.9)    # and its end, the knob at the wrist
 
 
 def joints(A):
@@ -176,14 +183,14 @@ def joints(A):
 
 
 STYLE = dict(sculpt_hand.STYLES["man"])
-for A in ARMS.values():
+for A in (*KNEES.values(), *FREE.values()):
     z = -np.array(A["to"]) / np.linalg.norm(A["to"])
     x = np.array(A["back"]) - z * np.dot(A["back"], z)
     x = x / np.linalg.norm(x)
     A["M"] = np.stack([x, np.cross(z, x), z], 1).astype(np.float32)                  # columns: back of the hand, away from the thumb, up the arm
     A["J"] = joints(A)
     arm_ = (A["elb"] - A["wri"]) @ A["M"] / HAND
-    A["wrist"] = ((np.zeros(3), 2.45 / HAND), (arm_ * 0.34, 2.75 / HAND))
+    A["wrist"] = ((np.zeros(3), 2.45 / HAND), (arm_ * 0.34, 1.2 / HAND))             # it thins out inside the arm: its end was a ring in the skin
     A["mid"] = A["wri"] - A["M"][:, 2] * 7.0
 
 
@@ -210,8 +217,8 @@ def body(P, arms=True):
             b = arm(M, ARMS[s])
             on = np.sqrt(((M - ARMS[s]["wri"]) ** 2).sum(1)) < 34
             if on.any():
-                b[on] = smin(b[on], hand_at(M[on], ARMS[s]), 0.9)
-            d = smin(d, b, np.where(P[:, 2] > 47, 2.2, 0.35))                         # the forearm lies on the knee, not in it
+                b[on] = smin(b[on], hand_at(M[on], ARMS[s]), 1.5)
+            d = smin(d, b, np.where((P[:, 2] > 47) & (P[:, 1] > -16), 2.2, 0.35))     # the forearm lies on the knee, not in it
     return -smin(-d, P[:, 2] + 0.2, 0.8)                                             # flat where he sits
 
 
@@ -274,7 +281,7 @@ def scalp(q):
     a = np.arctan2(np.abs(q[:, 0]), -(q[:, 1] - 0.9))
     line = np.interp(a, [0, 0.45, 0.8, 1.05, 1.25, 1.5, 1.8, 2.4, 3.15], [7.2, 7.4, 6.2, 4.0, 1.6, -0.6, -2.6, -7.0, -8.6])
     ear = np.exp(-(((np.abs(q[:, 0]) - 7.4) / 1.3) ** 2 + ((q[:, 1] - 1.2) / 1.9) ** 2 + ((q[:, 2] + 1.2) / 2.9) ** 2))
-    return sstep(line - 0.3, line + 0.8, q[:, 2]) * (1 - np.clip(1.6 * ear, 0, 1))
+    return sstep(line - 0.3, line + 0.8, q[:, 2]) * (1 - np.clip(1.6 * ear, 0, 1)) * ((q ** 2).sum(1) < 15.0 ** 2)      # (and not on his hands)
 
 
 def near_hand(c):
@@ -285,7 +292,7 @@ def near_hand(c):
 
 
 def skin(h):
-    P, F = S.nets(field, (-36, -92, -2), (36, 22, 92), h)
+    P, F = S.nets(field, (-42, -92, -2), (42, 22, 92), h)
     P = S.relax(field, P, F, h)
     ng = []
     head_ = lambda c: (in_head(c)[:, 2] > -11) & (c[:, 2] > 60)
@@ -301,7 +308,7 @@ def skin(h):
 
 def solid(h=2.4):
     """What the cloth falls on: him, a little thicker, and the sand."""
-    P, F = S.nets(lambda p: field(p) - 0.3, (-40, -92, -2), (40, 26, 92), h, polish=2)
+    P, F = S.nets(lambda p: field(p) - 0.3, (-46, -92, -2), (46, 26, 92), h, polish=2)
     o = S.mesh(P_ + "solid", P, F)
     x, y = np.meshgrid(np.linspace(-130, 130, 40), np.linspace(-130, 130, 40), indexing="ij")
     i, j = np.meshgrid(np.arange(39), np.arange(39), indexing="ij")
@@ -465,6 +472,13 @@ def cloak(seg=150, rows=52, frames=20):
 
 # ---------------------------------------------------------------- his hair
 
+def under_hair(p):
+    """What his hair lies on: the tunic, and the hair beneath, which spans the hollow behind his bent neck. (Without that
+    it went down into the hollow and up over his shoulders, and looked like two pieces: a wig and a cape.)"""
+    q = np.stack([np.abs(p[:, 0]), p[:, 1], p[:, 2]], 1)
+    return smin(trunk(q) - 2.0, chain(q, [(3.0, -5.0, 76.0), (4.5, 0.9, 63.5), (6.5, 6.6, 48.0)], [6.0, 6.6, 6.6], 2.0), 3.0)
+
+
 def hair(o, dens=1.0):
     """Fair, to the shoulder blades, uncombed: it falls with his bent head, and the wind off the sea moves it a little."""
     P = np.empty(len(o.data.vertices) * 3, np.float32)
@@ -480,15 +494,15 @@ def hair(o, dens=1.0):
             for v in p.vertices:
                 ar[v] += p.area / len(p.vertices)
     P, N, q, ar = P[at], N[at], q[at], ar[at]
-    keep, linen = S.field, lambda p: trunk(np.stack([np.abs(p[:, 0]), p[:, 1], p[:, 2]], 1)) - 2.0
-    S.field = lambda p, E=None, arms=True: np.minimum(field(p, None, True), linen(p.astype(np.float32)))        # it lies on the tunic, not in it
+    keep = S.field
+    S.field = lambda p, E=None, arms=True: np.minimum(field(p, None, False), under_hair(p.astype(np.float32)))        # it lies on the tunic, not in it
     m = D.hair_material(P_ + "hair", "#94724b", "#f4e2be", 0.44, 0.28)
     nt = m.node_tree
     # (lock by lock lighter and darker: dyed all alike it was a wig)
     lk, mr = nt.nodes.new("ShaderNodeAttribute"), nt.nodes.new("ShaderNodeMix")
     lk.attribute_name = "lock"
     mr.data_type, mr.blend_type = "RGBA", "MULTIPLY"
-    mr.inputs[7].default_value = (0.50, 0.42, 0.34, 1)
+    mr.inputs[7].default_value = (0.62, 0.53, 0.44, 1)
     p = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     was = p.inputs["Base Color"].links[0].from_socket
     for a_, b_ in ((lk.outputs["Fac"], mr.inputs[0]), (was, mr.inputs[6]), (mr.outputs[2], p.inputs["Base Color"])):
@@ -501,11 +515,14 @@ def hair(o, dens=1.0):
     nt.links.new(mx.outputs[0], out.inputs[0])
     g, w = np.array((0, 0, -1.0)), np.array((0.08, 0.13, 0.0))
     back = RH @ V3(0, 1.0, 0.1)
-    # long at the back and the crown, shorter at the temples
-    ln = lambda p: np.interp(in_head(p)[:, 1], [-7, -3, 2, 8], [17.0, 20.0, 24.0, 25.0]) + 5.0 * sstep(4, 10, in_head(p)[:, 2])
-    r = 0.00010 if dens >= 1 else 0.00026
-    h = CR.grow(P_ + "hair", P, N, scalp(q) * ar + 1e-12, int(95000 * dens), 420, ln, 22, g, w, m, 7, r, stiff=0.40, wave=0.75, clump=0.42,
-                flow=0.95 * back + 0.60 * g, fly=0.05, uneven=0.16)
+    # the higher it starts, the longer: so it all ends about his shoulder blades, and thins out there (the hair of the crown
+    # used to stop at his shoulders, in a step above the hair of the nape, and that made a wig of it)
+    # (in Cycles a strand is as thin as it really is: many ends all along the back were a veil he could be seen through;
+    # so it is longer, a little thicker, and draws together into fewer locks, which end in points)
+    ln = lambda p: 1.16 * (14.0 + 1.22 * (in_head(p)[:, 2] + 8.6)) * np.interp(in_head(p)[:, 1], [-7, -3, 2], [0.72, 0.88, 1.0])
+    r = 0.00011 if dens >= 1 else 0.00026
+    h = CR.grow(P_ + "hair", P, N, scalp(q) * ar + 1e-12, int(125000 * dens), 620, ln, 24, g, w, m, 7, r, stiff=0.40, wave=0.60, clump=0.66,
+                flow=0.95 * back + 0.60 * g, fly=0.012, uneven=0.20)
     S.field = keep
     X = np.empty(len(h.data.points) * 3, np.float32)
     h.data.position_data.foreach_get("vector", X)
@@ -563,7 +580,7 @@ if __name__ == "__main__":
     say = lambda s: print(f"{s} {time.time() - T:.1f} s", flush=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     draft = "--draft" in argv
-    parts, path = opt("--parts", "skin,tunic,cloak,hair").split(","), opt("--save", os.path.join(ROOT, "renders", "cache", "achilles_sit.blend"))
+    parts, path = opt("--parts", "skin,tunic,cloak,hair").split(","), opt("--save", os.path.join(ROOT, "renders", "cache", "achilles.blend" if ARMS is FREE else "achilles_sit.blend"))
     kept = []
     if "--reuse" in argv:                   # what is not in --parts comes from the last time it was made
         made = dict(body="skin", tunic="tunic", cord="tunic", cloak="cloak", hair="hair")

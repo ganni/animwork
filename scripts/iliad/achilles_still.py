@@ -1,7 +1,7 @@
 """One picture: Achilles alone at the edge of a grey sea, seen from behind (Episode 1, scene 10; the second gate, a lit still).
 
-    blender -b --factory-startup -P scripts/iliad/achilles_still.py -- [--res 960x540] [--samples 48] [--detail 0.7] [--frame wide|near] [--out still.png]
-He comes ready made from achilles.py (renders/cache/achilles_sit.blend); the shore is shore.py and sea.py under grey.py's sky.
+    blender -b --factory-startup -P scripts/iliad/achilles_still.py -- [--res 960x540] [--samples 48] [--detail 0.7] [--frame wide|near] [--pose knees|reach] [--out still.png]
+He comes ready made from achilles.py and takes his pose from achilles_move.py; the shore is shore.py and sea.py under grey.py's sky.
 """
 import bpy, math, os, sys, time
 import numpy as np
@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import shore, grey
+import achilles_move, shore, grey
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 opt = lambda k, d: argv[argv.index(k) + 1] if k in argv else d
@@ -18,11 +18,9 @@ say = lambda s: print(f"{s} {time.time() - T:.1f} s", flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
-with bpy.data.libraries.load(opt("--man", os.path.join(shore.ROOT, "renders", "cache", "achilles_sit.blend"))) as (src, dst):
-    dst.objects = src.objects
-him = [o for o in dst.objects if o]
-for o in him:
-    sc.collection.objects.link(o)
+man = achilles_move.Achilles()
+man.pose(**achilles_move.POSES[opt("--pose", "knees")], t=float(opt("--t", "3.0")))
+him = man.objs
 bpy.context.view_layer.update()
 
 AT, FACING = Vector((0.0, -0.95, 0.0)), math.radians(float(opt("--facing", "-40")))     # on the wet sand; he looks out to sea, his back to the ships
