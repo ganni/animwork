@@ -1,61 +1,150 @@
-// The people of Episode 1 on the vase, each with one look that he keeps in every scene. Made from the black-figure kit
-// (window.VASE: shared.js + books.js), which has the bodies; here they get the hair, clothes and things to know them by.
+// The people of the film on the vase. How each of them looks is drawn in people_fine.js, or still in people.js (load people.js first, after
+// the kit's shared.js and books.js, then people_fine.js); here is what the scenes need besides: how to move them, and two men the kit has.
 //
-//   Achilles   long fair hair, no beard, a red cloak with a sun on it        Odysseus   a white felt cap, a white sash
-//   Agamemnon  the king of the kit: long robe, staff                         Paris      a leopard skin, long dark hair, no beard
-//   Menelaus   red hair and beard, the shield with dots                      Calchas    a white wreath and sash, a laurel branch
-//   Nestor     the old man of the kit: white hair and beard                  Thersites  small, bent, thin-haired, with a stick
-//
-// CAST.name(k) gives the drawing (k: a prefix for classes). Parts to move: .hd the head (CAST.look turns it), .ges the
-// arm he talks with (pivot 12 -206), .w-up / .w-legs / .w-kneel as in the kit (kneelTo).
+// CAST.name(o) gives the drawing (o: see people.js; those who have legs can kneel). To move them:
+//   CAST.nod(el, a, side)     the head: a degrees down, side 1 as drawn, -1 looking behind him, between them turning
+//   CAST.look(el, p)          the same in one step: p 0 forward, 1 behind him
+//   CAST.reach(el, c, b, o)   the arm of class c (na, fa) so that its hand is at b; gives the way the forearm points
+//   CAST.lay(el, c, a, e, h, turn)   the same arm through three points: shoulder, elbow, hand
+//   CAST.shut(el, p)          the eye of a soldier shut (p 1) or open (0); CAST.fallen(i) is one who lies dead on the ground
+//   CAST.gait(el, d, step)    the legs of one who has walked d: the foot on the ground stays where it is; gives how far he sinks
+//   CAST.size(name)           how large he is beside the kit's figures, for a scene that asked for him plain
+//   CAST.swordsman(near)      Achilles (plain) with his hand on his sword; CAST.draw(el, d) draws it, d from 0 to 74; his other arm: near
+//   CAST.hands(c, a, e, b, w, ['open', 'fist'])   one arm with several hands; CAST.use(el, c, 'open', b, o) shows one of them and is a reach
+//   CAST.speaker(add)         the king with his staff in the other hand (.back, bk) and this one free (na: open, fist, point)
+//   CAST.soldier(i)           one of the army, sitting ({ stand: true }: standing; bare: true: without his arms), each i another man; CAST.tall(i) is his size
+//   CAST.grounds(band, id,[[u, u, 'troy']])   gives that part of the vase the ground of another place; CAST.border() is drawn where they meet
+//   CAST.wrath(el)            puts the red round the eyes of Agamemnon (from scene 6 on), and gives it
+// V.stride and kneelTo of the kit work on them too, and the feet stay flat.
 window.CAST = (() => {
-  const V = window.VASE;
-  const HEAD = '<path class="glaze" d="M-14 -232 C-20 -254';
-  const BEARD = '<path class="glaze" d="M6 -232 L30 -234 C32 -222 30 -212 24 -202 C18 -210 10 -220 6 -232 Z"/><path class="clay-line" stroke-width="1.4" d="M12 -228 C16 -220 20 -214 23 -208 M18 -230 C21 -222 24 -216 26 -212"/>';
-  const NECK = '<path class="glaze" d="M-8 -240 L17 -238 L18 -212 L-10 -212 Z"/>';
-  const ink = 'style="stroke:var(--ground);stroke-width:2.2;stroke-linejoin:round"';
-  const rest = '<path class="arm" d="M-10 -212 C-22 -194 -26 -174 -18 -154"/>';
-  const gesture = '<g class="ges"><path class="arm" d="M12 -206 C26 -190 42 -184 58 -190"/><circle class="glaze" cx="60" cy="-191" r="7"/></g>';
+  const V = window.VASE, P = window.PEOPLE;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), RAD = Math.PI / 180, n2 = (x) => x.toFixed(2);
+  const setT = (el, s) => el && el.setAttribute('transform', s);
 
-  // A man in a tunic. hair: over the head; cloak: behind him; over: on his chest; beard: the class of its colour, or none
-  function man(k, em, o) {
-    const beard = o.beard ? BEARD.replace('class="glaze"', 'class="' + o.beard + '"') : '';           // (inside the head, so that it turns with it)
-    let s = V.bareable(k, em, { kneel: true, noSpear: true, noHelm: true, noShield: !o.shield, cap: beard + (o.hair ?? '') + '</g>' });
-    const at = s.lastIndexOf(BEARD);                                                                    // the kit's own beard, after the head
-    s = s.slice(0, at) + s.slice(at + BEARD.length);
-    s = s.replace(HEAD, (o.over ?? '') + NECK + '<g class="hd">' + HEAD).replace('<g class="w-up">', '<g class="w-up">' + (o.cloak ?? ''));
-    s = s.replace(/<path class="arm" d="M-6 -214[^"]*"\/>/, o.arm ?? rest);
-    return o.shield || o.noGesture ? s : s.replace('</g><g class="w-legs">', gesture + '</g><g class="w-legs">');
-  }
+  // ---------------------------------------------------------------- the army: no two beside each other alike
+  // They are drawn in people_fine.js: soldier(i) sits in the ring, soldier(i, { stand: true }) stands with his spear.
+  const tall = (i) => 0.98 * [1, 1.04, 0.97, 1.02, 0.99, 0.95, 0.93, 1.03][i % 8];         // (and not all of one size)
 
-  const long = (cls) => '<path class="' + cls + '" ' + ink + ' d="M29 -256 C22 -282 -12 -284 -21 -256 C-26 -236 -31 -214 -42 -192 C-30 -190 -16 -198 -9 -212 C-4 -224 -5 -238 1 -248 C9 -256 20 -257 29 -256 Z"/>';
-  const strands = (cls) => '<path class="' + cls + '" stroke-width="1.5" style="stroke-linecap:round" d="M-13 -262 C-18 -240 -22 -218 -33 -197 M-5 -268 C-11 -244 -13 -222 -23 -201 M3 -270 C-4 -252 -6 -232 -12 -210"/>';
-  const band = '<path class="red-line" stroke-width="4" d="M-19 -258 C-8 -270 14 -272 29 -260"/>';
-  const cloak = '<path class="red" ' + ink + ' d="M-18 -218 C-40 -184 -50 -136 -50 -88 L-16 -96 C-18 -134 -14 -174 -4 -208 Z"/><path class="clay-line" stroke-width="1.6" d="M-24 -196 C-36 -164 -40 -130 -41 -98 M-16 -192 C-26 -160 -28 -130 -28 -100"/>';
-  const sun = '<g transform="translate(-9 -112) scale(.42)">' + V.emblem('sun') + '</g>';
-  const spots = [[-14, -210], [-2, -200], [12, -208], [-18, -192], [6, -186], [18, -192], [-8, -178], [12, -170], [-16, -166], [0, -160]];
-  const leopard = '<path class="clay" ' + ink + ' d="M-24 -222 C-6 -230 14 -228 26 -218 C28 -196 24 -170 22 -148 L-4 -138 L-24 -150 C-27 -180 -30 -206 -24 -222 Z"/>' + spots.map(([x, y]) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>').join('') +
-    '<path class="clay" ' + ink + ' d="M-22 -156 C-34 -132 -38 -108 -30 -84 C-26 -84 -24 -88 -25 -92 C-30 -110 -24 -130 -14 -148 Z"/>';
-  const wreath = [[-14, -238, -60], [-9, -247, -40], [0, -252, -15], [10, -253, 5], [20, -249, 25], [27, -241, 45]].map(([x, y, a]) => '<ellipse class="white" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" rx="7" ry="3.2"/>').join('');
-  const KSTAFF = /^<path[^>]*\/><circle[^>]*\/><circle[^>]*\/>/;
+  // ---------------------------------------------------------------- the grounds: another place has another clay
+  // The camp is the vase's own orange (base.css). Troy: the pale clay and purple of Corinth. Olympus: the white ground of the vases for the dead.
+  // halo: 1 draws a dark line round what is only white (people.js); lit: the light round the name of who speaks.
+  const GROUNDS = {
+    troy: '--accent:#E4D0A2;--main:#7D2638;--second:#FFFAF0;--lit:#FFFAF0',
+    night: '--accent:#17110E;--ground:#E3A73A;--main:#B23C29',            // (that a god brings: clay figures on black, as in scene 5)
+    olympus: '--accent:#EFE7D3;--main:#A8412A;--second:#FFFFFF;--lit:#F3B93A;--halo:1',
+  };
+  // The border between two places, as round the pictures of an amphora: a figure of the frieze, at y 704 and size 1
+  const border = () => {
+    let s = '<path class="clay" d="M-19 -402 H19 V0 H-19 Z"/><path class="glaze-line" stroke-width="4" d="M-19 -402 V0 M19 -402 V0"/><path class="glaze-line" stroke-width="1.6" d="M-13 -402 V0 M13 -402 V0"/>';
+    for (let i = 0; i < 13; i++) s += '<path class="' + (i % 2 ? 'red' : 'glaze') + '" d="M0 ' + (-29 - i * 30) + ' L9 ' + (-15 - i * 30) + ' L0 ' + (-1 - i * 30) + ' L-9 ' + (-15 - i * 30) + ' Z"/>';
+    return s;
+  };
+  // band: w.band of V.bookWorld; list: [from u, to u, name of the ground]. The whole vase is drawn once more in the other colours and cut
+  // to that part of its surface. Gives what has to be called with every turn.
+  const grounds = (band, id, list) => {
+    const NS = 'http://www.w3.org/2000/svg', svg = band.querySelector('svg'), make = (tag, at, into) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); into.append(e); return e; };
+    const live = make('g', { id: id + '-live' }, svg);
+    [...svg.children].forEach((e) => { if (e !== live && e.tagName !== 'defs') live.append(e); });
+    const parts = list.map(([a, b, name], i) => {
+      const box = make('rect', { y: -2000, height: 5000 }, make('clipPath', { id: id + '-pl' + i }, svg)), g = make('g', { 'clip-path': 'url(#' + id + '-pl' + i + ')', style: GROUNDS[name] }, svg);
+      make('use', { href: '#' + id + '-live' }, g);
+      return { a, b, box, g };
+    });
+    const over = make('g', { 'clip-path': 'url(#' + id + '-amc)' }, svg), seams = [...new Set(list.flatMap(([a, b]) => [a, b]))].map((u) => ({ u, e: make('path', { class: 'glaze-line', 'stroke-width': 4 }, over) }));        // where two clays meet, above and below the pictures
+    const x = (u) => (Math.abs(u) >= V.R * Math.PI / 2 ? Math.sign(u) * 4000 : V.R * Math.sin(u / V.R)) + V.CX;
+    return (rot, now) => {                                              // (now: other edges for the same list, for a border that moves: the dawn)
+      if (now) { parts.forEach((p, i) => { [p.a, p.b] = now[i]; }); [...new Set(now.flat())].forEach((u, i) => { if (seams[i]) seams[i].u = u; }); }
+      parts.forEach(({ a, b, box, g }) => {
+        const l = x(a - rot), r = x(b - rot);
+        g.style.display = r - l < 0.1 ? 'none' : '';
+        box.setAttribute('x', n2(l)); box.setAttribute('width', n2(Math.max(0, r - l)));
+      });
+      seams.forEach(({ u, e }) => { const q = n2(x(u - rot)); e.style.display = parts.some((p) => p.b - p.a > 0.1 && (p.a === u || p.b === u)) ? '' : 'none'; e.setAttribute('d', 'M' + q + ' -900 V256 M' + q + ' 776 V1600'); });
+    };
+  };
 
+  // ---------------------------------------------------------------- how they move
+  const nod = (el, a, side = 1) => {                                    // (the head is drawn a little tilted, -t in the mirror)
+    const h = el.querySelector('.hd'), s = Math.abs(side) < 0.16 ? 0.16 * (side < 0 ? -1 : 1) : side, t = +(h.dataset.t ?? 0);
+    const p = h.dataset.p, x = p ? p.split(' ')[0] : 4;                  // (Briseis' head is not drawn from its neck: data-p says where that is)
+    setT(h, 'rotate(' + n2(s < 0 ? -a - 2 * t : a) + (p ? ' ' + p : '') + ') translate(' + x + ' 0) scale(' + s.toFixed(3) + ' 1) translate(-' + x + ' 0)');
+  };
+  // o: side 1 or -1, to which side the elbow goes; turn: the hand's own angle; a: another shoulder
+  const reach = (el, c, b, o = {}) => {
+    const g = el.querySelector('.' + c), num = (s) => s.split(' ').map(Number), a = o.a ?? num(g.dataset.a), [l1, l2] = o.l ?? num(g.dataset.l);
+    const dx = b[0] - a[0], dy = b[1] - a[1], r = Math.hypot(dx, dy) || 1, d = clamp(r, Math.abs(l1 - l2) + 1, l1 + l2 - 0.4), base = Math.atan2(dy, dx);
+    const q = base + Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) * (o.side ?? 1), e = [a[0] + l1 * Math.cos(q), a[1] + l1 * Math.sin(q)];
+    return lay(el, c, a, e, [a[0] + dx * d / r, a[1] + dy * d / r], o.turn);       // (what is too far away he does not reach)
+  };
+  const lay = (el, c, a, e, h, turn) => {
+    const g = el.querySelector('.' + c), k = +g.dataset.k, way = Math.atan2(h[1] - e[1], h[0] - e[0]), path = 'M' + [a, e, h].map((p) => p.map(n2).join(' ')).join(' L');
+    const fl = g.dataset.w ? P.flesh(a, e, h, +g.dataset.w) : null;       // (the arms of people_fine.js: an outline, and the lines in it)
+    g.querySelectorAll(':scope > path').forEach((p, i) => p.setAttribute('d', fl ? fl[i] : path));
+    setT(g.querySelector('.hand'), 'translate(' + n2(h[0] + 4 * Math.cos(way)) + ' ' + n2(h[1] + 4 * Math.sin(way)) + ') rotate(' + n2(turn ?? way / RAD) + ') scale(' + k + ')');
+    return way / RAD;
+  };
+  const shut = (el, p = 1) => { el.querySelector('.shut').style.opacity = p; el.querySelector('.open').style.opacity = 1 - p; };
+  // The legs of people.js: the ankles are 120.5 from the hips (the back one's a little more, which is taken off), 20.5 and 17.4 degrees out.
+  const ANKLE = 120.5, legs = (el, ra, rb, ka = 0, kb = 0, ta = 0, tb = 0, fit = 1) => {
+    setT(el[0], 'translate(0 ' + n2(-ka) + ') rotate(' + n2(ra) + ' 0 -128)' + (fit === 1 ? '' : ' translate(0 -128) scale(' + fit + ') translate(0 128)')); setT(el[1], 'translate(0 ' + n2(-kb) + ') rotate(' + n2(rb) + ' 0 -128)');
+    setT(el[0].querySelector('.ft'), 'translate(-43 -13) rotate(' + n2(ta - ra) + ')'); setT(el[1].querySelector('.ft'), 'translate(36 -13) rotate(' + n2(tb - rb) + ')');
+  };
+  const gait = (el, d, step, up = 7) => {
+    const k = ((d / step) % 2 + 2) % 2, s = 2 * Math.abs(1 - k) - 1, h = Math.sin(Math.PI * (k % 1)), t = Math.asin(clamp(step / 2 / ANKLE, 0, 0.6) * s) / RAD;
+    legs([el.querySelector('.wl-a'), el.querySelector('.wl-b')], -20.5 + t, 17.4 - t, k < 1 ? up * h : 0, k < 1 ? 0 : up * h, k < 1 ? 16 * h : 0, k < 1 ? 0 : 16 * h, 0.981);
+    return 115 - ANKLE * Math.cos(t * RAD);
+  };
+  const kitStride = V.stride;
+  V.stride = function (l, s) {                                          // the kit's own, and for these legs the same with feet that lie flat
+    if (!l?.[0]?.querySelector('.ft')) return kitStride.call(this, l, s);
+    const a = 16.3 * (s - 1), b = 17.4 * (1 - s), y = (x, r) => x * Math.sin(r * RAD) + 115 * Math.cos(r * RAD);
+    legs(l, a, b);
+    return 115 - Math.max(y(-43, a), y(36, b));
+  };
+
+  // The red round the king's eyes ("like blazing fire", 1.104): laid under the eye. It comes when he stands up in scene 6, and stays.
+  const wrath = (el) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), eye = el.querySelector('.hd .open');
+    g.setAttribute('class', 'wrath'); g.setAttribute('transform', 'translate(18 -30) scale(.86) translate(-18 30)');
+    g.innerHTML = '<path style="fill:var(--wrath,#D8432A)" d="M31 -30 C28 -22 14 -20 5 -25 C-1 -25 -7 -29 -13 -36 C-7 -34 -3 -34 0 -35 C-4 -40 -5 -45 -3 -51 C0 -45 4 -42 8 -41 C8 -45 10 -49 14 -52 C14 -46 17 -42 21 -40 C26 -38 30 -35 31 -30 Z"/>';
+    eye.before(g);
+    return g;
+  };
+
+  // ---------------------------------------------------------------- Achilles, and his sword with the silver nails, in its sheath behind his hip (scenes 1 and 7)
+  const MOUTH = [-40, -141], DIR = [-0.285, -0.9585], ANG = -16.6, n1 = (x) => x.toFixed(1);        // the mouth of the sheath, and the way the sword comes out of it
+  const line = (d, w, c = 'glaze-line') => '<path class="' + c + '" stroke-width="' + w + '" style="stroke-linecap:round;stroke-linejoin:round" d="' + d + '"/>';
+  const fill = (d, c = 'glaze', style = '') => '<path class="' + c + '"' + (style ? ' style="' + style + '"' : '') + ' d="' + d + '"/>';
+  const swordsman = (near = P.arm('na', [24, -206], [43, -178], [36, -144], 12, 'fist')) => {       // near: other drawings of the arm that is free
+    const sword = '<g class="sw" transform="translate(' + MOUTH + ') rotate(' + ANG + ')">' + fill('M-4.2 0 L4.2 0 L5 58 L0 88 L-5 58 Z', 'white', 'stroke:#17110E;stroke-width:1.5;stroke-linejoin:round') + line('M0 6 L0 74', 1.1) +
+      line('M-13 0 L13 0', 6) + line('M0 0 L0 -19', 6.5) + '<circle class="glaze" cx="0" cy="-23" r="6"/><circle class="white" cx="0" cy="-23" r="2.2"/><circle class="white" cx="-9.5" cy="0" r="1.7"/><circle class="white" cx="9.5" cy="0" r="1.7"/></g>';
+    const sheath = '<g transform="translate(' + MOUTH + ') rotate(' + ANG + ')">' + fill('M-7.5 0 L7.5 0 L6 80 Q0 90 -6 80 Z', 'red', 'stroke:#17110E;stroke-width:1.6') + fill('M-8.5 -1 H8.5 V8 H-8.5 Z', 'white', 'stroke:#17110E;stroke-width:1.4') +
+      line('M-6.6 30 H6.6 M-6.3 36 H6.3', 1.6, 'white-line') + '<circle class="white" cx="0" cy="86" r="4.6" style="stroke:#17110E;stroke-width:1.4"/></g>';
+    return P.achilles({ kneel: true, plain: true, hang: true, frown: true, no: ['na', 'fa'], add: near + sword + sheath + P.arm('swa', [-19, -207], [-52, -182], MOUTH, 12, 'fist') });
+  };
+  // ---------------------------------------------------------------- arms with more than one hand: the class is na-open, na-fist ...; use() shows one of them and brings it to a point
+  const hands = (c, a, e, b, w, list) => list.map((h) => P.arm(c + '-' + h, a, e, b, w, h)).join('');
+  const use = (el, c, h, b, o) => { el.querySelectorAll('g[class^="' + c + '-"]').forEach((g) => { g.style.opacity = g.classList.contains(c + '-' + h) ? 1 : 0; }); return reach(el, c + '-' + h, b, o); };
+  // the king speaking: his staff is in his other hand (.back, arm bk), and this one is free (na: open, fist, point)
+  const speaker = (add = '') => '<g transform="scale(' + P.size('agamemnon') + ')"><g class="back"><g transform="translate(-84 0)">' + P.agamemnon({ plain: true }).match(/<g class="kst">.*?<\/g>/)[0] + '</g></g>' + P.arm('bk', [14, -194], [46, -158], [66, -178], 14, 'fist') + '</g>' +
+    P.agamemnon({ no: ['kst', 'na'], add: add + hands('na', [34, -196], [62, -166], [98, -186], 14, ['open', 'fist', 'point']) });
+  const draw = (el, d, shake = 0) => {                                  // d: how far the sword is out, 0 to 74; gives where his fist is
+    const hx = MOUTH[0] + DIR[0] * d, hy = MOUTH[1] + DIR[1] * d;
+    setT(el.querySelector('.sw'), 'translate(' + n1(hx + shake) + ' ' + n1(hy) + ') rotate(' + ANG + ')');
+    const f = [hx - 2.85 + shake, hy - 10], l = 43 - 10 * clamp(d / 40, 0, 1);       // (as the fist comes up behind him the arm turns away from us)
+    reach(el, 'swa', f, { l: [l, l], turn: ANG + 4 });
+    return f;
+  };
+
+  const kneeling = ['achilles', 'patroclus', 'menelaus', 'odysseus', 'thersites', 'ajax', 'heraldOld', 'heraldBoy', 'paris', 'hector'];
   return {
-    achilles: (k, o = {}) => man(k, 'sun', { hair: long('clay').replace(ink, ink.replace('style="', 'style="fill:#F6DB8C;')) + strands('glaze-line') + band, cloak, over: sun, ...o }),
-    paris: (k) => man(k, 'star', { hair: long('glaze') + strands('clay-line') + band, over: leopard }),
-    menelaus: (k) => man(k, 'dots', { shield: true, beard: 'red', hair: '<path class="red" ' + ink + ' d="M29 -254 C22 -280 -12 -282 -20 -256 C-22 -244 -22 -234 -20 -224 L-8 -226 C-7 -238 -4 -246 2 -250 C10 -256 20 -256 29 -254 Z"/>' }),
-    odysseus: (k) => man(k, 'crescent', { beard: 'glaze', over: '<path class="white" d="M-25 -218 L-12 -224 L23 -160 L22 -148 Z"/>',
-      hair: '<path class="glaze" d="M-16 -250 C-22 -238 -22 -226 -18 -216 L-6 -224 L-4 -246 Z"/><path class="white" ' + ink + ' d="M-20 -248 C-22 -266 -10 -282 2 -286 C18 -286 31 -272 31 -255 C14 -262 -4 -260 -20 -248 Z"/>' }),
-    thersites: (k) => man(k, 'dots', { beard: null, noGesture: false, hair: '<path class="glaze-line" stroke-width="2" d="M-14 -246 L-26 -238 M-15 -240 L-26 -229 M-14 -234 L-24 -221 M4 -272 L2 -282 M10 -272 L11 -283"/>',
-      arm: '<path class="glaze-line" stroke-width="5" d="M-40 -150 L-52 6"/>' + '<path class="arm" d="M-10 -212 C-26 -196 -38 -176 -40 -152"/>' }),
+    ...P, ...Object.fromEntries(kneeling.map((n) => [n, (o = {}) => P[n]({ kneel: true, ...o })])),
+    briseis: P.briseisBody, nod, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, tall, wrath,
+    fallen: (i) => '<g transform="translate(150 -30) rotate(-90)">' + P.soldier(i, { stand: true, bare: true, dead: true }) + '</g>',
+    look: (el, p) => nod(el, 0, p > 0.5 ? -1 : 1),
     captain: (k) => V.bareable(k, 'crescent', { noSpear: true, kneel: true }),
-    agamemnon: () => V.king(),
-    calchas: () => V.king().replace(KSTAFF, '<path class="glaze-line" stroke-width="3.5" d="M46 -120 C56 -160 62 -200 60 -246"/>' + [[52, -186, -30], [66, -200, 40], [53, -212, -30], [68, -226, 40], [57, -244, -20]].map(([x, y, a]) => '<ellipse class="white" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" rx="4" ry="10"/>').join(''))
-      .replace('<path class="red" d="M-30 -176', '<path class="white" d="M-30 -176').replace('<path class="red-line" stroke-width="5" d="M-12 -236 C0 -246 18 -246 26 -234"/>', wreath),
-    nestor: (k) => V.elder(k),
     // Achilles lying down: the kit's feasting figure with his hair, and without the beard
     lying: (svg) => svg.replace('<path class="glaze" d="M222 -292 C214 -282 214 -270 222 -262 C228 -270 232 -282 232 -290 Z"/>', '').replace('<path class="clay-line" stroke-width="1.2" d="M220 -280 C222 -274 224 -270 226 -266"/>', '')
-      .replace('<path class="glaze" d="M242 -316 C260 -314 266 -296 260 -274 C256 -288 250 -302 240 -308 Z"/>', '<path style="fill:#F6DB8C;stroke:var(--ground);stroke-width:2.2" d="M219 -304 C226 -324 254 -324 262 -304 C266 -284 270 -260 283 -236 C270 -234 258 -246 252 -262 C247 -278 249 -292 243 -302 C236 -309 227 -308 219 -304 Z"/><path class="glaze-line" stroke-width="1.4" d="M254 -304 C256 -284 262 -260 274 -240 M247 -306 C250 -286 254 -264 264 -246"/>'),
-    // turn the head of one of these towards what is behind him: p 0 to 1
-    look: (el, p) => { const h = el.querySelector('.hd'); if (h) h.setAttribute('transform', p > 0.5 ? 'translate(13 0) scale(-1 1)' : ''); },
+      .replace('<path class="glaze" d="M242 -316 C260 -314 266 -296 260 -274 C256 -288 250 -302 240 -308 Z"/>', '<path style="fill:#F2D384;stroke:var(--ground);stroke-width:2.2" d="M219 -304 C226 -324 254 -324 262 -304 C266 -284 270 -260 283 -236 C270 -234 258 -246 252 -262 C247 -278 249 -292 243 -302 C236 -309 227 -308 219 -304 Z"/><path class="glaze-line" stroke-width="1.4" d="M254 -304 C256 -284 262 -260 274 -240 M247 -306 C250 -286 254 -264 264 -246"/>'),
   };
 })();
