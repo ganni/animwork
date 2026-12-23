@@ -10,16 +10,25 @@
 //   BODY.stride             how far one whole cycle of two steps goes
 //   BODY.horse(o)           o.ph the phase of the trot, o.m how much of it, o.c 'g' or 'w'
 //   BODY.chariot(o)         two horses, a driver and soldier o.man; o.d how far it has gone, o.m, o.t
-//   BODY.ship(o)            under sail, to the LEFT (flip it to sail right). o.emblem: a drawing about 40 high; o.captain: a figure facing right; o.t, o.i; o.rail: the soldiers whose shields hang there
-//   BODY.little()           a ship as small as a leaf, to the right; BODY.dolphin(), to the left
+//   BODY.ship(o)            under sail, to the LEFT (flip it to sail right). o.emblem: a drawing about 40 high; o.captain: a figure facing right; o.t, o.i; o.rail: the soldiers whose shields hang there;
+//                           o.sail 'g', 'r', 'w' or 'm', o.band the class of its two stripes, o.cheeks: a red bow, as Odysseus' ships have (2.637)
+//   BODY.little(o)          a ship as small as a leaf, to the right (o.sail, o.band as above); BODY.dolphin(), to the left
+//   BODY.beached(o)         a ship drawn up on the sand, its bow to the left (o.rail); BODY.hulk() as small as a leaf; BODY.covered(o) a chariot under its cloth
+//   BODY.grazer(o)          a horse at pasture, o.up 0 (eating) to 1 (its head raised); BODY.clover(n, seed, t) what it eats
+//   BODY.athlete(i, q, what)  soldier i without his arms in any pose q; BODY.stand(hx, hy, near, far): legs for two feet that stay where they are;
+//                           BODY.held(q): where his near hand is; BODY.DISCUS. q.who: one of our people instead ('odysseus'); q.has, q.hasF: [turn, drawing] in his hands
+//   BODY.moves(keys, t)     a pose q between keys [time, q, how (a power: he speeds up; none: he starts and stops softly)]
+//   BODY.runner(i, o)       the same man at a run; o.d how far he has run, o.mode which arm is thrown up. BODY.achilles(o): lying with his back to us, o.b his breath
+//   BODY.stab(p, back)      a spear thrust, for soldier, trojan or hector; BODY.slain(i, s, o) falls by one on his back, BODY.fleeing(i, s, o) on his face; s: seconds since the blow
+//   BODY.whole(w, k, svg)   puts a body in the place of figure k of a scene, '' takes it away again
 //   BODY.singer(o)          the poet with his lyre; o.t, o.play
 //   BODY.disc(i) .emblem(i) .head(i) .scratched(i)   shield, emblem and head of soldier i alone (and his head only scratched), their middle (the neck) at 0
 window.BODY = (() => {
-  const P = window.PEOPLE, { R, f1, lerp, cl, dir, add, curve, g, inc, dot, grp, limb } = FG;
+  const P = window.PEOPLE, { R, f1, lerp, cl, dir, add, spl, poly, curve, g, inc, dot, grp, limb } = FG;
   // the classes of the intro in the colours of the kit
   const ROUND = 'stroke-linecap:round;stroke-linejoin:round', RIM = 'stroke:var(--accent);stroke-width:2.5;paint-order:stroke;stroke-linejoin:round', INK = 'stroke:var(--ground);stroke-width:1.9;paint-order:stroke;stroke-linejoin:round';
   const KIT = {
-    g: ['glaze', RIM], gn: ['glaze'], r: ['red', INK], rn: ['red'], w: ['white', INK], wn: ['white'], b: ['bronze', 'fill:#C58B36;' + INK], m: ['mantle', 'fill:#A8652A;' + INK], i: ['clay-line', ROUND], ic: ['clay'], gl: ['glaze-line', ROUND], gd: ['glaze'],
+    g: ['glaze', RIM], gn: ['glaze'], r: ['red', INK], rn: ['red'], w: ['white', INK], wn: ['white'], b: ['bronze', 'fill:#C58B36;' + INK], m: ['mantle', 'fill:#A8652A;' + INK], mn: ['mantle', 'fill:#A8652A'], i: ['clay-line', ROUND], ic: ['clay'], gl: ['glaze-line', ROUND], gd: ['glaze'],
     rl: ['red-line', 'stroke-linecap:butt;stroke-linejoin:round'], rd: ['red'], wl: ['white-line', ROUND], wd: ['white'], cs: ['clay-line', 'stroke-linecap:butt'],
   };
   const NAMES = Object.fromEntries(Object.entries(KIT).map(([k, [c, s]]) => [k, 'class="' + c + '"' + (s ? ' style="' + s + '"' : '')]));
@@ -48,7 +57,11 @@ window.BODY = (() => {
   const phase = (d) => { const n = Math.floor(d / stride), x = d - n * stride; let a = 0, b = TABLE.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (TABLE[m] <= x) a = m; else b = m; } return n + (a + (x - TABLE[a]) / (TABLE[b] - TABLE[a])) / (TABLE.length - 1); };
 
   // dress: 0 a red kilt, 1 a white linen corslet, 2 a black kilt (as in people_fine.js); bronze: greaves
-  function body(p, { hd, shd, dress = 0, bronze = false, cloak = 'r' }) {
+  // near, far: [turn, a drawing] held in that hand, behind its fingers; strap: Odysseus' white one; face: the cosine of how far the head is turned round
+  // sun: Achilles' star on his chest, and the red sheath of his sword
+  const SUN = () => Array.from({ length: 16 }, (_, i) => '<path class="wd" transform="rotate(' + i * 22.5 + ')" d="M-2 -5.4 L0 ' + (i % 2 ? -10.4 : -14) + ' L2 -5.4 Z"/>').join('') + dot(0, 0, 5, 'wd') + dot(0, 0, 3.2, 'gd') + dot(0, 0, 1.5, 'wd');
+  // blood: 0 to 1, how red his open hands are
+  function body(p, { hd, shd, dress = 0, bronze = false, cloak = 'r', near, far, strap, sun, blood = 0, face = 1 }) {
     const mark = FG.helmet({ sway: p.wind || 0, ...p.look }), own = '<!--hd-->', sh = '<!--shd-->';
     let s = FG.warrior(p).replace(mark, own); if (p.shieldN) s = s.replace(FG.shield(p.shieldN[3], p.red !== 2), sh);
     const [a, b] = p.legs, H = [0, p.hy ?? FG.hipY(a, b)], ln = p.lean || 0, T = (x, y) => { const v = dir(180 - ln, y); return [H[0] + v[0] + x * Math.cos(ln * R), H[1] + v[1] + x * Math.sin(ln * R)]; };
@@ -63,7 +76,14 @@ window.BODY = (() => {
       const at = s.indexOf(FG.leg([H[0] + 3, H[1]], a, { red: p.red })), n = FG.leg([H[0] + 3, H[1]], a, { red: p.red }).length;
       if (at > 0) s = s.slice(0, at) + greave(-2, b) + s.slice(at, at + n) + greave(3, a) + s.slice(at + n);
     }
-    return kit(s).replace(own, () => necked(hd)).replace(sh, () => shd ?? '');
+    if (strap) { const Q = [[-19, 80], [-13, 86], [21, 34], [18, 26]].map((q) => T(...q)); const i = s.lastIndexOf('<g ', s.indexOf(own)); s = s.slice(0, i) + g(poly(Q, 1), 'w') + Array.from({ length: 7 }, (_, j) => { const x = (j + 0.7) / 7.6; return dot(...T(lerp(-16, 19.6, x), lerp(83, 30, x)), 1.4, 'rd'); }).join('') + s.slice(i); }      // (before the head's group, which is moved to the neck)
+    if (sun) { const i = s.lastIndexOf('<g ', s.indexOf(own)), [x, y] = T(1, 68); s = (s.slice(0, i) + grp(x, y, 0, SUN(), 0.72) + s.slice(i)).replace('<path class="g" d="M-14 -4.6', '<path class="r" d="M-14 -4.6'); }
+    [[near, 'armN', -15, 'near'], [far, 'armF', 15, 'far']].forEach(([has, k, x, tag]) => {      // what a hand holds is put in just before that arm is drawn
+      if (!has) return; const A = FG.arm(T(x, 75), p[k][0], p[k][1], 'g', (k === 'armN' ? p.handN : p.handF) || 'fist', 0), i = s.indexOf(A.s);
+      if (i >= 0) s = s.slice(0, i) + '<g transform="translate(' + f1(A.H[0]) + ' ' + f1(A.H[1]) + ') rotate(' + f1(has[0]) + ')"><!--' + tag + '--></g>' + s.slice(i);
+    });
+    if (blood) { const palm = FG.hand('open', 'g'); s = s.replaceAll(palm, palm.replace(/class="g"/g, 'class="glaze" style="fill:rgb(' + two([23, 17, 14], [154, 51, 36], blood).map(Math.round) + ');stroke:var(--accent);stroke-width:2.5;paint-order:stroke"')); }
+    return kit(s).replace(own, () => necked(face === 1 ? hd : '<g transform="scale(' + (Math.abs(face) < 0.2 ? 0.2 : face).toFixed(3) + ' 1)">' + hd + '</g>')).replace(sh, () => shd ?? '').replace('<!--near-->', () => near[1]).replace('<!--far-->', () => far[1]);
   }
   const breath = (t) => Math.sin(t * 2 * Math.PI / 3.4);
   function soldier(i, o = {}) {
@@ -86,7 +106,7 @@ window.BODY = (() => {
   function hector(o = {}) {
     const { d = 0, m = 1, t = 0 } = o, p = phase(d), b = breath(t), w = Math.sin(p * 4 * Math.PI), v = Math.sin(p * 2 * Math.PI), H = HEC(0);
     return body({
-      legs: FG.walk(p, m, STAND, 21), lean: (o.lean ?? 2) + 4 * m, head: o.head ?? -2 - 1.5 * m * w, armN: [20 + b, 80], shieldN: [6, 6 + m * 2 * w - b * 0.6, 1, 'star'],
+      legs: o.legs ?? FG.walk(p, m, STAND, 21), hy: o.hy, lean: (o.lean ?? 2) + 4 * m, head: o.head ?? -2 - 1.5 * m * w, armN: o.armN ?? [20 + b, 80], shieldN: [6, 6 + m * 2 * w - b * 0.6, 1, 'star'],
       armF: o.arm ?? [30 + 7 * m * v, 92], spearF: o.spear ?? [-80 + 3 * m * v, 172, 136], cloak: true, wind: 7 * m + 4 * m * w + 2 * b, sword: 1, red: 1, sk: 0, look: {},
     }, { hd: H.head + (o.over ?? ''), shd: H.disc, bronze: true });
   }
@@ -121,20 +141,162 @@ window.BODY = (() => {
   // ---------------------------------------------------------------- ships: the intro's, with our men in them
   const HULL = g('M-206 -22 C-196 -14 -180 -8 -160 -7 L150 -7 C176 -9 196 -26 208 -52 C214 -72 210 -92 194 -98 C186 -100 180 -94 184 -89 C190 -92 196 -88 196 -76 C196 -56 186 -40 170 -36 L176 -20 L-150 -20 L-170 -26 L-196 -54 L-206 -50 L-196 -28 Z') + g('M-214 -20 C-200 24 -120 30 -60 30 L120 30 C170 28 204 4 214 -46 L200 -44 C190 -14 170 -4 150 -3 L-160 -3 C-186 -4 -204 -12 -214 -20 Z') + g('M-196 -6 C-224 -8 -248 2 -262 17 C-256 23 -246 23 -240 20 L-244 26 C-222 33 -196 32 -176 24 Z', 'gn') +
     inc('M-196 6 C-120 14 100 14 160 6 C182 0 198 -16 205 -36', 4.4, 'rl') + inc('M-190 -1 C-110 8 100 8 156 0 M-186 13 C-110 21 100 21 158 13', 1.4) + dot(-184, 6, 9, 'wd') + dot(-186, 6, 4.6, 'gd') + inc('M-196 -2 Q-184 -10 -172 -1', 1.6) + inc('M-250 16 L-236 17 M-226 4 q8 0 12 6', 1.5);
-  function ship({ t = 0, i = 0, emblem: mark = '', captain = '', rail = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], shields = 1, pull = 1 } = {}) {
-    const ow = t * Math.PI * 2 / 1.6 + i * 1.7, fl = Math.sin(t * Math.PI * 1.6 / 2.4 + i), bl = 10 + 4 * fl, S = (x) => 'M' + f1(-122 + x * 24.4) + ' -212 C' + f1(-122 + x * 24.4 - bl * 1.2) + ' -180 ' + f1(-122 + x * 24.4 - bl * 1.6) + ' -130 ' + f1(-104 + x * 20.8) + ' -86';
+  function ship({ t = 0, i = 0, emblem: mark = '', captain = '', rail = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], shields = 1, pull = 1, sail = 'g', band = 'rn', cheeks = false } = {}) {
+    const seam = sail === 'g' ? 'i' : 'gl', ow = t * Math.PI * 2 / 1.6 + i * 1.7, fl = Math.sin(t * Math.PI * 1.6 / 2.4 + i), bl = 10 + 4 * fl, S = (x) => 'M' + f1(-122 + x * 24.4) + ' -212 C' + f1(-122 + x * 24.4 - bl * 1.2) + ' -180 ' + f1(-122 + x * 24.4 - bl * 1.6) + ' -130 ' + f1(-104 + x * 20.8) + ' -86';
     let s = inc('M0 -10 L0 -232', 7, 'gl') + inc('M4 -226 L196 -58 M-4 -226 L-206 -40 M-126 -214 L-150 -24 M126 -214 L160 -34', 1.7, 'gl') + inc('M-134 -216 C-60 -224 60 -224 134 -216', 7, 'gl');
-    s += g('M-122 -213 C-60 -220 60 -220 122 -213 C' + f1(122 - bl) + ' -180 ' + f1(122 - bl * 1.6) + ' -130 104 -86 C60 -' + f1(96 - bl) + ' -60 -' + f1(96 - bl) + ' -104 -86 C' + f1(-122 - bl * 1.6) + ' -130 ' + f1(-122 - bl * 1.2) + ' -180 -122 -213 Z');
-    for (const [y0, y1] of [[-203, -196], [-104, -97]]) { const x = lerp(119, 105, (y0 + 213) / 127); s += '<path class="rn" d="M' + f1(-x - bl) + ' ' + y0 + ' C-60 ' + (y0 - 6) + ' 50 ' + (y0 - 6) + ' ' + f1(x - bl) + ' ' + y0 + ' L' + f1(x - bl - 1) + ' ' + y1 + ' C50 ' + (y1 - 6) + ' -60 ' + (y1 - 6) + ' ' + f1(-x - bl + 1) + ' ' + y1 + ' Z"/>'; }
-    let q = ''; for (let k = 1; k < 10; k++) q += S(k); s += inc(q, 1.2) + '<circle class="gn" cx="' + f1(-1 - bl) + '" cy="-150" r="42"/><!--mark-->';
+    s += g('M-122 -213 C-60 -220 60 -220 122 -213 C' + f1(122 - bl) + ' -180 ' + f1(122 - bl * 1.6) + ' -130 104 -86 C60 -' + f1(96 - bl) + ' -60 -' + f1(96 - bl) + ' -104 -86 C' + f1(-122 - bl * 1.6) + ' -130 ' + f1(-122 - bl * 1.2) + ' -180 -122 -213 Z', sail);
+    for (const [y0, y1] of [[-203, -196], [-104, -97]]) { const x = lerp(119, 105, (y0 + 213) / 127); s += '<path class="' + band + '" d="M' + f1(-x - bl) + ' ' + y0 + ' C-60 ' + (y0 - 6) + ' 50 ' + (y0 - 6) + ' ' + f1(x - bl) + ' ' + y0 + ' L' + f1(x - bl - 1) + ' ' + y1 + ' C50 ' + (y1 - 6) + ' -60 ' + (y1 - 6) + ' ' + f1(-x - bl + 1) + ' ' + y1 + ' Z"/>'; }
+    let q = ''; for (let k = 1; k < 10; k++) q += S(k); s += inc(q, 1.2, seam) +'<circle class="gn" cx="' + f1(-1 - bl) + '" cy="-150" r="42"/><!--mark-->';
     for (let k = 0; k < 11; k++) { const x = -118 + k * 25, r = Math.sin(ow) * 17 * pull, l = Math.max(0, Math.cos(ow)) * 5 * pull; s += inc('M' + x + ' 4 L' + f1(x - 22 + r) + ' ' + f1(58 - l), 3.6, 'gl') + grp(x - 22 + r, 58 - l, 24 - r, g('M-3 -4 L3 -4 L5 14 L-5 14 Z')); }
-    s += '<!--men-->' + HULL + inc('M196 -46 L220 52', 5, 'gl') + g('M214 28 L228 30 L236 66 L220 62 Z') + '<!--rail-->';
+    s += '<!--men-->' + (cheeks ? HULL.replace('class="gn"', 'class="r"') : HULL) +inc('M196 -46 L220 52', 5, 'gl') + g('M214 28 L228 30 L236 66 L220 62 Z') + '<!--rail-->';
     const dip = Math.sin(ow) * 4 * pull, men = Array.from({ length: 10 }, (_, k) => '<g transform="translate(' + f1(-108 + k * 25 + dip) + ' -15) rotate(' + f1(-6 + dip) + ') scale(-.4 .4)">' + '<path class="glaze" d="M-20 14 C-24 -8 -12 -20 2 -20 C16 -20 26 -8 22 14 Z"/>' + necked(head((k * 3 + i) % 8)) + '</g>').join('');
     const cap = captain && '<g transform="translate(-160 -21) rotate(' + f1(0.8 * fl) + ') scale(-.5 .5)">' + captain + '</g>';
     return kit(s).replace('<!--mark-->', () => '<g transform="translate(' + f1(-1 - bl) + ' -150) scale(-.98 .98)">' + mark + '</g>').replace('<!--men-->', () => men + cap).replace('<!--rail-->', () => rail.map((n, k) => '<g transform="translate(' + (-120 + k * 26) + ' -9) scale(' + f1(-0.215 * shields * 100) / 100 + ' ' + f1(0.215 * shields * 100) / 100 + ')">' + disc(n) + '</g>').join(''));
   }
-  const little = () => kit(inc('M-1 -4 V-25', 1.6, 'gl') + '<path class="gn" d="M-13 -24 C-4 -26 6 -26 12 -24 C15 -17 14 -12 10 -8 H-11 C-8 -13 -9 -18 -13 -24 Z"/><path class="rn" d="M-10.4 -19 H13.4 L13.2 -15.4 H-9.6 Z"/><path class="gn" d="M18 1 C13 6 -9 6 -15 -3 C-18 -9 -16 -14 -12 -13 C-14 -10 -12 -6 -9 -5 L13 -5 L16 -8 L18 -4 L23 1 Z"/><path class="rn" d="M-11 -2 H14 V-.6 H-10 Z"/>');
+  const little = ({ sail = 'g', band = 'rn' } = {}) => kit(inc('M-1 -4 V-25', 1.6, 'gl') + '<path class="' + sail + 'n" d="M-13 -24 C-4 -26 6 -26 12 -24 C15 -17 14 -12 10 -8 H-11 C-8 -13 -9 -18 -13 -24 Z"' + (sail === 'g' ? '' : ' style="stroke:var(--ground);stroke-width:1.2"') + '/><path class="' + band + '" d="M-10.4 -19 H13.4 L13.2 -15.4 H-9.6 Z"/><path class="gn" d="M18 1 C13 6 -9 6 -15 -3 C-18 -9 -16 -14 -12 -13 C-14 -10 -12 -6 -9 -5 L13 -5 L16 -8 L18 -4 L23 1 Z"/><path class="rn" d="M-11 -2 H14 V-.6 H-10 Z"/>');
   const dolphin = () => kit(g('M-62 4 C-46 -22 -10 -28 24 -18 C40 -14 52 -8 62 0 L84 -16 C82 -6 78 2 72 6 C80 12 82 20 82 26 L58 12 C34 20 -6 22 -34 14 C-46 12 -56 10 -78 10 C-76 6 -70 4 -62 4 Z') + g('M-6 -23 C2 -36 12 -42 24 -42 C18 -34 18 -26 20 -18 Z') + g('M-18 16 C-20 26 -14 32 -4 36 C-4 28 0 22 6 18 Z') + dot(-48, 1, 2.6, 'wd') + inc('M-74 8 C-50 6 -20 10 10 8 C34 6 50 4 60 4 M-38 -12 C-32 -4 -32 6 -36 13', 1.6));
 
-  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit };
+  // ---------------------------------------------------------------- feet that stay where they are: the hip is put at hx, hy and the legs find their bend. A foot is [x, tilt (the heel off the ground), how high it is lifted]
+  function stand(hx, hy, near, far) {
+    const one = ([x, tilt = 0, lift = 0], off) => {
+      const c = Math.cos(tilt * R), s = Math.sin(tilt * R), dx = x - hx - off, dy = -Math.max(-8 * s + 9 * c, 25 * s + 9 * c) - lift - hy, l = Math.min(128.6, Math.hypot(dx, dy)), a = Math.atan2(dx, dy) / R, up = Math.acos((68 * 68 + l * l - 61 * 61) / (2 * 68 * l)) / R, low = Math.acos((61 * 61 + l * l - 68 * 68) / (2 * 61 * l)) / R;
+      return [a + up, up + low, tilt];
+    };
+    return { legs: [one(near, 3), one(far, -2)], hy };
+  }
+  // one of the men at play, any pose: q {hx, hy, near, far (as in stand), lean, head, armN, armF}; what: a drawing in his near hand
+  function athlete(i, q, what = '') {
+    const n = i % 8, [a, b] = q.armN, o = dir(a + b, 17);
+    return '<g transform="translate(' + f1(q.hx) + ' 0)">' + body({ ...(q.legs ? { legs: q.legs, hy: q.hy } : stand(q.hx, q.hy, q.near, q.far)), lean: q.lean, head: q.head, armN: q.armN, handN: q.handN, shieldN: [o[0], o[1], 1, 'star'], armF: q.armF, handF: q.handF, spearF: q.spear ?? null, cloak: !!q.cloak, wind: q.wind ?? 0, sword: q.sword, sk: 0, look: {} }, { hd: q.who ? WHO(q.who) : head(n), shd: what, dress: q.who ? 0 : [0, 1, 2, 0, 2, 0, 2, 2][n], near: q.has, far: q.hasF, strap: q.who === 'odysseus', sun: q.who === 'achilles', blood: q.blood, face: q.face }) + '</g>';
+  }
+  const WHO = once((who) => grab(P[who](), 'class="hd"').replace(/<g class="hd"[^>]*>/, '<g class="hd">'));       // (the head of one of our people; call it as q.who)
+  // running, as in a race on a vase: ph in cycles of two steps; gives the legs, how high the hip is, and the swing (-1 to 1) for the arms
+  function running(ph, high = 1) {
+    const one = (p) => { const s = Math.sin(p), c = Math.cos(p); return [16 + 46 * high * s, 14 + 82 * high * Math.pow(cl(c), 1.1) + 34 * cl(s) * cl(c + 0.45), s < 0 ? (c < 0.2 ? 52 * cl(-s * 1.2 - 0.1) : 44 * cl(c + 0.3)) : 24 * cl(c) - 8 * cl(s) * cl(-c)]; };
+    const w = ph * 2 * Math.PI, legs = [one(w), one(w + Math.PI)], air = Math.pow(Math.abs(Math.sin(w + 0.5)), 3);
+    return { legs, hy: FG.hipY(...legs) - 13 * high * air, swing: Math.sin(w) };
+  }
+  // soldier i (or q.who) running; mode 0 with both arms, 1 the near arm thrown up, 2 the far one. d: how far he has come (580 to a cycle), so that his feet don't slide
+  function runner(i, { d = 0, high = 1, ph = d / (580 * high), mode = 0, lean = 15, t = 0, ...q } = {}) {
+    const { legs, hy, swing: v } = running(ph, high), up = 6 * Math.sin(t * 9 + i);
+    return athlete(i, { hx: 0, legs, hy, lean, head: -lean * 0.75 + 2 * v, armN: mode === 1 ? [146 + up, 22] : [4 - 48 * v, 84], armF: mode === 2 ? [150 + up, 18] : [10 + 48 * v, 84], ...q });
+  }
+  const between = (a, b, p) => (Array.isArray(a) ? Array.from({ length: Math.max(a.length, b.length) }, (_, i) => between(a[i] ?? 0, b[i] ?? 0, p)) : typeof a === 'number' ? lerp(a, b, p) : a);
+  function moves(keys, t) {
+    let i = 0; while (i < keys.length - 2 && t >= keys[i + 1][0]) i++;
+    const [a, A] = keys[i], [b, B, pow] = keys[i + 1], x = Math.min(1, Math.max(0, (t - a) / (b - a))), p = pow ? x ** pow : x * x * (3 - 2 * x);
+    return Object.fromEntries(Object.keys(A).map((k) => [k, between(A[k], B[k] ?? A[k], p)]));
+  }
+  // where that near hand holds it
+  const held = (q, far = 54) => { const l = q.lean, v = dir(180 - l, 75), [a, b] = q.armN, S = [q.hx + v[0] - 15 * Math.cos(l * R), q.hy + v[1] - 15 * Math.sin(l * R)]; return add(add(S, dir(a, 41)), dir(a + b, far)); };       // (42: the hand itself)
+  const DISCUS = kit('<circle class="w" r="18"/>' + '<circle class="gl" stroke-width="1.4" r="13.6"/>' + dot(0, 0, 3, 'gd'));
+
+  // ---------------------------------------------------------------- the fight. s: seconds since the blow (before it: below 0); t: the time
+  const seg = (t, a, b) => cl((t - a) / (b - a)), two = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), turned = (r, svg, y = 0) => grp(0, y, r, svg);
+  // the spear over the shoulder (p 0; back 1: farther back), and over the rim of the shield into the next man (p 1): goes into soldier, trojan or hector
+  const stab = (p, back = 0) => ({ arm: two([118 + 8 * back, 72 + 14 * back], [97, 10], p), lean: lerp(-2 - 5 * back, 15, p), head: lerp(0, -8, p), spear: two([5, 130, 150], [8, 130, 150], p), armN: two([20, 80], [30, 74], p) });
+  // who stands against him: his head flies back, his knees give, he goes over backwards; the shield stays on his arm. He lies at 0.61. o.trojan: a man of Troy
+  const DOWN = [
+    [-0.02, { ...stand(0, -116, [34], [-42]), lean: 9, head: -4, arm: [114, 72], armN: [22, 78], sp: 6, rot: 0, dy: 0 }], [0.13, { ...stand(0, -109, [32], [-42]), lean: -24, head: -24, arm: [150, 20], armN: [58, 58], sp: -48, rot: 0, dy: 0 }, 0.7],
+    [0.36, { legs: [[46, 70, 10], [10, 44, 10]], hy: -120, lean: -14, head: -22, arm: [172, 12], armN: [42, 46], sp: -48, rot: -44, dy: -14 }],
+    [0.61, { legs: [[62, 112, 4], [6, 14, 30]], hy: -122, lean: 0, head: -14, arm: [152, 14], armN: [24, 50], sp: -48, rot: -87, dy: -24 }, 1.5],
+    [0.71, { legs: [[58, 104, 4], [8, 16, 30]], hy: -122, lean: 0, head: -4, arm: [146, 18], armN: [27, 50], sp: -48, rot: -82, dy: -26 }], [0.84, { legs: [[62, 112, 4], [6, 14, 30]], hy: -122, lean: 0, head: -14, arm: [154, 12], armN: [24, 50], sp: -48, rot: -87, dy: -24 }],
+  ];
+  const LOST = (() => { const q = DOWN[1][1], l = q.lean, v = dir(180 - l, 75); return add(add([v[0] + 15 * Math.cos(l * R), q.hy + v[1] + 15 * Math.sin(l * R)], dir(q.arm[0], 41)), dir(q.arm[0] + q.arm[1], 42)); })();       // where his hand lets go of his spear
+  function slain(i, s, { t = 0, trojan: troy = false } = {}) {
+    const q = moves(DOWN, s), sway = s < 0 ? Math.sin(t * 5 + i) : 0, has = s < 0.13, p = seg(s, 0.13, 0.66), at = two(LOST, [-70, -5], p);
+    const man = (troy ? trojan : soldier)(i, { m: 0, t, legs: q.legs, hy: q.hy, lean: q.lean + 2 * sway, head: q.head, arm: [q.arm[0] - 7 * sway, q.arm[1] - 9 * sway], armN: q.armN, spear: [q.sp, 120, 165], bare: !has });
+    return (has ? '' : kit(FG.spear(at[0], at[1] - 70 * Math.sin(Math.PI * p), lerp(-48, -181, p), 120, 165))) + turned(q.rot, man, q.dy);
+  }
+  // who has thrown his shield away: he backs off (facing left), turns, gets as far as his second step, and falls on his face
+  const PRONE = [
+    [0.11, { lean: -15, head: -22, armN: [150, 18], armF: [168, 8], legs: [[34, 26, 0], [-24, 44, 34]], hy: -122, rot: 6, dy: 0 }, 0.7],
+    [0.36, { lean: -6, head: -16, armN: [140, 14], armF: [122, 24], legs: [[4, 40, 30], [-18, 54, 44]], hy: -120, rot: 50, dy: -10 }],
+    [0.61, { lean: 0, head: -8, armN: [158, 14], armF: [118, 62], legs: [[-3, 12, 66], [-12, 26, 70]], hy: -122, rot: 88, dy: -17 }, 1.5],
+  ];
+  function fleeing(i, s, { t = 0 } = {}) {
+    const c = seg(s, -0.52, -0.34), n = seg(s, -0.36, 0), h = Math.sin(t * 6 + i), wide = (k, svg) => '<g transform="scale(' + k.toFixed(3) + ' 1)">' + svg + '</g>';
+    if (s < -0.43) return wide(-Math.max(0.2, 1 - 1.8 * c), athlete(i, { hx: -4, hy: -124 - 2 * h, near: [16], far: [-26, 6 + 6 * h], lean: -9, head: 6, armN: [70 + 5 * h, 62], armF: [84 - 5 * h, 58], handN: 'open', handF: 'open' }));
+    const { legs, hy, swing: v } = running(0.62 + 0.62 * n, 0.85), q = moves([[-0.01, { legs, hy, lean: 17, head: -10, armN: [4 - 60 * v, 80], armF: [14 + 60 * v, 80], rot: 0, dy: 0 }], ...PRONE], s);
+    return wide(Math.max(0.2, 2.2 * c - 0.9), turned(q.rot, athlete(i, { hx: 0, ...q, handN: 'open', handF: 'open', face: s < 0.1 ? -1 : 1 }), q.dy));
+  }
+  // puts a body in the place of figure k of a scene (its own drawing is hidden); '' gives the figure back. It gives the group, for its eye (shut 0 to 1)
+  function whole(w, k, svg, shut = 0) {
+    const e = w.el[k]; let n = e.querySelector('.whole'); if (!n) { if (!svg) return null; n = document.createElementNS('http://www.w3.org/2000/svg', 'g'); n.setAttribute('class', 'whole'); e.append(n); }
+    n.innerHTML = svg || ''; [...e.children].forEach((c) => { if (c !== n) c.style.display = svg ? 'none' : ''; });
+    if (shut) n.querySelector('.hd .open')?.setAttribute('transform', 'translate(18 -30) scale(1 ' + Math.max(0.12, 1 - shut).toFixed(3) + ') translate(-18 30)');
+    return n;
+  }
+
+  // ---------------------------------------------------------------- a horse at pasture: up 0 its mouth is in the clover, 1 its head is raised
+  const HHEAD = (c, li, ear) => g('M-2 -9 L-5 -26 L5 -14 Z', c) + g('M-13 2 C-12 -10 -4 -15 6 -14 C15 -12 20 -6 25 2 L48 32 C53 39 51 46 44 47 L37 45.6 C33 43 32 39 29 35 C24 31 20 30 13 29 C4 28 -6 22 -9 14 Z', c) + grp(8, -11, ear, g('M-4 -1 L-3 -19 L5 1 Z', c)) + inc('M8 -11 C1 -2 1 12 9 21 C14 26 22 26 27 24', 1.4, li) + inc('M27 8 L36 20 M40 28 q3 1 4 4 M34.6 42 L42 38.6', 1.3, li) + FG.eyeM(18, 5, 0.85, li, c === 'w' ? 'gd' : 'ic');
+  function grazer({ t = 0, i = 0, c = 'g', mane = 'r', up = 0, chew = 1 } = {}) {
+    const li = c === 'w' ? 'gl' : 'i', ml = mane === 'w' ? 'gl' : 'i', jaw = chew * Math.sin(t * 7.4 + i), sw = Math.sin(t * 1.3 + i * 2), a = lerp(41 + 2.4 * Math.sin(t * 0.9 + i), -64 + 1.6 * Math.sin(t * 1.1 + i), up), B = [70, -142], P = add(B, [Math.cos(a * R) * lerp(114, 99, up), Math.sin(a * R) * lerp(114, 99, up)]), m = [lerp(B[0], P[0], 0.5) + lerp(9, -2, up), lerp(B[1], P[1], 0.5) - lerp(11, 0, up)];
+    const O = [[-116, -150], [-104, -168], [-76, -172], [-40, -160], [0, -157], [36, -162], [62, -173], [86, -162], [104, -140], [94, -108], [66, -98], [30, -98], [-10, -104], [-46, -110], [-74, -100], [-104, -102], [-120, -126]], BD = curve(O, 1);
+    const neck = limb([[B[0], B[1], 31, 30], [...m, 19, 20], [P[0], P[1], 12, 14]]), whisk = Math.max(0, Math.sin(t * 2.3 + i * 3)) ** 6, T0 = [-112, -152], k = 10 * sw + 34 * whisk;
+    const tail = limb([[...T0, 6, 5], [T0[0] - 15, T0[1] - 2, 7, 7], [T0[0] - 24 - k * 0.3, T0[1] + 24, 9, 9], [T0[0] - 25 - k * 0.8, T0[1] + 60 - whisk * 6, 9, 8], [T0[0] - 23 - k * 1.3, T0[1] + 100 - whisk * 20, 2, 2]]);
+    let s = g(tail.d, mane); for (const q of [-0.55, 0, 0.55]) s += tail.line([[0.1, q * 0.6], [0.4, q], [0.7, q], [0.95, q * 0.4]], 1.2, ml);
+    s += FG.hleg([-78, -118], [3, -20, 6], 1, 0, c) + FG.hleg([72, -112], [lerp(16, 4, up), lerp(12, 0, up), 6], 1, 1, c) + g(BD, c) + FG.hleg([-88, -118], [10, -10, 6], 1, 0, c) + FG.hleg([84, -112], [lerp(-7, 2, up), lerp(-9, 0, up), 4], 1, 1, c) + g(neck.d, c) + g(BD, c + 'n') + g(neck.d, c + 'n');
+    s += inc(curve([[64, -172], [46, -150], [46, -126], [58, -106]]) + curve([[-56, -166], [-46, -144], [-54, -118], [-66, -104]]) + curve([[-92, -160], [-82, -146], [-84, -130]]), 1.8, li) + inc(curve([[-34, -120], [-6, -114], [22, -110]]) + curve([[-28, -128], [-4, -123], [20, -119]]) + curve([[-22, -136], [0, -132], [18, -128]]) + curve([[96, -138], [88, -124], [86, -112]]) + curve([[-110, -128], [-104, -108]]) + curve([[-64, -112], [-70, -96]]) + curve([[62, -112], [68, -98]]), 1.3, li) + neck.line([[0.3, -0.45], [0.6, -0.35], [0.88, -0.4]], 1.3, li);
+    const hair = []; for (let n = 0; n <= 14; n++) hair.push(neck.at(0.1 + 0.88 * n / 14, 0.62)); const top = []; for (let n = 14; n >= 0; n--) top.push(neck.at(0.1 + 0.88 * n / 14, n % 2 ? 1.22 : 1.42));
+    s += g(poly([...hair, ...top], 1), mane); let q = ''; for (let n = 1; n < 14; n++) q += poly([neck.at(0.1 + 0.88 * n / 14, 1.2), neck.at(0.1 + 0.88 * (n - 0.5) / 14, 0.72)]); s += inc(q, 1.2, ml);
+    return kit(s + grp(P[0], P[1] + 3, lerp(43, 2, up) + 2.2 * jaw * (1 - 0.5 * up), HHEAD(c, li, 7 * Math.sin(t * 3.1 + i) * whisk), 1));
+  }
+  // clover: n stems, from x 0 on; near ones are pulled when a horse eats (pull 0 to 1)
+  function clover(n, seed = 0, t = 0, step = 13) {
+    let s = ''; const h = (k, j) => { const x = Math.sin((k + seed * 17) * 91.7 + j * 47.3) * 43758.5453; return x - Math.floor(x); };
+    for (let k = 0; k < n; k++) {
+      const x = k * step + 7 * h(k, 1), y = -(17 + 19 * h(k, 2)), b = 5 * (h(k, 3) - 0.5) * 2 + 1.8 * Math.sin(t * 1.7 + k * 0.8 + seed), X = x + b;
+      s += inc('M' + f1(x) + ' 0 Q' + f1(x) + ' ' + f1(y / 2) + ' ' + f1(X) + ' ' + f1(y), 1.9, 'gl');
+      if (k % 4 === 2) { s += '<circle class="w" cx="' + f1(X) + '" cy="' + f1(y - 3) + '" r="5.4"/>' + inc('M' + f1(X - 3) + ' ' + f1(y - 5) + 'l1.4 4 M' + f1(X) + ' ' + f1(y - 6.6) + 'v5 M' + f1(X + 3) + ' ' + f1(y - 5) + 'l-1.4 4', 0.9, 'gl'); } else for (const d of [-125, 0, 125]) { const v = dir(180 + d, 5.4); s += '<circle class="g" cx="' + f1(X + v[0]) + '" cy="' + f1(y + v[1]) + '" r="4.6"/>'; }
+    }
+    return kit(s);
+  }
+  // ---------------------------------------------------------------- a chariot out of use, under its cloth, its pole on the ground (the pole to the right)
+  function covered({ t = 0, i = 0 } = {}) {
+    let sp = ''; for (let k = 0; k < 4; k++) sp += '<g transform="rotate(' + (k * 90 + 20 + i * 30) + ')">' + g('M-3 -8 L-5.4 -47 L5.4 -47 L3 -8 Z') + inc('M-3.4 -40 L3.4 -40 M-3 -36 L3 -36', 1.2) + '</g>';
+    const w = (k) => 2.4 * Math.sin(t * 1.5 + k * 0.9 + i), hem = [], X0 = -80, X1 = 74, N = 14; for (let k = N; k >= 0; k--) hem.push([lerp(X0, X1, k / N) + w(k), -41 + 6 * Math.sin(k / N * Math.PI) + (k % 2 ? 7 : 0) + 0.5 * w(k + 3)]);
+    const top = [[X0, -46], [-73, -76], [-66, -92], [-48, -100], [-26, -108], [-6, -124], [8, -144], [30, -149], [52, -140], [61, -112], [68, -80], [X1, -46]], in2 = (a, b, k) => 'M' + a[0] + ' ' + a[1] + ' Q' + (a[0] + k) + ' ' + (a[1] + b[1]) / 2 + ' ' + f1(b[0] + w(b[0])) + ' ' + b[1];
+    let s = inc('M20 -50 C70 -46 130 -20 196 -5', 9, 'cs') + inc('M20 -50 C70 -46 130 -20 196 -5', 6, 'gl') + inc('M186 -18 L200 8', 5, 'gl') + grp(-6, -52, 0, '<circle class="cs" stroke-width="15" r="47.5"/><circle class="gl" stroke-width="9.6" r="47"/><circle class="i" stroke-width="1.4" r="47"/>' + sp + '<circle class="g" r="11"/><circle class="i" stroke-width="1.4" r="7"/>' + dot(0, 0, 2.6));
+    s += g(poly([...spl(top), ...hem], 1), 'w') + inc(in2([-62, -92], [-60, -52], -5) + in2([-40, -102], [-38, -50], 4) + in2([-12, -120], [-19, -48], 6) + in2([8, -142], [4, -46], -4) + in2([26, -148], [24, -46], 5) + in2([46, -142], [46, -47], 6) + in2([58, -118], [62, -50], 3), 1.5, 'gl');
+    const band = hem.slice().reverse().map(([x, y], k) => [x, y - 14 - (k % 2 ? 7 : 0)]); s += inc(poly(band), 6.4, 'rl') + band.filter((_, k) => k % 2).map(([x, y]) => dot(x, y, 1.6, 'wd')).join('') + inc(poly(band.map(([x, y]) => [x, y - 5])) + poly(band.map(([x, y]) => [x, y + 5])), 1.1, 'gl');
+    return kit(s + inc('M-70 -84 C-30 -92 -10 -104 10 -128 M10 -128 C26 -136 44 -132 58 -118', 1.2, 'gl') + FG.rosette(30, -112, 8, 'rd') + FG.rosette(-34, -80, 7, 'rd'));
+  }
+  // ---------------------------------------------------------------- a ship drawn up on the sand, its bow to the left: propped, the mast taken down, the shields still on the rail (feet of the picture: the sand)
+  function beached({ rail = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], props = true } = {}) {
+    let s = inc('M-150 -30 L252 -74', 10, 'cs') + inc('M-150 -30 L252 -74', 6.4, 'gl') + inc('M172 -62 L176 -20 M164 -78 L172 -62 L184 -78', 5, 'gl');
+    s += g('M-104 -46 C-60 -60 60 -74 128 -72 C134 -66 134 -58 128 -53 C60 -50 -50 -36 -102 -30 C-108 -34 -108 -42 -104 -46 Z', 'w') + inc('M-96 -40 C-40 -52 60 -64 124 -64 M-92 -34 C-40 -44 60 -56 122 -58', 1.1, 'gl') + inc([-78, -46, -14, 18, 50, 82, 110].map((x) => { const y = -36 - (x + 104) * 0.105; return 'M' + (x - 3) + ' ' + f1(y - 14) + ' L' + (x + 3) + ' ' + f1(y + 8); }).join(' '), 3.4, 'rl');
+    s += HULL; if (props) for (const x of [-128, -44, 44, 126]) { const d = x < 0 ? -20 : 20; s += inc('M' + x + ' 8 L' + (x + d) + ' 33', 9, 'cs') + inc('M' + x + ' 8 L' + (x + d) + ' 33', 6, 'gl'); }
+    return '<g transform="translate(0 -33)">' + kit(s + '<!--rail-->').replace('<!--rail-->', () => rail.map((n, k) => '<g transform="translate(' + (-120 + k * 26) + ' -9) scale(-.21 .21)">' + disc(n) + '</g>').join('')) + '</g>';
+  }
+  // the same as small as a leaf, for the many behind it
+  const hulk = () => kit(inc('M12 -8 L-20 -12.6', 1.5, 'gl') + '<path class="gn" d="M-18 1 C-13 6 9 6 15 -3 C18 -9 16 -14 12 -13 C14 -10 12 -6 9 -5 L-13 -5 L-16 -8 L-18 -4 L-23 1 Z"/><path class="rn" d="M11 -1.4 H-14 V0 H10 Z"/>' + [-9.6, -5.6, -1.6, 2.4, 6.4].map((x) => '<circle class="wn" cx="' + x + '" cy="-5" r="1.5"/>').join('') + inc('M-9 4 L-11 7.4 M6 4 L8.4 7.4', 1.3, 'gl'));
+
+  // ---------------------------------------------------------------- Achilles on the sand, his back to us, his head to the left; b is his breath, -1 to 1 (only his back moves)
+  function achilles({ b = 0, t = 0 } = {}) {
+    const FAIR = 'class="hair" style="fill:#F2D384;' + INK + '"', Q = (x, y) => [x, y + 3.4 * b * Math.exp(-(((x + 46) / 40) ** 2)) * y / 66], C = (...a) => curve(a.map((q) => Q(...q))), at = (P) => P.map(([x, y, w, v]) => [...Q(x, y), w, v ?? w]);
+    const lower = limb(at([[-74, -13, 12], [-98, -11, 9.6], [-120, -8, 7.6], [-138, -8, 7.4], [-156, -6, 4.8]]));
+    let s = grp(-162, -5.4, 82, FG.hand('open', 'g'), 0.92) + g(lower.d) + lower.line([[0.56, 0.4], [0.72, 0.5], [0.9, 0.3]], 1.2);
+    // the feet, one on the other
+    s += g('M118 -23 C132 -24 141 -27 146 -34 C152 -37 158 -32 156 -23 C154 -14 144 -10 118 -10 Z') + g('M116 -12 C132 -12 146 -15 153 -18 C161 -18 163 -8 157 -3 C150 0 134 0 116 0 Z') + inc('M151 -34 C150 -26 146 -19 138 -16 M158 -15 C156 -9 150 -5 142 -4 M126 -21 q5 5 2 10', 1.2);
+    // the back: neck, shoulders, waist
+    s += g(C([-104, -44], [-92, -50], [-84, -58], [-74, -68], [-60, -72], [-45, -65], [-28, -52], [-12, -43], [4, -46], [26, -56], [46, -44], [50, -20], [44, -1], [0, 0], [-40, 0], [-68, -1], [-84, -6], [-94, -18], [-104, -26]) + 'Z');
+    s += inc(C([-92, -30], [-74, -33], [-56, -32], [-36, -26], [-16, -23], [2, -25]), 1.9) + inc(C([-75, -42], [-66, -51], [-53, -52], [-46, -45], [-49, -38], [-60, -37], [-67, -39]) + C([-78, -22], [-70, -12], [-56, -9], [-47, -14], [-48, -22], [-58, -26]), 1.6);
+    s += inc(C([-42, -57], [-34, -47], [-32, -38]) + C([-34, -52], [-26, -43], [-24, -35]) + C([-40, -8], [-32, -13], [-29, -19]) + C([-30, -7], [-23, -12], [-20, -17]) + C([-14, -41], [-9, -34], [-10, -28]) + C([-12, -6], [-7, -12], [-9, -18]), 1.2) + [[-2, -32], [-2, -17]].map((q) => dot(...Q(...q), 1.5)).join('');
+    // the red cloak over his hips and legs; his arm lies on it, the hand closed
+    const hem = []; for (let k = 0; k <= 24; k++) hem.push([lerp(130, -22, k / 24), (k % 2 ? 7 : 2) + 1.4 * Math.sin(k * 1.3)]);
+    s += g(poly([...spl([Q(-6, -45), Q(6, -52), [20, -62], [34, -64], [48, -57], [62, -46], [78, -43], [94, -41], [110, -33], [126, -25], [134, -16], [132, 0]]), ...hem, ...spl([[-22, 0], [-18, -14], [-13, -30], Q(-6, -45)])], 1), 'r');
+    s += inc(curve([[47, -30], [70, -24], [98, -20], [131, -15]]) + curve([[22, -52], [40, -50], [52, -40], [50, -29], [36, -21], [18, -20]]), 1.9, 'gl');       // (one leg on the other, and the seat)
+    s += inc(curve([[2, -45], [10, -34], [8, -20], [-4, -8]]) + curve([[12, -50], [22, -38], [22, -28]]) + curve([[60, -44], [78, -36], [100, -31], [124, -23]]) + curve([[74, -41], [92, -36], [108, -30]]) + curve([[30, -14], [54, -15], [84, -11], [118, -8]]) + curve([[8, -10], [24, -6], [34, 2]]) + curve([[44, -9], [58, -5], [66, 3]]) + curve([[74, -7], [88, -3], [94, 3]]) + curve([[-8, -4], [0, -1], [4, 4]]), 1.3, 'gl');
+    const edge = [Q(-4, -46), [-9, -31], [-14, -15], [-18, 1]]; s += inc(curve(edge), 7.6, 'gl') + inc(curve(edge), 5.4, 'wl') + spl(edge, 3).map(([x, y]) => dot(x, y, 1.3, 'rd')).join('');
+    const arm = limb(at([[-63, -57, 11.5], [-48, -55, 10.6], [-30, -49, 7.6], [-16, -48, 8], [5, -51, 5]])); s += g(arm.d) + arm.line([[0.06, 0.6], [0.2, 0.5], [0.34, 0.3]], 1.3) + arm.line([[0.1, -0.5], [0.22, -0.55], [0.36, -0.3]], 1.2) + arm.line([[0.62, 0.4], [0.76, 0.3], [0.9, 0.2]], 1.1) + grp(...Q(11, -52), -80, FG.hand('fist', 'g'), 0.95) + arm.line([[0.95, -0.9], [0.955, 0], [0.95, 0.9]], 1.5);
+    // his fair hair: the crown to the left, the red band, and the locks that fall over his neck to the sand
+    const wind = (k) => 1.5 * Math.sin(t * 1.2 + k), lock = (P, k) => { const q = P.map(([x, y], j) => { const z = Q(x, y), w = (j % 2 ? 2.2 : -2.2) * (j > 0) + (j / P.length) * wind(k); return [z[0] + w, z[1], [6.4, 6.6, 6, 4.8, 1.6][j]]; }), l = limb(q); return '<path ' + FAIR + ' d="' + l.d + '"/>' + l.line([[0.04, -0.3], [0.4, -0.2], [0.94, 0]], 1, 'gl') + l.line([[0.08, 0.35], [0.45, 0.4], [0.86, 0.3]], 1, 'gl'); };
+    s += lock([[-116, -52], [-98, -52], [-82, -44], [-72, -30], [-68, -13]], 0) + lock([[-116, -22], [-116, -13], [-121, -4], [-124, 3], [-129, 9]], 5) + lock([[-117, -46], [-101, -44], [-89, -32], [-82, -14], [-79, 4]], 1) + lock([[-117, -28], [-110, -18], [-108, -7], [-110, 3], [-111, 12]], 4) + lock([[-117, -38], [-105, -32], [-97, -19], [-94, -5], [-95, 9]], 2);
+    s += '<path ' + FAIR + ' d="M-112 -62 C-128 -66 -144 -56 -145 -40 C-145 -25 -132 -13 -115 -14 C-107 -28 -106 -46 -112 -62 Z"/>' + inc('M-116 -60 C-129 -60 -139 -51 -139 -39 C-139 -28 -130 -19 -118 -18 M-116 -54 C-126 -53 -133 -47 -133 -39 C-133 -31 -127 -25 -118 -24 M-115 -47 C-122 -46 -127 -43 -127 -39 C-127 -34 -122 -31 -116 -31 M-114 -40 L-121 -39', 1.1, 'gl');
+    s += inc('M-112 -63 C-104 -48 -105 -28 -114 -13', 7.6, 'gl') + inc('M-112 -62 C-104 -48 -105 -28 -114 -14', 5.2, 'rl') + [[-109.4, -57], [-107, -49], [-106.3, -40], [-107, -31], [-109, -23]].map(([x, y]) => dot(x, y, 1.2, 'wd')).join('');
+    return kit(s);
+  }
+
+  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, whole, grazer, clover, covered, beached, hulk };
 })();

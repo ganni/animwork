@@ -15,15 +15,15 @@ Rough cut, 2026-12-23: `renders/iliad/ep1/ep1_rough_v15.mp4`, 17:11, half size, 
 | 9 | Briseis | Vase | 9:50 | 0:59 | 0:40 | Made, with sound, verdict awaited (moved from 3D to the vase on 2026-12-23) |
 | 10 | The mother | 3D | 10:48 | 1:24 | 1:15 | Made at half size, with sound (`renders/iliad/mother/mother_dev.mp4`), verdict awaited. The quick grey version is `mother_grey_v2.mp4` beside it |
 | 11 | The daughter | Vase | 12:12 | 0:26 | 0:25 | Rough |
-| 12 | The nod | Vase | 12:39 | 1:32 | 1:20 | Made, with sound, verdict awaited |
-| 13 | The dream | Vase | 14:11 | 1:34 | 1:25 | Made, with sound, verdict awaited |
-| 14 | The ships | Vase | 15:44 | 0:54 | 0:45 | Made, with sound; the user loves it |
-| 15 | The one who stayed | Vase | 16:39 | 0:32 | 0:25 | Rough |
+| 12 | The nod | Vase | 12:39 | 1:32 | 1:20 | Made, with sound, verdict awaited. Mended since v15 (`renders/iliad/ep1_nod_dev.mp4`: Thetis dives) |
+| 13 | The dream | Vase | 14:11 | 1:34 | 1:25 | Made, with sound, verdict awaited. Mended since v15 (`renders/iliad/ep1_dream_dev.mp4`: the run to the ships and both blows with the whole body) |
+| 14 | The ships | Vase | 15:44 | 0:54 | 0:45 | Made, with sound; the user loves it. Mended since v15 (`renders/iliad/ep1_ships_dev.mp4`: each leader's own sails, fleets with the right number of ships, a solid gate, Hector's white rim) |
+| 15 | The one who stayed | Vase | 16:39 | 0:32 | 0:25 | Made, with sound (`renders/iliad/ep1_stayed_dev.mp4`), verdict awaited; not in the cut yet, v15 still shows the rough one |
 
 Made: 16:12. Still to make: 0:58 on the vase (scenes 11 and 15), nothing in 3D.
 
 - Looks: 23 people, each with their own black shape. `people.js` drew them first; `people_fine.js` draws them again on the same joints, with muscles, folds, real hands and faces, and is loaded after it. `cast.js` is what moves them. Every vase scene, finished or rough, takes its people from there: a change to one of them is a change in all scenes, which then have to be rendered again.
-- Still in the plain hand, because only a rough scene shows him: the sleeping Achilles of 15. Helen, Paris and Peleus are in the finer hand since scene 2. Since scene 13 Thersites is in the finer hand (`P.thersites`: he stands or sits on the ground, `.welt` is the mark on his back), and `P.agamemnon({ bust: true })` is the king from the hips up, for a bed.
+- Whole bodies in movement are in `iliad/ep1/bodies.js` (`BODY`): walking and running men whose feet keep to the ground, a blow, a throw, ships, horses, the lying Achilles of 15. Use it wherever somebody of `CAST` would only move his arms; `whole()` in `dream.js` puts such a body in the place of a standing figure. Helen, Paris and Peleus are in the finer hand since scene 2. Since scene 13 Thersites is in the finer hand (`P.thersites`: he stands or sits on the ground, `.welt` is the mark on his back), and `P.agamemnon({ bust: true })` is the king from the hips up, for a bed.
 - The gods since scene 12: Zeus sits (`P.zeus`, his throne can be left out), and his locks hang when he nods (`CAST.mane`); Thetis stands or kneels (`CAST.kneel`); `CAST.sitter(name)` is a god on a stool; `CAST.head(name)` only a head, its zero still at the feet.
 - The army is `CAST.soldier(i)`: eight heads, eight shields, no two men beside each other alike, and the same man in the same place in 1, 6, 7 and 8. He sits, stands, walks, and lies dead (`CAST.fallen(i)`, eyes shut).
 - An arm in the finer hand is an outline with lines in it, not a line that can be given two ends: move it with `CAST.reach` or `CAST.lay`, never by setting `d`.

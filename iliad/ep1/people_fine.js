@@ -257,7 +257,7 @@
     const crest = F('M-58 36 C-68 -4 -62 -64 -23 -91 C3 -105 36 -95 47 -71 C36 -77 23 -79 12 -73 C-14 -66 -28 -40 -28 -8 C-30 12 -42 28 -58 36 Z') + '<path class="red" d="M-37 4 C-39 -28 -26 -62 6 -75 C16 -79 28 -78 36 -74 C22 -88 2 -86 -14 -76 C-40 -60 -47 -28 -44 8 C-42 9 -39 8 -37 4 Z"/>' + L('M-30 -8 C-30 -40 -16 -66 12 -74 C22 -78 34 -76 42 -72 M-45 10 C-49 -30 -40 -62 -14 -78 C4 -88 24 -88 38 -77', 1.3) + L([[-62, -8, -47, -8], [-62, -26, -46, -24], [-57, -46, -43, -39], [-48, -64, -35, -54], [-35, -80, -25, -68], [-18, -92, -12, -78], [0, -98, 2, -84], [20, -96, 17, -84], [36, -87, 29, -80], [-59, 10, -47, 6], [-58, 22, -47, 16]].map(([a, b, c, e]) => 'M' + a + ' ' + b + ' L' + c + ' ' + e).join(' '), 1.5) + [[-40, -10], [-40, -26], [-35, -42], [-25, -56], [-11, -68], [5, -76], [21, -78.6]].map(([x, y]) => dot(x, y, 1.7, 'white')).join('');
     const helm = L('M3 -52 L7 -72', 5.4, 'glaze-line') + F('M29.4 -43 C27 -62 -8 -66 -19 -44 C-25 -28 -23 -8 -26 9 C-15 13 -5 10 1 6 L15 12 C18 2 17 -7 13 -13 C8 -18 6 -24 9 -31 C11 -36 18 -39 29.4 -38.6 Z') + L('M-17 -37 C-6 -50 14 -50 28.6 -42.4 M-18.6 -32 C-7 -45 12 -46 28 -39.8 M-15 -28 C-13 -18 -16 -4 -19.6 7 M-1 5 C2 -4 1 -14 -3 -22 M12 7.6 C13.6 0 12 -7 9 -11', 1.4) + L(spiral(-7, -30, 6, 1.5, 0.6), 1.2) + [[-9, -12], [-10.6, -3], [5, -4]].map(([x, y]) => dot(x, y, 1.6, 'white')).join('');
     return who(1.1, legs(1) + up((O.level ? LEVEL(-48, -150) + arm('fa', [-16, -206], [-50, -184], [-48, -150], 12.4, 'fist') : '<g transform="translate(-9 0)">' + LANCE + '</g>' + arm('fa', [-16, -206], [-44, -187], [-53.6, -215], 12.4, 'fist')) + pleats('red') + cuirass() + L('M-14.6 -148.4 Q2 -145.6 18.6 -148.4', 5.4, 'red-line') + neck(4, 6, -230, 20) + head(6, -230, 0, 1.05, crest + face({ nose: 0.4, heavy: 0.4 }) + beard('glaze', 13) + helm) +
-      disc(SNAKE()).replace('class="shd"', 'class="shd" transform="translate(0 14)"')));
+      '<g class="shd" transform="translate(0 14)"><g transform="translate(30 -178)">' + trojanRim() + SNAKE() + '</g></g>'));       // (the white toothed rim of Troy)
   };
 
   // ================================================================ Priam: the red robe with white diamonds, the Phrygian cap, a staff with a bird on it
@@ -366,7 +366,8 @@
     const HIDE = 'fill:#8A4F1D;' + INK, short = hairy('M-3 -37 C-14 -37 -20 -29 -18 -15 C-14 -10.6 -9 -12 -6 -18 Z') + [[-14.6, -14], [-17.6, -23], [-9, -13.6]].map(([x, y], i) => curl(x, y, 4, 'glaze', i)).join('');
     const cap = F('M-20.6 -27 C-25 -48 -14 -64.6 4 -65.4 C18 -65.8 27.4 -56.6 26.6 -43.6 C15 -48.6 3 -45.6 -4.6 -37.6 C-7.6 -33 -9.6 -27.6 -10.6 -21 Z', 'hide', HIDE) + F('M-16.4 -40 C-15 -47 -9.6 -50.6 -5.4 -48.4 C-3.4 -52 1.6 -52.6 2.4 -49 C-1.6 -46.4 -5 -43.6 -7.4 -40 C-10 -37.6 -14.6 -36 -16.4 -40 Z M8 -61.6 C13 -62.4 19 -58.6 20.4 -54 C16.4 -54.8 14 -52.6 11 -55 C8 -56 6 -59.4 8 -61.6 Z', 'white') +
       L('M-19.6 -26 C-14 -26 -13 -23 -10.6 -21 C-9.6 -28 -7.6 -33 -4.6 -37.6 C3 -45.6 15 -48.6 26.8 -43.4', 3, 'glaze-line') + L('M-7.6 -31 C-6 -20 -1 -8 8 -2', 3.6, 'glaze-line') + L('M-7.6 -31 C-6 -20 -1 -8 8 -2', 1.4, 'white-line') + L('M3 -64.6 C-3 -58 -7.6 -50 -9.4 -41', 1, 'glaze-line');
-    const spears = part('spr', '<g transform="rotate(-8 -45 -214)">' + LANCE + '</g><g transform="rotate(2 -45 -214)">' + LANCE + '</g>');
+    const rimmed = L('M-41 -318 L-49 -8', 10, 'clay-line') + L('M-40 -356 C-32.4 -343 -32 -329 -37.6 -315 L-43.6 -315.4 C-48 -330 -46.6 -344 -40 -356 Z', 5, 'clay-line') + LANCE;       // (an edge of clay, so that they are seen before a black sail)
+    const spears = part('spr', '<g transform="rotate(-8 -45 -214)">' + rimmed + '</g><g transform="rotate(2 -45 -214)">' + rimmed + '</g>');
     return who(1.02, legs(1.08) + up(spears + arm('fa', [-14, -207], [-37, -185], [-44.6, -214], 10.8, 'fist') + pleats('white') + '<g transform="translate(2 0) scale(.96 1) translate(-2 0)">' + cuirass() + '</g>' + L('M-14 -148.4 Q2 -145.6 18 -148.4', 5.4, 'red-line') + neck(4, 6, -230, 16) + head(6, -230, 3, 1.02, face({ nose: -0.4, frown: true, eye: 1.5, heavy: 0.5 }) + short + cap) +
       disc(harvestStar()).replace('class="shd"', 'class="shd" transform="translate(6 8)"')), lift(1.08));
   };
@@ -391,7 +392,8 @@
     () => Array.from({ length: 6 }, (_, i) => at(0, 0, i * 60, W('M0 -9 C-8 -17 -7 -29 0 -37 C7 -29 8 -17 0 -9 Z') + L('M0 -14 V-30', 1.4, 'red-line'))).join('') + dot(0, 0, 6.4, 'white') + dot(0, 0, 2.8, 'glaze'),       // a flower
   ];
   P.trojanHead = (i) => T_HEADS[i % 6]();
-  P.trojanDisc = (i) => '<circle class="glaze" r="58" style="stroke:var(--accent);stroke-width:2.2;paint-order:stroke"/><circle class="white-line" stroke-width="8" r="50.4"/>' + Array.from({ length: 28 }, (_, k) => at(0, 0, k * 360 / 28, '<path class="glaze" d="M-4.4 -54.8 L0 -47.6 L4.4 -54.8 Z"/>')).join('') + '<circle class="clay-line" stroke-width="1.2" r="43.6"/>' + T_SIGNS[[0, 3, 2, 1, 3, 0, 1, 2][i % 8]]();
+  const trojanRim = () => '<circle class="glaze" r="58" style="stroke:var(--accent);stroke-width:2.2;paint-order:stroke"/><circle class="white-line" stroke-width="8" r="50.4"/>' + Array.from({ length: 28 }, (_, k) => at(0, 0, k * 360 / 28, '<path class="glaze" d="M-4.4 -54.8 L0 -47.6 L4.4 -54.8 Z"/>')).join('') + '<circle class="clay-line" stroke-width="1.2" r="43.6"/>';
+  P.trojanDisc = (i) => trojanRim() + T_SIGNS[[0, 3, 2, 1, 3, 0, 1, 2][i % 8]]();
 
   // ================================================================ laurel, for the seer and the god
   const leaf = (x, y, a, k = 1, c = 'white') => at(x, y, a, F('M-9.6 0 C-5 -5.2 4 -5 9.6 0 C4 5 -5 5.2 -9.6 0 Z', c, c === 'glaze' ? RIM.replace('2.6', '1.8') : 'stroke:var(--ground);stroke-width:1.2;stroke-linejoin:round') + L('M-7.4 0 H6.4', 0.9, ln(c)), k);

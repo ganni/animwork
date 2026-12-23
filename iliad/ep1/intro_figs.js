@@ -229,5 +229,5 @@ function gallop(ph, m = 1) { // archaic gallop: hind legs drive back, fore legs 
   const G = [hind(0), hind(.5), fore(2.7), fore(3.3)];
   return { legs: G.map((g, i) => g.map((v, k) => lerp(STAND[i][k], v, m))), y: -m * (10 + 9 * Math.sin(w + .6)), pitch: -m * (3 + 4.5 * Math.sin(w + 2.7)) };
 }
-return { R, f1, lerp, cl, dir, add, spl, poly, curve, g, inc, dot, grp, limb, spiral, rosette, eyeM, eyeF, head, helmet, attic, crest, arm, leg, legGeo, hipY, walk, blazon, shield, inside, spear, warrior, robed, kithara, horse, gallop, STAND, hand, star, FACE, eyeOf: 0 };
+return { R, f1, lerp, cl, dir, add, spl, poly, curve, g, inc, dot, grp, limb, spiral, rosette, eyeM, eyeF, head, helmet, attic, crest, arm, leg, legGeo, hipY, walk, blazon, shield, inside, spear, warrior, robed, kithara, horse, hleg, gallop, STAND, hand, star, FACE, eyeOf: 0 };
 })();
