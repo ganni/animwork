@@ -78,7 +78,9 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 
 **The vase is a real one** (approved 2026-12-23). A vase scene is still drawn flat, in the kit, as before; as a last step `iliad/vase3d/` wraps each picture round a clay amphora and lights it: glaze that shines, brush streaks, fine cracks, a floor, handles. The scene's code doesn't change for it. `zsh iliad/vase3d/build.sh` once, then `film.py --stills NAME t,t` to look and `film.py --film NAME` for the film (about 4 seconds of work for each second of film, at 1280 wide). What a scene needs beside its own picture (a flame in the dark, a stretch of bare shoulder, the night's edge) is in `SCENES` in `unroll.mjs`.
 
-**What is only spoken of is scratched** in the clay, thin and without glaze; what happens is painted.
+**What is only spoken of is scratched** in the clay, thin and without glaze; what happens is painted. Whole figures that would be lost as thin lines on Olympus' white ground are drawn in one pale brown instead (first in Episode 1, scene 12; proposed, not yet confirmed).
+
+**The picture that comes back.** "One hand on the knees, the other under the chin" (Episode 1, scene 12) returns in Episodes 3, 4, 8 and 9. Who is begged sits on the left, who begs kneels on the right, her left hand on his knees, her right under his chin. The framing is `HOLD` in `test/nod/nod.js`: 2.62 times as large, its middle at height 484, a little right of who sits. Keep it, so that it is recognised at once.
 
 **3D.** The look reached in the farewell film: low sun, long shadows, cool light in the shade, strand hair. Eevee. Few people, few objects, real distance between them.
 

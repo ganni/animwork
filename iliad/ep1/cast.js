@@ -15,6 +15,8 @@
 //   CAST.soldier(i)           one of the army, sitting ({ stand: true }: standing; bare: true: without his arms), each i another man; CAST.tall(i) is his size
 //   CAST.grounds(band, id,[[u, u, 'troy']])   gives that part of the vase the ground of another place; CAST.border() is drawn where they meet
 //   CAST.wrath(el)            puts the red round the eyes of Agamemnon (from scene 6 on), and gives it
+//   CAST.kneel(el, p, lean)   Thetis goes down on her knees; gives .at(x, y) for her arms. CAST.mane(el, a) lets the hair of Zeus fall when he nods a degrees
+//   CAST.sitter(name)         a god sitting on a stool: hera athena apollo poseidon aphrodite, without arms. CAST.head(name) only the head; CAST.jug .cup .bolt .palmette .stool
 // V.stride and kneelTo of the kit work on them too, and the feet stay flat.
 window.CAST = (() => {
   const V = window.VASE, P = window.PEOPLE;
@@ -111,6 +113,17 @@ window.CAST = (() => {
     return g;
   };
 
+  // Zeus nods: the locks (.lk) stay hanging while the head goes down a degrees, and slide a little further forward than that
+  const mane = (el, a, sway = 0) => el.querySelectorAll('.lk').forEach((g, i) => setT(g, 'rotate(' + n2(-a * (1.12 + 0.14 * i) + sway * (1 - 0.1 * i)) + ' ' + g.dataset.r + ')'));
+  // Thetis goes down on her knees, p from 0 to 1, and leans forward. at(x, y): where a point of the scene, in her own measure, is for her arms (CAST.reach)
+  const kneel = (el, p, lean = 11) => {
+    const d = 44 * p, r = lean * p, low = p > 0.55, h = 146 - d, c = Math.cos(-r * RAD), s = Math.sin(-r * RAD);
+    el.querySelector('.low-s').style.opacity = low ? 0 : 1; el.querySelector('.low-k').style.opacity = low ? 1 : 0;
+    setT(el.querySelector('.low-s'), 'scale(' + n2(1 + 0.1 * p) + ' ' + (h / 146).toFixed(3) + ')'); setT(el.querySelector('.low-k'), 'scale(1 ' + (h / 102).toFixed(3) + ')');
+    setT(el.querySelector('.w-up'), 'translate(0 ' + n2(d) + ') rotate(' + n2(r) + ' 0 -146)');
+    return { at: (x, y) => { const v = y - d + 146; return [x * c - v * s, x * s + v * c - 146]; }, r };
+  };
+
   // ---------------------------------------------------------------- Achilles, and his sword with the silver nails, in its sheath behind his hip (scenes 1 and 7)
   const MOUTH = [-40, -141], DIR = [-0.285, -0.9585], ANG = -16.6, n1 = (x) => x.toFixed(1);        // the mouth of the sheath, and the way the sword comes out of it
   const line = (d, w, c = 'glaze-line') => '<path class="' + c + '" stroke-width="' + w + '" style="stroke-linecap:round;stroke-linejoin:round" d="' + d + '"/>';
@@ -139,7 +152,7 @@ window.CAST = (() => {
   const kneeling = ['achilles', 'patroclus', 'menelaus', 'odysseus', 'thersites', 'ajax', 'heraldOld', 'heraldBoy', 'paris', 'hector'];
   return {
     ...P, ...Object.fromEntries(kneeling.map((n) => [n, (o = {}) => P[n]({ kneel: true, ...o })])),
-    briseis: P.briseisBody, nod, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, tall, wrath,
+    briseis: P.briseisBody, nod, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, tall, wrath, mane, kneel,
     fallen: (i) => '<g transform="translate(150 -30) rotate(-90)">' + P.soldier(i, { stand: true, bare: true, dead: true }) + '</g>',
     look: (el, p) => nod(el, 0, p > 0.5 ? -1 : 1),
     captain: (k) => V.bareable(k, 'crescent', { noSpear: true, kneel: true }),
