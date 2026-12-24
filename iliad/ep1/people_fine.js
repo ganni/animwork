@@ -15,8 +15,8 @@
   const at = (x, y, a, s, k = 1) => '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(a) + ') scale(' + k + ')">' + s + '</g>';
   const spiral = (x, y, r, turns, a0 = 0, sg = 1) => { const Q = [], n = Math.ceil(turns * 14); for (let i = 0; i <= n; i++) { const a = a0 + sg * i / n * turns * 2 * Math.PI, q = r * (0.1 + 0.9 * i / n); Q.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); } return poly(Q); };
   const rosette = (x, y, r, c = 'clay') => { let s = dot(x, y, f1(r * 0.34), c); for (let i = 0; i < 6; i++) s += dot(x + Math.cos(i * 60 * RAD) * r * 0.76, y + Math.sin(i * 60 * RAD) * r * 0.76, f1(r * 0.25), c); return s; };
-  // The metal of the gods, gold leaf (gld) or silver (slv): the 3D vase finds these two colours and makes them shine. Only what gods wear and have; the gold of men is paint (GOLD)
-  const METAL = { gld: 'var(--gld,var(--straw,#EBC27A))', slv: 'var(--slv,#DDE2E6)' }, metal = (d, m = 'gld', style = INK) => F(d, m, 'fill:' + METAL[m] + ';' + style);
+  // The metal of the gods, gold leaf (gld), silver (slv) or bronze (brz): the 3D vase finds these colours and makes them shine. Only what gods wear and have, or gave; the gold and bronze of men are paint (GOLD, WARM)
+  const METAL = { gld: 'var(--gld,var(--straw,#EBC27A))', slv: 'var(--slv,#DDE2E6)', brz: 'var(--brz,#C27843)' }, metal = (d, m = 'gld', style = INK) => F(d, m, 'fill:' + METAL[m] + ';' + style);
   const wire = (d, w, m = 'gld') => '<path class="' + m + '-line" style="fill:none;stroke:' + METAL[m] + ';stroke-width:' + w + ';stroke-linecap:round;stroke-linejoin:round" d="' + d + '"/>';
   // A limb: points [x, y, half width behind, half width before]. d: its outline; line: a line that runs along it, [how far, how far to the side (-1 to 1)]
   const limb = (pts) => {
@@ -62,7 +62,10 @@
   let O = {};
   const foot = F('M-6.2 -7 C-6.6 2 -11 7.6 -10 13.4 L27 13.4 C32.4 13.2 31.8 8.6 27 7.8 C19 6.2 10.4 2.6 6.6 -7 Z') + L('M22.4 8.4 L21.6 13 M17.4 7.2 L16.4 13 M27 9.4 l-.6 3.6', 1.05) + L('M-1.6 1 a2.7 2.7 0 1 0 .1 0', 1.1);
   const shank = (Q) => { const l = limb(Q); return F(l.d) + L(l.line([[0.12, 0.5], [0.24, 0.62], [0.38, 0.4]]) + l.line([[0.16, -0.3], [0.28, -0.45], [0.40, -0.25]]), 1.4) + L(l.line([[0.455, -0.1], [0.475, 0.5], [0.515, 0.62], [0.545, 0.1]]) + l.line([[0.46, 0.25], [0.49, 0.35], [0.52, 0.1]]) + l.line([[0.58, -0.35], [0.70, -0.62], [0.84, -0.3]]) + l.line([[0.60, 0.35], [0.76, 0.2], [0.93, 0.1]]), 1.25); };
-  const greave = (Q) => { const l = limb(Q); return F(l.d, 'bronze', 'fill:#C58B36;' + INK) + L(l.line([[0.10, 0], [0.14, 0.55], [0.24, 0.5], [0.22, -0.1], [0.14, 0]]) + l.line([[0.3, -0.45], [0.55, -0.6], [0.86, -0.3]]) + l.line([[0.3, 0.5], [0.6, 0.4], [0.9, 0.2]]) + l.line([[0.93, -0.9], [0.94, 0.9]]), 1.1, 'glaze-line'); };
+  const greave = (Q) => {                                               // (O.greaves 'gods': of the gods' bronze, with a silver clasp at the ankle, 16.131)
+    const l = limb(Q), gods = O.greaves === 'gods', clasp = (a, b, w) => poly([l.side(a, -w), l.side(a, w), l.side(b, w), l.side(b, -w)], 1);
+    return (gods ? metal(l.d, 'brz') : F(l.d, 'bronze', 'fill:#C58B36;' + INK)) + L(l.line([[0.10, 0], [0.14, 0.55], [0.24, 0.5], [0.22, -0.1], [0.14, 0]]) + l.line([[0.3, -0.45], [0.55, -0.6], [0.86, -0.3]]) + l.line([[0.3, 0.5], [0.6, 0.4], [0.9, 0.2]]) + (gods ? '' : l.line([[0.93, -0.9], [0.94, 0.9]])), 1.1, 'glaze-line') + (gods ? metal(clasp(0.84, 1, 1.3), 'slv') + L(l.line([[0.92, -1.2], [0.92, 1.2]]), 1, 'glaze-line') : '');
+  };
   const legs = (s) => {
     if (O.no?.includes('w-legs')) return '';
     if (O.plain) s = 1;
@@ -92,6 +95,34 @@
   let size = 1;
   const up = (s) => '<g class="w-up">' + s + (O.add ?? '') + '</g>', part = (c, s, t = '') => O.no?.includes(c) ? '' : '<g class="' + c + '"' + (t && ' transform="' + t + '"') + '>' + s + '</g>';
 
+  // ================================================================ The armour the gods gave Peleus, and he his son (17.194): bronze, "starry" (16.134), silver clasps at the ankles, the sun on the shield, a tall white plume. achilles({ arms: true }),
+  // patroclus({ arms: true }) and hector({ arms: true }) wear the very same: only the man in it changes. The shield (.shd) hangs beside him, the breastplate free; arms: 'fight': it is before him, as the soldiers hold theirs. .helm and .plm are the helmet and its plume
+  // The spear is not a part of it: nobody but Achilles can lift that (16.140)
+  const sunny = (x, y, k, m, long = 14) => at(x, y, 0, metal(Array.from({ length: 16 }, (_, i) => { const a = i * 22.5 * RAD, r = i % 2 ? long * 0.74 : long, p = (q, d) => f1(Math.cos(a + d) * q) + ' ' + f1(Math.sin(a + d) * q); return 'M' + p(5.6, -0.3) + ' L' + p(r, 0) + ' L' + p(5.6, 0.3) + ' Z'; }).join(''), m, 'stroke:none') + metal('M-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z', m, 'stroke:none'), k);
+  const sunShield = () => {
+    const ring = (r) => 'M' + -r + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0 Z', line = (r, w, c = 'glaze-line') => '<circle class="' + c + '" stroke-width="' + w + '" r="' + r + '"/>';
+    return metal(ring(59), 'brz') + line(55.4, 1) + '<circle class="red" style="stroke:var(--ground);stroke-width:1.4" r="51.6"/>' + Array.from({ length: 24 }, (_, i) => dot(48 * Math.cos(i * 15 * RAD), 48 * Math.sin(i * 15 * RAD), 1.5, 'white')).join('') + '<circle class="glaze" r="44.4"/>' + line(41.8, 0.9, 'clay-line') +
+      sunny(0, 0, 2.7, 'brz') + line(10.4, 1.6) + metal(ring(6), 'slv', 'stroke:var(--ground);stroke-width:1.4');
+  };
+  const starryPlate = () => {
+    const star = (x, y, r) => metal(poly(Array.from({ length: 16 }, (_, i) => { const a = i * 22.5 * RAD - Math.PI / 2, q = i % 2 ? r * 0.42 : r; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; }), 1), 'slv', 'stroke:var(--ground);stroke-width:1.1;paint-order:stroke');
+    return metal(curve([[-17, -151], [-17, -158], [-21, -174], [-29, -190], [-32, -205], [-24, -218], [-9, -224], [3, -226], [15, -224], [29, -218], [36, -205], [33, -190], [25.6, -174], [21, -158], [21, -151]]) + 'L30 -140 Q2 -134 -26 -140 Z', 'brz') +
+      L('M-17 -151 Q2 -147 21 -151 M-23.6 -142.6 Q2 -137 27.6 -142.6 M-26 -214 C-16 -203 -6 -199.6 4 -199.6 C14 -199.6 22 -203 31 -214', 1.4, 'glaze-line') + L(curve([[-24, -186], [-17, -177], [-6, -175.6], [2.6, -181], [11, -175.6], [22, -177], [29, -186]]) + 'M2.8 -181 L2.8 -153' + curve([[-15, -166], [-9, -162.4], [-3, -164.6]]) + curve([[19.4, -166], [13.6, -162.4], [8, -164.6]]), 1.3, 'glaze-line') +
+      star(2.6, -189.6, 7.6) + [[-13, -188, 4.4], [18.4, -188, 4.4], [-7.6, -169.6, 3.8], [13, -169.6, 3.8], [-9, -156, 3.6], [14, -156, 3.6], [-23.6, -198, 3.6], [28.6, -198, 3.6]].map((q) => star(...q)).join('');
+  };
+  const plumed = () => {                                                // the helmet: open before the face, a strip over the nose; its white horsehair stands high and falls behind him
+    const out = spl([[52, -80], [37, -97], [8, -105], [-24, -97], [-49, -73], [-61, -38], [-66, 0], [-70, 34], [-67, 64]], 14), low = spl([[52, -80], [35, -85], [13, -80], [-9, -67], [-25, -45], [-33, -16], [-38, 12], [-45, 36], [-55, 58]], 14), n = out.length - 1, holds = poly(low.slice(7, Math.round(n * 0.66)));
+    const on = (Q, t) => { const x = cl(t) * n, i = Math.min(n - 1, Math.floor(x)); return Q[i].map((v, j) => lerp(v, Q[i + 1][j], x - i)); }, N = 19;
+    const hair = Array.from({ length: N }, (_, i) => { const from = 0.015 + i / N * 0.7, to = [0.97, 0.7, 0.84][i % 3], far = 1 - (i + 0.8) / (N + 0.6); return curve(Array.from({ length: 12 }, (_, j) => { const t = lerp(from, to, j / 11), f = far * Math.sin(cl((t - from) / 0.42) * Math.PI / 2), a = on(low, t), b = on(out, t); return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; })); }).join('');      // (every hair begins at the ridge, bends back and runs down into the tail)
+    return part('plm', F(poly([...out, [-63, 53], ...low.slice().reverse()], 1), 'white', INK) + L(hair, 0.95, 'glaze-line') + L(holds, 7, 'glaze-line') + wire(holds, 4.2, 'brz') + L('M4 -54 L9 -76', 8, 'glaze-line') + wire('M4 -54 L9 -76', 4.4, 'brz')) +
+      part('helm', metal('M30 -43.4 C28 -63 -8 -67 -20 -45 C-26 -29 -24 -8 -28 10 C-16 14 -5 11 1 6 L15.4 13 C18.6 2 17.4 -7 13 -13 C8 -18 6 -24 8.6 -30 C10.6 -34.6 17 -36 25.4 -35.6 L30.4 -23.6 L34.6 -24.4 Z', 'brz') + L('M-18 -30.6 C-7 -44.6 12 -45.8 28.6 -39.4 M-15 -27 C-13 -17 -16 -4 -20.4 8 M-1 5 C2 -4 1 -14 -3 -22 M12.4 8.4 C14 0 12.4 -7 9 -11.4', 1.3, 'glaze-line') + L(spiral(-7, -29, 6, 1.5, 0.6), 1.2, 'glaze-line') +
+        L('M-18.6 -38.6 C-7 -51.6 14 -52 29.4 -43', 5.4, 'glaze-line') + wire('M-18.6 -38.6 C-7 -51.6 14 -52 29.2 -43.2', 3.2, 'slv'));
+  };
+  const armed = (k, kilt, inside) => {                                  // inside: the head of the one who wears it, without his hair
+    O.greaves = 'gods'; const fight = O.arms === 'fight', shield = '<g class="shd" transform="translate(' + (fight ? '30 -164' : '86 -142') + ')">' + sunShield() + '</g>';
+    return who(k, legs(1) + up('<g transform="translate(-9 0)">' + LANCE + '</g>' + arm('fa', [-16, -206], [-44, -187], [-53.6, -215], 12, 'fist') + (fight ? '' : arm('na', [26, -206], [50, -182], [74, -160], 12, 'fist') + shield) + pleats(kilt) + starryPlate() + '<path class="glaze" d="M-12 -227 L-10 -214 Q5 -201 21 -214 L22 -227 Z"/>' + neck(3, 4, -230, 18) + head(4, -230, -2, 1.05, inside + L('M-5.4 4 V14 M14.6 13 V14', 4, 'glaze-line') + plumed()) + (fight ? shield : '')));
+  };
+
   // ================================================================ Achilles
   const FAIR = '#F2D384', SUN = (x, y, k) => { let s = ''; for (let i = 0; i < 16; i++) s += '<path class="white" transform="rotate(' + i * 22.5 + ')" d="M-2 -5.4 L0 ' + (i % 2 ? -10.4 : -14) + ' L2 -5.4 Z"/>'; return at(x, y, 0, s + dot(0, 0, 5, 'white') + dot(0, 0, 3.2, 'glaze') + dot(0, 0, 1.5, 'white'), k); };
   const cloak = (c = 'red', st = INK) => {                              // pinned at the shoulder: hanging, or flying behind him
@@ -116,6 +147,7 @@
   const achilles = () => {
     // his hair: fair, long enough to be held by, in locks
     const locks = [[[-17, -37], [-50, 11], 6.4], [[-13, -40.5], [-43, 23], 6.6], [[-8, -42.5], [-33.6, 31], 6.6], [[-2.6, -43], [-23, 35], 6.6], [[2.4, -41], [-12.4, 32], 6.2]].map(([a, b, w]) => lock(a, b, w, FAIR, 'glaze-line', 2.8)).join('');
+    if (O.arms) return armed(1.05, 'red', face() + [[[-18, -20], [-47, 14], 6], [[-15, -14], [-38, 23], 6], [[-11, -8], [-28, 27], 5.6]].map(([a, b, w]) => lock(a, b, w, FAIR, 'glaze-line', 2.4)).join(''));      // (three locks come out under the helmet, behind the stars)
     const cap = F('M24.6 -42 C23 -52.4 14 -57.4 3 -57 C-10 -56.4 -19.4 -48 -20.4 -34 C-10 -44 10 -50 24.6 -42 Z', 'hair', 'fill:' + FAIR + ';' + INK) + L('M18.6 -50 C9 -55 -4 -53.6 -12.6 -45 M10 -55.4 C0 -56 -10 -52 -16.6 -42 M21.8 -46.6 C12 -51.4 0 -51 -8.6 -45', 1, 'glaze-line');
     const curls = [[23, -42.4], [17.2, -43.8], [11.2, -43], [6.2, -39.4]].map(([x, y]) => '<circle class="hair" style="fill:' + FAIR + ';' + INK + '" cx="' + x + '" cy="' + y + '" r="3.6"/>' + L(spiral(x, y, 2.3, 1.2, 2), 0.9, 'glaze-line')).join('');
     const band = L('M26 -46.6 C13 -55 -7 -52.6 -20 -37.6', 6.8, 'glaze-line') + L('M25.8 -46.6 C13 -55 -7 -52.6 -19.8 -37.8', 4.4, 'red-line') + [[20.4, -49.3], [13, -51.4], [5, -51.7], [-3, -50], [-10.6, -46], [-16.4, -41]].map(([x, y]) => dot(x, y, 1.05, 'white')).join('');
@@ -262,6 +294,7 @@
   const cuirass = () => F(curve([[-16, -143], [-16, -156], [-20, -173], [-28, -190], [-31, -204], [-23, -217], [-9, -223], [3, -225], [15, -223], [28, -217], [35, -204], [32, -190], [24.6, -173], [20, -156], [20, -143]]) + 'Z') + L(spiral(-10, -188, 8.6, 1.7, 0.4) + spiral(16, -188, 8.6, 1.7, 2.6, -1) + 'M-23 -214 C-14 -205 -6 -202 3 -202 C12 -202 20 -205 28 -214 M-18 -168 H22.6 M-17 -164 H21.6 M3 -178 V-150', 1.25) + L('M-15 -159 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4 l3 4', 1.05);
   const SNAKE = () => { const Q = spl([[-35, 22], [-30, 2], [-20, -6], [-10, 6], [0, 20], [10, 10], [14, -8], [22, -24], [33, -24]], 8), d = poly(Q); let sc = ''; for (let i = 3; i < Q.length - 2; i += 2) { const a = Q[i], b = Q[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * 2.6, y = (b[0] - a[0]) / l * 2.6; sc += 'M' + f1(a[0] - x) + ' ' + f1(a[1] - y) + ' L' + f1(a[0] + x) + ' ' + f1(a[1] + y); } return L(d, 8.4, 'white-line') + G(sc, 1) + W('M28 -30 C36 -34 45 -31 46 -26 C45 -21 36 -18 28 -19 Z') + dot(37, -27.4, 1.5, 'glaze') + L('M46 -25 l7 -2 m-7 2 l6 3', 1.4, 'red-line'); };
   const hector = () => {
+    if (O.arms) return armed(1.1, 'red', O.shout ? shout({ nose: 0.4, heavy: 0.4 }) + bawl('glaze', 9) + maw() : face({ nose: 0.4, heavy: 0.4 }) + beard('glaze', 13));
     O.greaves = true;
     const crest = F('M-58 36 C-68 -4 -62 -64 -23 -91 C3 -105 36 -95 47 -71 C36 -77 23 -79 12 -73 C-14 -66 -28 -40 -28 -8 C-30 12 -42 28 -58 36 Z') + '<path class="red" d="M-37 4 C-39 -28 -26 -62 6 -75 C16 -79 28 -78 36 -74 C22 -88 2 -86 -14 -76 C-40 -60 -47 -28 -44 8 C-42 9 -39 8 -37 4 Z"/>' + L('M-30 -8 C-30 -40 -16 -66 12 -74 C22 -78 34 -76 42 -72 M-45 10 C-49 -30 -40 -62 -14 -78 C4 -88 24 -88 38 -77', 1.3) + L([[-62, -8, -47, -8], [-62, -26, -46, -24], [-57, -46, -43, -39], [-48, -64, -35, -54], [-35, -80, -25, -68], [-18, -92, -12, -78], [0, -98, 2, -84], [20, -96, 17, -84], [36, -87, 29, -80], [-59, 10, -47, 6], [-58, 22, -47, 16]].map(([a, b, c, e]) => 'M' + a + ' ' + b + ' L' + c + ' ' + e).join(' '), 1.5) + [[-40, -10], [-40, -26], [-35, -42], [-25, -56], [-11, -68], [5, -76], [21, -78.6]].map(([x, y]) => dot(x, y, 1.7, 'white')).join('');
     const helm = L('M3 -52 L7 -72', 5.4, 'glaze-line') + F('M29.4 -43 C27 -62 -8 -66 -19 -44 C-25 -28 -23 -8 -26 9 C-15 13 -5 10 1 6 L15 12 C18 2 17 -7 13 -13 C8 -18 6 -24 9 -31 C11 -36 18 -39 29.4 -38.6 Z') + L('M-17 -37 C-6 -50 14 -50 28.6 -42.4 M-18.6 -32 C-7 -45 12 -46 28 -39.8 M-15 -28 C-13 -18 -16 -4 -19.6 7 M-1 5 C2 -4 1 -14 -3 -22 M12 7.6 C13.6 0 12 -7 9 -11', 1.4) + L(spiral(-7, -30, 6, 1.5, 0.6), 1.2) + [[-9, -12], [-10.6, -3], [5, -4]].map(([x, y]) => dot(x, y, 1.6, 'white')).join('');
@@ -299,6 +332,7 @@
 
   // ================================================================ Patroclus: the brown wool wrapped round him, a white band in his curls
   const WOOL = '#C08A45', patroclus = () => {
+    if (O.arms) return armed(1, 'white', face({ nose: 0, heavy: 0.2, eye: 1.3 }) + beard('glaze', 8) + [[7, 1], [13, 5], [19.4, 6], [25, 2]].map(([x, y], i) => curl(x, y, 3.3, 'glaze', i)).join(''));
     const wool = (d) => F(d, 'wool', 'fill:' + WOOL + ';' + INK);
     const fall = wool(poly([...spl([[-6, -224], [-30, -210], [-44, -168], [-50, -116], [-49, -70]]), [-43, -78], [-39, -62], [-33, -76], [-27, -60], [-21, -74], [-14, -62], ...spl([[-12, -110], [-4, -160], [10, -200]])], 1)) + G(curve([[-24, -210], [-38, -164], [-44, -112], [-43, -80]]) + curve([[-14, -212], [-28, -164], [-34, -112], [-33, -78]]) + curve([[-4, -210], [-18, -164], [-23, -112], [-21, -76]]), 1.2);
     const wrap = wool(poly([...spl([[-36, -208], [-24, -226], [-6, -230], [8, -224], [17, -204], [24, -176], [26, -148], [24, -120], [20, -100]]), [13, -108], [8, -92], [1, -104], [-5, -88], [-12, -101], [-19, -86], [-25, -98], [-33, -90], ...spl([[-38, -126], [-40, -172], [-36, -208]])], 1)) + G(curve([[-26, -222], [-20, -180], [-20, -130], [-25, -100]]) + curve([[-14, -226], [-4, -184], [-4, -136], [-11, -103]]) + curve([[-2, -226], [9, -186], [10, -140], [2, -106]]) + curve([[7, -221], [19, -184], [20, -146], [14, -110]]), 1.3) + L('M-32 -100 L-25 -108 L-19 -96 L-12 -111 L-5 -98 L1 -114 L8 -102 L13 -118 L21.6 -110', 2, 'white-line');

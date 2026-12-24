@@ -102,7 +102,7 @@ async function scene(dir, id, out, W, times) {
   const spec = JSON.parse(read(join(dir, 'scenes.json'))), own = SCENES[id] ?? {}, top = own.top ?? 240, V1 = 800; mkdirSync(out, { recursive: true });
   const html = `<!doctype html><meta charset=utf-8><style>${FONTS} html,body{margin:0;overflow:hidden}#stage{position:relative;overflow:hidden;width:1920px;height:1080px;--display:Forum;--sans:'Alegreya Sans';--caption:'Cormorant Garamond'}\n${read(join(dir, 'base.css'))}
 .ground{background:none!important}.grade{display:none!important}.is-band #stage>:not(.ground){display:none!important}body:not(.is-band) .ground{visibility:hidden!important}body:not(.is-band) .ground *{visibility:hidden!important}.is-sea #stage>:last-child~*{display:none}
-.is-gld{--gld:#2040FF}.is-slv{--slv:#2040FF}g[filter*="pale"]{--gld:initial;--slv:initial}.is-gld [style*="--worn"]{--gld:color-mix(in srgb,var(--straw,#EBC27A) calc(var(--worn)*100%),#2040FF)}</style>
+.is-gld{--gld:#2040FF}.is-slv{--slv:#2040FF}.is-brz{--brz:#2040FF}g[filter*="pale"]{--gld:initial;--slv:initial;--brz:initial}.is-gld [style*="--worn"]{--gld:color-mix(in srgb,var(--straw,#EBC27A) calc(var(--worn)*100%),#2040FF)}</style>
 <div id=stage></div><script>${read(join(TOOLS, 'tools-js/lib/motion_kit.js'))}</script><script>${read(join(dir, 'shared.js'))}${FLAT(top)}</script><script>{\n${read(join(dir, spec.scenes.find((s) => s.id === id).file))}\n}</script><script>(${page})(${JSON.stringify(id)},${top})</script>`;
   await withPage(html, async (cdp) => {
     await cdp.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
@@ -122,7 +122,7 @@ async function scene(dir, id, out, W, times) {
         const w = Math.round(2 * c.half * c.k / 16) * 16, h = Math.round((c.v1 - c.v0) * c.k / 16) * 16; c.half = w / 2 / c.k; c.v1 = c.v0 + h / c.k;      // (16: the renderer halves the picture, and an odd column would shift it)
         const left = px(960 + q.u - c.half, 'round') - 960; c.off = left + c.half - q.u;
         await cdp.size(w, h); await cdp.eval(`lay(${c.k},${left},${w},${h},${c.v0})`); await cdp.shot(join(out, c.file));
-        for (const m of ['gld', 'slv']) {                              // the metal of the gods: the same picture with its gold (or silver) in blue; where the two differ, there it is
+        for (const m of ['gld', 'slv', 'brz']) {                       // the metal of the gods: the same picture with its gold (or silver, or bronze) in blue; where the two differ, there it is
           if (!await cdp.eval(`[...document.querySelectorAll('#stage .${m}, #stage .${m}-line')].some((e) => { const r = e.getBoundingClientRect(); return r.right > 0 && r.left < ${w} && r.bottom > 0 && r.top < ${h} && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }); })`)) continue;
           await cdp.eval(`document.body.classList.add('is-${m}')`); await cdp.shot(join(out, `${m}_${t}.png`)); await cdp.eval(`document.body.classList.remove('is-${m}')`); c[m] = true;
         }
