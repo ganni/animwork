@@ -106,7 +106,7 @@ for a in np.arange(TEST + 0.4, THERE, 1.04):
 s.crowd((0, 0), (TEST + 0.6, 0), (THERE - 0.6, 0.9), (STANDS - 0.2, 0.8), (STANDS + 0.4, 0.12), (HOPELESS + 1.2, 0.2), (HOME + 0.2, 0.5), (PEEK, 1.0), (CORN, 0.5), (RUN, 1.0), (GO, 2.0), (ENDED, 1.7), (ATHENA, 0.9), (ATHENA + 0.3, 0.2), (AGAINST, 0.5), (AGAINST + 0.3, 1.2), (SIR, 0.9), (SIR + 0.4, 0.45), (PEOPLE, 0.6), (PEOPLE + 1.6, 0.25), (MIND, 0.2),
         (BLOW - 0.6, 0.6), (BLOW + 0.1, 0.1), (YOU, 0.1), (BETTERS + 0.6, 0.4), (ONE, 0.5), (WHAT - 0.2, 0.08), (KING, 0.2), (BRONZE, 0.3), (GAVE, 0.35), (GAVE + 0.4, 0.8), (ROBBED, 0.35), (HOME2, 0.4), (CHEW, 0.6), (HIT - 0.7, 0.25), (HIT - 0.05, 0), (LAUGH, 0.5), (WELT, 0.3), (SITS, 0.05), (SICK - 0.1, 0), (LAST, 0), (LAST + 0.3, 0.9), (END, 0.6))
 s.add(puff(200, 1100, 0.32, 0.6), 0.018, 0.2, THERE - 0.02)                                        # the chair
-s.staff(STANDS + 0.35, 0.9, 0.15)
+s.staff(STANDS + 0.92, 0.9, 0.15)
 s.add(puff(180, 1300, 1.1, 0.35, 1.3), 0.024, 0.1, HOPELESS - 0.05)                                # and he sighs
 for i in range(4):                                                                                # on their feet
     s.add(puff(80, 460, 0.13), 0.022, -0.5 + 0.3 * i, HOME + 0.5 + 0.16 * i)
@@ -157,7 +157,7 @@ s.staff(BLOW + 1.02, 0.6, 0.15)
 for a, p in ((SITS1 + 0.25, -0.05), (BETTERS + 0.5, -0.35), (ALL + 0.1, -0.5), (ALL + 0.35, -0.65)):
     sit_down(a, 1.0, p)
 for i in range(8):                                                                                # the ring sits down, one after the other
-    sit_down(ONE + 0.07 + 0.17 * ((i * 3) % 8), 0.75, (-0.8, -0.65, -0.5, -0.4, 0.4, 0.5, 0.65, 0.8)[i])
+    sit_down(ONE + 0.27 + 0.17 * ((i * 3) % 8), 0.75, (-0.8, -0.65, -0.5, -0.4, 0.4, 0.5, 0.65, 0.8)[i])
 
 # ---------------------------------------------------------------- Thersites: his bandy legs; the prizes, one on another; the king with a tripod between his teeth
 for i, a in enumerate((ONE + 1.65, ONE + 1.9)):

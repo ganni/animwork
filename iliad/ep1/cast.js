@@ -66,8 +66,10 @@ window.CAST = (() => {
   };
 
   // ---------------------------------------------------------------- how they move
+  // side: 1 to -1, the cosine of how far something has turned round. These are flat pictures: thinner than this they are a blade, so the turn jumps over that part
+  const round = (side) => (Math.abs(side) < 0.42 ? 0.42 * (side < 0 ? -1 : 1) : side);
   const nod = (el, a, side = 1) => {                                    // (the head is drawn a little tilted, -t in the mirror)
-    const h = el.querySelector('.hd'), s = Math.abs(side) < 0.16 ? 0.16 * (side < 0 ? -1 : 1) : side, t = +(h.dataset.t ?? 0);
+    const h = el.querySelector('.hd'), s = round(side), t = +(h.dataset.t ?? 0);
     const p = h.dataset.p, x = p ? p.split(' ')[0] : 4;                  // (Briseis' head is not drawn from its neck: data-p says where that is)
     setT(h, 'rotate(' + n2(s < 0 ? -a - 2 * t : a) + (p ? ' ' + p : '') + ') translate(' + x + ' 0) scale(' + s.toFixed(3) + ' 1) translate(-' + x + ' 0)');
   };
@@ -128,19 +130,53 @@ window.CAST = (() => {
   const MOUTH = [-40, -141], DIR = [-0.285, -0.9585], ANG = -16.6, n1 = (x) => x.toFixed(1);        // the mouth of the sheath, and the way the sword comes out of it
   const line = (d, w, c = 'glaze-line') => '<path class="' + c + '" stroke-width="' + w + '" style="stroke-linecap:round;stroke-linejoin:round" d="' + d + '"/>';
   const fill = (d, c = 'glaze', style = '') => '<path class="' + c + '"' + (style ? ' style="' + style + '"' : '') + ' d="' + d + '"/>';
-  const swordsman = (near = P.arm('na', [24, -206], [43, -178], [36, -144], 12, 'fist')) => {       // near: other drawings of the arm that is free
-    const sword = '<g class="sw" transform="translate(' + MOUTH + ') rotate(' + ANG + ')">' + fill('M-4.2 0 L4.2 0 L5 58 L0 88 L-5 58 Z', 'white', 'stroke:#17110E;stroke-width:1.5;stroke-linejoin:round') + line('M0 6 L0 74', 1.1) +
+  const hangs = ([x, y] = MOUTH, a = ANG) => {                          // the sword in its sheath, whose mouth is at x, y; a: how it hangs, in degrees
+    const at = 'transform="translate(' + n1(x) + ' ' + n1(y) + ') rotate(' + n1(a) + ')"', sword = '<g class="sw" ' + at + '>' + fill('M-4.2 0 L4.2 0 L5 58 L0 88 L-5 58 Z', 'white', 'stroke:#17110E;stroke-width:1.5;stroke-linejoin:round') + line('M0 6 L0 74', 1.1) +
       line('M-13 0 L13 0', 6) + line('M0 0 L0 -19', 6.5) + '<circle class="glaze" cx="0" cy="-23" r="6"/><circle class="white" cx="0" cy="-23" r="2.2"/><circle class="white" cx="-9.5" cy="0" r="1.7"/><circle class="white" cx="9.5" cy="0" r="1.7"/></g>';
-    const sheath = '<g transform="translate(' + MOUTH + ') rotate(' + ANG + ')">' + fill('M-7.5 0 L7.5 0 L6 80 Q0 90 -6 80 Z', 'red', 'stroke:#17110E;stroke-width:1.6') + fill('M-8.5 -1 H8.5 V8 H-8.5 Z', 'white', 'stroke:#17110E;stroke-width:1.4') +
+    const sheath = '<g ' + at + '>' + fill('M-7.5 0 L7.5 0 L6 80 Q0 90 -6 80 Z', 'red', 'stroke:#17110E;stroke-width:1.6') + fill('M-8.5 -1 H8.5 V8 H-8.5 Z', 'white', 'stroke:#17110E;stroke-width:1.4') +
       line('M-6.6 30 H6.6 M-6.3 36 H6.3', 1.6, 'white-line') + '<circle class="white" cx="0" cy="86" r="4.6" style="stroke:#17110E;stroke-width:1.4"/></g>';
-    return P.achilles({ kneel: true, plain: true, hang: true, frown: true, no: ['na', 'fa'], add: near + sword + sheath + P.arm('swa', [-19, -207], [-52, -182], MOUTH, 12, 'fist') });
+    return sword + sheath;
   };
+  const swordsman = (near = P.arm('na', [24, -206], [43, -178], [36, -144], 12, 'fist')) =>         // near: other drawings of the arm that is free
+    P.achilles({ kneel: true, plain: true, hang: true, frown: true, no: ['na', 'fa'], add: near + hangs() + P.arm('swa', [-19, -207], [-52, -182], MOUTH, 12, 'fist') });
   // ---------------------------------------------------------------- arms with more than one hand: the class is na-open, na-fist ...; use() shows one of them and brings it to a point
   const hands = (c, a, e, b, w, list) => list.map((h) => P.arm(c + '-' + h, a, e, b, w, h)).join('');
   const use = (el, c, h, b, o) => { el.querySelectorAll('g[class^="' + c + '-"]').forEach((g) => { g.style.opacity = g.classList.contains(c + '-' + h) ? 1 : 0; }); return reach(el, c + '-' + h, b, o); };
   // the king speaking: his staff is in his other hand (.back, arm bk), and this one is free (na: open, fist, point)
   const speaker = (add = '') => '<g transform="scale(' + P.size('agamemnon') + ')"><g class="back"><g transform="translate(-84 0)">' + P.agamemnon({ plain: true }).match(/<g class="kst">.*?<\/g>/)[0] + '</g></g>' + P.arm('bk', [14, -194], [46, -158], [66, -178], 14, 'fist') + '</g>' +
     P.agamemnon({ no: ['kst', 'na'], add: add + hands('na', [34, -196], [62, -166], [98, -186], 14, ['open', 'fist', 'point']) });
+  // the king getting up: his sitting and his standing drawing, each cut at the hip, so that he leans forward, pushes himself up on his staff, and his robe falls straight.
+  // rise(el, p, back): p 0 he sits as P.agamemnon({ seated: true }) does, 1 he stands as P.agamemnon() does, whose place (u) he has; back: how far behind it his seat is, in his own measure
+  const riser = (add = '') => {
+    const half = (c, id, o) => '<g class="' + c + '"><g clip-path="url(#' + id + ')">' + P.agamemnon({ plain: true, no: ['kst', 'na'], add, ...o }) + '</g></g>', rect = (id, y, h) => '<clipPath id="' + id + '"><rect x="-240" y="' + y + '" width="480" height="' + h + '"/></clipPath>';
+    return '<g transform="scale(' + P.size('agamemnon') + ')"><defs>' + rect('rise-up', -420, 316) + rect('rise-low', -168, 208) + rect('rise-lap', -119, 159) + '<clipPath id="rise-top"><path d="M-240 -420 H240 V-134 H46 A45 30 0 0 1 -44 -134 H-240 Z"/></clipPath></defs>' +
+      '<g class="rs-sit">' + half('rs-top', 'rise-up', { seated: true }) + half('rs-low', 'rise-lap', { seated: true }) + '</g><g class="rs-up">' + half('rs-low', 'rise-low', {}) + half('rs-top', 'rise-top', {}) + '</g>' +
+      P.agamemnon({ plain: true }).match(/<g class="kst">.*?<\/g>/)[0] + P.arm('na', [34, -194], [53, -157], [80, -176], 14, 'fist') + '</g>';
+  };
+  const rise = (el, p, back) => {
+    const sits = p < 0.4, q = clamp((p - 0.4) / 0.6, 0, 1), up = q * q * (3 - 2 * q), lean = 22 * Math.sin(Math.PI * p ** 0.75) ** 1.3, dx = -back * (1 - up), dy = 24 * (1 - up), c = Math.cos(lean * RAD), s = Math.sin(lean * RAD), $ = (k) => el.querySelector(k);
+    $('.rs-sit').style.display = sits ? '' : 'none'; $('.rs-up').style.display = sits ? 'none' : '';
+    const body = $(sits ? '.rs-sit' : '.rs-up'), hip = sits ? -110 : -134;
+    setT(body.querySelector('.rs-top'), 'translate(' + n2(dx) + ' ' + n2(sits ? 0 : dy) + ') rotate(' + n2(lean) + ' 0 ' + hip + ')'); nod(body, -0.55 * lean);
+    setT(body.querySelector('.rs-low'), sits ? 'translate(' + n2(-back) + ' 0)' : 'matrix(1 0 ' + (-dx / 128).toFixed(4) + ' ' + ((128 - dy) / 128).toFixed(4) + ' 0 0)');
+    const at = 104 - back + (back - 20) * p, x = 34, y = -194 + 134, S = [dx + x * c - y * s, dy - 134 + x * s + y * c];       // (the staff stands where it stood; and his shoulder)
+    setT($('.kst'), 'translate(' + n2(at - 84) + ' 0)'); reach(el, 'na', [at - 4, -162 - 14 * p], { a: S });
+  };
+  // an old man in a long robe gets up on his stick (P.nestor). halves(el), once: his robe is cut at the hip, and the stick no longer moves with him.
+  // stoops(el, dy, lean): how much lower his hip is, and how far he leans; at(x, y): where a point of the scene, in his own measure, is for his hands (CAST.reach)
+  const halves = (el) => {
+    const NS = 'http://www.w3.org/2000/svg', top = el.querySelector('.w-up'), stick = top.querySelector('.stick'), cloth = document.createElementNS(NS, 'g'), low = document.createElementNS(NS, 'g');
+    while (top.firstChild !== stick) cloth.append(top.firstChild);
+    low.setAttribute('class', 'hv-low'); low.innerHTML = '<defs><clipPath id="hv-l"><rect x="-240" y="-150" width="480" height="190"/></clipPath><clipPath id="hv-t"><path d="M-240 -420 H240 V-124 H42 A48 30 0 0 1 -54 -124 H-240 Z"/></clipPath></defs><g clip-path="url(#hv-l)">' + cloth.innerHTML + '</g>';
+    cloth.setAttribute('clip-path', 'url(#hv-t)'); top.prepend(cloth); top.before(low, stick);
+  };
+  const stoops = (el, dy, lean) => {
+    const c = Math.cos(lean * RAD), s = Math.sin(lean * RAD), k = (124 - dy) / 124;
+    setT(el.querySelector('.hv-low'), 'scale(' + (1 + 0.12 * (1 - k)).toFixed(4) + ' ' + k.toFixed(4) + ')'); setT(el.querySelector('.w-up'), 'translate(0 ' + n2(dy) + ') rotate(' + n2(lean) + ' 0 -124)');
+    return (x, y) => { const v = y - dy + 124; return [x * c + v * s, -x * s + v * c - 124]; };
+  };
+  // and a man who has gone down on his knee (BODY.kneels): q 0 to 1, his own drawing has taken over, and he settles
+  const settles = (el, q) => setT(el.querySelector('.w-up'), 'translate(' + n2(4 * (1 - q)) + ' ' + n2(44 + 8 * (1 - q)) + ')');      // (44: how much lower P.soldier is when he kneels)
   const draw = (el, d, shake = 0) => {                                  // d: how far the sword is out, 0 to 74; gives where his fist is
     const hx = MOUTH[0] + DIR[0] * d, hy = MOUTH[1] + DIR[1] * d;
     setT(el.querySelector('.sw'), 'translate(' + n1(hx + shake) + ' ' + n1(hy) + ') rotate(' + ANG + ')');
@@ -152,7 +188,7 @@ window.CAST = (() => {
   const kneeling = ['achilles', 'patroclus', 'menelaus', 'odysseus', 'thersites', 'ajax', 'heraldOld', 'heraldBoy', 'paris', 'hector'];
   return {
     ...P, ...Object.fromEntries(kneeling.map((n) => [n, (o = {}) => P[n]({ kneel: true, ...o })])),
-    briseis: P.briseisBody, nod, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, tall, wrath, mane, kneel,
+    briseis: P.briseisBody, nod, round, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, tall, wrath, mane, kneel, hangs, riser, rise, halves, stoops, settles,
     fallen: (i) => '<g transform="translate(150 -30) rotate(-90)">' + P.soldier(i, { stand: true, bare: true, dead: true }) + '</g>',
     look: (el, p) => nod(el, 0, p > 0.5 ? -1 : 1),
     captain: (k) => V.bareable(k, 'crescent', { noSpear: true, kneel: true }),

@@ -220,7 +220,7 @@ function name(el, lit) {
   const s = el.querySelector('text').style;
   s.paintOrder = 'stroke'; s.stroke = lit > 0.02 ? 'var(--lit,#F1E6D2)' : 'var(--accent)'; s.strokeWidth = (lit > 0.02 ? 3.4 * lit + 0.6 : 5).toFixed(2); s.strokeLinejoin = 'round'; s.fillOpacity = lerp(0.72, 1, lit).toFixed(2);
 }
-const face = (g, p) => { const c = Math.cos(Math.PI * clamp(p)); g.sx *= Math.abs(c) < 0.2 ? 0.2 * (p < 0.5 ? 1 : -1) : c; };       // p from 0 to 1: he turns round
+const face = (g, p) => { g.sx *= CAST.round(Math.cos(Math.PI * clamp(p))); };       // p from 0 to 1: he turns round
 const turns = (g, p) => { const c = Math.cos(Math.PI * clamp(p)); g.sx *= (c < 0 ? -1 : 1) * (1 - 0.36 * Math.sin(Math.PI * clamp(p))); return c; };      // the same for a long robe, which has no thin side: only what hangs on it goes round
 const walks = (el, g, d, z) => { g.y += CAST.gait(el, d / z, 74, 8) * z; };
 const elbow = ([S, E0, H0], h, side) => { const far = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), l = far(S, E0), m = far(E0, H0), d = Math.max(1, Math.min(l + m, far(S, h))), a = Math.atan2(h[1] - S[1], h[0] - S[0]) + side * Math.acos(clamp((l * l + d * d - m * m) / (2 * l * d), -1, 1)); return [S[0] + l * Math.cos(a), S[1] + l * Math.sin(a)]; };      // (of an arm that reaches h)

@@ -110,7 +110,7 @@
     return P.map((x, k) => lerp(x, Q[k], p)).slice(1);
   }
 
-  const paint = (el, p) => PAINTS.forEach(([k, c]) => el.style.setProperty(k, 'rgb(' + c.map((x, i) => Math.round(lerp(x, CLAY[i], p))).join(',') + ')'));
+  const paint = (el, p) => { PAINTS.forEach(([k, c]) => el.style.setProperty(k, 'rgb(' + c.map((x, i) => Math.round(lerp(x, CLAY[i], p))).join(',') + ')')); el.style.setProperty('--worn', (p / 0.74).toFixed(3)); };      // (--worn: how far gold has lost its shine, for the 3D vase)
   const ARMY = [...MEN.map(([u], i) => ['m' + i, u]), ...MORE.map((u, i) => ['x' + i, u]), ['b0', -300], ['b1', 100]];
 
   kit.scene('s1', {

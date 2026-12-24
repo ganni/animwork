@@ -121,7 +121,7 @@ function drawHerald(t, F, el, i) {
   F.y = 704 + gait(el, away ? u - herU(T.off) : d + GAP * i, z);
   const bow = keys(t, [T.bow, 0], [T.bow + 0.55 + 0.12 * i, 15, 0.55], [T.set, 0, 0.5]), about = T.set - 0.02 + 0.14 * i;
   if (t < about) F.sx = z;                                             // to the king first; and then they have to turn round, one after the other
-  if (Math.abs(t - about) < 0.12) F.sx = z * Math.max(0.16, Math.abs(t - about) / 0.12) * (t < about ? 1 : -1);
+  if (Math.abs(t - about) < 0.12) F.sx = z * CAST.round((about - t) / 0.12);
   const low = keys(t, [T.near, 4], [T.near + 2, 11, 1.5], [T.shame + 0.4, 24, 0.9], [T.innocent + 0.7 + 0.2 * i, 0, 0.8], [T.off, 9, 1.0], [T.her + 1.5, 15, 1.5]);
   // on the way one looks at the other; at the gate the other one looks at him; and neither says it
   const [a0, a1] = i ? [T.dumb + 0.35, T.dumb + 1.35] : [T.unwilling + 0.25, T.unwilling + 1.35], look = eio(seg(t, a0, a0 + 0.3)) * (1 - eio(seg(t, a1, a1 + 0.3)));
@@ -162,7 +162,7 @@ function drawBriseis(t, F, el) {
   ['.low1', '.arms1', '.arms2', '.mantle', '.dress'].forEach((c) => { el.querySelector(c).style.opacity = rest.toFixed(3); });
   el.querySelectorAll('.body > path').forEach((e) => { e.style.opacity = rest.toFixed(3); });                             // (the neck comes with the dress, or it looks cut off)
   const look = eio(seg(t, T.look, T.look + 0.5)) * (1 - eio(seg(t, T.alone - 0.75, T.alone - 0.25)));
-  const low = keys(t, [0, -2], [T.lead + 0.5, 12, 0.9], [T.whole, 16, 1], [T.her + 2.0, 20, 1.5], [T.look + 0.3, 2, 0.5], [T.alone, 14, 0.6]), s = turned(look), sx = Math.abs(s) < 0.16 ? 0.16 * (s < 0 ? -1 : 1) : s;
+  const low = keys(t, [0, -2], [T.lead + 0.5, 12, 0.9], [T.whole, 16, 1], [T.her + 2.0, 20, 1.5], [T.look + 0.3, 2, 0.5], [T.alone, 14, 0.6]), sx = CAST.round(turned(look));
   setT(el.querySelector('.hd'), 'rotate(' + n1((low + 0.8 * go * Math.sin(2 * k)) * (sx < 0 ? -1 : 1)) + ' 2 -204) translate(3 0) scale(' + sx.toFixed(3) + ' 1) translate(-3 0)');
   const blink = t > T.lead && !(t > T.look && t < T.alone - 0.5);
   el.querySelector('.open').style.opacity = blink ? 0 : 1; el.querySelector('.low').style.opacity = blink ? 1 : 0;

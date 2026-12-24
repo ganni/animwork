@@ -121,7 +121,7 @@ const PANEL = {
     ...RUN.map(([d, m], i) => ({ k: 'r' + i, u: RG + d, flip: true, s: CAST.tall(m), svg: '' })),
     ...HEAP.map(([d, y, s], i) => ({ k: 'tp' + i, u: AGA + d, y, s, svg: scratch(TRIPOD, 2.7) })), ...WOMEN.map(([n, d, s], i) => ({ k: 'wo' + i, u: AGA + d, s, flip: d > 0, svg: ghost(CAST[n]()) })), { k: 'gac', u: RG + 62, s: 1, svg: ghost(CAST.achilles({ hang: true, kneel: false })) },
     ...MEN.flatMap(([u, flip], i) => [{ k: 'v' + i, u: RG + u, flip, s: CAST.tall(i), svg: CAST.soldier(i, { stand: true, spear: false }) }, { k: 'm' + i, u: RG + u, flip, s: CAST.tall(i), svg: CAST.soldier(i) }]),
-    { k: 'thr', u: SEAT, flip: true, svg: throne() }, { k: 'ks', u: SEAT, flip: true, svg: sitting() }, { k: 'kq', u: SEAT, flip: true, svg: CAST.agamemnon({ seated: true }) }, { k: 'kw', u: AGA, flip: true, svg: CAST.agamemnon() }, { k: 'kt', u: AGA, flip: true, svg: CAST.speaker() },
+    { k: 'thr', u: SEAT, flip: true, svg: throne() }, { k: 'ks', u: SEAT, flip: true, svg: sitting() }, { k: 'kq', u: SEAT, flip: true, svg: CAST.agamemnon({ seated: true }) }, { k: 'kr', u: AGA, flip: true, svg: CAST.riser() }, { k: 'kw', u: AGA, flip: true, svg: CAST.agamemnon() }, { k: 'kt', u: AGA, flip: true, svg: CAST.speaker() },
     { k: 'trw', u: RG + 6, y: 520, s: 1.05, svg: scratch(TROY, 2.6) }, { k: 'shs', u: RG + 60, y: 470, s: 1, flip: true, svg: scratch(SHIP, 2.6) }, { k: 'hou', u: RG - 170, y: 520, s: 1.05, svg: scratch(HOUSE, 2.6) }, { k: 'wif', u: RG - 262, y: 520, s: 0.36, svg: ghost(CAST.chryseis()) }, { k: 'kid', u: RG - 234, y: 520, s: 0.2, svg: ghost(CAST.briseis()) },
     ...[0, 1, 2].map((i) => ({ k: 'lv' + i, u: RG + 60, y: 402, s: 0.66, flip: true, svg: scratch(SHIP, 3.2) })), { k: 'thi', u: THR, svg: thersites() },
     // those who run, those who are made to sit down, Athena, Odysseus
@@ -141,7 +141,7 @@ function name(el, lit) {
   s.paintOrder = 'stroke'; s.stroke = 'var(--lit,#F1E6D2)'; s.strokeWidth = (3.4 * lit).toFixed(2); s.strokeLinejoin = 'round'; s.strokeOpacity = lit.toFixed(2); s.fillOpacity = lerp(0.72, 1, lit).toFixed(2);
 }
 const walk = (w, F, k, p, f) => { F[k].y = 704 + walkLegs(V, w.el[k], p, f); };
-const face = (F, k, p) => { const c = Math.cos(Math.PI * p); F[k].sx *= Math.abs(c) < 0.2 ? 0.2 * (p < 0.5 ? 1 : -1) : c; };       // p from 0 to 1: he turns round
+const face = (F, k, p) => { F[k].sx *= CAST.round(Math.cos(Math.PI * p)); };       // p from 0 to 1: he turns round
 // ---- whole bodies (bodies.js) for those who run and for the two blows: such a drawing takes the place of the standing figure k, or gives it back (no drawing)
 const whole = (w, k, svg) => { const e = w.el[k]; let g = e.querySelector('.whole'); if (!g) { if (!svg) return; g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'whole'); e.append(g); } g.innerHTML = svg || ''; [...e.children].forEach((c) => { if (c !== g) c.style.display = svg ? 'none' : ''; }); };
 const FAST = 640;                                                       // how fast they run (u a second)
@@ -198,7 +198,8 @@ function anim(t, F, w) {
   F.kin.y = 704; F.cov.sy *= 1 + 0.012 * breath; if (t > T.test - 0.25) { F.kin.op = 0; }
 
   // ---- the letters come out of the dream's mouth; then they go round the king's head, and he takes them with him
-  const kingU = t < T.test - 0.25 ? BD + 42 : t < T.there ? F.kw.u : t < T.stands ? SEAT : AGA, headY = t < T.test - 0.25 ? 704 - lerp(150, 338, up) : on(t, T.there, T.stands) ? 704 - 326 : 704 - 350, fallen = t > T.take;
+  const UP0 = T.stands - 0.2, UP1 = T.stands + 0.6, stood = go(t, UP0 + 0.1, UP1);      // (from the one to the other he gets up)
+  const kingU = t < T.test - 0.25 ? BD + 42 : t < T.there ? F.kw.u : lerp(SEAT, AGA, stood), headY = t < T.test - 0.25 ? 704 - lerp(150, 338, up) : t < T.there ? 704 - 350 : 704 - lerp(326, 350, stood), fallen = t > T.take;
   const way = lerp(B2 + 110, SEAT, seg(t, T.test - 0.25, T.there - 0.15)); const KU = t < T.test - 0.25 ? BD + 42 : t < T.there ? way : kingU;
   [0, 1, 2, 3].forEach((i) => {
     const o = F['lt' + i], a = T.troy + 0.05 + 0.13 * i, p = go(t, a, a + 0.6), v = (t - T.wake) * 1.9 - i * 1.02 + 2.6, orbit = go(t, T.wake + 0.3, T.wake + 1.4), sn = Math.sin(v), cs = Math.cos(v);
@@ -212,12 +213,13 @@ function anim(t, F, w) {
   // ---- he goes out of the black into the morning, sits down in the ring, stands up again, and lies to them
   const kw = F.kw, kq = F.kq, kt = F.kt, ks = F.ks; hide('kw', 'kq', 'kt', 'ks');
   kw.u = way; if (on(t, T.test - 0.25, T.there)) { kw.op = 1; kw.y -= 2.6 * Math.abs(Math.sin(t * 6.2)); kw.r = -2; CAST.nod(E_.kw, -9 + 3 * Math.sin(t * 6.2)); }
-  if (on(t, T.there, T.stands + 0.12)) { kq.op = 1; kq.sy *= 1 + 0.05 * go(t, T.stands - 0.15, T.stands + 0.12); CAST.nod(E_.kq, -4 + 1.5 * br, 1); }
-  const speak = on(t, T.stands + 0.12, T.sir);
+  if (on(t, T.there, UP0)) { kq.op = 1; CAST.nod(E_.kq, lerp(-4 + 1.5 * br, 0, go(t, UP0 - 0.3, UP0)), 1); }
+  F.kr.op = on(t, UP0, UP1) ? 1 : 0; if (F.kr.op) CAST.rise(E_.kr, seg(t, UP0, UP1), 30 / (S * CAST.size('agamemnon')));
+  const speak = on(t, UP1, T.sir);
   if (speak) {
-    kt.op = 1; const e = E_.kt, rise = go(t, T.stands + 0.05, T.stands + 0.45), sad = between(t, T.hopeless - 0.1, T.peek, 0.35), send = between(t, T.home, T.peek + 0.1, 0.3), pk = between(t, T.peek, T.corn, 0.25), left = t >= T.take; kt.u = lerp(SEAT, AGA, rise); kt.sy *= lerp(0.88, 1, rise);
+    kt.op = 1; const e = E_.kt, over = go(t, UP1, UP1 + 0.35), sad = between(t, T.hopeless - 0.1, T.peek, 0.35), send = between(t, T.home, T.peek + 0.1, 0.3), pk = between(t, T.peek, T.corn, 0.25), left = t >= T.take;
     CAST.use(e, 'na', 'open', left ? mix([92, -150], [76, -196], bump(t, T.take, T.take + 0.7)) : mix(mix(mix([78, -150], [30, -262], sad - send), [104, -176], send), [48, -206], pk), { turn: sad - send > 0.5 ? -50 : pk > 0.5 ? -72 : undefined, side: 1 });
-    CAST.nod(e, 17 * (sad - send) - 3 * send + 7 * pk + 2 * br - (left ? 6 : 0)); setT(e.querySelector('.hd .open'), 'translate(' + n1(3.4 * pk * Math.sin(t * 5)) + ' ' + n1(0.8 * pk) + ')'); kt.r = 2 * (sad - send); e.querySelector('.back').style.opacity = left ? 0 : 1; setT(e.querySelector('.back'), 'translate(-70 0)'); CAST.reach(e, 'bk', left ? [-30, -150] : [-58, -176]);
+    CAST.nod(e, 17 * (sad - send) - 3 * send + 7 * pk + 2 * br - (left ? 6 : 0)); setT(e.querySelector('.hd .open'), 'translate(' + n1(3.4 * pk * Math.sin(t * 5)) + ' ' + n1(0.8 * pk) + ')'); kt.r = 2 * (sad - send); e.querySelector('.back').style.opacity = left ? 0 : 1; setT(e.querySelector('.back'), 'translate(' + n1(lerp(84, -70, over)) + ' 0)'); CAST.reach(e, 'bk', left ? [-30, -150] : [lerp(80, -58, over), -176]);       // (over: his staff goes into his other hand, behind him)
   }
   const wall = between(t, T.hopeless + 0.15, T.home + 0.05, 0.25), dreamHome = between(t, T.home + 0.05, T.corn, 0.25);
   F.trw.op = wall; if (wall) etch(E_.trw, t, T.hopeless + 0.1, 0.08, 0.4); F.shs.op = dreamHome; F.hou.op = dreamHome; F.wif.op = F.kid.op = 0.95 * go(t, T.home + 0.65, T.home + 0.95) * (t < T.corn ? 1 : 0); if (dreamHome) { etch(E_.shs, t, T.home, 0.06, 0.3); etch(E_.hou, t, T.home + 0.35, 0.07, 0.3); F.shs.u -= 34 * seg(t, T.home, T.corn); F.shs.r = 2 * Math.sin(t * 2.2); F.shs.y += 3 * Math.sin(t * 2.6); }
@@ -225,8 +227,8 @@ function anim(t, F, w) {
   // ---- the ring: it sits; at "go home" it is on its feet; later it is brought back, one after the other
   const nodding = between(t, T.gave, T.robbed + 0.6, 0.3), hush = go(t, T.sick - 0.1, T.sick + 0.7) * (1 - go(t, T.last - 0.05, T.last + 0.25)), ha = Math.max(between(t, T.laugh, T.welt + 0.6, 0.35), go(t, T.last - 0.05, T.last + 0.3)), jump = bump(t, T.hit, T.hit + 0.5);
   MEN.forEach(([u, flip], i) => {
-    const v = F['v' + i], m = F['m' + i], far = flip ? i - 4 : 3 - i, side = flip ? 1 : -1, rise = go(t, T.home + 0.35 + 0.16 * far, T.home + 0.75 + 0.16 * far), back = go(t, T.one - 0.1 + 0.17 * ((i * 3) % 8), T.one + 0.25 + 0.17 * ((i * 3) % 8)), sits = t < T.go ? 1 - rise : back, away = on(t, T.corn, T.all);
-    const kneel = sits > 0.5; m.op = !away && kneel ? 1 : 0; v.op = !away && !kneel ? 1 : 0; m.sy *= 1 + 0.2 * (1 - sits) * 2 * (kneel ? 0.5 : 0); v.sy *= 1 - 0.16 * sits; const e = E_[(kneel ? 'm' : 'v') + i], shake = ha * Math.sin(t * 15 + i * 2.1), o = kneel ? m : v;
+    const v = F['v' + i], m = F['m' + i], far = flip ? i - 4 : 3 - i, side = flip ? 1 : -1, gets = T.home + 0.3 + 0.16 * far, back = T.one - 0.15 + 0.17 * ((i * 3) % 8), sits = t < T.go ? 1 - seg(t, gets, gets + 0.6) : seg(t, back, back + 0.6), away = on(t, T.corn, T.all);
+    const kneel = sits >= 1; m.op = !away && kneel ? 1 : 0; v.op = !away && !kneel ? 1 : 0; BODY.whole(w, 'v' + i, v.op && sits > 0 ? BODY.kneels(i, sits, { t }) : ''); CAST.settles(E_['m' + i], t < T.go ? 1 : go(t, back + 0.6, back + 0.95)); const e = E_[(kneel ? 'm' : 'v') + i], shake = ha * Math.sin(t * 15 + i * 2.1), o = kneel ? m : v;
     const watch = on(t, T.test - 0.3, T.there + 0.2) && flip ? (way > RG + u ? 1 : 0) : 0;            // (they look round at the king as he comes in past them)
     CAST.nod(e, (kneel ? 0 : 3 * Math.sin(t * 5 + i * 2)) + nodding * (7 + 9 * Math.sin(t * 5.4 + i * 0.9)) - 15 * ha * (0.6 + 0.4 * Math.sin(t * 2.1 + i)) + 2.6 * shake + 15 * hush, watch || (hush > 0.5 && !flip) || (!kneel && t < T.go && (i + (t * 1.3 | 0)) % 2) ? -1 : 1);
     o.r = 0.7 * Math.sin(t * 1.3 + i * 1.9) + side * (3.4 * ha * (0.6 + 0.4 * Math.sin(t * 2.1 + i * 1.7)) + 2 * jump); o.y += 1.6 * shake;
@@ -349,7 +351,7 @@ kit.scene('s13', {
     w.label.textContent = 'ХАЙЛААН II'; w.line.textContent = 'Хөлөг онгоцны жагсаалт'; w.label.parentElement.style.top = '948px'; w.label.style.fontSize = '30px'; w.label.style.color = '#EBD9AE'; w.line.style.color = '#F6EBD3';      // (light, for it is night)
     w.ornU = [-9000, NB + 760];                                          // (one of the two is never seen: at the right edge it would show in the first picture)
     const NS = 'http://www.w3.org/2000/svg', into = (el, svg, cls) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = svg; if (cls) g.setAttribute('class', cls); el.append(g); return g; };
-    ['kin', 'kw', 'kq', 'kt', 'ks'].forEach((k) => CAST.wrath(w.el[k])); w.el.kin.querySelector('.wrath').style.opacity = 0.4;
+    ['kin', 'kw', 'kq', 'kt', 'ks'].forEach((k) => CAST.wrath(w.el[k])); w.el.kr.querySelectorAll('.rs-top').forEach((e) => CAST.wrath(e)); w.el.kin.querySelector('.wrath').style.opacity = 0.4;
     this.laughs = MEN.map((_, i) => into(w.el['m' + i].querySelector('.hd'), LAUGH));
     this.tears = [0, 1].map(() => into(w.el.thi.querySelector('.hd'), '<path d="M0 -6 C4 0 4.6 5 0 6.4 C-4.6 5 -4 0 0 -6 Z" class="white" style="stroke:#17110E;stroke-width:1"/>'));
     this.snout = [into(w.el.nes.querySelector('.hd'), '<path class="red" d="M21 -15.4 C24 -18 29 -17.6 30.4 -15.6 C31 -11 27 -8.4 23.6 -9.4 C21.4 -10.6 20.8 -13 21 -15.4 Z" style="stroke:var(--accent);stroke-width:1.2"/>')];

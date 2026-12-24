@@ -75,7 +75,7 @@ const quiver = () => {
 };
 const body = (...no) => CAST.apollo({ plain: true, no: ['qv', 'cloak', 'bow', 'na', ...no] });
 const CLOAK = [[0.22, 0.5], [0.38, 0.25], [0.46, 0.72], [0.6, 0.42], [0.72, 0.75], [0.78, 0.2], [0.92, 0.5]];         // its stars: how far down it, how far across
-const bow = (g) => '<g class="bow">' + line('', 6.5, 'white-line b0') + line('', 1.7, 'white-line b1') + '</g>';
+const bow = (g) => '<g class="bow">' + '<path class="slv-line b0" style="fill:none;stroke:var(--slv,#DDE2E6);stroke-width:6.5;stroke-linecap:round"/>' + line('', 1.7, 'white-line b1') + '</g>';
 const walker = () => '<path class="clay cape" style="stroke:var(--ground);stroke-width:2.8;stroke-linejoin:round"/><path class="glaze-line capef" stroke-width="1.3"/>' +
   CLOAK.map((_, i) => '<path class="white st" d="M0 -5.5 L1.4 -1.4 L5.5 0 L1.4 1.4 L0 5.5 L-1.4 1.4 L-5.5 0 L-1.4 -1.4 Z"/>').join('') + limb('far') + quiver() + body() + bow() + limb('near');
 const sitter = () => CAST.sitLeg([-4, -84], [42, -70], [20, -12]) +

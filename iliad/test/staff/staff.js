@@ -125,7 +125,7 @@ function name(el, lit) {
   const s = el.firstChild.style;
   s.paintOrder = 'stroke'; s.stroke = 'var(--lit,#F1E6D2)'; s.strokeWidth = (3.4 * lit).toFixed(2); s.strokeLinejoin = 'round'; s.strokeOpacity = lit.toFixed(2); s.fillOpacity = lerp(0.72, 1, lit).toFixed(2);
 }
-const face = (F, k, p) => { const c = Math.cos(Math.PI * p); F[k].sx *= Math.abs(c) < 0.2 ? 0.2 * (p < 0.5 ? 1 : -1) : c; };       // p from 0 to 1: he turns round
+const face = (F, k, p) => { F[k].sx *= CAST.round(Math.cos(Math.PI * p)); };       // p from 0 to 1: he turns round
 const flap = (el, f) => el.querySelectorAll('.wg').forEach((g, i) => setT(g, 'translate(0 -5) scale(1 ' + (i ? f * 0.95 : f).toFixed(3) + ') translate(0 5)'));
 const lie = (F, k, r, y) => { F[k].r = r; F[k].y = y; };
 const HOLD = [72, -150];
@@ -167,16 +167,16 @@ function anim(t, F, w) {
   // ---- the ring: it sits; when "every one of you wants Achilles" it stands and stretches out its hands to him; at the end it goes away
   const want = between(t, T.day + 0.35, T.fall - 0.05, 0.5), flinch = bump(t, T.hit, T.hit + 0.9), start = bump(t, T.drunk, T.drunk + 0.8), off = t >= T.up;
   MEN.forEach(([u, flip], i) => {
-    const side = flip ? 1 : -1, m = F['m' + i], b = F['w' + i], v = F['v' + i], far = flip ? i - 4 : 3 - i, up = go(t, T.up + 0.1 + 0.07 * far, T.up + 0.6 + 0.07 * far);
-    const wants = on(t, T.day, T.fall), stands = off && up > 0.5;
+    const side = flip ? 1 : -1, m = F['m' + i], b = F['w' + i], v = F['v' + i], far = flip ? i - 4 : 3 - i, gets = T.up + 0.05 + 0.07 * far, goes = gets + 0.5, up = seg(t, gets, goes);
+    const wants = on(t, T.day, T.fall), stands = off && up > 0;
     b.op = wants ? 1 : 0; v.op = stands ? 1 : 0; m.op = b.op || v.op ? 0 : 1;
-    m.r = 0.8 * Math.sin(t * 1.3 + i * 1.9) + side * (6 * flinch * (0.6 + 0.6 * hash(i)) + 3 * start * (0.5 + 0.6 * hash(i, 1))); m.sy *= 1 + 0.2 * (off ? up : 0);
+    m.r = 0.8 * Math.sin(t * 1.3 + i * 1.9) + side * (6 * flinch * (0.6 + 0.6 * hash(i)) + 3 * start * (0.5 + 0.6 * hash(i, 1)));
     if (wants) {
       const p = clamp(want * 1.3 - 0.06 * far), q = E_['w' + i], sway = Math.sin(t * 2.2 + i * 1.7); b.u -= side * (18 + 26 * p); b.sy *= lerp(0.9, 1, clamp(p * 2)); b.r = -side * (4 + 5 * p + 1.2 * sway);
       CAST.reach(q, 'na', mix([44, -146], [84 + 3 * sway, -214 + 5 * sway], p)); CAST.reach(q, 'fa', mix([-26, -146], [58 - 3 * sway, -232 - 4 * sway], p), { side: -1 }); CAST.nod(q, -6 * p);
     }
     if (stands) {                                                       // everyone goes to the right: those on the left come past him
-      const d = 205 * Math.max(0, t - T.up - 0.55 - 0.07 * far); v.u += d; if (flip) v.sx *= -1; whole(w, 'v' + i, BODY.soldier(i, { d: d / CAST.tall(i) + 23 * i, m: clamp(d / 30), t, bare: true }));
+      const s = Math.max(0, t - goes), d = 205 * s * Math.min(1, s / 0.5); v.u += d; if (flip) v.sx *= CAST.round(Math.cos(Math.PI * seg(t, goes - 0.1, goes + 0.14))); whole(w, 'v' + i, BODY.kneels(i, 1 - up, { t, far: -d / Math.abs(m.sx) }));
     } else whole(w, 'v' + i, '');
   });
   const fl = F.b1; fl.u = 534 + 170 * t; fl.y = 338 - 10 * t; fl.op = t < T.drunk ? 1 : 0; fl.r = -6; flap(E_.b1, 0.18 + 0.82 * Math.cos(t * 9.5 + 1));
@@ -236,11 +236,12 @@ function anim(t, F, w) {
   if (off) { const g = 205 * Math.max(0, t - T.up - 0.5); face(F, 'agg', go(t, T.up + 0.2, T.up + 0.55)); F.agg.u += g; F.agg.y -= 2.5 * Math.abs(Math.sin(t * 6)); F.thr.op = 1; F.iaga.op = 1 - go(t, T.up + 0.2, T.up + 0.6); }
 
   // ---- Nestor
-  const nes = F.nes, N = E_.nes, he = says('NESTOR', t), nb = he * Math.sin(t * 2.0), rise = go(t, T.nestor + 0.55, T.nestor + 1.9), both = t >= T.priam; nes.op = t >= T.nestor ? 1 : 0; nes.sy *= lerp(0.70, 1, rise); nes.sx *= lerp(1.06, 1, rise); nes.r = 0.6 * br + 4 * (1 - rise);
+  const nes = F.nes, N = E_.nes, he = says('NESTOR', t), nb = he * Math.sin(t * 2.0), rise = go(t, T.nestor + 0.55, T.nestor + 1.9), both = t >= T.priam; nes.op = t >= T.nestor ? 1 : 0; nes.r = 0.6 * br;
+  const inHis = CAST.stoops(N, 58 * (1 - rise), 6 * (1 - rise) + 10 * bump(t, T.nestor + 0.3, T.nestor + 1.8));       // (he leans over his stick, and gets up on it)
   const left = t >= T.king ? go(t, T.king, T.king + 0.4) * (1 - go(t, T.yes - 0.1, T.yes + 0.3)) : between(t, T.better + 1.5, T.fought, 0.35);
   N.querySelector('.stick').style.opacity = both ? 0 : 1; F.nes.u += off ? 190 * Math.max(0, t - T.up - 0.4) : 0;
   setT(N.querySelector('.stick'), 'translate(-20 0)');                  // (nearer to him, or he seems to hold the king's staff)
-  if (!both) CAST.use(N, 'na', 'fist', [60, -152]); else CAST.use(N, 'na', 'open', on(t, T.king, T.yes) ? [56, -160 + 7 * nb] : on(t, T.girl, T.king) ? [64, -132 + 5 * nb] : [70, -142 + 5 * nb]);
+  if (!both) CAST.use(N, 'na', 'fist', inHis(lerp(67, 60, rise), lerp(-98, -152, rise))); else CAST.use(N, 'na', 'open', on(t, T.king, T.yes) ? [56, -160 + 7 * nb] : on(t, T.girl, T.king) ? [64, -132 + 5 * nb] : [70, -142 + 5 * nb]);
   CAST.use(N, 'fa', 'open', both && !off ? [-58, -172 - 5 * nb] : [-30, -140], { side: -1 }); N.querySelector('.fa-open').style.opacity = both ? 1 : 0; if (left) face(F, 'nes', left);
   CAST.nod(N, 1.5 * nb + 8 * (1 - rise) - 3 * between(t, T.oldest, T.priam), 1);
   // the girl, as large as they speak of her: she goes from the king's side back to him
@@ -333,7 +334,7 @@ kit.scene('s8', {
     const w = this.w = V.bookWorld(kit, 's8', PANEL);
     w.label.parentElement.remove(); w.ornU = [-1010, 940];
     const NS = 'http://www.w3.org/2000/svg', into = (el, svg, cls) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = svg; if (cls) g.setAttribute('class', cls); el.append(g); return g; };
-    this.wraths = [CAST.wrath(w.el.aga), CAST.wrath(w.el.agg)];
+    CAST.halves(w.el.nes); this.wraths = [CAST.wrath(w.el.aga), CAST.wrath(w.el.agg)];
     into(w.el.agg.querySelector('.hd'), '<g class="hound" style="opacity:0">' + scratch(HOUND, 2.8) + '<g class="nose">' + fill('M70 -27 C80 -28 88 -22 84 -15 C78 -12 71 -16 70 -27 Z') + fill('M52 -1 C54 10 62 16 66 11 C68 5 64 -2 62 -4 Z', 'red', 'stroke:#17110E;stroke-width:1.6') + '</g></g>');
     const x = X(HIT), Q = (d) => 'M' + n1(x + d[0]) + ' ' + d[1] + d[2];
     this.crack = into(kit.stage.querySelector('.s8-bot'), scratch([Q([0, 702, ' l-5 13 l8 11 l-5 14 l7 13 l-4 12 l3 10']), Q([-4, 715, ' l-13 8 l-3 11 l-9 9']), Q([3, 726, ' l14 6 l5 12 l12 7']), Q([-2, 740, ' l-10 9 l-2 10']), Q([0, 704, ' l12 -5 l9 3 M' + n1(x) + ' 704 l-13 -4 l-7 2'])], 2.3));

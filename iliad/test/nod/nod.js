@@ -95,14 +95,14 @@ const SIT = { ath: ['athena', -585, false, true], apo: ['apollo', -415, false, f
 const sitting = ([name, , , white]) => CAST.sitter(name).replace(/<\/g><\/g>$/, (white ? hand2('fa', [22, -174], [44, -146], [66, -138], 9.4, ['open'], true) + hand2('na', [-14, -174], [-8, -136], [22, -122], 10, ['open', 'fist'], true) : hand2('fa', [-12, -176], [20, -142], [58, -132], 11, ['open']) + hand2('na', [28, -178], [48, -144], [76, -126], 13, ['open', 'fist'])) + '</g></g>');
 const HERA = { frown: true, no: ['na', 'fa', 'kst'], add: hand2('fa', [22, -190], [46, -172], [68, -204], 10, ['point', 'open'], true) + hand2('na', [-14, -190], [-46, -166], [-18, -144], 10.6, ['fist'], true) };
 const pillar = () => fill('M-15 -372 H15 L18 -8 H-18 Z', 'glaze', RIM) + line('M-8 -364 L-10 -12 M0 -364 V-12 M8 -364 L10 -12', 1.4, 'clay-line') + fill('M-30 -392 H30 V-381 L17 -370 H-17 L-30 -381 Z', 'red', INK) + fill('M-26 -9 H26 V0 H-26 Z', 'glaze', RIM);
-const smith = () => CAST.hephaestus({ no: ['na', 'fa'], add: hand2('na', [36, -202], [54, -164], [88, -172], 15, ['fist']) + inHand(CAST.arm('na-jug', [36, -202], [54, -164], [88, -172], 15, 'fist'), '<g transform="translate(2 4) scale(1.1)">' + CAST.jug + '</g>') }).replace('<g class="w-up">', '<g class="w-up">' + inHand(CAST.arm('fa-cup', [-14, -204], [12, -168], [52, -178], 13.6, 'fist'), '<g class="kn" transform="translate(4 -4) scale(1.05)">' + CAST.cup + '</g>') + hand2('fa', [-14, -204], [12, -168], [52, -178], 13.6, ['open']));
+const smith = () => CAST.hephaestus({ no: ['na', 'fa'], add: hand2('na', [36, -202], [54, -164], [88, -172], 15, ['fist']) + inHand(CAST.arm('na-jug', [36, -202], [54, -164], [88, -172], 15, 'fist'), '<g transform="translate(2 4) scale(1.1)">' + CAST.gilt(CAST.jug) + '</g>') }).replace('<g class="w-up">', '<g class="w-up">' + inHand(CAST.arm('fa-cup', [-14, -204], [12, -168], [52, -178], 13.6, 'fist'), '<g class="kn" transform="translate(4 -4) scale(1.05)">' + CAST.gilt(CAST.cup) + '</g>') + hand2('fa', [-14, -204], [12, -168], [52, -178], 13.6, ['open']));
 
 const SUNS = Array.from({ length: 12 }, (_, i) => 2500 - 178 * i), ECHO = [-455, 455, -905, 905];
 const OUTS = [['athena', 322, 1.12], ['hera', 442, 1.1], ['poseidon', 566, 1.1], ['apollo', 694, 1.12]];
 const NAGS = [[-216, 398, false, 0.66], [66, 352, true, 0.56], [172, 384, true, 0.62], [-206, 508, false, 0.62]], EYE = 250;      // where Hera's head comes up, and to which side it speaks (EYE: so high above her feet)
 const CLOUDS = [[-560, 716, 1.35], [-392, 722, 1.1], [430, 722, 1.15], [600, 716, 1.4], [-760, 712, 1.2], [790, 714, 1.2]];
 const RISE = [[-150, 520, 1.5], [130, 566, 1.7], [-60, 640, 1.6], [230, 480, 1.3], [-300, 600, 1.4], [40, 706, 1.7]];         // the clouds through which we go up
-const RUN = [[-150, 4], [-40, 1], [76, 0]], FOE = [[330, 6], [452, 3], [570, 2]];
+const RUN = [[-150, 4], [-40, 1], [76, 0]], FOE = [[330, 0], [452, 3], [570, 2]];
 const SLEEP = [[-190, 2], [170, 5]];
 
 const word = (k, u, y, w) => ({ k, u, y, s: 1, svg: V.inscr(w), name: true }), over = (k, u, y, w) => ({ k, u, y, s: 1, svg: V.inscrW(w, true), name: 'flat' });
@@ -130,7 +130,7 @@ const PANEL = {
     ...[-520, -255, 10, 275, 540].map((d, i) => ({ k: 'sw' + i, u: AC + d, y: 700, s: 1, svg: ocean(9, 30) })), { k: 'shp', u: AC - 250, y: 646, s: 0.8, svg: ashore('s12-ship') }, { k: 'thd', u: AC + 118, y: 0, s: 1, svg: line('M0 0 V1', 2.2) }, { k: 'spi', u: AC + 118, y: 400, s: 0.8, svg: SPINDLE }, { k: 'ach', u: AC, s: 1.1, svg: seated() },    { k: 'bri', u: AC + 172, flip: true, s: 0.98, svg: CAST.briseis() + CAST.arm('na', [-13, -176], [6, -148], [17, -164], 9.4, 'open', true) }, { k: 'aga', u: AC + 290, flip: true, s: 1, svg: CAST.agamemnon({ no: ['kst', 'na'], add: hand2('na', [34, -194], [53, -157], [80, -176], 14, ['open']) }) }, { k: 'por', u: AC + 420, flip: true, s: CAST.tall(5), svg: CAST.soldier(5, { stand: true, bare: true, hand: 'open' }) }, { k: 'tri', u: AC + 378, y: 552, s: 0.9, svg: tripod() }, { k: 'tr2', u: AC + 236, s: 0.9, svg: tripod() },
     word('iach', AC - 96, 470, 'АХИЛЛЭС'),
     // the Trojans win: the Achaeans run to their ships
-    ...[-560, -300].map((d, i) => ({ k: 'bs' + i, u: BT + d, y: 646, s: 0.8, svg: ashore('s12-bs' + i) })), ...RUN.map(([d, m], i) => ({ k: 'r' + i, u: BT + d, flip: true, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, bare: true, hand: 'open' }) })), { k: 'hec', u: BT + 205, flip: true, s: 1.03, svg: CAST.hector({ level: true }) }, ...FOE.map(([d, m], i) => ({ k: 'f' + i, u: BT + d, flip: true, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, level: true }) })), { ...over('ihec', BT + 300, 372, 'ХЭКТОР'), name: '' },
+    ...[-560, -300].map((d, i) => ({ k: 'bs' + i, u: BT + d, y: 646, s: 0.8, svg: ashore('s12-bs' + i) })), ...RUN.map(([d, m], i) => ({ k: 'r' + i, u: BT + d, flip: true, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, bare: true, hand: 'open' }) })), { k: 'hec', u: BT + 205, flip: true, s: 1.03, svg: CAST.hector({ level: true, shout: true }) }, ...FOE.map(([d, m], i) => ({ k: 'f' + i, u: BT + d, flip: true, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, level: true, trojan: true }) })), { ...over('ihec', BT + 300, 346, 'ХЭКТОР'), name: '' },
     // the hall of Zeus
     ...[-690, -320, 268, 690].map((d, i) => ({ k: 'co' + i, u: HL + d, s: 1, svg: pillar() })), ...Object.entries(SIT).map(([k, q]) => ({ k: 'h' + k, u: HL + q[1], s: 1, flip: q[2], svg: sitting(q) })), { k: 'hzt', u: HL + 128, s: 1, flip: true, svg: inHandZeus() }, { k: 'hhs', u: HL - 150, s: 1, svg: CAST.hera(HERA) },
     { k: 'hep', u: HL - 560, s: 1, svg: smith() }, ...[0, 1, 2, 3].map((i) => ({ k: 'pu' + i, u: HL, y: 480, s: 0.5, svg: scratch([curl(0, 0, 17, 2.8, 1, 1.15) + ' M-17 6 q-9 5 -16 3'], 3.6) })), over('ihep', HL - 52, 360, 'ХЭФАЙСТОС'), word('ih2', HL - 236, 462, 'ХЭРА'), over('iz2', HL + 150, 346, 'ЗЕВС'),
@@ -263,8 +263,8 @@ function anim(t, F, w) {
   // ---- the Trojans win
   if (on(t, T.win - 0.3, T.until + 0.2)) {
     const s = t - T.win; RUN.forEach(([d, m], i) => { const k = 'r' + i, e = E_[k]; F[k].u -= 150 * s; walk(w, F, k, 1, t * 11 + i * 1.4); const h = Math.sin(t * 11 + i); CAST.reach(e, 'na', [62, -196 + 14 * h]); CAST.reach(e, 'fa', [-48, -186 - 14 * h]); CAST.nod(e, 0, i === 2 || (i === 1 && s > 0.7) ? -1 : 1); F[k].r = -7; });
-    F.hec.u -= 165 * s; walk(w, F, 'hec', 1, t * 8); spear(E_.hec, 0.5 + 0.5 * Math.sin(t * 5), -48, -150); F.hec.r = -4; F.ihec.u = F.hec.u + 172;
-    FOE.forEach((_, i) => { const k = 'f' + i; F[k].u -= 160 * s; walk(w, F, k, 1, t * 8.6 + i * 1.7); spear(E_[k], 0.5 + 0.5 * Math.sin(t * 5 + i * 2), -42, -150); });
+    F.hec.u -= 165 * s; walk(w, F, 'hec', 1, t * 8); spear(E_.hec, 0.5 + 0.5 * Math.sin(t * 5), -48, -150); F.hec.r = -4; CAST.nod(E_.hec, -7); F.ihec.u = F.hec.u + 150;
+    FOE.forEach((_, i) => { const k = 'f' + i; F[k].u -= 160 * s; walk(w, F, k, 1, t * 8.6 + i * 1.7); spear(E_[k], 0.5 + 0.5 * Math.sin(t * 5 + i * 2), -42, -150); F[k].r = [-9, -4, -11][i]; CAST.nod(E_[k], [-9, -15, -5][i]); });        // (they shout, and each leans his own way; the Achaeans run in silence, all at one angle)
   }
 
   // ---- the hall: first the quarrel
@@ -283,7 +283,7 @@ function anim(t, F, w) {
 
   // ---- then Hephaestus, lame, hurrying, with the wine
   const hp = F.hep, P1 = E_.hep, STEPS = 58, HERE = -52, round = Math.cos(Math.PI * go(t, T.cup - 0.5, T.cup - 0.28) * (1 - go(t, T.cup + 0.65, T.cup + 0.9))), way = t < T.laugh ? lerp(-580, HERE, seg(t, T.heph - 0.15, T.cup - 0.5)) : lerp(HERE, 330, seg(t, T.laugh, T.dark + 0.3) ** 1.1);      // (round: he turns to his mother, gives her the cup, and turns back)
-  hp.op = t >= T.heph - 0.2 ? 1 : 0; hp.u = HL + way; hp.sx *= Math.abs(round) < 0.16 ? 0.16 : round; const moving = t < T.cup - 0.5 || t > T.laugh, step = ((way / STEPS) % 2 + 2) % 2, limp = moving ? Math.sin(Math.PI * step) : 0; hp.y += 1.02 * CAST.gait(P1, way, STEPS, 9); hp.r = moving ? 7 + 9 * limp : (5 + 1.4 * Math.sin(t * 9)) * Math.sign(round);
+  hp.op = t >= T.heph - 0.2 ? 1 : 0; hp.u = HL + way; hp.sx *= CAST.round(round); const moving = t < T.cup - 0.5 || t > T.laugh, step = ((way / STEPS) % 2 + 2) % 2, limp = moving ? Math.sin(Math.PI * step) : 0; hp.y += 1.02 * CAST.gait(P1, way, STEPS, 9); hp.r = moving ? 7 + 9 * limp : (5 + 1.4 * Math.sin(t * 9)) * Math.sign(round);
   const huff = on(t, T.puff - 0.2, T.laugh + 0.3), hf = huff ? Math.sin((t - T.puff) * 11) : 0; CAST.nod(P1, (moving ? 5 * limp : 9 * go(t, T.puff - 0.3, T.puff)) + 3 * hf); if (huff) { hp.sy *= 1 + 0.018 * hf; hp.sx *= 1 + 0.012 * hf; }
   CAST.use(P1, 'na', 'jug', [74, -168 + 7 * limp], { turn: 14 + 12 * limp }); CAST.use(P1, 'fa', gave ? 'open' : 'cup', gave ? [30, -150 - 6 * limp] : t > T.cup - 0.3 ? mix([80, -196], [90, -174], go(t, T.cup - 0.3, T.cup)) : [80, -198 - 8 * limp], { turn: gave ? 10 : 0, side: 1 });
   [0, 1, 2, 3].forEach((i) => { const a = T.puff + 0.02 + 0.28 * i, p = seg(t, a, a + 0.75), o = F['pu' + i]; o.op = p > 0 && p < 1 ? Math.sin(Math.PI * p) ** 0.6 : 0; o.u = hp.u + 62 + 44 * p; o.y = 462 - 20 * p + 7 * (i % 2); o.sx = o.sy = 0.42 + 0.5 * p; etch(E_['pu' + i], t, a - 0.1, 0, 0.3); });
@@ -324,7 +324,7 @@ kit.scene('s12', {
     w.label.parentElement.remove(); w.ornU = [EDG + 1250, HL + 1300];
     const NS = 'http://www.w3.org/2000/svg', into = (el, svg, cls) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = svg; if (cls) g.setAttribute('class', cls); el.append(g); return g; };
     this.mouths = [...Object.entries(SIT).map(([k, q]) => into(w.el['h' + k].querySelector('.hd'), MOUTHS[q[3] ? 'white' : 'dark'], 'ha')), into(w.el.hzt.querySelector('.hd'), MOUTHS.dark, 'ha')];
-    this.gift = into(w.el.hher.querySelector('.fa-open .hand'), '<g transform="translate(8 -4) scale(1.15)">' + CAST.cup + '</g>');
+    this.gift = into(w.el.hher.querySelector('.fa-open .hand'), '<g transform="translate(8 -4) scale(1.15)">' + CAST.gilt(CAST.cup) + '</g>');
     this.places = CAST.grounds(w.band, 's12', [[-4100, 1500, 'olympus']]);
     this.dark = kit.h('<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%, rgba(20,10,4,0) 22%, rgba(12,6,3,.95) 100%);opacity:0"></div>'); kit.stage.append(this.dark);
     this.night = kit.h('<div style="position:absolute;inset:0;background:rgba(14,8,6,1);opacity:0"></div>'); kit.stage.append(this.night);

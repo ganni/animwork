@@ -73,10 +73,10 @@ const face = () => {
   let hatch = '', scales = '';
   for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.06 + 0.88 * i / 16); hatch += 'M' + n1(-92 * Math.cos(a)) + ' ' + n1(-296 - 108 * Math.sin(a)) + ' L' + n1(-104 * Math.cos(a)) + ' ' + n1(-296 - 140 * Math.sin(a)) + ' '; }
   for (let r = 0; r < 6; r++) for (let c = -9; c <= 9; c++) { const x = c * 17 + (r % 2) * 8.5, y = -92 + r * 17; if (y > -122 + 0.0044 * x * x * 1.2 + Math.abs(x) * 0.12 && Math.hypot(x, y + 34) > 31) scales += 'M' + n1(x - 7) + ' ' + y + ' q7 11 14 0 '; }
-  return fill('M-163 -420 L-157 -420 L-157 60 L-163 60 Z') + fill('M-160 -470 C-150 -450 -149 -432 -155 -414 L-165 -414 C-171 -432 -170 -450 -160 -470 Z') +
+  return fill('M-163 -420 L-157 -420 L-157 60 L-163 60 Z') + fill('M-160 -470 C-150 -450 -149 -432 -155 -414 L-165 -414 C-171 -432 -170 -450 -160 -470 Z', 'gld', 'fill:var(--gld,#EBC27A);stroke:#17110E;stroke-width:2') +
     fill('M-88 -272 C-138 -380 -70 -444 0 -444 C70 -444 138 -380 88 -272 L60 -272 L-60 -272 Z', 'red', 'stroke:#17110E;stroke-width:3') + line('M-84 -300 C-108 -372 -54 -394 0 -394 C54 -394 108 -372 84 -300', 8) + line(hatch, 1.8, 'clay-line') +
     mirror(fill('M52 -250 C84 -210 84 -160 104 -118 C116 -92 116 -66 108 -40 L62 -58 C66 -110 52 -160 44 -190 Z') + line('M62 -218 C76 -180 74 -146 90 -104 C96 -86 96 -70 92 -54 M56 -196 C66 -160 64 -130 76 -96', 1.8, 'clay-line')) +
-    fill('M-21 -164 L21 -164 L27 -104 L-27 -104 Z', 'white') + fill('M-150 -52 C-104 -112 -52 -128 0 -106 C52 -128 104 -112 150 -52 L176 60 H-176 Z', 'clay', 'fill:#B9782F;stroke:#17110E;stroke-width:3') + line(scales, 1.9) +
+    fill('M-21 -164 L21 -164 L27 -104 L-27 -104 Z', 'white') + fill('M-150 -52 C-104 -112 -52 -128 0 -106 C52 -128 104 -112 150 -52 L176 60 H-176 Z', 'gld', 'fill:var(--gld,#EBC27A);stroke:#17110E;stroke-width:3') + line(scales, 1.9) +
     '<circle class="white" cx="0" cy="-34" r="24" style="stroke:#17110E;stroke-width:2.4"/><circle class="glaze-line" stroke-width="2" cx="0" cy="-34" r="19"/>' + line('M-11 -40 q4 -4 8 0 M3 -40 q4 -4 8 0 M-9 -26 Q0 -20 9 -26 M0 -36 v5 M-3 -25 v5 h6 v-5', 1.8) +
     Array.from({ length: 10 }, () => line('', 4.6, 'white-line fsn')).join('') +
     fill(FACEP, 'white') + line('M-8 -193 Q0 -187 8 -193 M-14 -172 Q0 -175 14 -172', 2.4) + line('M-7 -164 Q0 -161.5 7 -164', 1.4) + '<g class="night" style="opacity:0">' + fill('M-22 -166 L22 -166 L28 -100 Q0 -112 -28 -100 Z') + fill(FACEP) + '</g>' +
@@ -184,7 +184,7 @@ function anim(t, F, w) {
     const f = 0.18 + 0.82 * Math.cos((ft - T.stop) * 9.5 + (k === 'b1' ? 0.5 : 2));
     E[k].querySelectorAll('.wg').forEach((g, i) => setT(g, 'translate(0 -5) scale(1 ' + (i ? f * 0.95 : f).toFixed(3) + ') translate(0 5)'));
   });
-  AMBIENT.forEach((k) => PAINTS.forEach(([v, c]) => E[k].style.setProperty(v, 'rgb(' + c.map((x, i) => Math.round(lerp(x, CLAY[i], 0.62 * p))).join(',') + ')')));      // (the paint pales, and does not let through what is behind it)
+  AMBIENT.forEach((k) => { PAINTS.forEach(([v, c]) => E[k].style.setProperty(v, 'rgb(' + c.map((x, i) => Math.round(lerp(x, CLAY[i], 0.62 * p))).join(',') + ')')); E[k].style.setProperty('--worn', p.toFixed(3)); });      // (the paint pales, and does not let through what is behind it; --worn: how far gold has lost its shine, for the 3D vase)
   // the two for whom it has not
   const fist = sword(t, E.ach), head = drawAchilles(t, E.ach), lean = 1.6 * speaks(t, 8) * Math.sin(t * 1.5) - 3 * head.pull;
   F.ach.y += F.ach.sy * head.sink; F.ath.op = here ? 1 : 0; F.hold.op = here && t >= T.reach - 0.1 ? 1 : 0;

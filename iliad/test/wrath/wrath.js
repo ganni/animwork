@@ -241,7 +241,7 @@ function name(el, lit) {
   const s = el.querySelector('text').style;
   s.paintOrder = 'stroke'; s.stroke = lit > 0.02 ? 'var(--lit,#F1E6D2)' : 'var(--accent)'; s.strokeWidth = (lit > 0.02 ? 3.4 * lit + 0.6 : 5).toFixed(2); s.strokeLinejoin = 'round'; s.fillOpacity = lerp(0.72, 1, lit).toFixed(2);
 }
-const face = (g, p) => { const c = Math.cos(Math.PI * clamp(p)); g.sx *= Math.abs(c) < 0.2 ? 0.2 * (p < 0.5 ? 1 : -1) : c; };       // p from 0 to 1: he turns round
+const face = (g, p) => { g.sx *= CAST.round(Math.cos(Math.PI * clamp(p))); };       // p from 0 to 1: he turns round
 const walks = (el, g, d, z) => { g.y += CAST.gait(el, d / z, 74, 8) * z; };
 
 function anim(t, F, w, rot, half, set) {

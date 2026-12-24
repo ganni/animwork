@@ -59,12 +59,12 @@ window.BODY = (() => {
 
   // dress: 0 a red kilt, 1 a white linen corslet, 2 a black kilt (as in people_fine.js); bronze: greaves
   // near, far: [turn, a drawing] held in that hand, behind its fingers; strap: Odysseus' white one; face: the cosine of how far the head is turned round
-  // sun: Achilles' star on his chest, and the red sheath of his sword
+  // sun: Achilles as he is when he stands (P.achilles, CAST.swordsman): his star, a bare chest, the white belt, and his sword in its sheath at his hip
   const SUN = () => Array.from({ length: 16 }, (_, i) => '<path class="wd" transform="rotate(' + i * 22.5 + ')" d="M-2 -5.4 L0 ' + (i % 2 ? -10.4 : -14) + ' L2 -5.4 Z"/>').join('') + dot(0, 0, 5, 'wd') + dot(0, 0, 3.2, 'gd') + dot(0, 0, 1.5, 'wd');
   // blood: 0 to 1, how red his open hands are
   function body(p, { hd, shd, dress = 0, bronze = false, cloak = 'r', near, far, strap, sun, blood = 0, face = 1 }) {
     const mark = FG.helmet({ sway: p.wind || 0, ...p.look }), own = '<!--hd-->', sh = '<!--shd-->';
-    let s = FG.warrior(p).replace(mark, own); if (p.shieldN) s = s.replace(FG.shield(p.shieldN[3], p.red !== 2), sh);
+    let s = FG.warrior(sun ? { ...p, sword: 0, chest: 'gl' } : p).replace(mark, own); if (p.shieldN) s = s.replace(FG.shield(p.shieldN[3], p.red !== 2), sh);
     const [a, b] = p.legs, H = [0, p.hy ?? FG.hipY(a, b)], ln = p.lean || 0, T = (x, y) => { const v = dir(180 - ln, y); return [H[0] + v[0] + x * Math.cos(ln * R), H[1] + v[1] + x * Math.sin(ln * R)]; };
     if (cloak === 'm') s = s.replace('class="r"', 'class="m"');
     if (dress === 1) {
@@ -78,13 +78,17 @@ window.BODY = (() => {
       if (at > 0) s = s.slice(0, at) + greave(-2, b) + s.slice(at, at + n) + greave(3, a) + s.slice(at + n);
     }
     if (strap) { const Q = [[-19, 80], [-13, 86], [21, 34], [18, 26]].map((q) => T(...q)); const i = s.lastIndexOf('<g ', s.indexOf(own)); s = s.slice(0, i) + g(poly(Q, 1), 'w') + Array.from({ length: 7 }, (_, j) => { const x = (j + 0.7) / 7.6; return dot(...T(lerp(-16, 19.6, x), lerp(83, 30, x)), 1.4, 'rd'); }).join('') + s.slice(i); }      // (before the head's group, which is moved to the neck)
-    if (sun) { const i = s.lastIndexOf('<g ', s.indexOf(own)), [x, y] = T(1, 68); s = (s.slice(0, i) + grp(x, y, 0, SUN(), 0.72) + s.slice(i)).replace('<path class="g" d="M-14 -4.6', '<path class="r" d="M-14 -4.6'); }
+    if (sun) {
+      const i = s.lastIndexOf('<g ', s.indexOf(own)), [x, y] = T(3, 69), over = (q) => curve(q.map((v) => T(...v))), waist = (d) => over([[-18, d + 1], [0, d - 1.6], [18, d + 1]]);
+      s = s.slice(0, i) + inc(over([[-23, 64], [-16, 56], [-6, 54.6], [1, 59], [8, 54.6], [17, 56], [24, 64]]), 1.5) + grp(x, y, 0, SUN(), 0.72) +
+        inc(waist(14), 6.4, 'wl') + inc(waist(17.2) + waist(10.8), 1.2, 'gl') + [-12.5, -7.5, -2.5, 2.5, 7.5, 12.5].map((v) => dot(...T(v, 12.6 + (v / 15) ** 2), 1.2, 'rd')).join('') + (p.sword ? CAST.hangs(T(-25, 15), -16.6 + 0.4 * ln) : '') + s.slice(i);
+    }
     [[near, 'armN', -15, 'near'], [far, 'armF', 15, 'far']].forEach(([has, k, x, tag]) => {      // what a hand holds is put in just before that arm is drawn
       if (!has) return; const A = FG.arm(T(x, 75), p[k][0], p[k][1], 'g', (k === 'armN' ? p.handN : p.handF) || 'fist', 0), i = s.indexOf(A.s);
       if (i >= 0) s = s.slice(0, i) + '<g transform="translate(' + f1(A.H[0]) + ' ' + f1(A.H[1]) + ') rotate(' + f1(has[0]) + ')"><!--' + tag + '--></g>' + s.slice(i);
     });
     if (blood) { const palm = FG.hand('open', 'g'); s = s.replaceAll(palm, palm.replace(/class="g"/g, 'class="glaze" style="fill:rgb(' + two([23, 17, 14], [154, 51, 36], blood).map(Math.round) + ');stroke:var(--accent);stroke-width:2.5;paint-order:stroke"')); }
-    return kit(s).replace(own, () => necked(face === 1 ? hd : '<g transform="scale(' + (Math.abs(face) < 0.2 ? 0.2 : face).toFixed(3) + ' 1)">' + hd + '</g>')).replace(sh, () => shd ?? '').replace('<!--near-->', () => near[1]).replace('<!--far-->', () => far[1]);
+    return kit(s).replace(own, () => necked(face === 1 ? hd : '<g transform="scale(' + CAST.round(face).toFixed(3) + ' 1)">' + hd + '</g>')).replace(sh, () => shd ?? '').replace('<!--near-->', () => near[1]).replace('<!--far-->', () => far[1]);
   }
   const breath = (t) => Math.sin(t * 2 * Math.PI / 3.4);
   function soldier(i, o = {}) {
@@ -217,9 +221,21 @@ window.BODY = (() => {
   ];
   function fleeing(i, s, { t = 0 } = {}) {
     const c = seg(s, -0.52, -0.34), n = seg(s, -0.36, 0), h = Math.sin(t * 6 + i), wide = (k, svg) => '<g transform="scale(' + k.toFixed(3) + ' 1)">' + svg + '</g>';
-    if (s < -0.43) return wide(-Math.max(0.2, 1 - 1.8 * c), athlete(i, { hx: -4, hy: -124 - 2 * h, near: [16], far: [-26, 6 + 6 * h], lean: -9, head: 6, armN: [70 + 5 * h, 62], armF: [84 - 5 * h, 58], handN: 'open', handF: 'open' }));
+    if (s < -0.43) return wide(-Math.max(0.42, 1 - 1.8 * c), athlete(i, { hx: -4, hy: -124 - 2 * h, near: [16], far: [-26, 6 + 6 * h], lean: -9, head: 6, armN: [70 + 5 * h, 62], armF: [84 - 5 * h, 58], handN: 'open', handF: 'open' }));
     const { legs, hy, swing: v } = running(0.62 + 0.62 * n, 0.85), q = moves([[-0.01, { legs, hy, lean: 17, head: -10, armN: [4 - 60 * v, 80], armF: [14 + 60 * v, 80], rot: 0, dy: 0 }], ...PRONE], s);
-    return wide(Math.max(0.2, 2.2 * c - 0.9), turned(q.rot, athlete(i, { hx: 0, ...q, handN: 'open', handF: 'open', face: s < 0.1 ? -1 : 1 }), q.dy));
+    return wide(Math.max(0.42, 2.2 * c - 0.9), turned(q.rot, athlete(i, { hx: 0, ...q, handN: 'open', handF: 'open', face: s < 0.1 ? -1 : 1 }), q.dy));
+  }
+  // a man goes down on one knee with his shield: he puts one foot back, and his weight goes down on it. p from 0 (he stands as CAST.soldier(i, { stand: true }) does) to 1
+  // (he kneels as CAST.soldier(i), who then takes his place: CAST.settles); from 1 to 0 he gets up. far: he comes walking, and has still so far to go before p begins (below 0:
+  // he has got up, and gone so far; 0: he stands in that step)
+  const WIDE = { hx: -10, hy: -130, near: [42, 0, 0], far: [-46, 8, 0], lean: 1, head: 0 };
+  const LOWER = [[0.34, { hx: -2, hy: -119, near: [42, 0, 0], far: [-60, 34, 12], lean: 11, head: -5 }], [0.72, { hx: -8, hy: -93, near: [42, 0, 0], far: [-78, 58, 0], lean: 12, head: -7 }], [1, { hx: -14, hy: -82, near: [42, 0, 0], far: [-80, 66, 0], lean: 1, head: 0 }]];
+  const REACHES = (() => { let d = 0, a = -99; for (let i = 0; i < 100; i++) { const [n, f] = FG.walk(phase(i / 100 * stride), 1), k = n[0] - f[0]; if (k > a) { a = k; d = i / 100 * stride; } } return d; })();       // where in his step his near foot is farthest forward
+  const STEP = (() => { const legs = FG.walk(phase(REACHES), 1), hy = FG.hipY(...legs), foot = (l, off) => { const [x, y] = FG.legGeo(l).A, c = Math.cos(l[2] * R), s = Math.sin(l[2] * R); return [x + off, l[2], Math.max(0, -Math.max(-8 * s + 9 * c, 25 * s + 9 * c) - hy - y)]; }; return { hx: 0, hy, near: foot(legs[0], 3), far: foot(legs[1], -2), lean: 4, head: 0 }; })();      // and how he stands then, as stand() wants it
+  function kneels(i, p, { t = 0, far } = {}) {
+    if (far) return soldier(i, { d: REACHES - far, t, bare: true, arm: [-30, 62] });
+    const q = moves([[0, far == null ? WIDE : STEP], ...LOWER], p);
+    return '<g transform="translate(' + f1(q.hx) + ' 0)">' + soldier(i, { ...stand(q.hx, q.hy, q.near, q.far), lean: q.lean, head: q.head, m: 0, t, bare: true, arm: [-30, 62] }) + '</g>';
   }
   // puts a body in the place of figure k of a scene (its own drawing is hidden); '' gives the figure back. It gives the group, for its eye (shut 0 to 1)
   function whole(w, k, svg, shut = 0) {
@@ -299,5 +315,5 @@ window.BODY = (() => {
     return kit(s);
   }
 
-  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, whole, grazer, clover, covered, beached, hulk };
+  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, kneels, whole, grazer, clover, covered, beached, hulk };
 })();

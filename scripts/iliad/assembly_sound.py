@@ -60,7 +60,7 @@ s.fire(1.5, 0, 3.3)
 for i in range(9):
     s.add(puff(500, 3200, 0.42, 0.08, 2.0), 0.012, 0.8 - 0.19 * i, 0.55 + 0.30 * i)
 s.steps(0.2, 2.8, 0.36, 0.8, 0.7, 0.2, 4)
-for i, t in enumerate((1.3, 1.5, 1.7, 1.95, 2.2, 2.45, 2.7)):                                      # they sit; shields on the ground
+for i, t in enumerate((1.7, 1.9, 2.1, 2.35, 2.65, 2.9, 3.15)):                                    # they sit; shields on the ground
     s.shield(t, 0.8, 0.7 if i < 3 else -0.6)
 
 scratch(SEER + 1.6, 1.25, 1.0, -0.2)                                                             # what he knows: a bow

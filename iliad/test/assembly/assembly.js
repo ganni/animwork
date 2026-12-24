@@ -100,7 +100,7 @@ const hall = () => {                                                    // Achil
 const ashore = (k) => V.beached(k).replace(/<rect class="glaze" x="-112"[\s\S]*?V-72"\/>/, line('M0 -194 L-186 0 M0 -194 L200 -34', 2));
 const arrow = () => line('M-46 0 H40', 3, 'glaze-line') + fill('M40 -7 L62 0 L40 7 Z', 'white', 'stroke:#17110E;stroke-width:1.6') + line('M-46 0 l-10 -8 M-46 0 l-10 8 M-38 0 l-10 -8 M-38 0 l-10 8', 2.4);
 // The king's staff, stretched out: its knob is at 0, and it comes from the right
-const reaching = () => line('M8 0 H1300', 7) + '<circle class="glaze" r="13"/><circle class="red-line" stroke-width="3.5" r="6.5"/>';
+const reaching = () => '<g transform="rotate(-90)">' + CAST.sceptre(0, 0, 1300) + '</g>';
 
 const FIRES = Array.from({ length: 15 }, (_, i) => -770 + i * 110), TINY = 9, RANGE = Array.from({ length: 13 }, (_, i) => i), WAVES = Array.from({ length: 12 }, (_, i) => i);
 const word = (k, u, y, w) => ({ k, u, y, s: 1, svg: V.inscr(w), name: true }), over = (k, u, y, w) => ({ k, u, y, s: 1, svg: V.inscrW(w, true), name: 'flat' });
@@ -114,7 +114,7 @@ const PANEL = {
     ...MEN.map(([u], i) => ({ k: 'q' + i, u, y: 446, s: 0.62, svg: scratch(THINGS[['tripod', 'jar', 'cup', 'cloth'][i % 4]], 4) })),
     ...FIRES.map((u, i) => ({ k: 'f' + i, u, s: 1, svg: flame('fl') })),
     { k: 'thr', u: AGA + 30, flip: true, svg: throne() }, { k: 'eag', u: -56, y: 408, s: 0.8, svg: scratch(EAGLE, 3.4) },
-    { k: 'ags', u: AGA + 30, flip: true, svg: sits() }, { k: 'aga', u: AGA, flip: true, svg: king() }, { k: 'agg', u: AGA, flip: true, svg: speaker() },
+    { k: 'ags', u: AGA + 30, flip: true, svg: sits() }, { k: 'agr', u: AGA, flip: true, svg: CAST.riser(COAL) }, { k: 'aga', u: AGA, flip: true, svg: king() }, { k: 'agg', u: AGA, flip: true, svg: speaker() },
     { k: 'gir', u: AGA - 160, s: 0.34, svg: CAST.chryseis() },          // the girl, as large as he sees her
     ...[0, 1, 2, 3].map((i) => ({ k: 'g' + i, u: -262 + [-62, 0, 62, 0][i], y: [702, 702, 702, 606][i], s: 0.8, svg: scratch(THINGS.tripod, 3.2) })),
     { k: 'ach', u: ACH0, svg: achilles() }, { k: 'swd', u: ACH, s: S * CAST.size('achilles'), svg: CAST.swordsman() },
@@ -140,7 +140,7 @@ const PANEL = {
     { k: 'hal', u: HUT, svg: hall() }, { k: 'hth', u: HUT + 48, y: 700, s: 0.6, svg: flame('fl') }, { k: 'bri', u: HUT + 48, svg: window.PEOPLE.briseis() }, word('ibri', HUT - 236, 500, 'БРИСЭИС'), { k: 'shw', u: HUT + 500, flip: true, svg: '<g style="filter:brightness(0);opacity:.66">' + speaker() + '</g>' },
   ],
 };
-const HALOED = /^(m\d|w\d|thr|aga|ags|agg|ach|swd|cal|c\d|one|wa|wb|wrk|ox\d|b0)$/;
+const HALOED = /^(m\d|w\d|thr|aga|agr|ags|agg|ach|swd|cal|c\d|one|wa|wb|wrk|ox\d|b0)$/;
 
 // ---------------------------------------------------------------- how they move
 const says = (who, t) => LINES.reduce((m, l) => (l.who === who ? Math.max(m, clamp(Math.min((t - l.start + 0.15) / 0.3, (l.end + 0.3 - t) / 0.4))) : m), 0);
@@ -149,7 +149,7 @@ function name(el, lit) {
   s.paintOrder = 'stroke'; s.stroke = '#F1E6D2'; s.strokeWidth = (3.4 * lit).toFixed(2); s.strokeLinejoin = 'round'; s.strokeOpacity = lit.toFixed(2); s.fillOpacity = lerp(0.72, 1, lit).toFixed(2);
 }
 const walk = (w, F, k, on, f) => { F[k].y = 704 + walkLegs(V, w.el[k], on, f); };
-const face = (F, k, p) => { F[k].sx *= Math.abs(Math.cos(Math.PI * p)) < 0.2 ? 0.2 * (p < 0.5 ? 1 : -1) : Math.cos(Math.PI * p); };       // p from 0 to 1: he turns round
+const face = (F, k, p) => { F[k].sx *= CAST.round(Math.cos(Math.PI * p)); };       // p from 0 to 1: he turns round
 const burn = (el, t, i, k = 1) => setT(el.querySelector('.fl'), 'scale(' + n1(k * (1 + 0.07 * Math.sin(t * 7 + i * 2))) + ' ' + n1(k * (1 + 0.16 * Math.sin(t * 9 + i * 1.7) + 0.08 * Math.sin(t * 17 + i))) + ')');
 const on = (t, a, b) => t >= a && t < b;
 
@@ -173,10 +173,9 @@ function anim(t, F, w) {
   // ---- the army: comes with the day, sits, looks, flinches, leans back
   const gap = go(t, T.lean, T.lean + 1.5), start = bump(t, T.rise + 0.55, T.rise + 1.5), point = between(t, T.misery - 0.3, T.girl, 0.4), bow = (i) => between(t, T.others + 0.15 + i * 0.09, T.zeus + 2.2, 0.55);
   MEN.forEach(([u1, flip], i) => {
-    const side = flip ? 1 : -1, m = F['m' + i], q = F['w' + i], far = flip ? i - 4 : 3 - i, sit = T.dawn + (flip ? 1.0 + 0.2 * far : 1.7 + 0.25 * far), p = go(t, sit, sit + 0.55);
-    m.u = q.u = lerp(NEAR[i], u1, gap); q.u += side * 150 * (1 - seg(t, -1.2, sit));
-    m.op = t >= sit + 0.28 ? 1 : 0; q.op = 1 - m.op; q.sy *= 1 - 0.3 * go(t, sit, sit + 0.28); m.sy *= lerp(1.12, 1, go(t, sit + 0.28, sit + 0.6));
-    if (q.op) walk(w, F, 'w' + i, 1 - go(t, sit - 0.15, sit), t * 8 + i);
+    const side = flip ? 1 : -1, m = F['m' + i], q = F['w' + i], far = flip ? i - 4 : 3 - i, sit = T.dawn + (flip ? 1.0 + 0.2 * far : 1.7 + 0.25 * far), down = sit + 0.62, left = 150 * (1 - seg(t, -1.2, sit));       // (he still has so far to go; and he is on his knee)
+    m.u = q.u = lerp(NEAR[i], u1, gap); q.u += side * left;
+    m.op = t >= down ? 1 : 0; q.op = 1 - m.op; whole(w, 'w' + i, q.op ? BODY.kneels(i, seg(t, sit, down), { t, far: left / Math.abs(q.sx) }) : ''); CAST.settles(E_['m' + i], go(t, down, down + 0.35));
     m.r = 0.8 * Math.sin((t - END) * 1.3 + i * 1.9) + side * (3.5 * start * (0.6 + 0.6 * hash(i)) + 9 * bump(t, T.lean, T.lean + 1.9) + 2.5 * gap * (1 - go(t, T.lean + 1.9, T.lean + 3))) - side * 19 * bow(i) - side * 2.2 * between(t, T.swear, T.king, 0.5);
     const g = F['q' + i]; g.u = m.u; g.op = between(t, T.nothing + 0.1 + 0.08 * i, T.prize, 0.25); if (g.op) etch(E_['q' + i], t, T.nothing + 0.1 + 0.1 * i, 0.08, 0.35);
   });
@@ -219,10 +218,10 @@ function anim(t, F, w) {
   setT(A.querySelector('.hd .open'), turnBack ? 'translate(18 -30) scale(1 ' + n1(1 - 0.35 * turnBack) + ') translate(-18 30)' : '');
 
   // ---- the king: sitting, standing with his staff before him, or speaking with an open hand
-  const rise = go(t, T.rise, T.rise + 0.85), speaks = on(t, T.misery - 0.25, T.prize) || on(t, T.now, T.lean) || on(t, T.run, T.end), upright = t >= T.rise + 0.4;
-  F.ags.op = upright ? 0 : 1; F.aga.op = upright && !speaks ? 1 : 0; F.agg.op = upright && speaks ? 1 : 0;
-  F.ags.sy *= 1 + 0.10 * go(t, T.rise, T.rise + 0.4); F.aga.sy *= lerp(0.90, 1, go(t, T.rise + 0.4, T.rise + 0.85)); F.aga.u = lerp(AGA + 22, AGA, rise);
-  const tap = bump(t, T.mean + 0.35, T.mean + 0.75) + bump(t, T.rise + 0.7, T.rise + 1.15), stroll = go(t, T.run + 0.1, T.others - 0.4) * (t < T.but ? 1 : 0);
+  const speaks = on(t, T.misery - 0.25, T.prize) || on(t, T.now, T.lean) || on(t, T.run, T.end), rises = seg(t, T.rise, T.rise + 0.85), upright = rises >= 1;
+  F.ags.op = rises > 0 ? 0 : 1; F.agr.op = rises > 0 && !upright ? 1 : 0; F.aga.op = upright && !speaks ? 1 : 0; F.agg.op = upright && speaks ? 1 : 0;
+  if (F.agr.op) CAST.rise(E_.agr, rises, 30 / (S * KSIZE));
+  const tap = bump(t, T.mean + 0.35, T.mean + 0.75) + bump(t, T.rise + 0.85, T.rise + 1.15), stroll = go(t, T.run + 0.1, T.others - 0.4) * (t < T.but ? 1 : 0);
   const q7 = 0.226 + (t - END) / 2.3, up7 = q7 <= 0 ? 0 : q7 < 0.18 ? eo(q7 / 0.18) : 1 - ((q7 - 0.18) / 0.10) ** 2, lift = tap + up7;       // (at the end he begins the beat of his staff in the middle of which scene 7 opens: hand.js, "beat")
   setT(E_.aga.querySelector('.kst'), 'translate(0 ' + n1(-13 * lift) + ') rotate(' + n1(-3 * up7) + ' 84 -176)'); CAST.reach(E_.aga, 'na', [80, -176 - 13 * lift]); F.aga.r = -1.6 * up7;
   const g = E_.agg, him = says('AGAMEMNON', t), beat = him * Math.sin(t * 2.3);
@@ -248,9 +247,10 @@ function anim(t, F, w) {
   if (grand) ['ach', 'm0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'].forEach((x) => { F[x].sx *= 1 - 0.42 * grand; F[x].sy *= 1 - 0.42 * grand; });
   // his temper: down his throat, into his chest, and up into his eyes
   const swal = go(t, T.swallow, T.swallow + 1.0), climb = go(t, T.eyes - 0.1, T.eyes + 0.7), wrath = go(t, T.eyes + 0.5, T.eyes + 1.1);
-  [E_.ags, E_.aga, E_.agg].forEach((e, i) => {
-    const c = e.querySelector('.coal'), s = i ? 0 : 1, P = mix(mix([28, -226 + 22 * s], [2, -152 + 8 * s], swal), [22, -262], climb);
+  [E_.ags, E_.aga, E_.agg, ...['.rs-sit', '.rs-up'].map((c) => E_.agr.querySelector(c + ' .rs-top'))].forEach((e, i) => {
+    const c = e.querySelector('.coal'), s = i % 3 ? 0 : 1, P = mix(mix([28, -226 + 22 * s], [2, -152 + 8 * s], swal), [22, -262], climb);
     c.style.opacity = t < T.swallow - 0.35 || climb >= 1 ? 0 : i ? 1 : go(t, T.swallow - 0.35, T.swallow - 0.05); setT(c, 'translate(' + n1(P[0]) + ' ' + n1(P[1]) + ') scale(' + n1((0.50 + 0.05 * Math.sin(t * 9)) * (1 + 0.5 * (climb > 0 ? climb * (1 - climb) * 4 : 0))) + ' ' + n1(0.62 + 0.10 * Math.sin(t * 11 + 1)) + ')');
+    if (i > 2) return;                                                 // (3 and 4: the king getting up, before it reaches his eyes)
     e.querySelector('.wrath').style.opacity = wrath * (0.86 + 0.14 * Math.sin(t * 6));
     etch(e.querySelector('.hound'), t, T.face, 0.10, 0.30); e.querySelector('.nose').style.opacity = go(t, T.face + 0.4, T.face + 0.6); e.querySelector('.hound').style.opacity = on(t, T.face, T.brother) ? 1 : 0;
   });
