@@ -131,7 +131,7 @@
       F.ath.op = F.i1.op = F.face.op = 0;
       // one breath, and he holds it
       const br = eio(seg(t, M.breath + 0.1, M.breath + 1.2)) * (1 - 0.6 * seg(t, M.grab, M.grab + 0.2));
-      setT(w.el.ach.querySelector('.w-up'), 'translate(0 ' + n1(-1.6 * br) + ') translate(0 -140) scale(' + (1 + 0.022 * br).toFixed(4) + ' ' + (1 + 0.016 * br).toFixed(4) + ') translate(0 140)');
+      setT(w.el.ach.querySelector('.w-up'), 'rotate(' + n1(bow(seven(t))) + ' 0 ' + HIP + ') translate(0 ' + n1(-1.6 * br) + ') translate(0 -140) scale(' + (1 + 0.022 * br).toFixed(4) + ' ' + (1 + 0.016 * br).toFixed(4) + ') translate(0 140)');
       // the paint pales: the king, then the army from the middle out, then the names
       const kp = 0.74 * eio(seg(t, M.nobody, M.nobody + 1.0));
       ['aga', 'thr', 'i3'].forEach((k) => paint(w.el[k], kp));

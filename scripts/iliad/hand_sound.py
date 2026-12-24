@@ -121,6 +121,8 @@ def blade(t0, t1, gain, up):
 blade(HILT + 0.6, HILT + 1.2, 0.012, True)
 blade(SLIDE, STOP + 0.35, 0.021, True)
 add(ring(1.6, (2790, 1, 0.45), (6720, 0.4, 0.22), (4110, 0.35, 0.30)), 0.0085, -0.1, STOP + 0.33)
+add(puff(180, 900, 0.40, 0.6), 0.016, -0.05, STOP - 0.15)                             # his front foot slides forward on the sand, and takes his weight
+add(thud(78, 0.18), 0.050, -0.05, STOP + 0.24)
 for d in np.cumsum(rng.uniform(0.09, 0.26, 40)):                                     # it trembles in the mouth of the sheath
     t = STOP + 0.6 + d
     if t < GRAB - 0.1:
@@ -141,6 +143,8 @@ add(puff(500, 3000, 0.10, 0.05), 0.050, -0.1, GRAB)
 for j in range(26):                                                                  # hair, pulled tight
     add(ring(0.02, (rng.uniform(1400, 3600), 1, 0.003)), 0.018 * rng.random(), -0.1, GRAB + 0.03 + 0.24 * rng.random() ** 0.8)
 add(puff(600, 2600, 0.42, 0.22, 1.2), 0.026, 0.0, GRAB + 0.08)                       # and he draws in his breath
+add(thud(70, 0.2), 0.055, -0.1, GRAB + 0.10)                                         # pulled back onto his heels
+add(puff(160, 800, 0.22, 0.2), 0.014, -0.1, GRAB + 0.08)
 add(puff(250, 1600, 0.36, 0.45), 0.018, 0, TURN - 0.02)                              # he turns
 
 # ---------------------------------------------------------------- her eyes; and, as long as she is there, a thread of sound that nobody else hears

@@ -54,6 +54,7 @@ s.add(thud(96, 0.16), 0.095, -0.1, GRAB)                                        
 s.add(puff(500, 3000, 0.10, 0.05), 0.030, -0.1, GRAB)
 for _ in range(26):                                                                   # hair, pulled tight
     s.add(ring(0.02, (rng.uniform(1400, 3600), 1, 0.003)), 0.011 * rng.random(), -0.1, GRAB + 0.03 + 0.24 * rng.random() ** 0.8)
+s.add(thud(70, 0.2), 0.034, -0.1, GRAB + 0.10)                                         # pulled back onto his heels
 s.add(puff(600, 2600, 0.42, 0.22, 1.2), 0.016, 0, GRAB + 0.08)
 
 # backwards: the vase turns under everything, the fires go by, and then there is nothing on the clay

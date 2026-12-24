@@ -115,6 +115,12 @@ function name(el, lit) {
 const out = (t) => 74 * (0.03 + 0.10 * eio(seg(t, T.hilt + 0.5, T.hilt + 1.2)) + 0.42 * seg(t, T.slide, T.stop + 0.35) ** 1.25) * (1 - eio(seg(t, T.home, T.click)) ** 1.6);
 const turned = (t) => (t < T.angry ? eio(seg(t, T.turn, T.turn + 0.34)) : 1 - eio(seg(t, T.angry, T.angry + 0.4)));
 
+// His whole body goes with the sword: he leans over his front foot and steps wide as he draws; her hand in his hair throws him back on his heels.
+const jerk = (t) => (t < T.grab ? 0 : eo(seg(t, T.grab, T.grab + 0.11)) * (1 - 0.55 * eio(seg(t, T.grab + 0.14, T.grab + 0.75))) * (1 - eio(seg(t, T.turn - 0.1, T.turn + 0.3))));
+const goes = (t) => (0.35 * eio(seg(t, T.hilt + 0.3, T.hilt + 1.1)) + 0.65 * eio(seg(t, T.slide, T.stop + 0.35))) * (1 - eo(seg(t, T.grab, T.grab + 0.12)));
+const bow = (t) => 9 * goes(t) - 11 * jerk(t);                         // degrees, at the hip
+const HIP = -128, bent = (t, [x, y], sink = 0) => { const a = bow(t) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [x * c - (y - HIP) * s, HIP + x * s + (y - HIP) * c + sink]; };
+
 function sword(t, el) {                                                // gives where his fist is
   const tremble = 0.5 * Math.sin(t * 31) * seg(t, T.hilt, T.slide) * (1 - seg(t, T.leave, T.leave + 1.2));
   const jolt = t > T.grab ? Math.exp(-(t - T.grab) * 5) : 0;            // (her hand in his hair goes through him down to the blade)
@@ -122,7 +128,8 @@ function sword(t, el) {                                                // gives 
 }
 function drawAchilles(t, el) {
   const hard = seg(t, T.chest, T.chest + 1) * (1 - 0.5 * seg(t, T.god, T.god + 2)), br = Math.sin(t * 2.7) * (0.5 + 0.8 * hard);     // the breath of someone who is holding it down
-  setT(el.querySelector('.w-up'), 'translate(0 ' + n1(-0.7 * br) + ') translate(0 -140) scale(' + (1 + 0.010 * br).toFixed(4) + ' ' + (1 + 0.007 * br).toFixed(4) + ') translate(0 140)');
+  const sink = V.stride([el.querySelector('.wl-a'), el.querySelector('.wl-b')], 1 + 0.42 * goes(t) - 0.34 * jerk(t));
+  setT(el.querySelector('.w-up'), 'rotate(' + n1(bow(t)) + ' 0 ' + HIP + ') translate(0 ' + n1(-0.7 * br) + ') translate(0 -140) scale(' + (1 + 0.010 * br).toFixed(4) + ' ' + (1 + 0.007 * br).toFixed(4) + ') translate(0 140)');
   const pull = eo(seg(t, T.grab + 0.02, T.grab + 0.2)) * (1 - 0.35 * eio(seg(t, T.grab + 0.3, T.grab + 0.9))) * (1 - eio(seg(t, T.turn - 0.1, T.turn + 0.2)));
   const nod = 5 * eio(seg(t, T.god + 1.5, T.god + 2.6)) * (1 - seg(t, T.angry, T.angry + 0.4)) + 4 * eio(seg(t, T.angry + 0.3, T.angry + 1)) * (1 - 0.6 * seg(t, T.after, T.after + 1.4));
   const a = -25 * pull + nod + 0.5 * br, tilt = +el.querySelector('.hd').dataset.t;
@@ -131,13 +138,13 @@ function drawAchilles(t, el) {
   setT(el.querySelector('.hd .open'), 'translate(18 -30) scale(' + n1(1 + 0.08 * wide) + ' ' + n1(1 + 0.32 * wide) + ') translate(-18 30)');
   const gasp = el.querySelector('.gasp') ?? el.querySelector('.hd').appendChild(Object.assign(document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'), { id: 's7-gasp' }));
   gasp.setAttribute('class', 'clay gasp'); gasp.setAttribute('cx', 25.4); gasp.setAttribute('cy', -10.6); gasp.setAttribute('rx', 3.9); gasp.setAttribute('ry', n1(3 * wide));
-  return { pull, a: (a + tilt) * Math.PI / 180 };
+  return { pull, sink, a: (a + tilt) * Math.PI / 180 };
 }
 // Her hand: from her side to his hair; from there, when he has turned, away; and down on the fist that holds the sword.
 function drawHold(t, el, fist, head, lean) {
   const sh = toAch(21, -190), S0 = [sh[0] + lean, sh[1]], from = toAch(40, -132);
-  const spin = (x, y) => [4 + x * Math.cos(head.a) - y * Math.sin(head.a), -230 + x * Math.sin(head.a) + y * Math.cos(head.a)];       // (a point of his head, whose zero is at the neck)
-  const HAIR = [-43, -232], held = [HAIR[0] - 13 * head.pull, HAIR[1] - 1 * head.pull], away = [-64, -176], over = [fist[0] - 3, fist[1] - 3];
+  const spin = (x, y) => bent(t, [4 + x * Math.cos(head.a) - y * Math.sin(head.a), -230 + x * Math.sin(head.a) + y * Math.cos(head.a)], head.sink);       // (a point of his head, whose zero is at the neck)
+  const at = bent(t, fist, head.sink), HAIR = [-43, -232], held = bent(t, [HAIR[0] - 13 * head.pull, HAIR[1] - 1 * head.pull], head.sink), away = [-64, -176], over = [at[0] - 3, at[1] - 3];
   const r = eio(seg(t, T.reach, T.grab - 0.05)), g = eio(seg(t, T.turn - 0.1, T.turn + 0.35)), l = eio(seg(t, T.leave + 0.35, T.leave + 1.1));
   const H = mix(mix(mix(from, held, r), away, g), over, l), closed = (t > T.grab - 0.03 && t < T.turn - 0.06) || t > T.leave + 1.05;
   const e = bones(S0, H, 46 * K, 46 * K, 1), d = CAST.flesh(S0, e, H, -11.4)[0];
@@ -180,7 +187,7 @@ function anim(t, F, w) {
   AMBIENT.forEach((k) => PAINTS.forEach(([v, c]) => E[k].style.setProperty(v, 'rgb(' + c.map((x, i) => Math.round(lerp(x, CLAY[i], 0.62 * p))).join(',') + ')')));      // (the paint pales, and does not let through what is behind it)
   // the two for whom it has not
   const fist = sword(t, E.ach), head = drawAchilles(t, E.ach), lean = 1.6 * speaks(t, 8) * Math.sin(t * 1.5) - 3 * head.pull;
-  F.ath.op = here ? 1 : 0; F.hold.op = here && t >= T.reach - 0.1 ? 1 : 0;
+  F.ach.y += F.ach.sy * head.sink; F.ath.op = here ? 1 : 0; F.hold.op = here && t >= T.reach - 0.1 ? 1 : 0;
   if (here) {
     const b = clamp((t - T.brush) / 0.95), dry = t > T.brush + 1.15;
     const along = (i) => clamp(b * (1.10 + 0.10 * hash(i, 4)) - 0.10 * hash(i, 5)) ** 1.15;
