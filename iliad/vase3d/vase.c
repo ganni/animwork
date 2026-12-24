@@ -13,12 +13,13 @@ static inline V3 cross(V3 a,V3 b){return v(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b
 static inline float cl(float x){return x<0?0:x>1?1:x;} static inline float ss(float a,float b,float x){x=cl((x-a)/(b-a));return x*x*(3-2*x);} static inline float mix(float a,float b,float t){return a+(b-a)*t;}
 static inline float mn(float a,float b){return a<b?a:b;} static inline float mx(float a,float b){return a>b?a:b;}
 typedef struct{int w,h,ch,lv;uint8_t*p[8];int W[8],H[8];}Tex;
-static Tex S,D,N;           // static decoration, dynamic frieze, surface detail
+static Tex S,D,N,M;         // static decoration, dynamic frieze, surface detail; where the frieze is gold leaf, and where silver
 static void mk(Tex*t,uint8_t*src,int w,int h,int ch,int lv){ for(int i=1;i<t->lv;i++)free(t->p[i]); t->ch=ch;t->lv=lv;t->p[0]=src;t->W[0]=w;t->H[0]=h;
  for(int l=1;l<lv;l++){int a=t->W[l-1],b=t->H[l-1],c=a/2,d=b/2;uint8_t*o=malloc((size_t)c*d*ch),*s=t->p[l-1];t->W[l]=c;t->H[l]=d;t->p[l]=o;
  #pragma omp parallel for
  for(int y=0;y<d;y++)for(int x=0;x<c;x++)for(int k=0;k<ch;k++){size_t q=((size_t)2*y*a+2*x)*ch+k;o[((size_t)y*c+x)*ch+k]=(s[q]+s[q+ch]+s[q+(size_t)a*ch]+s[q+(size_t)a*ch+ch]+2)>>2;}}}
 void set_static(uint8_t*p,int w,int h){mk(&S,p,w,h,3,6);} void set_detail(uint8_t*p,int w,int h){mk(&N,p,w,h,4,6);} void set_dyn(uint8_t*p,int w,int h,int ch){mk(&D,p,w,h,ch,4);}
+static int gilt=0;void set_gild(uint8_t*p,int w,int h){gilt=w>0;if(gilt)mk(&M,p,w,h,4,4);}      // (channels 2 and 3: which way the beaten metal faces, see emboss in vase.py)
 // ---- places round the vase: each has its own clay (pal 0: the camp's); night: the colours change about
 typedef struct{float lo,hi;int night,pal;}Zone;static Zone Z[8];static int nZ=0;
 typedef struct{float SL[4][4],LK[4][3],clay[3],red[3],white[3],PT[4][3];}Pal;static Pal PL[4];
@@ -80,7 +81,7 @@ static inline float dec(float x){return x<=.04045f?x/12.92f:powf((x+.055f)/1.055
 static inline void slips(const float SL[4][4],const float*c,float*o){float t=0;for(int i=0;i<4;i++){o[i]=mx(0,SL[i][0]*c[0]+SL[i][1]*c[1]+SL[i][2]*c[2]+SL[i][3]);t+=o[i];}for(int i=0;i<4;i++)o[i]/=mx(t,1e-4f);}
 static inline float hash(int x,int y,int s){uint32_t h=x*374761393u+y*668265263u+s*2147483647u;h=(h^(h>>13))*1274126177u;return ((h^(h>>16))&0xffffff)/16777216.f;}
 static V3 surf(V3 pr,V3 Vw,float si,V3 hnm,int id,const U*u,float px,float rn,float sx,float sy){ // pr: real position; sx, sy: where on the screen, 0 to 1 (sx < 0: only a reflection)
- V3 N0;float g=0,rd=0,wh=0,ao=1;float uu=0,vv=0,det[4]={.5f,.5f,0,.5f},fine[4]={.5f,.5f,0,.5f},G0=1,R0=0,W0=0,CC[3]={0,0,0};float A=0,wet=0;const Pal*pal=&PL[0];V3 T,B;float th=atan2f(pr.x,pr.z);float sg=0,sr=0,sw=0;
+ V3 N0;float g=0,rd=0,wh=0,ao=1;float uu=0,vv=0,det[4]={.5f,.5f,0,.5f},fine[4]={.5f,.5f,0,.5f},G0=1,R0=0,W0=0,CC[3]={0,0,0};float A=0,wet=0;const Pal*pal=&PL[0];V3 T,B;float th=atan2f(pr.x,pr.z);float sg=0,sr=0,sw=0;float au=0,ag=0,rim=0,w1=0,w2=0,wide=0;      // au: how much of it is gold leaf; ag: silver; rim: the raised edge; w1, w2: the wrinkles of the leaf; wide: 1 when it is seen from afar
  if(id==1){int i=(int)si;if(i>np_-2)i=np_-2;float f=si-i;float nr=mix(PNR[i],PNR[i+1],f),ny=mix(PNY[i],PNY[i+1],f);vv=mix(PV[i],PV[i+1],f);ao=mix(PAO[i],PAO[i+1],f);float r=sqrtf(pr.x*pr.x+pr.z*pr.z)+1e-3f;V3 er=v(pr.x/r,0,pr.z/r);N0=nrm(v(er.x*nr,-ny,er.z*nr));T=v(er.z,0,-er.x);B=cross(T,N0);if(B.y>0)B=mul(B,-1);
   uu=880*th+u->rot;float fp=px*880/mx(r,120);float lod=log2f(mx(fp*2,.01f))-.15f;const float C=5529.2031f;const float us=uu+u->shift;
   int nb=u->blur>fp*1.2f?(u->blur>fp*6?10:5):1;if(u->proj>.5f)nb=1;float a[3]={0,0,0},hx=0,hy=0,col[4]={0,0,0,0};
@@ -91,6 +92,8 @@ static V3 surf(V3 pr,V3 Vw,float si,V3 hnm,int id,const U*u,float px,float rn,fl
   for(int k=0;k<nb;k++){float o=nb>1?((k+rn)/nb-.5f)*u->blur:0;float q[4];
    if(!dyn||open){tri(&S,lod,(us+o)/C,(vv+1400)/3460,0,q);if(bare_)q[0]=q[1]=q[2]=0;q[2]=mix(q[2],cl(1-q[0]-q[1]-q[2]),iv);q[2]=mx(q[2],ln);for(int m=0;m<3;m++)a[m]+=q[m];}
    if(dyn){float x=880*th-u->uc+o,tu=proj?sx:(x+u->half)/(2*u->half),tv=proj?sy:(vv-u->dv0)/(u->dv1-u->dv0);float pw=proj?1.f/D.W[0]:0,dl=proj?0:log2f(mx(fp*D.W[0]/(2*u->half),.01f))-.1f;tri(&D,dl,tu,tv,0,q);for(int m=0;m<3;m++)col[m]+=q[2-m];col[3]+=D.ch==4?q[3]:1;
+     if(gilt){float m0[4],m1[4],m2[4],ed=mx(fp,1.3f);tri(&M,dl,tu,tv,0,m0);au+=m0[0]/nb;ag+=m0[1]/nb;if(m0[0]+m0[1]>.004f&&nb==1){tri(&M,dl,tu+ed/(2*u->half),tv,0,m1);tri(&M,dl,tu,tv+ed/(u->dv1-u->dv0),0,m2);float a=m0[0]+m0[1]-m1[0]-m1[1],b=m0[0]+m0[1]-m2[0]-m2[1];rim=cl(fabsf(a)+fabsf(b));}
+      w1+=(m0[2]-.502f)*3/nb;w2+=(m0[3]-.502f)*3/nb;}
      if(nb==1&&fp<.9f){float q2[4],q3[4];float e1=proj?pw:1.1f/(2*u->half),e2=proj?1.f/D.H[0]:1.1f/(u->dv1-u->dv0);tri(&D,dl,tu+e1,tv,0,q2);tri(&D,dl,tu,tv+e2,0,q3);hx+=(q2[0]+q2[1]+q2[2])-(q[0]+q[1]+q[2]);hy+=(q3[0]+q3[1]+q3[2])-(q[0]+q[1]+q[2]);}}}
   if(!dyn&&!bare_&&nb==1&&fp<.9f){float q[3],q2[3],q3[3];tri(&S,lod,(us+1.1f)/C,(vv+1400)/3460,0,q2);tri(&S,lod,us/C,(vv+1.1f+1400)/3460,0,q3);tri(&S,lod,us/C,(vv+1400)/3460,0,q);hx+=(q2[0]+q2[1]+q2[2])-(q[0]+q[1]+q[2]);hy+=(q3[0]+q3[1]+q3[2])-(q[0]+q[1]+q[2]);}
   sg=a[2]/nb;sr=a[1]/nb;sw=a[0]/nb;
@@ -98,6 +101,9 @@ static V3 surf(V3 pr,V3 Vw,float si,V3 hnm,int id,const U*u,float px,float rn,fl
   g=cl(A*G0+(1-A)*sg);rd=cl(A*R0+(1-A)*sr);wh=cl(A*W0+(1-A)*sw);
   tri(&N,log2f(mx(fp*N.W[0]/1105.84f,.01f)),(uu+u->shift)/1105.84f,vv/1105.84f,1,det);
   tri(&N,log2f(mx(fp*N.W[0]/260.f,.01f)),(uu+u->shift)/260.f,vv/260.f,1,fine);float dt[4];float e=1.4f/1105.84f;float n1=0,n2=0;if(fp<3){float dl=log2f(mx(fp*N.W[0]/1105.84f,.01f));tri(&N,dl,(uu+u->shift)/1105.84f+e,vv/1105.84f,1,dt);n1=dt[3]-det[3];tri(&N,dl,(uu+u->shift)/1105.84f,vv/1105.84f+e,1,dt);n2=dt[3]-det[3];}
+  if(au+ag>0){wide=ss(.7f,1.7f,fp);      // (seen from afar the small wrinkles would melt into one pale yellow: larger ones take over)
+   for(int k=0;k<2;k++){float p1=k?1500:420,am=(k?.16f+.45f*wide:.13f-.05f*wide)*(1-.6f*ag/(au+ag)),q0[4],q1[4],q2[4],e1=(k?16:5)/p1,dl=log2f(mx(fp*N.W[0]/p1,.01f))+(k?1.2f:2.2f),x=(uu+u->shift)/p1,y=vv/p1;if(am<=0)continue;tri(&N,dl,x,y,1,q0);tri(&N,dl,x+e1,y,1,q1);tri(&N,dl,x,y+e1,1,q2);w1+=am*(1.5f*(q1[3]-q0[3])+.9f*(q1[1]-q0[1]));w2+=am*(1.5f*(q2[3]-q0[3])+.9f*(q2[1]-q0[1]));}}
+  if(au+ag>0){float sm_=1-.8f*cl(au+ag);n1*=sm_;n2*=sm_;hx*=sm_;hy*=sm_;}      // (metal is smoother than clay)
   if(open&&dyn&&A<.98f){hx=hy=0;}float rl=dyn?-.13f:.16f,bx=rl*hx+(.34f-.24f*g)*n1,by=rl*hy+(.34f-.24f*g)*n2+.011f*sinf(vv*.16f+2*sinf(uu*.002f));N0=nrm(sub(N0,add(mul(T,bx),mul(B,by))));
  }else{N0=nrm(hnm);g=1;ao=.35f+.65f*ss(0,.16f,mn(si,(1-si)*.8f));tri(&N,1,th*3+u->fx,pr.y/700,1,det);V3 t=nrm(cross(v(0,1,0),N0));N0=nrm(add(N0,mul(t,(det[3]-.5f)*.05f)));}
  float bare=cl(1-g-rd-wh);
@@ -124,7 +130,19 @@ static V3 surf(V3 pr,V3 Vw,float si,V3 hnm,int id,const U*u,float px,float rn,fl
  float shs=mix(.45f,1,sh);
  V3 e1=env(R,.09f+.06f*det[3],u->sheen);float Fg=(.045f+.75f*f5)*(g*1.f+rd*.35f+wh*.25f);
  V3 e2=env(R,.42f,.5f+.5f*u->sheen);float Fc=(.022f+.30f*f5)*(bare+.3f*(rd+wh))*(.7f+.6f*det[3]);
- o=add(o,mul(add(mul(e1,Fg),mul(e2,Fc)),so*shs*u->key*2.1f*u->room));if(ll>0){float hl=cl(dot(R,fl_));hl*=hl;hl*=hl;hl*=hl;hl*=hl;hl*=hl;o=add(o,mul(v(1,.66f,.34f),ll*(hl*hl*Fg*9+hl*Fc*1.5f)*ao));}return o;}      // (the flame in the glaze: a small light, and round it a soft one in the clay)
+ o=add(o,mul(add(mul(e1,Fg),mul(e2,Fc)),so*shs*u->key*2.1f*u->room));if(ll>0){float hl=cl(dot(R,fl_));hl*=hl;hl*=hl;hl*=hl;hl*=hl;hl*=hl;o=add(o,mul(v(1,.66f,.34f),ll*(hl*hl*Fg*9+hl*Fc*1.5f)*ao));}
+ if(au+ag>.004f){float al_=ag/(au+ag);      // gold leaf, or silver: hardly any colour of its own, it gives back the lights; each wrinkle another one, so it glitters when the vase turns (silver is polished: smoother, and brighter)
+  V3 Ng=nrm(add(N0,add(mul(T,w1),mul(B,w2)))),Rg=sub(mul(Ng,2*dot(Ng,Vw)),Vw),h=nrm(add(Lk,Vw));float hk=cl(dot(Ng,h)),h2=hk*hk;h2*=h2;h2*=h2;float broad=h2*h2,sharp=broad*broad;sharp*=sharp;sharp*=sharp;      // (to the 16th, and to the 128th)
+  V3 q=sub(Rg,v(-.30f,.26f,.92f));float X=Rg.x,Y=Rg.y,soft=expf(-2.6f*dot(q,q)),wear=1-.40f*ss(.6f,.95f,det[2])-.08f*(1-st);
+  float ws=mix(.145f,.13f,al_)+.03f*wide,x1=(X+.56f)/ws,y1=(Y-.60f)/ws,x2=(X-.86f)/.14f;      // what it mirrors: a tall strip of light on the left, a long one above, a thin one far right; a glow in front; the dark of the room to the right and below
+  float strip=expf(-x1*x1)*ss(-.75f,-.1f,Y)*(1-ss(.75f,1.f,Y))+.8f*expf(-y1*y1)*ss(-.95f,-.5f,X)*(1-ss(.1f,.7f,X)),edge=.30f*expf(-x2*x2);
+  float dark=ss(.05f,.85f,.75f*X-.65f*Y),face=(.16f+.62f*soft)*(1-.72f*dark)+.10f*ss(.3f,.9f,-Y);
+  float deep=cl(1.15f-face*1.5f);V3 tint=v(mix(1.06f,.95f,al_),mix(.585f-.13f*deep,.99f,al_),mix(.125f-.07f*deep,1.07f,al_)),hot=v(mix(1.f,1.f,al_),mix(.74f,1.02f,al_),mix(.29f,1.06f,al_));      // (the brightest places are paler than the metal, the dark ones redder)
+  float lgt=mix(.35f,1,sh)*u->key*u->room,s1=(mix(1.9f,2.3f,al_)*strip+edge+(3.2f+2*wide)*sharp+.25f*broad)*lgt,f1_=face*mix(1.75f,1.55f,al_)*lgt;
+  float bd=mix(.13f,.09f,al_);V3 k=v((f1_+bd*L.x)*tint.x+s1*hot.x,(f1_+bd*L.y)*tint.y+s1*hot.y,(f1_+bd*L.z)*tint.z+s1*hot.z);
+  if(ll>0){float hl=cl(dot(Rg,fl_));hl*=hl;hl*=hl;hl*=hl;k=add(k,mul(v(tint.x,tint.y*.85f,tint.z*.8f),ll*(hl*2+hl*hl*hl*6)));}
+  float m=cl(au+ag);k=mul(k,(.55f+.45f*ao)*wear*(1-.30f*rim));o=v(mix(o.x,k.x,m),mix(o.y,k.y,m),mix(o.z,k.z,m));}
+ return o;}      // (the flame in the glaze: a small light, and round it a soft one in the clay)
 static V3 bgc(float x,float y,const U*u,float cx){ // x,y in frame heights around the vase
  float d=sqrtf((x-cx)*(x-cx)*.75f+(y+.02f)*(y+.02f)*1.1f);float g=expf(-d*d*3.6f);return mul(v(.012f+.135f*g,.0100f+.080f*g,.0098f+.050f*g),(.35f+.65f*u->key)*u->room);}
 static float tm(float x){x*=1.02f;return (x*(2.51f*x+.03f))/(x*(2.43f*x+.59f)+.14f);} 

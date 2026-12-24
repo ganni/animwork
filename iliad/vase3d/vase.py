@@ -57,6 +57,7 @@ PLACES = {"camp": 0, "troy": 1, "olympus": 2}
 SLIPS = [(("17110E", "9A3324", "F1E6D2", "E3A73A"), (.72, .288, .062), (.205, .024, .016), (.80, .72, .57)),
          (("17110E", "7D2638", "FFFAF0", "E4D0A2"), (.70, .53, .285), (.150, .018, .032), (.86, .81, .70)),
          (("17110E", "A8412A", "FFFFFF", "EFE7D3"), (.80, .72, .55), (.260, .036, .020), (.90, .87, .82))]
+METALS = {"gld": "EBC27A", "slv": "DDE2E6"}                            # the metal of the gods: its class in a drawing (gld, gld-line), and how it is painted there
 
 
 def palettes():
@@ -78,9 +79,35 @@ lens = lambda s: float(np.interp(s, [1.3, 2.0, 3.6], [2400, 2900, 4200]))
 tilt = lambda s: float(np.interp(s, [.4, 1.3, 1.8, 3.0], [4, 3, 1.6, .6]))
 
 
+def emboss(leaf, k):
+    """The metal is beaten from behind: whatever lies between two lines (a leaf, a scale) bulges. Channels 2 and 3: which way the metal faces there, to the right and down,
+    -1.5 to 1.5 as 0 to 255. k: pixels for one unit of the drawing"""
+    m = cv2.add(cv2.extractChannel(leaf, 0), cv2.extractChannel(leaf, 1)); leaf[:, :, 2:] = 128; x, y, w, h = cv2.boundingRect(cv2.compare(m, 8, cv2.CMP_GT))
+    if not w: return
+    g = int(12 * k); box = np.s_[max(0, y - g):y + h - 1 + g, max(0, x - g):x + w - 1 + g]; d = cv2.distanceTransform((m[box] > 127).astype(np.uint8), cv2.DIST_L2, 5) / k
+    def bulge(R, steep, soft):                                         # as steep as this at the edge, level from R units inwards
+        h = .5 * R * steep * (1 - (1 - np.minimum(d, R) / R) ** 2); f = max(1, int(soft * k / 3)); s = soft * k / f      # (a wide blur is made on a smaller picture)
+        small = cv2.resize(h, (max(1, h.shape[1] // f), max(1, h.shape[0] // f)), interpolation=cv2.INTER_AREA) if f > 1 else h
+        small = cv2.GaussianBlur(small, (0, 0), s); return cv2.resize(small, h.shape[::-1], interpolation=cv2.INTER_CUBIC) if f > 1 else small
+    h = bulge(3.4, .75, .6) + bulge(7., .55, 1.6) + bulge(26., .42, 4.5)      # (leaves, scales, the belly of a jug; the wider, the softer, so that no ridge is left where two slopes meet)
+    for i, (x, y) in enumerate(((1, 0), (0, 1))): leaf[:, :, 2 + i][box] = np.clip(128 - cv2.Sobel(h, cv2.CV_32F, x, y, ksize=3, scale=.125) * k / 1.5 * 127, 0, 255)
+
+
 def load(folder, c):                                                  # (Chrome leaves the alpha out of a picture that covers everything)
     f = os.path.join(folder, c["file"]); over = cv2.imread(os.path.join(folder, f"o_{c['id']}.png"), -1) if c["over"] else None
     if over is not None and over.shape[2] == 3: over = cv2.cvtColor(over, cv2.COLOR_BGR2BGRA)
+    if c.get("gld") or c.get("slv"):                                  # where there is gold, and where silver, 0 to 255: how far the picture goes towards the blue of the second one
+        def seen(p): p = p.astype(np.float32); return p[:, :, :3] * p[:, :, 3:] / 255 if p.shape[2] == 4 else p
+        flat = cv2.imread(f, -1); high, wide, deep = flat.shape; c["leaf"] = np.zeros((high, wide, 4), np.uint8)
+        for i, (m, paint) in enumerate(METALS.items()):
+            if not c.get(m): continue
+            blue = cv2.imread(os.path.join(folder, f"{m}_{c['id']}.png"), -1); way = (np.array([0x20, 0x40, 0xFF], np.float32) - 255 * hexed(paint).astype(np.float32))[::-1]; box = np.s_[:, :]
+            if blue.shape == flat.shape: x, y, w, h = cv2.boundingRect(cv2.absdiff(blue, flat).reshape(high, -1)); box = np.s_[y:y + h, x // deep:(x + w - 1) // deep + 1]      # (only the part where the two differ)
+            if not flat[box].size: continue                           # (nothing differs: the metal is behind something)
+            far = seen(blue[box]) - seen(flat[box]); much = far @ way / (way @ way); c["leaf"][:, :, i][box] = np.clip(much * 255 + .5, 0, 255)
+            odd = ((much < -.1) | (np.abs(far - much[..., None] * way).max(2) > 70)).astype(np.uint8); odd = int(cv2.erode(odd, np.ones((3, 3), np.uint8)).sum())      # (nothing but the metal may differ: else Chrome left something out of one of the two. A line of one pixel may, it is rounded up or down)
+            if odd > 40: print(f"WARNING: at {float(c['id']):.3f} s {odd} pixels differ that are not {m}", flush=True)
+        emboss(c["leaf"], c["k"])
     if not c["open"] or c["sea"] is not None: return cv2.imread(f), over
     d = cv2.imread(f, -1)
     if d.shape[2] == 4: d[:, :, :3] = (d[:, :, :3] * d[:, :, 3:].astype(np.uint16) + 127) // 255      # (the renderer mixes colours that already carry their alpha)
@@ -90,7 +117,8 @@ def load(folder, c):                                                  # (Chrome 
 def picture(c, d, W=1920, blur=0.0, n=0, pin=None):
     """c: a camera of cams.json; d: its unrolled picture; blur: how far the vase turns while the shutter is open; n: the frame's number (grain);
     pin: [scale, across, down, how far a long lens has taken over, its tilt] on top of the scene's own camera, where a picture has to lie exactly on another"""
-    H = W * 9 // 16; k = H / 1080; L.set_dyn(P(d), d.shape[1], d.shape[0], d.shape[2] if d.ndim == 3 else 1)
+    H = W * 9 // 16; k = H / 1080; L.set_dyn(P(d), d.shape[1], d.shape[0], d.shape[2] if d.ndim == 3 else 1); leaf = c.get("leaf")
+    L.set_gild(P(leaf) if leaf is not None else None, *(leaf.shape[1::-1] if leaf is not None else (0, 0)))
     q = pin or (1, 0, 0, 0, 0); sea = c["sea"] is not None; s = c["s"] * q[0]; u = c["u"] + q[1]; y = c["y"] + q[2]
     far = q[3]; FL = 1 / ((1 - far) / lens(s) + far / 30000); pitch = math.radians(tilt(s) * (1 - far) + q[4] * far); dist = FL / s + R; t = c["t"]; shift = c.get("shift", 0)
     zones = [(max(a, -1e9), min(b, 1e9), name == "night", PLACES.get(name, 0)) for a, b, name in c["places"]]
