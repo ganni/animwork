@@ -69,7 +69,8 @@ def split(text):
 
 
 def pause(loud, t, a, b):
-    """The end of the quietest moment within 0.7 s of t, between a and b."""
+    """The end of the quietest moment within 0.7 s of t, between a and the last sound before b (a sentence's time goes on after its last word)."""
+    b = a + (np.flatnonzero(loud[int(a * 100):int(b * 100)] > 0.02)[-1] + 1) / 100
     i, j = int(max(t - 0.7, a + 0.4) * 100), int(min(t + 0.7, b - 0.4) * 100)
     k = i + int(np.argmin(loud[i:j] * (1 + 0.6 * np.abs(np.arange(i, j) / 100 - t))))
     while k < j and loud[k] < 0.02:
