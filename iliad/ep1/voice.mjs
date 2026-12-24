@@ -24,9 +24,10 @@ const SAY = {
   Agamemnon: "Agga memnon", Achaeans: "a keeans", Calchas: "Kalkus", Thersites: "Thur sightees", Diomedes: "Dyo meedeez", Mycenae: "My seenee",
   Briseis: "Bry seeiss", Chryseis: "Cry seeiss", Thetis: "Theetiss", Hephaestus: "Hef eestus", Salamis: "Sallamiss", Menelaus: "Mennuh layuss", Argos: "Argoss", Pylos: "Pyloss",
   Myrmidons: "Murmidons",
+  "see it again": "see it, again",       // (without the comma it swallows the "it")
 };
 // A sentence whose spelling was changed after its scene had been made: it stays as long as it was (seconds), with silence at its end, so that picture and sound still fit.
-const LONG = { "Go home with your ships, and be king of your Myrmidons.": 4.375, "They are the Myrmidons, the army of Achilles.": 4.025 };
+const LONG = { "Go home with your ships, and be king of your Myrmidons.": 4.375, "They are the Myrmidons, the army of Achilles.": 4.025, "You will see it again.": 2.3 };
 // Pauses: [weight, least, most] in seconds.
 // A picture's time goes by how many things happen in it (its sentences). HOLD: pictures that need longer than that.
 const picture = (text) => { const n = text.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length; return [Math.min(4, n), 0.8 + 0.9 * Math.min(4, n), 7]; };
