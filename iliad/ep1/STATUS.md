@@ -1,6 +1,6 @@
 # Episode 1: what exists, what is missing
 
-Rough cut, 2026-12-24: `renders/iliad/ep1/ep1_rough_v16.mp4`, 17:14, half size, with scene numbers and a clock for notes. The script says 14:50. It is the first cut without a rough scene. New in it: 2, 11 and 15 are made, and 1, 6, 7, 8, 12, 13 and 14 are mended (whole bodies in movement). It has every line change of 2026-12-22 and 23 (except the new ending of scene 4). Of the earlier cuts `ep1_rough_v10.mp4` (the last flat one), v14 and v15 are still beside it.
+Rough cut, 2026-12-24: `renders/iliad/ep1/ep1_rough_v17.mp4`, 17:14, half size, with scene numbers and a clock for notes. The script says 14:50. New in it: the gods' gold and silver and the king's staff shine as metal, Hector's men are Trojans at a glance in 12, and the small flaws below are mended; lengths and lines are v16's. v16 was the first cut without a rough scene. It has every line change of 2026-12-22 and 23 (except the new ending of scene 4). Of the earlier cuts v14, v15 and v16 are still beside it.
 
 | # | Scene | World | Starts | Length | Script | State |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Rough cut, 2026-12-24: `renders/iliad/ep1/ep1_rough_v16.mp4`, 17:14, half size, 
 | 14 | The ships | Vase | 15:47 | 0:54 | 0:45 | Made, with sound; the user loves it. New in v16: each leader's own sails, fleets with the right number of ships, a solid gate, Hector's white rim |
 | 15 | The one who stayed | Vase | 16:42 | 0:32 | 0:25 | Made, with sound, verdict awaited. New in v16 |
 
-Made: all fifteen scenes, at half size, and all of them are in v16 (the finished films are `renders/iliad/ep1_*_dev.mp4`). Newer than v16: the films of 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13 and 14, rendered again on 2026-12-24 with the gods' metal, the king's golden staff and the mended turns; the next cut takes them in.
+Made: all fifteen scenes, at half size, and all of them are in v17 (the finished films are `renders/iliad/ep1_*_dev.mp4`). 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13 and 14 were rendered again for it; 4, 10 and 15 are as in v16.
 
 Mended after v16, in the drawings and in the new films (2026-12-24):
 - Nobody who turns gets as thin as a blade any more: heads, whole people and bodies jump from 0.42 of their width to the other side (`CAST.round` in `cast.js`; use it for every turn).
@@ -59,7 +59,7 @@ Mended after v16, in the drawings and in the new films (2026-12-24):
 - After a change to `unroll.mjs`, compare a few pictures of the 3D film with the flat one, not only the movement: from v11 on Athena's arm in scene 1 was black instead of white, because the tool and the scene used the same class name. And the gold on Olympus' white ground came out as bare clay, because the tool took every colour for the nearest of black, red, white and clay (mended in `vase.c` with scene 12; the scenes on orange clay are the same to the pixel).
 - Scene 2 is in `iliad/test/wrath/`: `build.mjs --render --parts 4`, `film.py --film wrath`, then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/wrath_sound.py`). It begins on scene 1's last picture. Beyond the script: the men fall as they arrive; their souls are small white winged warriors who go down through the meander; Zeus' eagle passes over the dead; the title is painted on a black field of the vase; a man cuts nine strokes in a ship; the wives' spindles stop at "waiting"; at the end Achilles walks in where the first man walked in.
 - Scene 11 is in `iliad/test/daughter/`: `build.mjs --render --parts 3`, `film.py --film daughter` (under two minutes for both, side by side), then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/daughter_sound.py`). Its first picture is scene 10's last one, taken from `mother_dev.mp4` by `build.mjs`: when scene 10 changes there, render 11 again, and check the painted man in `daughter.js` against it. `PINS` in `film.py` makes the vase almost flat for that first second. Beyond the script: the sea behind Achilles becomes the sea under Odysseus' ship; the old man lets his staff fall because he needs both arms; the altar's smoke goes over the vase to Apollo, who puts his arrow back in the quiver; the night is wiped off the vase and takes the pyres with it; the empty assembly with a raven on the king's chair; the battle Achilles longs for is only outlines, and its noise stops at its loudest. A running girl in a long dress is `gown()` and `plait()` in `daughter.js`: legs, hem and plait for any moment of two steps. The script has a new picture there, "He holds her." (three seconds in all), so the scene is 29 s.
-- Next: the user's notes on v16.
+- Next: the user's notes on v17.
 - Scene 14 is in `iliad/test/ships/` (`renders/iliad/ep1_ships_dev.mp4`): `build.mjs --export`, `film.py --film ships`, then `zsh make.sh OUT.mp4 960` (sound from `scripts/iliad/ships_sound.py`). The walking bodies, the ship, the horses and the chariot are in `bodies.js`. New in the finer hand: Diomedes, and the men of Troy (`BODY.trojan`): soft caps, a Thracian, a horse's tail, and shields with a white toothed rim, where the Achaeans' rim is red.
 
 ## Making it again
