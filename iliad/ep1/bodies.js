@@ -106,7 +106,7 @@ window.BODY = (() => {
       legs: o.legs ?? FG.walk(p, m), hy: o.hy, lean: (o.lean ?? 1) + 3 * m, head: o.head ?? -1.2 * m * w,
       armN: o.armN ?? [22 + b, 78], shieldN: o.shield === false ? null : [4, m * 1.7 * w - b * 0.6, 1, 'star'],
       armF: o.arm ?? [32 + 5 * m * v, 95], spearF: o.bare ? null : o.spear ?? [-83 + 2.6 * m * v, 168, 128], cloak: n % 2 === 0, wind: 3 * m + 3 * m * w + b, sk: 0, scale: n % 3 !== 1, look: {},
-    }, { hd: tHead(n), shd: tDisc(i), dress: [2, 0, 0, 2, 2, 0][n], bronze: n === 3, cloak: n === 0 ? 'm' : 'r' });
+    }, { hd: tHead(n), shd: tDisc(i), dress: [2, 0, 0, 2, 2, 0][n], bronze: n === 3, cloak: n === 0 ? 'm' : 'r', face: o.face ?? 1 });
   }
   function hector(o = {}) {
     const { d = 0, m = 1, t = 0 } = o, p = phase(d), b = breath(t), w = Math.sin(p * 4 * Math.PI), v = Math.sin(p * 2 * Math.PI), H = HEC(0);

@@ -9,7 +9,9 @@
 //   The kings' ships pass; the last one is that of Achilles. At the end he walks in where the first man walked in.
 //   u 0 the dead   TI the title   BE the beach   GATE the gate of Troy   MH the house of Menelaus   AG Agamemnon   FL(i) the ships   AC Achilles
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, END = CUES.at(-1).end;
+// The line about Helen is 2.475 s longer than the one it replaced (2026-12-24). The picture of Troy is timed by the real clock (`now`); from Paris on
+// all times below are still written as they were before, and later() takes the real clock back to them. In wrath_sound.py it is the same MORE.
+const V = window.VASE, CUES = window.CUES, MORE = 2.475, END = CUES.at(-1).end - MORE, OFF = 50.3, later = (now) => (now < OFF + MORE ? Math.min(now, OFF) : now - MORE);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
 const n1 = (x) => x.toFixed(2), RAD = Math.PI / 180;
@@ -19,7 +21,8 @@ const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), on = (t, a, b) => t 
 // ---------------------------------------------------------------- when things happen (the words that fall inside a sentence: from the pauses in the voice)
 const T = {
   wrath: 5.62, pain: 9.35, souls: 11.45, hades: 13.9, left: 15.05, dogs: 17.1, birds: 17.85, zeus: 19.72, hush: 22.3, title: 24.05, beach: 27.2,
-  nine: 31.48, home: 37.03, children: 40.15, waiting: 41.19, plain: 42.15, troy: 45.5, priam: 46.36, woman: 48.75, paris: 51.0, guest: 52.9, left2: 56.31, took: 57.16, helen: 58.44,
+  nine: 31.48, home: 37.03, children: 40.15, waiting: 41.19, plain: 42.15, troy: 45.55, woman: 49.72, ships: 51.02, came: 51.48,      // (these four by the real clock, the next ones before MORE)
+  paris: 51.0, guest: 52.9, left2: 56.31, took: 57.16, helen: 58.44,
   brother: 60.83, king: 62.73, power: 64.17, all: 65.75, best: 69.9, achilles: 71.25, mother: 73.27, father: 76.24, cut: 78.5, die: 79.02, end: END,
 };
 
@@ -110,7 +113,8 @@ function man(m, t, rot, half) {                                       // gives [
   return [behind, own(fig + stuck), before];
 }
 const flights = (t, rot) => {                                          // the arrows in the air, and the spear that the Trojan throws
-  let s = ''; for (const m of MEN) if (m.by) { const side = (m.how === 'B' ? 1 : -1) * m.dir, spear = m.by === 'spear', a = spear ? 0.14 : 0.26, p = seg(t, m.t - a, m.t); if (p > 0 && p < 1) s += put(lerp(m.u + side * (spear ? 400 : 900), m.u + side * (spear ? 150 : 40), p), m.y - 166 * m.z - 40 * (1 - p), -side, 1, rot, spear ? LANCE() : SHAFT, side * 5 * (1 - p)); }
+  let s = ''; for (const m of MEN) if (m.by) { const side = (m.how === 'B' ? 1 : -1) * m.dir, spear = m.by === 'spear', a = spear ? 0.25 : 0.26, p = seg(t, m.t - a, m.t); if (spear && p > 0 && p < 1) s += put(lerp(MEN[2].u - 14, m.u + side * 150, p), lerp(704 - 272, m.y - 166 * m.z, p ** 1.4), -side, 1, rot, LANCE(), -side * lerp(3, 15, p)); else if (p > 0 && p < 1) s += put(lerp(      // (the spear: from his hand on)
+m.u + side * 900, m.u + side * 40, p), m.y - 166 * m.z - 40 * (1 - p), -side, 1, rot, SHAFT, side * 5 * (1 - p)); }
   return s;
 };
 
@@ -244,7 +248,7 @@ const PANEL = {
     ...HOMES.flatMap(({ u, i, m, has, wx, cx }) => [{ k: 'hh' + i, u, y: HY, flip: m < 0, s: 1, svg: scratch([...HALL_, ...(has === 'loom' ? LOOM : CHAIR)], 1.9) + (has === 'loom' ? CLOTH : '') }, { k: 'hw' + i, u: wx, y: HY, flip: m < 0, s: 1, svg: wife(i) }, { k: 'hc' + i, u: cx, y: HY, s: 1, svg: i === 1 ? girl() : boy() }]),
     ...[-1, 0, 1].map((k) => ({ k: 'sh' + (k + 1), u: BE + 640 * k, y: 704 - 67 * S, s: S, svg: ashore(k !== 1) + '<g class="mk"></g><g class="gr"></g>' })), RAW('carve'),
     RAW('plain'), RAW('wall'), { k: 'pri', u: GATE + 66, y: 482, s: 0.5, flip: true, svg: CAST.priam() }, { k: 'hel', u: GATE - 40, y: 482, s: 0.5, flip: true, svg: CAST.helen() },
-    ...V.troy('tw', GATE - 440, GATE + 440, 4, { tower: [GATE - 160, GATE + 160] }), { k: 'gate', u: GATE, s: 1.3, svg: V.scaean(true) },
+    ...CAST.troy('tw', GATE - 452, GATE + 452, { h: 160, tower: [GATE - 170, GATE + 170, 282] }), { k: 'gate', u: GATE, s: 1, svg: CAST.gate() },
     { k: 'hall', u: MH, s: 1, svg: HALL }, { k: 'tab', u: MH - 100, s: 1, svg: TABLE }, { k: 'men', u: MH + 20, flip: true, s: 1, svg: host() }, { k: 'hl2', u: MH + 200, flip: true, s: 1, svg: led() }, { k: 'par', u: MH - 160, s: 1, svg: guest() }, RAW('cup'),
     { k: 'mn2', u: AG - 190, s: 1, svg: CAST.menelaus({ no: ['na'], add: hand2('na', ...NA_M, ['open', 'fist']) }) }, { k: 'aga', u: AG, flip: true, s: 1, svg: CAST.speaker() },
     { k: 'kn0', u: AG + 290, flip: true, s: 1, svg: CAST.nestor() }, { k: 'kn1', u: AG + 396, flip: true, s: 1, svg: CAST.odysseus() }, { k: 'kn2', u: AG + 530, flip: true, s: 0.96, svg: CAST.ajax() },
@@ -258,9 +262,9 @@ const PANEL = {
 const K = [], A0 = [-150, 1.8375, -150, 540], cam = (r, s, y, u = r) => [r, s, u, y];
 const VIEWS = [[0, 4.4, A0, cam(-70, 1.46, 548)], [4.4, 7.2, 0, cam(-50, 1.52, 552)], [7.2, 10.9, 0, cam(20, 1.3, 552)], [10.9, 12.3, 0, cam(10, 1.44, 590)], [12.3, 15.0, 0, cam(20, 1.5, 600)], [15.0, 16.4, 0, cam(10, 1.36, 568)], [16.4, 18.9, 0, cam(0, 1.44, 576)], [18.9, 20.3, 0, cam(10, 1.24, 536)], [20.3, T.hush, 0, cam(-10, 1.2, 530)],
   [T.hush, 24.15, 0, cam(TI, 1.4, 536)], [24.15, T.beach, 0, cam(TI + 20, 1.47, 536)], [T.beach, 28.9, 0, cam(BE - 30, 1.34, 546)], [28.9, 30.7, 0, cam(BE - 20, 1.4, 552)], [30.7, 31.7, 0, cam(BE - 44, 2.5, 626)], [31.7, 35.0, 0, cam(BE - 34, 2.66, 628)], [35.0, 37.0, 0, cam(BE + HM - 6, 1.72, 498)], [37.0, T.plain, 0, cam(BE + HM, 1.86, 484)],
-  [T.plain, T.troy, 0, cam(GATE, 1.36, 540)], [T.troy, 47.3, 0, cam(GATE, 1.4, 536)], [47.3, 48.7, 0, cam(GATE, 2.7, 428, GATE - 4)], [48.7, 50.3, 0, cam(GATE, 2.85, 422, GATE - 10)], [50.3, 51.95, 0, cam(MH - 380, 1.6, 542)], [51.95, 53.5, 0, cam(MH - 60, 1.5, 540)], [53.5, 56.9, 0, cam(MH - 10, 1.54, 540)], [56.9, 60.1, 0, cam(MH - 130, 1.5, 540)],
+  [T.plain, T.troy, 0, cam(GATE, 1.36, 540)], [T.troy, 48.0, 0, cam(GATE, 1.4, 536)], [48.0, 49.5, 0, cam(GATE, 2.7, 428, GATE - 4)], [49.5, OFF + MORE, 0, cam(GATE, 2.95, 420, GATE - 14)], ...[[OFF, 51.95, 0, cam(MH - 380, 1.6, 542)], [51.95, 53.5, 0, cam(MH - 60, 1.5, 540)], [53.5, 56.9, 0, cam(MH - 10, 1.54, 540)], [56.9, 60.1, 0, cam(MH - 130, 1.5, 540)],
   [60.1, 61.5, 0, cam(AG - 120, 1.56, 528)], [61.5, 63.9, 0, cam(AG - 60, 1.62, 524)], [63.9, 65.15, 0, cam(AG + 170, 1.5, 530)], [65.15, 70.5, 0, cam(AC - 40, 1.4, 540), 0, 1], [70.5, 71.3, 0, cam(AC + 6, 2.2, 470)], [71.3, 72.6, 0, cam(AC + 6, 2.3, 464)], [72.6, 73.9, 0, cam(AC - 104, 1.74, 520)], [73.9, 75.5, 0, cam(AC - 100, 1.8, 516)], [75.5, 76.7, 0, cam(AC + 10, 1.56, 534)], [76.7, T.cut, 0, cam(AC + 16, 1.62, 530)],
-  [T.cut, 99, cam(-420, 1.52, 556), cam(-400, 1.72, 566), END - T.cut]];
+  [T.cut, 99, cam(-420, 1.52, 556), cam(-400, 1.72, 566), END - T.cut]].map(([a, b, ...v]) => [a + MORE, b + MORE, ...v])];
 VIEWS.forEach((v, i) => { if (!v[2]) v[2] = VIEWS[i - 1][3]; });
 const even = (x, r = 0.15) => (x < r ? x * x / (2 * r * (1 - r)) : x > 1 - r ? 1 - (1 - x) ** 2 / (2 * r * (1 - r)) : (x - r / 2) / (1 - r));       // (past the ships at one speed, so that each of them can be seen)
 const camera = (t) => { const [a, b, P, Q, d, level] = VIEWS.findLast((v) => t >= v[0]), p = (level ? even : eio)(seg(t, a, d ? a + d : b)), z = mix(P, Q, p); z[1] = Math.exp(lerp(Math.log(P[1]), Math.log(Q[1]), p)); return z; };
@@ -273,7 +277,7 @@ function name(el, lit) {
 const face = (g, p) => { g.sx *= CAST.round(Math.cos(Math.PI * clamp(p))); };       // p from 0 to 1: he turns round
 const walks = (el, g, d, z) => { g.y += CAST.gait(el, d / z, 74, 8) * z; };
 
-function anim(t, F, w, rot, half, set) {
+function anim(t, now, F, w, rot, half, set) {
   const E_ = w.el, br = Math.sin(t * 2.1), last = t >= T.cut;
 
   // ---- the dead, and what comes to them
@@ -283,7 +287,7 @@ function anim(t, F, w, rot, half, set) {
   F.ac2.op = last ? 1 : 0; if (last) { const d = Math.max(0, T.cut + 2.15 - t), r = d > 0.35 ? SPEED * (d - 0.175) : SPEED * d * d / 0.7; F.ac2.u = -650 - r; walks(E_.ac2, F.ac2, F.ac2.u, 1.06); CAST.nod(E_.ac2, lerp(-2, 9, go(t, T.die + 0.6, T.die + 1.5))); CAST.use(E_.ac2, 'na', 'spear', [58, -172], { turn: 4 }); }
 
   // ---- the beach
-  const beach = on(t, 26.6, 45); ['sh0', 'sh1', 'sh2'].forEach((k, i) => { F[k].op = beach ? 1 : 0; if (beach) E_[k].querySelector('.gr').innerHTML = grass(0.35 + 0.75 * go(t, T.nine - 0.4, 36.4), t + i * 2); }); if (beach) E_.sh1.querySelector('.mk').innerHTML = marks(t); set('carve', beach ? carver(t, rot) : '');
+  const beach = on(t, 21.8, 45);['sh0', 'sh1', 'sh2'].forEach((k, i) => { F[k].op = beach ? 1 : 0; if (beach) E_[k].querySelector('.gr').innerHTML = grass(0.35 + 0.75 * go(t, T.nine - 0.4, 36.4), t + i * 2); }); if (beach) E_.sh1.querySelector('.mk').innerHTML = marks(t); set('carve', beach ? carver(t, rot) : '');
   HOMES.forEach(({ i, at, m, has, grown }) => {
     const off = 1 - go(t, T.plain - 0.1, T.plain + 0.5), show = on(t, T.home - 0.2, T.plain + 0.6), a = go(t, at + 0.45, at + 0.95) * off, kid = go(t, T.children - 0.75 + 0.1 * i, T.children - 0.3 + 0.1 * i), woven = 9 * seg(t, ...YEARS), years = Math.floor(woven) / 9, H = E_['hh' + i], W = E_['hw' + i], C = E_['hc' + i];
     F['hh' + i].op = show ? off : 0; if (show) etch(H, t, at, 0.06, 0.5); F['hw' + i].op = show ? a : 0; const c = F['hc' + i]; c.op = show ? kid * off : 0; c.sy = lerp(0.5, grown, years); c.sx = -m * c.sy;        // (nine years: the child grows, year by year)
@@ -295,20 +299,22 @@ function anim(t, F, w, rot, half, set) {
 
   // ---- over the plain to Troy
   let q = ''; if (on(t, T.plain, 47.4)) { q = [[4620, 1.0], [4760, 0.8], [5160, 0.92]].map(([u, z], i) => put(u, 704, z, z, rot, TREE(i, t))).join('') + river(t, rot); } set('plain', q);
-  const troy = on(t, T.plain, 52.4), up = go(t, T.woman - 1.5, T.woman - 0.4), open = go(t, T.woman - 0.1, T.woman + 0.55); w.figs.forEach((f) => { if (f.k.startsWith('tw') || f.k === 'gate') F[f.k].op = troy ? 1 : 0; });
-  q = ''; if (troy) [[-400, 0], [-330, 2], [-250, 4], [-196, 1], [196, 5], [262, 3], [342, 1], [408, 0]].forEach(([x, i], j) => { q += put(GATE + x, 592 + 1.6 * Math.sin(t * 1.7 + j), (x < 0 ? -1 : 1) * 0.5, 0.5, rot, BODY.trojan(i, { m: 0, t: t + j })); }); set('wall', q);
+  // Helen comes up on the tower and opens her veil at "woman", and every man on the wall turns his head to her; at "ships" she looks out to where they lie, at "came for" she draws the veil in again
+  const troy = on(now, T.plain, 52.4 + MORE), up = go(now, T.woman - 1.5, T.woman - 0.4), out = go(now, T.ships - 0.15, T.ships + 0.3), sorry = go(now, T.came - 0.05, T.came + 0.75), open = go(now, T.woman - 0.1, T.woman + 0.55), veil = open * (1 - 0.62 * sorry), bt = Math.sin(now * 2.1); w.figs.forEach((f) => { if (f.k.startsWith('tw') || f.k === 'gate') F[f.k].op = troy ? 1 : 0; });
+  q = ''; if (troy) [[-400, 0], [-330, 2], [-250, 4], [-196, 1], [196, 5], [262, 3], [342, 1], [402, 0]].forEach(([x, i], j) => { q += put(GATE + x, 592 + 1.6 * Math.sin(now * 1.7 + j), (x < 0 ? -1 : 1) * 0.5, 0.5, rot, BODY.trojan(i, { m: 0, t: now + j, face: Math.cos(Math.PI * go(now, T.woman + 0.1 + 0.09 * ((j * 3) % 8), T.woman + 0.5 + 0.09 * ((j * 3) % 8))) })); }); set('wall', q);
   F.pri.op = F.hel.op = troy ? 1 : 0; F.hel.y += 190 * (1 - up); F.hel.u += 26 * (1 - up);
-  if (troy) { CAST.nod(E_.pri, 3 + 2 * br - 6 * open, open > 0.4 ? -1 : 1); const h = E_.hel.querySelector('.held'); h.setAttribute('transform', 'translate(-6 -274) rotate(' + n1(lerp(64, 0, open)) + ') scale(' + lerp(0.62, 1, open).toFixed(3) + ' ' + lerp(0.8, 1, open).toFixed(3) + ') translate(6 274)'); CAST.reach(E_.hel, 'fa', mix([34, -196], [68, -240], open), { side: 1 }); CAST.nod(E_.hel, lerp(12, -3, open)); }
+  if (troy) { CAST.nod(E_.pri, 3 + 2 * bt + 5 * open - 4 * sorry); const h = E_.hel.querySelector('.held'); h.setAttribute('transform', 'translate(-6 -274) rotate(' + n1(lerp(64, 0, veil)) + ') scale(' + lerp(0.62, 1, veil).toFixed(3) + ' ' + lerp(0.8, 1, veil).toFixed(3) + ') translate(6 274)'); CAST.reach(E_.hel, 'fa', mix([34, -196], [68, -240], veil), { side: 1 }); CAST.nod(E_.hel, lerp(12, -3, open) - 5 * out * (1 - sorry) + 17 * sorry); }
 
   // ---- a guest in the house of Menelaus
-  const hall = on(t, 49.9, 63.4); ['hall', 'tab', 'par', 'men', 'hl2'].forEach((k) => { F[k].op = hall ? 1 : 0; }); F.hall.sy = 1.036;
+  const hall = on(t, 49.9, 67.5); ['hall', 'tab', 'par', 'men', 'hl2'].forEach((k) => { F[k].op = hall ? 1 : 0; }); F.hall.sy = 1.036;
   q = ''; if (hall) {
     const P = F.par, M = F.men, H = F.hl2, zp = 1.04, zm = 1.03, zh = 1.07;
     // Paris: in from the left, takes the cup, puts it down, takes her by the wrist and leads her away
     const inn = Math.max(0, 53.35 - t), rest = inn > 0.5 ? 168 * (inn - 0.25) : 168 * inn * inn, to = go(t, T.left2 - 0.05, T.took - 0.1), away = Math.max(0, t - T.helen + 0.3), run = away < 0.6 ? 158 * away * away / 1.2 : 158 * (away - 0.3), back = go(t, T.took + 0.5, T.took + 0.95);
-    P.u = MH - 160 - rest + 186 * to - run; P.sx = Math.abs(P.sx); face(P, back); walks(E_.par, P, rest > 0 ? -rest : to < 1 ? 186 * to : run, zp);
+    const TWO = 2 * 74 * zp;                                             // (to her in two whole steps: he stops with both feet on the ground, and goes on from there)
+    P.u = MH - 160 - rest + TWO * to - run; P.sx = Math.abs(P.sx); face(P, back); walks(E_.par, P, rest > 0 ? -rest : TWO * to + run, zp);
     M.sx = -Math.abs(M.sx); const out = go(t, 54.95, 55.4), gone = Math.max(0, t - 55.3); face(M, out); const md = gone < 0.6 ? 150 * gone * gone / 1.2 : 150 * (gone - 0.3); M.u = MH + 20 + md; walks(E_.men, M, md, zm); M.op = t < 60.2 ? 1 - go(t, 59.2, 59.8) : 0;
-    const come = go(t, 55.9, T.took - 0.1); H.u = MH + 200 - 56 * come - run; H.sx = -Math.abs(H.sx); H.y += -1.6 * Math.abs(Math.sin(t * 8)) * (seg(come, 0, 0.1) * (1 - seg(come, 0.9, 1)) + (away > 0 ? 1 : 0)); H.r = away > 0.2 ? 2 : 0;
+    const come = go(t, 55.9, T.took - 0.1); H.u = MH + 200 - 88 * come - run; H.sx = -Math.abs(H.sx); H.y += -1.6 * Math.abs(Math.sin(t * 8)) * (seg(come, 0, 0.1) * (1 - seg(come, 0.9, 1)) + (away > 0 ? 1 : 0)); H.r = away > 0.2 ? 2 : 0;
     // the cup goes from one to the other
     const give = go(t, 52.75, 53.45), given = t > 53.75, drink = between(t, 54.1, 55.7, 0.5), down = t > 55.95, meetU = MH - 66, meetY = 704 - 172;
     const pt = (g, z, u, y) => [(u - g.u) / (z * g.sx), (y - g.y) / z];
@@ -373,11 +379,11 @@ kit.scene('s2', {
     this.the = kit.stage.querySelector('.s2-the'); w.el.men.querySelector('.shd').style.display = 'none';       // (at home he has put his shield away)
     this.places = CAST.grounds(w.band, 's2', [[N0, N1, 'night'], [TB0, TB1, 'troy']]);
   },
-  render(t) {
-    const w = this.w, [rot, s, u0, y0] = camera(t), half = Math.min(1380, 1180 / s + 260), F = {}; w.rot = rot;
+  render(now) {
+    const t = later(now), w = this.w, [rot, s, u0, y0] = camera(now), half = Math.min(1380, 1180 / s + 260), F = {}; w.rot = rot;
     const set = (k, svg) => { const e = w.el[k]; if (e.last !== svg) { e.innerHTML = svg; e.last = svg; } };
     w.figs.forEach((f) => { const z = f.s ?? 1; F[f.k] = { u: f.u, y: f.y ?? 704, sx: f.flip ? -z : z, sy: z, op: 1, r: 0 }; });
-    anim.call(this, t, F, w, rot, half, set);
+    anim.call(this, t, now, F, w, rot, half, set);
     w.figs.forEach((f) => { if (f.raw) return; const g = F[f.k]; V.place(w.el[f.k], g.u - rot, g.y, g.sx, g.sy, Math.abs(g.u - rot) > 1370 ? 0 : g.op, g.r); });
     w.orn.forEach((el) => V.place(el, 0, 704, 1, 1, 0)); V.turn(w, rot); this.places(rot);
     // every man who comes down shakes the ground a little, the first ones more

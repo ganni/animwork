@@ -64,7 +64,7 @@ const over = (k, u, y, w, s = 1.2) => ({ k, u, y, s, svg: V.inscrW(w, true) });
 const PANEL = {
   cap: '',
   figs: () => [
-    { k: 'pb', u: B, s: 1, svg: CAST.border() }, ...V.troy('s15-tw', B + 370, B + 1690, 6, { tower: [B + 610, B + 970] }),
+    { k: 'pb', u: B, s: 1, svg: CAST.border() }, ...CAST.troy('s15-tw', B + 370, B + 1690, { h: 236, z: 1.4, tower: [B + 575, B + 1005, 374, 32] }), { k: 'arch', u: B + 790, s: 1, svg: CAST.gate({ w: 104, t: 95, h: 312, z: 1.2, lintel: 28, shut: false, open: 0.2 }) },      // (as in scene 14)
     RAW('troj'), RAW('line'), RAW('horses'), RAW('ships'), RAW('play'), RAW('sea'), RAW('ach'),
     over('im', DI, 344, 'МИРМИДОН', 1.35), over('ia', AC + 6, 486, 'АХИЛЛЭС', 1.05),
   ],

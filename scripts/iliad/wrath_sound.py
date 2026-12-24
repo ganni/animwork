@@ -14,12 +14,30 @@ sys.path.insert(0, os.path.join(ROOT, "iliad", "ep1"))
 import sound as S
 from sound import LOOP, SR, band, noise, puff, ring, rng, thud
 
-s = S.Scene(2)
+MORE, OFF = 2.475, 50.3          # as in wrath.js: the line about Helen is longer than it was, and all that is written below for a time after OFF comes MORE later
+
+
+def real(t):
+    return t + MORE if t >= OFF else t
+
+
+class Scene(S.Scene):
+    clock = False                                                                                  # True: the times given to add() are those of the clock
+
+    def add(self, x, gain, pan=0.0, t=0.0):
+        super().add(x, gain, pan, t if self.clock else real(t))
+
+    def level(self, keys):
+        return super().level([(real(k[0]), k[1]) for k in keys])
+
+
+s = Scene(2)
 s.music = []
-END = s.end
+END = s.end - MORE
 # as in wrath.js
 WRATH, SOULS, LEFT, DOGS, BIRDS, ZEUS, HUSH, TITLE, BEACH = 5.62, 11.45, 15.05, 17.1, 17.85, 19.72, 22.3, 24.05, 27.2
-NINE, HOME, CHILDREN, WAITING, PLAIN, TROY, WOMAN = 31.48, 37.03, 40.15, 41.19, 42.15, 45.5, 48.75
+NINE, HOME, CHILDREN, WAITING, PLAIN, TROY, WOMAN = 31.48, 37.03, 40.15, 41.19, 42.15, 45.55, 49.72
+SHIPS, CAME = 51.02, 51.48                                                                         # (by the clock)
 LEFT2, TOOK, HELEN, KING, POWER, BEST, MOTHER, FATHER, CUT, DIE = 56.31, 57.16, 58.44, 62.73, 64.17, 69.9, 73.27, 76.24, 78.5, 79.02
 # when he is hit, where (-1 to 1), slow or quick, an arrow or not
 MEN = [(5.62, -0.05, 1, 0), (7.5, -0.4, 0, 0), (8.15, 0.2, 1, 1), (8.95, -0.3, 0, 1), (9.5, 0.55, 0, 1), (9.95, 0.05, 0, 1), (10.45, -0.6, 0, 1), (10.85, 0.35, 0, 1), (11.5, 0.7, 0, 1), (12.1, -0.15, 0, 1), (12.75, -0.45, 0, 1), (13.4, 0.4, 0, 1), (14.5, 0.1, 1, 1)]
@@ -130,9 +148,13 @@ for j in range(9):                                                              
 # ---------------------------------------------------------------- Troy, and the woman
 s.turn(PLAIN, 3.3, 1.4)
 s.bed(noise(500, 2600), 0.011, (0, 0), (43.0, 0), (43.7, 1), (44.6, 0), (999, 0))                    # the river
-s.crowd((TROY - 1.2, 0), (TROY, 0.8), (WOMAN - 0.3, 0.8), (WOMAN + 0.1, 0.15), (WOMAN + 1.0, 0.7), (50.6, 0.5), (51.6, 0), (64.0, 0), (66, 0.5), (69, 0.5), (71.2, 0), (999, 0))
+s.crowd((TROY - 1.2, 0), (TROY, 0.8), (WOMAN - 0.3, 0.8), (WOMAN + 0.1, 0.12), (OFF - 0.01, 0.15), (OFF, 0.45), (51.6, 0), (64.0, 0), (66, 0.5), (69, 0.5), (71.2, 0), (999, 0))
 cloth(WOMAN - 0.15, 0.7, 2.4, -0.05)
 s.add(soft(ring(2.2, (740, 1, 0.6), (1110, 0.5, 0.5), (1480, 0.25, 0.4)), 0.12), 0.008, -0.05, WOMAN + 0.15)
+s.clock = True
+s.add(puff(120, 900, 1.5, 0.45, 1.5), 0.020, -0.6, SHIPS - 0.25)                                    # she looks out: one wave, far off, where the ships lie
+cloth(CAME, 0.75, 1.7, -0.05)                                                                     # and draws her veil in
+s.clock = False
 
 # ---------------------------------------------------------------- the guest
 s.turn(50.3, 1.7, 1.2)

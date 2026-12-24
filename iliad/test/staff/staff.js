@@ -4,6 +4,7 @@
 //   The staff is the scene: it is put into his hand, it was a tree, he swears by it, he throws it down, and it lies between them until they go.
 //   Its leaves are the only green thing in the episode, and the green goes out of them.
 //   As in scene 6, what is only said is scratched in the clay (the cup, the hound, the deer), or it is far round the vase, and the vase turns.
+//   Briseis too, whom they speak of and nobody looks at: as large as they are, only in line, between the two men. In scene 9 she comes in colour.
 //   It begins in the arrangement with which scene 7 ends.
 //   u 0 the ring    3200 the mountain where it grew    5600 Hector    7200 the king alone    9400 Priam's wall    11800 the centaurs
 const { seg, eo, eio, lerp } = kit;
@@ -21,8 +22,8 @@ const T = {
   give: 0.55, take: 1.3, drunk: 2.45, dog: 3.72, deer: 5.0, see: 7.1,
   stump: 9.62, cut: 11.35, bronze: 12.8, leaves: 13.05, bark: 14.55, never: 16.45, swear: 19.0, day: 21.0, fall: 24.35, you: 30.4, tear: 31.95, honour: 34.05, best: 36.0,
   raise: 38.02, throw: 38.5, hit: 38.78, sit: 40.25,
-  nestor: 41.55, oldest: 45.1, priam: 47.45, hear: 50.3, better: 52.3, fought: 54.75, listened: 58.3, so: 60.35, girl: 62.75, king: 65.5,
-  yes: 69.55, orders: 72.95, up: 75.75, off: 76.35, end: END,
+  nestor: 41.55, oldest: 45.1, priam: 47.45, hear: 50.3, better: 52.3, fought: 54.75, listened: 58.3, so: 60.35, call: 63.6, girl: 65.5, army: 68.0, gave: 68.95, king: 70.62,
+  yes: 75.625, orders: 79.025, up: 81.825, off: 82.425, end: END,
 };
 
 // ---------------------------------------------------------------- who stands where
@@ -36,6 +37,10 @@ const fill = (d, c = 'glaze', style = '') => '<path class="' + c + '"' + (style 
 const INK = 'stroke:#17110E;stroke-width:1.8;stroke-linejoin:round', RIM = 'stroke:var(--accent);stroke-width:2.4;paint-order:stroke;stroke-linejoin:round', GOLD = '#F0C76E';
 // ---- scratched in the clay: thin lines that draw themselves
 const scratch = (list, w = 2.8) => '<g fill="none" stroke="#17110E" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round">' + list.map((d) => '<path class="dr" pathLength="1" stroke-dasharray="1 2" d="' + d + '"/>').join('') + '</g>';
+// someone painted, as a drawing: every colour is clay with a dark edge, every line is dark (.ln draws itself, see inked)
+const drawn = (svg) => svg.replace(/<path class="(?:glaze|red|white)"(?: style="[^"]*")?/g, '<path class="ln" pathLength="1" stroke-dasharray="1 2" style="fill:var(--accent);stroke:#17110E;stroke-width:1.9;stroke-linejoin:round"')
+  .replace(/class="(?:glaze|clay|white|red)-line"/g, 'class="glaze-line ln" pathLength="1" stroke-dasharray="1 2"').replace(/<circle class="(?:clay|white|red)"/g, '<circle class="glaze"');
+const inked = (el, t, a, b, dur = 0.45) => { const c = el.querySelectorAll('.ln, circle'); c.forEach((e, j) => { const o = e.tagName === 'circle', x = a + (b - a - dur) * (o ? 1 : j / c.length), p = go(t, x, x + dur); e.style.strokeDashoffset = (1 - p).toFixed(3); e.style.opacity = o ? p.toFixed(3) : p > 0.004 ? 1 : 0; }); };      // (the dots last)
 const etch = (el, t, a, each = 0.12, dur = 0.5) => el.querySelectorAll('.dr').forEach((e, j) => { const p = go(t, a + each * j, a + each * j + dur); e.style.strokeDashoffset = (1 - p).toFixed(3); e.style.opacity = p > 0.004 ? 1 : 0; });
 const CUP = ['M-36 -58 C-34 -34 -16 -26 0 -26 C16 -26 34 -34 36 -58 Z', 'M0 -26 V-6 M-16 0 C-12 -6 12 -6 16 0 Z', 'M-36 -52 C-54 -54 -54 -36 -30 -36 M36 -52 C54 -54 54 -36 30 -36', 'M-14 -64 C-10 -70 -16 -74 -12 -80 M4 -64 C8 -70 2 -74 6 -80 M20 -64 C24 -70 18 -74 22 -80'];
 const HOUND = ['M31 -37 C44 -34 58 -28 74 -24 C82 -22 84 -14 78 -10 C64 -6 46 -4 32 4', 'M66 -8 L62 -1 L58 -7 M50 -4 L46 4 L42 -1', 'M-8 -56 C-22 -84 -44 -92 -60 -84 C-58 -60 -46 -40 -28 -28', 'M-22 -58 C-32 -72 -42 -76 -50 -74', 'M54 -20 l1 1 M60 -21 l1 1 M57 -15 l1 1 M64 -16 l1 1'];
@@ -102,7 +107,8 @@ const PANEL = {
     ...MEN.flatMap(([u, flip], i) => [{ k: 'w' + i, u, flip, s: CAST.tall(i), svg: CAST.soldier(i, { stand: true, bare: true, hand: 'open' }) }, { k: 'v' + i, u, flip, s: CAST.tall(i), svg: CAST.soldier(i, { stand: true, spear: false }) }, { k: 'm' + i, u, flip, s: CAST.tall(i), svg: CAST.soldier(i) }]),
     { k: 'thr', u: AGA + 30, flip: true, svg: throne() }, { k: 'her', u: HAND + 1.078 * 82, flip: true, svg: herald() }, { k: 'der', u: AGA, s: 0.8, svg: scratch(DEER, 3.2) },
     { k: 'aga', u: AGA, flip: true, svg: CAST.agamemnon() }, { k: 'agg', u: AGA, flip: true, svg: CAST.speaker() }, { k: 'cup', u: 62, y: 424, s: 0.95, svg: scratch(CUP, 3) },
-    { k: 'gho', u: ACH, s: SA, svg: '<g filter="url(#s8-ghost)">' + achilles() + '</g>' }, { k: 'ach', u: ACH, s: SA, svg: achilles() }, { k: 'nes', u: NES, svg: nestor() }, { k: 'gir', u: 110, s: 0.4, svg: CAST.briseis() }, { k: 'stf', u: HAND, s: SA, svg: STICK },
+    { k: 'gir', u: ACH + 58, svg: drawn(CAST.briseis()) },
+    { k: 'gho', u: ACH, s: SA, svg: '<g filter="url(#s8-ghost)">' + achilles() + '</g>' }, { k: 'ach', u: ACH, s: SA, svg: achilles() }, { k: 'nes', u: NES, svg: nestor() }, { k: 'stf', u: HAND, s: SA, svg: STICK },
     word('iach', ACH - 108, 470, 'АХИЛЛЭС'), word('iaga', 358, 424, 'АГАМЭМНОН'), over('ines', NES - 10, 408, 'НЭСТОР'),
     // the mountain where it grew
     ...RANGE.map((i) => ({ k: 'pf' + i, u: MT + (i - 5) * 132, s: 1, svg: peak(i, true) })), ...RANGE.filter((i) => i !== 5).map((i) => ({ k: 'pn' + i, u: MT + (i - 5) * 150 + (i < 5 ? -26 : 26), s: 0.9, svg: peak(i + 40, false) })), { k: 'stu', u: MT, s: SA, svg: stump() }, { k: 'tre', u: MT, s: SA, svg: tree() },
@@ -112,7 +118,7 @@ const PANEL = {
     // the king alone
     { k: 'lot', u: LON, flip: true, svg: throne() }, { k: 'lon', u: LON, flip: true, svg: lonely() },
     // Priam's wall
-    { k: 'pri', u: TRO, s: 0.79, svg: priam() }, ...V.troy('tw', TRO - 660, TRO + 660, 3), word('ipri', TRO - 92, 450, 'ПРИАМ'), { k: 'bt0', u: TRO - 700, s: 1, svg: CAST.border() }, { k: 'bt1', u: TRO + 700, s: 1, svg: CAST.border() },
+    { k: 'pri', u: TRO, s: 0.79, svg: priam() }, ...CAST.troy('tw', TRO - 660, TRO + 660, { h: 120 }), word('ipri', TRO - 92, 450, 'ПРИАМ'), { k: 'bt0', u: TRO - 700, s: 1, svg: CAST.border() }, { k: 'bt1', u: TRO + 700, s: 1, svg: CAST.border() },
     // the centaurs
     ...RANGE.map((i) => ({ k: 'cf' + i, u: CEN + (i - 5) * 132, s: 1, svg: peak(i + 7, true) })), ...[-900, -760, -640, 720, 850, 990].map((d, i) => ({ k: 'cn' + i, u: CEN + d, s: 0.8, svg: peak(i + 60, false) })),
     ...[[-60, 1], [-200, 6]].map(([d, m], i) => ({ k: 'l' + i, u: CEN + d, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, level: true }) })), ...CENTAURS.map(([d, f], i) => ({ k: 'c' + i, u: CEN + d, flip: true, s: 0.98, svg: f() })), { k: 'ne2', u: CEN - 400, svg: nestor() }, over('ine2', CEN - 392, 408, 'НЭСТОР'),
@@ -225,7 +231,7 @@ function anim(t, F, w) {
   // ---- the king
   const speaks = t >= T.yes || on(t, T.drunk, T.see), him = says('AGAMEMNON', t), hb = him * Math.sin(t * 2.3), red = t >= T.yes ? 0.35 + 0.65 * go(t, T.orders, T.orders + 0.5) * (0.85 + 0.15 * Math.sin(t * 19)) : 0.35 + 0.65 * between(t, T.dog, T.see, 0.3);
   F.aga.op = speaks ? 0 : 1; F.agg.op = speaks ? 1 : 0; F.aga.r = 0.7 * Math.sin(t * 1.7) - 2.4 * start; F.agg.r = 0.8 * Math.sin(t * 1.5) * him - 2.2 * between(t, T.orders, T.up, 0.3) - 2.4 * start;
-  CAST.nod(E_.aga, 5 * between(t, T.girl + 0.6, T.king, 0.5)); CAST.nod(E_.agg, -4 * between(t, T.dog, T.deer, 0.25) + 6 * between(t, T.deer + 0.2, T.see + 0.5, 0.3) + 8 * (bump(t, T.yes + 0.35, T.yes + 1.1) + 0.7 * bump(t, T.yes + 1.2, T.yes + 1.9)) - 3 * between(t, T.orders, T.up, 0.3));
+  CAST.nod(E_.aga, -5 * between(t, T.girl + 0.9, T.king, 0.5)); CAST.nod(E_.agg, -4 * between(t, T.dog, T.deer, 0.25) + 6 * between(t, T.deer + 0.2, T.see + 0.5, 0.3) + 8 * (bump(t, T.yes + 0.35, T.yes + 1.1) + 0.7 * bump(t, T.yes + 1.2, T.yes + 1.9)) - 3 * between(t, T.orders, T.up, 0.3));
   if (t < T.yes) CAST.use(E_.agg, 'na', t < T.deer ? 'fist' : 'open', mix([66, -138], [44, -158], go(t, T.deer, T.deer + 0.3)), { side: 1 }); else if (t < T.orders - 0.05) CAST.use(E_.agg, 'na', 'open', [92, -160 + 6 * hb]); else if (!off) CAST.use(E_.agg, 'na', 'point', mix([84, -160], [108, -236 + 4 * hb], go(t, T.orders - 0.05, T.orders + 0.35))); else CAST.use(E_.agg, 'na', 'fist', mix([108, -236], [70, -138], go(t, T.up, T.up + 0.5)));
   setT(E_.agg.querySelector('.back'), 'translate(-70 0)'); CAST.reach(E_.agg, 'bk', [-58, -176]);        // (his staff is behind him here, away from his face)
   this.wraths.forEach((g) => { g.style.opacity = red.toFixed(3); });
@@ -241,17 +247,21 @@ function anim(t, F, w) {
   const left = t >= T.king ? go(t, T.king, T.king + 0.4) * (1 - go(t, T.yes - 0.1, T.yes + 0.3)) : between(t, T.better + 1.5, T.fought, 0.35);
   N.querySelector('.stick').style.opacity = both ? 0 : 1; F.nes.u += off ? 190 * Math.max(0, t - T.up - 0.4) : 0;
   setT(N.querySelector('.stick'), 'translate(-20 0)');                  // (nearer to him, or he seems to hold the king's staff)
-  if (!both) CAST.use(N, 'na', 'fist', inHis(lerp(67, 60, rise), lerp(-98, -152, rise))); else CAST.use(N, 'na', 'open', on(t, T.king, T.yes) ? [56, -160 + 7 * nb] : on(t, T.girl, T.king) ? [64, -132 + 5 * nb] : [70, -142 + 5 * nb]);
-  CAST.use(N, 'fa', 'open', both && !off ? [-58, -172 - 5 * nb] : [-30, -140], { side: -1 }); N.querySelector('.fa-open').style.opacity = both ? 1 : 0; if (left) face(F, 'nes', left);
+  if (!both) CAST.use(N, 'na', 'fist', inHis(lerp(67, 60, rise), lerp(-98, -152, rise))); else CAST.use(N, 'na', 'open', on(t, T.king, T.yes) ? [56, -160 + 7 * nb] : mix([70, -142 + 5 * nb], [66, -152 + 5 * nb], go(t, T.call - 0.1, T.call + 0.35)));
+  const across = go(t, T.girl + 0.5, T.girl + 1.0) * (t < T.king ? 1 : 0); CAST.use(N, 'fa', 'open', both && !off ? [-58 - 8 * across, -172 + 4 * across - 5 * nb] : [-30, -140], { side: -1 }); N.querySelector('.fa-open').style.opacity = both ? 1 : 0; if (left) face(F, 'nes', left);
   CAST.nod(N, 1.5 * nb + 8 * (1 - rise) - 3 * between(t, T.oldest, T.priam), 1);
-  // the girl, as large as they speak of her: she goes from the king's side back to him
-  const g = F.gir; g.op = between(t, T.girl + 0.25, T.king + 0.2, 0.25); g.u = lerp(110, -12, go(t, T.girl + 0.9, T.girl + 2.2)); g.sx *= -1; g.y -= 2 * Math.abs(Math.sin(t * 6)) * bump(t, T.girl + 1.0, T.girl + 2.5);
+  // Briseis: she is drawn when he says her name, his hand goes across her, and when he turns to the other matter she is gone. (While the picture was with the centaurs Achilles has made room for her)
+  const g = F.gir, eyes = go(t, T.gave, T.gave + 0.5); g.op = t < T.girl - 0.4 ? 0 : 1 - go(t, T.king + 0.05, T.king + 0.9);
+  if (g.op) { inked(E_.gir, t, T.girl - 0.4, T.girl + 0.8); CAST.nod(E_.gir, -2 + 13 * eyes); E_.gir.querySelector('.open').style.opacity = eyes > 0.4 ? 0 : 1; E_.gir.querySelector('.low').style.opacity = eyes > 0.4 ? 1 : 0; }
+  const room = on(t, T.so, T.yes) ? 45 : 0; ach.u -= room;
 
   // ---- the mountain: the tree, the bronze, the staff
   const tr = E_.tre, cut = go(t, T.cut, T.cut + 0.5), Y0 = 704 - SA * 34 - SA * FOOT; F.tre.y = Y0 - 20 * cut; F.tre.r = 2.2 * Math.sin(Math.PI * seg(t, T.cut, T.cut + 0.8)) + 0.8 * Math.sin(t * 1.5) * (1 - cut); E_.stu.querySelector('.face').style.opacity = cut > 0.05 ? 1 : 0;
   const p1 = seg(t, T.leaves, T.leaves + 1.3), y1 = lerp(TOP - 14, 40, p1), p2 = seg(t, T.bark, T.bark + 1.45), y2 = lerp(FOOT + 6, TOP - 12, p2), bld = tr.querySelector('.bld');
-  const chop = on(t, T.cut - 0.28, T.cut + 0.16); bld.style.opacity = chop || on(t, T.leaves - 0.05, T.leaves + 1.36) || on(t, T.bark - 0.05, T.bark + 1.5) ? 1 : 0;
-  if (chop) setT(bld, 'translate(' + n1(lerp(74, 4, seg(t, T.cut - 0.2, T.cut) ** 2)) + ' ' + FOOT + ')'); else if (t < T.bark - 0.1) setT(bld, 'translate(' + n1(12 + 5 * Math.sin(t * 34)) + ' ' + n1(y1) + ') rotate(-32)'); else setT(bld, 'translate(' + n1(13 + 3 * Math.sin(t * 30)) + ' ' + n1(y2) + ') rotate(34)');
+  // the axe is raised, swings down round the end of its handle, and is taken away
+  const chop = on(t, T.cut - 0.9, T.cut + 0.5), high = lerp(44, 74, go(t, T.cut - 0.85, T.cut - 0.24)) * (1 - seg(t, T.cut - 0.2, T.cut) ** 2) + 16 * go(t, T.cut + 0.16, T.cut + 0.48);
+  bld.style.opacity = Math.max(between(t, T.cut - 0.85, T.cut + 0.48, 0.24), between(t, T.leaves - 0.18, T.leaves + 1.38, 0.12), between(t, T.bark - 0.09, T.bark + 1.6, 0.12)).toFixed(3);
+  if (chop) setT(bld, 'translate(' + n1(4 + 14 * go(t, T.cut + 0.16, T.cut + 0.48)) + ' ' + FOOT + ') rotate(' + n1(high) + ' 78 8)'); else if (t < T.bark - 0.1) setT(bld, 'translate(' + n1(12 + 5 * Math.sin(t * 34)) + ' ' + n1(y1) + ') rotate(-32)'); else setT(bld, 'translate(' + n1(13 + 3 * Math.sin(t * 30)) + ' ' + n1(y2) + ') rotate(34)');
   if (on(t, T.stump - 0.2, T.swear)) {
     const free = (y) => (y - TOP + 14) / (54 - TOP) * 1.3 + T.leaves, floor = FOOT + 34 - 3 + 20 / SA, dry = go(t, T.never, T.never + 1.5);
     tr.querySelectorAll('.bo').forEach((e, i) => { const s = t - free(BOUGHS[i][0]), side = BOUGHS[i][1]; if (s <= 0) { setT(e, ''); e.style.opacity = 1; return; } const y = Math.min(330 * s * s, floor - BOUGHS[i][0] - 4); setT(e, 'translate(' + n1(side * 46 * Math.min(s, 1)) + ' ' + n1(y) + ') rotate(' + n1(side * 70 * Math.min(s, 0.9)) + ' 2 ' + BOUGHS[i][0] + ')'); e.style.opacity = (1 - seg(s, 0.75, 1.1)).toFixed(3); });
@@ -279,7 +289,10 @@ function anim(t, F, w) {
 
   // ---- the king alone
   const K = E_.lon, pull = [0, 1, 2].map((i) => seg(t, T.tear + 0.05 + 0.52 * i, T.tear + 0.38 + 0.52 * i)), at = pull.findLastIndex((p) => p > 0), pq = at < 0 ? 0 : pull[at], back = at >= 0 && at < 2 ? go(t, T.tear + 0.40 + 0.52 * at, T.tear + 0.56 + 0.52 * at) : 0;
-  const claw = [[50, -184], [38, -186], [28, -186]], low = [[22, -124], [12, -126], [2, -130]], cur = at < 0 ? mix([90, -140], claw[0], go(t, T.you + 0.6, T.tear)) : mix(mix(claw[at], low[at], eo(pq)), claw[Math.min(2, at + 1)], back); CAST.use(K, 'na', 'open', mix(cur, [74, -134], go(t, T.tear + 1.62, T.tear + 1.95)), { turn: lerp(172, 100, go(t, T.tear + 1.62, T.tear + 1.95)) });
+  const claw = [[50, -184], [38, -186], [28, -186]], low = [[22, -124], [12, -126], [2, -130]], cur = at < 0 ? mix([90, -140], claw[0], go(t, T.you + 0.6, T.tear)) : mix(mix(claw[at], low[at], eo(pq)), claw[Math.min(2, at + 1)], back);
+  const rests = go(t, T.tear + 1.62, T.tear + 1.95), turnK = lerp(172, 100, rests); CAST.use(K, 'na', 'open', cur, { turn: turnK });
+  // (his hand passes close by his shoulder, where reach() would throw the elbow behind him: so the elbow is given, always before him)
+  const EC = [74, -153], EL = [59, -136], el = at < 0 ? mix([52, -132], EC, go(t, T.you + 0.6, T.tear)) : mix(mix(EC, EL, eo(pq)), EC, back); CAST.lay(K, 'na-open', [34, -172], mix(el, [36, -128], rests), mix(cur, [74, -134], rests), turnK);
   K.querySelectorAll('.tear').forEach((e, i) => { e.style.strokeDashoffset = (1 - eo(pull[i])).toFixed(3); e.style.opacity = pull[i] > 0 ? 1 : 0; }); CAST.nod(K, 10 + 9 * go(t, T.tear, T.honour) - 6 * pull.reduce((m, p) => Math.max(m, Math.sin(Math.PI * p)), 0)); F.lon.r = 0.6 * br;
 
   // ---- Priam hears it
@@ -305,7 +318,7 @@ function anim(t, F, w) {
   const M = E_.ne2; F.ne2.op = t > T.listened - 0.4 ? 1 : 0; F.ne2.u += -120 * (1 - go(t, T.listened - 0.35, T.listened + 0.4)); M.querySelector('.stick').style.opacity = 0; CAST.use(M, 'na', 'open', [84, -196 + 6 * nb]); CAST.use(M, 'fa', 'open', [-40, -150], { side: -1 }); CAST.nod(M, 2 * nb); F.ine2.op = go(t, T.listened + 0.3, T.listened + 0.7);
 
   // ---- the names
-  F.iach.u = off ? ach.u + 112 : ACH - 108; F.iach.op = off ? go(t, T.off + 1.9, T.off + 2.3) : 1 - want2; F.ines.op = go(t, T.nestor + 1.4, T.nestor + 1.9) * (t < T.orders - 0.1 ? 1 : 0); if (on(t, T.dog, T.see)) F.iach.op = 0;
+  F.iach.u = off ? ach.u + 112 : ACH - 108 - room; F.iach.op = off ? go(t, T.off + 1.9, T.off + 2.3) : 1 - want2; F.ines.op = go(t, T.nestor + 1.4, T.nestor + 1.9) * (1 - go(t, T.girl - 0.9, T.girl - 0.5)); if (on(t, T.dog, T.see)) F.iach.op = 0;
   if (on(t, T.deer, T.see) || on(t, T.day, T.fall)) F.iaga.op = 0; if (t < T.take + 1) F.iach.op = go(t, 0, 0.5);
   name(E_.iach, me); name(E_.iaga, him); name(E_.ines, Math.max(he, between(t, T.nestor + 1.5, T.priam))); ['ihec', 'ipri', 'ine2'].forEach((x) => name(E_[x], 0.6));
 }
@@ -324,7 +337,7 @@ const SHOTS = [
   [T.nestor, 0, [2.2, 60, 540], [2.45, 64, 520]], [T.oldest - 0.15, 0, [3.6, 78, 492], [3.9, 82, 484]],
   [T.priam, TRO - 620, [1.75, TRO - 620, 530], [2.0, TRO, 500], TRO, 1.15], [T.priam + 1.15, TRO, [2.0, TRO, 500], [2.1, TRO, 494]], [T.hear - 0.2, TRO, [3.5, TRO + 6, 392], [3.7, TRO + 6, 392]],
   [T.better, 0, [2.5, 60, 520], [2.6, 60, 516]], [T.fought, CEN - 640, [1.75, CEN - 640, 530], [1.85, CEN + 90, 530], CEN + 90, 1.2], [T.fought + 1.2, CEN + 90, [1.85, CEN + 90, 530], [1.95, CEN + 110, 530]], [T.listened - 0.35, CEN + 90, [1.95, CEN + 110, 530], [1.95, CEN - 210, 530], CEN - 190, 0.8],
-  [T.so, 0, [2.3, 60, 530], [2.4, 60, 526]], [T.girl - 0.1, 0, [2.9, 120, 540], [2.8, 84, 540]], [T.king, 0, [2.7, -40, 530], [2.9, -44, 530]],
+  [T.so, 0, [2.2, 52, 532], [2.55, 22, 528]], [T.army, 0, [5.0, -36, 492], [5.4, -44, 490]], [T.king, 0, [2.7, -58, 530], [2.9, -62, 530]],
   [T.yes, 0, [3.0, 196, 470], [3.15, 190, 466]], [T.orders - 0.1, 0, [3.7, 172, 440], [4.0, 168, 436]],
   [T.up, 0, [1.75, 0, 540], [1.75, 0, 540]], [T.off + 0.25, 0, [1.75, 0, 540], [1.95, ACH - SA * GONE * BODY.stride + 10, 536], ACH - SA * GONE * BODY.stride + 10, T.end - 0.75 - T.off],
 ];

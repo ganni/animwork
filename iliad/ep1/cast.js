@@ -14,7 +14,8 @@
 //   CAST.speaker(add)         the king with his staff in the other hand (.back, bk) and this one free (na: open, fist, point)
 //   CAST.soldier(i)           one of the army, sitting ({ stand: true }: standing; bare: true: without his arms), each i another man; CAST.tall(i) is his size
 //   CAST.grounds(band, id,[[u, u, 'troy']])   gives that part of the vase the ground of another place; CAST.border() is drawn where they meet
-//   CAST.wrath(el)            puts the red round the eyes of Agamemnon (from scene 6 on), and gives it
+//   ...CAST.troy(k, u0, u1, { h, tower: [from, to, h], z })   the wall of Troy, as figures; CAST.gate({ w, h, z, shut }) its gate, to stand before the tower
+//   CAST.wrath(el)           puts the red round the eyes of Agamemnon (from scene 6 on), and gives it
 //   CAST.kneel(el, p, lean)   Thetis goes down on her knees; gives .at(x, y) for her arms. CAST.mane(el, a) lets the hair of Zeus fall when he nods a degrees
 //   CAST.sitter(name)         a god sitting on a stool: hera athena apollo poseidon aphrodite, without arms. CAST.head(name) only the head; CAST.jug .cup .bolt .palmette .stool
 // V.stride and kneelTo of the kit work on them too, and the feet stay flat.
@@ -40,6 +41,46 @@ window.CAST = (() => {
     let s = '<path class="clay" d="M-19 -402 H19 V0 H-19 Z"/><path class="glaze-line" stroke-width="4" d="M-19 -402 V0 M19 -402 V0"/><path class="glaze-line" stroke-width="1.6" d="M-13 -402 V0 M13 -402 V0"/>';
     for (let i = 0; i < 13; i++) s += '<path class="' + (i % 2 ? 'red' : 'glaze') + '" d="M0 ' + (-29 - i * 30) + ' L9 ' + (-15 - i * 30) + ' L0 ' + (-1 - i * 30) + ' L-9 ' + (-15 - i * 30) + ' Z"/>';
     return s;
+  };
+  // ---------------------------------------------------------------- the wall of Troy (from 2026-12-24 on; before it was the kit's V.troy, with a round arch and square battlements, which looked like a toy castle)
+  // As it was dug up (Troy VI): flat close stones, a wall that leans back, sharp upright edges every few paces; over the stones clay brick with the ends of its beams, and on top round humps, as on the clay models of the
+  // Hittite walls (Troy's own top is lost). Patroclus climbs it three times (16.702): a wall that leans can be climbed.
+  // Gives figures k..., each a narrow piece, so that the wall curves with the vase: spread them into figs. u0, u1: from where to where, h: how high. tower: [from, to, how high]; z: how large its stones and humps are
+  const troy = (k, u0, u1, { h = 160, tower, z = 1, seed = 11 } = {}) => {
+    let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, STEP = 40, LEAN = 0.11, line = (d, w) => '<path class="glaze-line" stroke-width="' + w + '" d="' + d + '"/>';
+    const layers = [], layer = () => { const L = Array.from({ length: Math.ceil((u1 - u0) / STEP) }, (_, i) => ({ u: u0 + STEP * (i + 0.5), s: '' })); layers.push(L); return (x, f) => { const g = L[clamp(Math.floor((x - u0) / STEP), 0, L.length - 1)]; g.s += f((q) => n2(q - g.u)); }; };
+    const along = (a, b, f) => { for (let x = a; x < b - 0.4;) { const e = Math.min(b, u0 + STEP * (Math.floor((x - u0) / STEP + 1e-6) + 1)); if (e - x > 0.4) f(x, e); x = e; } };        // (cut where the pieces are cut)
+    const part = (a, b, la, lb, H, brick, notches) => {                // one stretch between two edges; la, lb: which way they lean
+      const A = (y) => a + la * LEAN * y, B = (y) => b - lb * LEAN * y, stone = H - brick, n = Math.max(3, Math.round(stone / (23 * z))), back = layer(), front = layer(), beam = 13 * z, l = A(stone), r = B(stone);      // (the clay brick stands upright on the leaning stones)
+      const m = Math.round((r - l) / (37 * z)), w = (r - l) / m; for (let i = 0; i < m; i++) { const x = l + i * w; back(x + w / 2, (X) => '<path style="fill:var(--accent);stroke:var(--ground);stroke-width:2.3" d="M' + X(x + 1.4) + ' ' + (2 - H) + ' V' + -H + ' C' + X(x + 0.11 * w) + ' ' + -(H + 24 * z) + ' ' + X(x + 0.89 * w) + ' ' + -(H + 24 * z) + ' ' + X(x + w - 1.4) + ' ' + -H + ' V' + (2 - H) + '"/>'); }
+      along(l, r, (x, e) => back((x + e) / 2, (X) => '<path style="fill:var(--accent)" d="M' + X(x) + ' ' + -stone + ' V' + -H + ' H' + X(e + 1) + ' V' + -stone + ' Z"/>'));
+      const high = Array.from({ length: n }, (_, i) => 31 - 14 * i / (n - 1)), all = high.reduce((x, y) => x + y, 0); let y = 0;        // (the largest stones lie at the bottom)
+      for (const q of high) {
+        const t = y + q * stone / all; let x0 = A(y), x1 = A(t);
+        while (x0 < B(y) - 1) {
+          let e0 = x0 + 47 * z * (0.7 + 0.8 * rnd()), e1 = e0 + (rnd() - 0.5) * 4; if (B(y) - e0 < 26 * z) { e0 = B(y); e1 = B(t); }
+          const [p, q0, s0, s1] = [x0, x1, e0, e1]; front((p + s0) / 2, (X) => '<path class="stone" style="stroke-width:1.8" d="M' + X(p) + ' ' + n2(-y) + ' L' + X(q0) + ' ' + n2(-t) + ' L' + X(s1) + ' ' + n2(-t) + ' L' + X(s0) + ' ' + n2(-y) + ' Z"/>'); x0 = e0; x1 = e1;
+        }
+        y = t;
+      }
+      const over = layer(); notches.forEach((x) => over(x, (X) => '<path d="M' + X(x) + ' 0 V' + -stone + ' h' + 5 * z + ' V0 Z" style="fill:color-mix(in srgb, var(--accent) 58%, var(--ground))"/>' + line('M' + X(x) + ' 0 V' + -stone, 2.8)));
+      along(l, r, (x, e) => over((x + e) / 2, (X) => line([stone, stone + beam, H].map((v) => 'M' + X(x) + ' ' + n2(-v) + ' H' + X(e)).join(' '), 2.2)));
+      const ends = Math.round((r - l) / (16 * z)); for (let i = 0; i < ends; i++) { const x = l + (i + 0.5) * (r - l) / ends; over(x, (X) => '<circle class="glaze" cx="' + X(x) + '" cy="' + n2(-stone - beam / 2) + '" r="' + n2(3.4 * z) + '"/>'); }
+      [[a, A, la], [b, B, lb]].forEach(([, E, on], i) => on && over(E(0) + (i ? -1 : 1), (X) => line('M' + X(E(0)) + ' 0 L' + X(E(stone)) + ' ' + -stone + ' V' + -H, 2.6)));
+    };
+    const NOTCH = 104 * z, cuts = (from, to) => { const d = to > from ? 1 : -1, L = []; for (let x = from + d * NOTCH * 0.95; d * (to - x) > NOTCH * 0.45; x += d * NOTCH) L.push(x); return L; };
+    if (tower) { const [ta, tb, th] = tower, hid = LEAN * h + 6; part(u0, ta + hid, 1, 0, h, 48 * z, cuts(u0, ta)); part(tb - hid, u1, 0, 1, h, 48 * z, cuts(u1, tb)); part(ta, tb, 1, 1, th, tower[3] ?? 60 * z, []); } else part(u0, u1, 1, 1, h, Math.min(48 * z, 0.4 * h), cuts(u0, u1));
+    return layers.flatMap((L, j) => L.flatMap((g, i) => (g.s ? [{ k: k + j + '-' + i, u: g.u, s: 1, svg: g.s }] : [])));
+  };
+  // Its gate, to stand before the tower: two upright slabs, one great stone across, a doorway narrower at the top. w, h: half its width at the ground and its height; t: half its width above. shut: a bar over the two leaves;
+  // else they open: scale .lf-a round x -w and .lf-b round x w, or open: how wide each leaf still is (1 shut, 0.2 open)
+  const gate = ({ w = 62, h = 176, t = w * 0.89, z = 1, lintel = 35 * z, shut = true, open = 1 } = {}) => {
+    const slab = (d) => '<path class="stone" style="stroke-width:2.8" d="' + d + '"/>', line = (d, q) => '<path class="glaze-line" stroke-width="' + q + '" d="' + d + '"/>', j = 30 * z, out = w + j + 16 * z;
+    const leaf = (m) => '<g class="' + (m < 0 ? 'lf-a' : 'lf-b') + '" transform="translate(' + m * w + ' 0) scale(' + open + ' 1) translate(' + -m * w + ' 0)"><path class="red" style="stroke:var(--ground);stroke-width:3" d="M' + m * w + ' 0 V' + -h + ' H0 V0 Z"/>' + line([0.36, 0.7].map((p) => 'M' + n2(m * p * w) + ' 0 V' + -h).join(' '), 1.3) +
+      [0.16, 0.84].map((p) => line('M0 ' + n2(-p * h) + ' H' + m * w, 8 * z) + [0.12, 0.36, 0.6, 0.84].map((q) => '<circle cx="' + n2(m * q * w) + '" cy="' + n2(-p * h) + '" r="' + n2(2.3 * z) + '" style="fill:var(--second)"/>').join('')).join('') + '</g>';
+    return '<path class="gateway" d="M' + -w + ' 0 V' + -h + ' H' + w + ' V0 Z"/>' + leaf(-1) + leaf(1) + [-1, 1].map((m) => slab('M' + m * (w + j) + ' 0 L' + m * (w + j - 8 * z) + ' ' + -h + ' H' + m * t + ' L' + m * w + ' 0 Z')).join('') +
+      slab('M' + -out + ' ' + -h + ' L' + (4 * z - out) + ' ' + -(h + lintel) + ' C' + n2(-0.45 * out) + ' ' + n2(-h - 1.2 * lintel) + ' ' + n2(0.45 * out) + ' ' + n2(-h - 1.2 * lintel) + ' ' + (out - 4 * z) + ' ' + -(h + lintel) + ' L' + out + ' ' + -h + ' Z') +
+      (shut ? '<path class="glaze" d="M' + (-w - 8 * z) + ' ' + n2(-0.42 * h) + ' H' + (w + 8 * z) + ' v' + -13 * z + ' H' + (-w - 8 * z) + ' Z"/>' : '');
   };
   // band: w.band of V.bookWorld; list: [from u, to u, name of the ground]. The whole vase is drawn once more in the other colours and cut
   // to that part of its surface. Gives what has to be called with every turn.
@@ -188,7 +229,7 @@ window.CAST = (() => {
   const kneeling = ['achilles', 'patroclus', 'menelaus', 'odysseus', 'thersites', 'ajax', 'heraldOld', 'heraldBoy', 'paris', 'hector'];
   return {
     ...P, ...Object.fromEntries(kneeling.map((n) => [n, (o = {}) => P[n]({ kneel: true, ...o })])),
-    briseis: P.briseisBody, nod, round, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, tall, wrath, mane, kneel, hangs, riser, rise, halves, stoops, settles,
+    briseis: P.briseisBody, nod, round, reach, lay, shut, gait, swordsman, draw, hands, use, speaker, grounds, border, troy, gate, tall, wrath, mane, kneel, hangs, riser, rise, halves, stoops, settles,
     fallen: (i) => '<g transform="translate(150 -30) rotate(-90)">' + P.soldier(i, { stand: true, bare: true, dead: true }) + '</g>',
     look: (el, p) => nod(el, 0, p > 0.5 ? -1 : 1),
     captain: (k) => V.bareable(k, 'crescent', { noSpear: true, kneel: true }),

@@ -20,8 +20,8 @@ END = s.end
 GIVE, TAKE, DRUNK, DOG, DEER, SEE = 0.55, 1.3, 2.45, 3.72, 5.0, 7.1
 STUMP, CUT, BRONZE, LEAVES, BARK, NEVER, SWEAR, DAY, FALL, YOU, TEAR, HONOUR, BEST = 9.62, 11.35, 12.8, 13.05, 14.55, 16.45, 19.0, 21.0, 24.35, 30.4, 31.95, 34.05, 36.0
 RAISE, THROW, HIT, SIT = 38.02, 38.5, 38.78, 40.25
-NESTOR, OLDEST, PRIAM, HEAR, BETTER, FOUGHT, LISTENED, SO, GIRL, KING = 41.55, 45.1, 47.45, 50.3, 52.3, 54.75, 58.3, 60.35, 62.75, 65.5
-YES, ORDERS, UP, OFF = 69.55, 72.95, 75.75, 76.35
+NESTOR, OLDEST, PRIAM, HEAR, BETTER, FOUGHT, LISTENED, SO, GIRL, ARMY, GAVE, KING = 41.55, 45.1, 47.45, 50.3, 52.3, 54.75, 58.3, 60.35, 65.5, 68.0, 68.95, 70.62
+YES, ORDERS, UP, OFF = 75.625, 79.025, 81.825, 82.425
 away = [(STUMP, SWEAR), (FALL, HONOUR), (PRIAM, BETTER), (FOUGHT, SO)]                             # the vase is turned to somewhere else
 
 
@@ -54,7 +54,7 @@ def rustle(t, dur, gain=1.0, pan=0.0):
 
 
 s.crowd(*camp((0, 0.9), (TAKE + 0.4, 0.45), (DRUNK, 0.3), (DEER, 0.35), (SEE, 0.12), (SWEAR, 0.12), (DAY, 0.25), (DAY + 1.6, 1.0), (FALL, 0.9), (HONOUR, 0.25), (RAISE, 0.05), (HIT, 0.0), (HIT + 0.5, 1.3), (SIT, 0.8), (NESTOR + 0.6, 0.5), (OLDEST, 0.12),
-              (BETTER, 0.2), (SO, 0.12), (KING, 0.12), (YES, 0.25), (ORDERS, 0.1), (UP, 0.4), (UP + 0.8, 1.2), (OFF + 1.8, 0.4), (END, 0)))
+              (BETTER, 0.2), (SO, 0.12), (GIRL - 0.4, 0.12), (GIRL + 0.6, 0.03), (KING, 0.03), (KING + 0.9, 0.12), (YES, 0.25), (ORDERS, 0.1), (UP, 0.4), (UP + 0.8, 1.2), (OFF + 1.8, 0.4), (END, 0)))
 s.sea(*camp((0, 0.7), (DRUNK, 0.4), (RAISE, 0.4), (HIT, 0.2), (SIT, 0.5), (YES, 0.4), (OFF + 1, 0.6), (END, 1.0)))
 
 # ---------------------------------------------------------------- it is handed over, and he points it
@@ -155,7 +155,8 @@ for t, p in ((FOUGHT + 1.1, -0.1), (FOUGHT + 2.2, -0.2), (FOUGHT + 3.1, 0.0)):
     s.shield(t, 1.0, p)
 s.add(thud(56, 0.5), 0.09, 0.4, FOUGHT + 2.55)
 s.add(thud(60, 0.5), 0.07, 0.4, LISTENED + 0.45)                                                  # the rock is put down
-s.steps(GIRL + 0.95, GIRL + 2.2, 0.21, 0.35, 0.15, -0.05)                                         # the girl goes back to him: small steps
+scratch(GIRL - 0.4, 1.2, 1.1, -0.1)                                                               # Briseis, drawn; the camp is still, and one breath out as she closes her eyes
+s.add(puff(500, 2200, 0.9, 0.3, 1.5), 0.010, -0.05, GAVE + 0.75)
 for t in (KING + 0.1, SO + 0.25):
     rustle(t, 0.45, 0.8, 0.0)
 rustle(KING + 0.95, 0.5, 0.9, -0.2)                                                               # he turns his face away

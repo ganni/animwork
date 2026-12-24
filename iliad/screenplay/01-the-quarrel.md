@@ -49,7 +49,7 @@ The vase turns to a beach. Black ships, hauled up and propped. One of them has a
 The turn goes on, over the plain, to a walled city.
 
 **NARRATOR**
-> Across the plain is Troy, King Priam's city, and they came because of a woman. Paris, Priam's son, was a guest in the house of King Menelaus, and when he left he took his host's wife, Helen, with him. And Menelaus has a brother, Agamemnon, who is the most powerful king of all.
+> Across the plain is Troy, King Priam's city, and behind its walls is the woman a thousand ships came for. Paris, Priam's son, was a guest in the house of King Menelaus, and when he left he took his host's wife, Helen, with him. And Menelaus has a brother, Agamemnon, who is the most powerful king of all.
 
 The kings' ships pass, each with its painted name. The vase slows at the last.
 
@@ -233,7 +233,7 @@ Nestor rises, white-haired, a hand out to each of them.
 **AS NESTOR**
 > How pleased Priam would be, if he could hear you two! I have known better men than you, men who fought the centaurs, up in the mountains, and they listened to me.
 >
-> So take it. You, leave him the girl. And you, don't set yourself against a king.
+> So listen to me. Agamemnon, don't take Briseis from him. The army gave her to him. And you, Achilles, don't set yourself against a king.
 
 **AS AGAMEMNON**
 > Yes, old man, quite right. But he wants to give orders to me!

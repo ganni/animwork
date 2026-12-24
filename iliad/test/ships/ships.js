@@ -115,14 +115,15 @@ const greek = (k, t) => B - APART - FOOT * (END - t) - LINE * k;           // th
 
 const over = (k, u, y, w) => ({ k, u, y, s: 1.2, svg: V.inscrW(w, true), name: true });
 const RAW = (k) => ({ k, u: 0, raw: true, svg: '' });
+const DOOR = { w: 104, t: 95, h: 312 };                               // the gate of Troy: half its width below and above, its height
 const PANEL = {
   cap: '',
   figs: () => [
     { k: 'defs', u: 0, raw: true, svg: '<defs><clipPath id="s14-door"><path class="s14-doorway" d="M0 0"/></clipPath></defs>' },
     { k: 'pb', u: B, s: 1, svg: CAST.border() },
     RAW('leaves'), RAW('back'), RAW('front'), RAW('pail'),
-    ...V.troy('s14-tw', GATE - 420, GATE + 900, 6, { tower: [GATE - 180, GATE + 180] }),
-    { k: 'arch', u: GATE, s: 2, svg: V.scaean(false).replace(/<path class="red"[^>]*>/, '') + '<g class="lf-a"><path class="red" d="M-52 0 V-100 A52 52 0 0 1 -1 -152 V0 Z" style="' + INK + '"/>' + [-40, -16].flatMap((x) => [-24, -54, -84].map((y) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>')).join('') + '</g><g class="lf-b"><path class="red" d="M52 0 V-100 A52 52 0 0 0 1 -152 V0 Z" style="' + INK + '"/>' + [40, 16].flatMap((x) => [-24, -54, -84].map((y) => '<circle class="glaze" cx="' + x + '" cy="' + y + '" r="3"/>')).join('') + '</g>' },
+    ...CAST.troy('s14-tw', GATE - 420, GATE + 900, { h: 236, z: 1.4, tower: [GATE - 215, GATE + 215, 374, 32] }),
+    { k: 'arch', u: GATE, s: 1, svg: CAST.gate({ ...DOOR, z: 1.2, lintel: 28, shut: false }) },
     RAW('singer'), RAW('fleet'), RAW('ship'), RAW('sea'), RAW('line'), RAW('rise'), { k: 'out', u: 0, raw: true, svg: '<g class="s14-troj"></g>' },
     ...FLEET.map(([nm], i) => over('nm' + i, FL(i) + SHIP, 366, nm)), over('ih', GATE - 40, 352, 'ХЭКТОР'),
   ],
@@ -213,11 +214,12 @@ kit.scene('s14', {
     set('line', q); q = '';
 
     // ---- out of Troy
-    const open = go(t, 46.1, 47.2); w.el.arch.querySelector('.lf-a').setAttribute('transform', 'translate(' + n1(-52) + ' 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(52 0)'); w.el.arch.querySelector('.lf-b').setAttribute('transform', 'translate(52 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(-52 0)');
+    const open = go(t, 46.1, 47.2); [['.lf-a', -DOOR.w], ['.lf-b', DOOR.w]].forEach(([c, x]) => w.el.arch.querySelector(c).setAttribute('transform', 'translate(' + x + ' 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(' + -x + ' 0)'));
     if (t > 46.4) {
-      // the right half of the arch is before them and hides them, the left half is behind them: so they come out of the wall. They pass under the arch
-      // with their spears lowered and their heads bent, and raise both when they are outside (up: how far each has)
-      this.door.setAttribute('d', 'M' + n1(X(GATE - 1300, rot)) + ' 1200 V0 H' + n1(X(GATE, rot)) + ' L' + Array.from({ length: 13 }, (_, i) => n1(X(GATE + 103 * Math.sin(i * 7.5 * RAD), rot)) + ' ' + n1(504 - 103 * Math.cos(i * 7.5 * RAD))).join(' L') + ' V1200 Z');
+      // the right side of the gate is before them and hides them, the left side is behind them: so they come out of the wall. They pass under the stone
+      // with their spears lowered and their heads bent, and raise both when they are outside (up: how far each has). Until the leaves are open, only what stands between them is seen
+      const gap = DOOR.w * lerp(0, 0.8, open), left = lerp(gap, 1300, seg(t, 47.15, 47.9) ** 3), under = left < 2 * DOOR.w ? 704 - DOOR.h : 0, right = [Math.min(DOOR.t, open < 1 ? gap : DOOR.w), Math.min(DOOR.w, open < 1 ? gap : DOOR.w)];
+      this.door.setAttribute('d', 'M' + n1(X(GATE - left, rot)) + ' 1200 V' + under + ' H' + n1(X(GATE, rot)) + ' V' + (704 - DOOR.h) + ' H' + n1(X(GATE + right[0], rot)) + ' L' + n1(X(GATE + right[1], rot)) + ' 704 V1200 Z');
       const up = (u) => go(GATE - u, 14, 142);
       for (let k = 7; k >= 0; k--) {
         const u = hecU(t) + 118 + 96 * k, i = [0, 3, 1, 2, 5, 4, 7, 6][k], z = 0.95 * CAST.tall(i); if (u > GATE + 230) continue;
@@ -225,7 +227,9 @@ kit.scene('s14', {
       }
       const g = seg(t, T.light - 0.05, T.light + 1.15), glow = Math.sin(Math.PI * g), ray = (n, a, b) => { let d = ''; for (let i = 0; i < n; i++) { const x = (i * 360 / n + 14 * g - 7) * RAD, l = i % 2 ? b * 0.42 : i % 4 ? b : b * 0.76; d += 'M' + n1(a * Math.cos(x)) + ' ' + n1(a * Math.sin(x)) + ' L' + n1(l * Math.cos(x)) + ' ' + n1(l * Math.sin(x)) + ' '; } return d; };
       const shine = glow > 0.01 ? '<path d="M-17 -38 C-8 -50 12 -51 27 -43" pathLength="1" stroke-dasharray=".34 2" stroke-dashoffset="' + n1(0.34 - 1.34 * g) + '" style="fill:none;stroke:#FFFAF0;stroke-width:4.4;stroke-linecap:round"/><g transform="translate(6 -51) scale(' + n1(glow) + ')"><path d="' + ray(8, 5, 34) + '" style="fill:none;stroke:#FFFAF0;stroke-width:1.7;stroke-linecap:round"/><path d="M0 -20 L3.4 -3.4 L15 0 L3.4 3.4 L0 20 L-3.4 3.4 L-15 0 L-3.4 -3.4 Z" style="fill:#FFFAF0"/></g>' : '';
-      const u = hecU(t), p = up(u); q += put(u, 704, -1.06, 1.06, rot, BODY.hector({ d: (30000 - u) / 1.06, t, over: shine, ...(p < 1 ? { lean: lerp(15, 2, p), head: lerp(9, -2, p), spear: [lerp(-32, -80, p), 172, 136] } : {}) }));
+      // Hector is taller than the gate: under it he is drawn a little smaller, and he comes to his full height outside (walked: how far his feet have gone at that size, so that they don't slide)
+      const u = hecU(t), p = up(u), tallH = (x) => lerp(0.965, 1.06, up(x)), out = GATE - 142; let walked = (30000 - Math.min(u, out)) / 1.06; if (u > out) for (let i = 0; i < 24; i++) walked -= (u - out) / 24 / tallH(out + (u - out) * (i + 0.5) / 24);
+      q += put(u, 704, -tallH(u), tallH(u), rot, BODY.hector({ d: walked, t, over: shine, ...(p < 1 ? { lean: lerp(24, 2, p), head: lerp(14, -2, p), spear: [lerp(-32, -80, p), 172, 136] } : {}) }));
       q = '<g clip-path="url(#s14-door)">' + q + '</g>';
     }
     if (this.last !== q) { this.troj.innerHTML = q; this.last = q; }
