@@ -8,9 +8,9 @@ CUT = (("step", "walk", 60, 220),           # 1: the painted man takes light, an
        ("walk", "walk", 221, 475),          # 2: the long walk along the loud sea
        ("pray", "pray", 48, 527),           # 3: he prays
        ("ribbons", "pray", 528, 647),       # 4: the answer: they stir, and the wind drops
-       ("alone", "pray", 648, 918))         # 5: small on the wide shore
+       ("alone", "pray", 799, 918))         # 5: small on the wide shore, and nobody speaks
 VOICE = 71.3                                # where the scene begins in the recording
-LAST_LINE = 110.62, 654                     # where the narrator's last line begins there; the frame of "alone" on which it is to begin
+TURN = 876                                  # the frame of "alone" on which the shore begins to turn into the vase again (film.sh)
 SEA0 = -7.05                                # what the sea's clock (sea.py) says when the scene begins
 
 
@@ -34,3 +34,4 @@ def sea(name, f):
 
 
 LENGTH = at("alone", CUT[-1][3] + 1)
+BACK = round(at("alone", TURN) * FPS)       # the same moment, in frames of the scene

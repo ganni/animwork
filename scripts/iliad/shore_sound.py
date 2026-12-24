@@ -183,12 +183,9 @@ with wave.open(VOICE) as w:
     up = SR // w.getframerate()
     said = np.fft.irfft(np.fft.rfft(said), len(said) * up) * up
 voice = np.zeros(N)
-line, there = cut.at("alone", cut.LAST_LINE[1]), int((cut.LAST_LINE[0] - 0.05) * SR)
-i, j = int(cut.VOICE * SR), int((line - 0.05) * SR)
-n = min(there - i, j)                                                                         # all he says until then, and the last line in its new place
+i = int(cut.VOICE * SR)
+n = min(len(said) - i, N)
 voice[:n] = said[i:i + n]
-n = min(len(said) - there, N - j)
-voice[j:j + n] = said[there:there + n]
 loud = np.sqrt(np.convolve(np.pad(voice ** 2, (0, SR // CR * len(TC) - N if SR // CR * len(TC) > N else 0))[:SR // CR * len(TC)].reshape(len(TC), -1).mean(1), np.ones(9) / 9, "same"))
 talk = (loud > 0.012).astype(float)
 k = int(0.35 * CR)
@@ -204,7 +201,7 @@ db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 each = lambda x: " ".join(f"{db(x[i * SR:(i + 1) * SR]):.0f}" for i in range(int(cut.LENGTH)))
 print(f"SOUND {OUT}: {cut.LENGTH:.2f} s, peak before gain {peak:.3f}, peak of the mix {over:.2f}")
 print("SOUND shore each second, dB:     ", each(mix * slow(duck)[:, None]))
-for what, a, b in (("the walk", 12.0, 18.0), ("the last shot", 43.4, 53.0)):
+for what, a, b in (("the walk", 12.0, 18.0), ("the last shot", cut.at("alone", cut.shot("alone")[1]), cut.LENGTH - 0.25)):
     q = [db(mix[int(t * SR):int((t + 0.25) * SR)]) for t in np.arange(a, b, 0.25)]
     print(f"SOUND {what}, dB every quarter second:", " ".join(f"{v:.0f}" for v in q))
 print("SOUND voice each second, dB:     ",each(voice).replace("-180", "."))

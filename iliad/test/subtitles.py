@@ -28,13 +28,11 @@ def load(name):
 first = load("ep1-s3-4")
 shore = next(c["start"] for c in first[0] if c["scene"] == 4)
 JOIN = int(shore * cut.FPS) / cut.FPS                   # where the shore begins in the film
-BACK = JOIN + 1244 / cut.FPS                            # and where the vase comes back (film.sh)
+BACK = JOIN + cut.BACK / cut.FPS                        # and where the vase comes back (film.sh)
 
 
 def film(t):
-    """Where a moment of the recording is in the film: the last line comes later there than it was read."""
-    if t >= cut.LAST_LINE[0] - 0.05:
-        return JOIN + cut.at("alone", cut.LAST_LINE[1]) + t - cut.LAST_LINE[0]
+    """Where a moment of the recording is in the film."""
     return t if t < cut.VOICE else JOIN + t - cut.VOICE
 
 

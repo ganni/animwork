@@ -7,7 +7,7 @@
 #   MATTE:       folder of frames 0876 to 0918 of the old man alone: shore_shot.py -- --shot alone --matte --frames 876:918
 #   the arrows:  node iliad/test/arrows/build.mjs --render, iliad/vase3d/film.py --film arrows, and scripts/iliad/arrows_sound.py
 #
-# The return, in seconds from its beginning (51.833 in the shore: frame 1244 there, 0 in arrows.js):
+# The return, in seconds from its beginning (cut.BACK, a frame of the shore; 0 in arrows.js):
 #   0.0-0.5   the light drains from him, to the vase's black glaze
 #   0.55-1.4  the evening goes, and the clay comes up behind him
 #   1.05-1.7  under the black the painted man appears, and the black goes
@@ -15,10 +15,11 @@ set -e
 ROOT=${0:A:h:h:h}
 R=$ROOT/renders/iliad
 OUT=$1 W=$2 SHORE=$3 MATTE=$4 H=$(( $2 * 9 / 16 ))
-BACK=1244 AT=51833                                  # the frame, and the same in whole milliseconds (adelay takes no fractions)
 END=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $R/arrows/arrows_3d.mp4)
 SRT=${OUT:r}.srt
 PY=(/Applications/Blender.app/Contents/Resources/*/python/bin/python3*(N))
+BACK=$(cd $ROOT/scripts/iliad && $PY[1] -c "import cut; print(cut.BACK)")
+AT=$(( (BACK * 1000 + 12) / 24 ))                   # the same in whole milliseconds (adelay takes no fractions)
 $PY[1] $ROOT/iliad/test/subtitles.py $SRT --arrows
 ffmpeg -hide_banner -loglevel error -y -i $R/father/father_3d.mp4 -i $SHORE -framerate 24 -start_number 876 -i $MATTE/%04d.png -i $R/arrows/arrows_3d.mp4 \
   -i $R/father/father_sound_mix.wav -i $R/shore/shore_sound_mix.wav -i $R/arrows/arrows_sound_mix.wav -i $SRT -filter_complex "

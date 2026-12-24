@@ -42,8 +42,6 @@ const PIECES = { "ep1-s3-4": [
   { scene: 4, pause: 2.5, picture: "He stops. The staff goes into the sand. His hands lift, seen from behind." },
   { scene: 4, who: "CHRYSES", quiet: true, say: "Apollo. Lord of the silver bow. If I ever put a roof on a temple for you, and you were glad of it, hear me. Let your arrows make them pay for my tears." },
   { scene: 4, pause: 3.0, picture: "The ribbons on the staff stir. Then the wind drops completely." },
-  { scene: 4, who: "NARRATOR", say: "Remember him: a father with a ransom, asking for his child. There will be another, before the end." },
-  { scene: 4, pause: 2.0 },
 ], "ep1-s5": [
   { scene: 5, pause: 2.6, picture: "Return. The old man's shape goes black, and clay comes up behind him." },
   { scene: 5, who: "NARRATOR", say: "And Apollo hears him, and comes down from the top of Olympus with rage in his heart, and the arrows rattle on his shoulder at every step." },

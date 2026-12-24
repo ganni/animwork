@@ -1,7 +1,7 @@
 {
   "voice": "af_heart:0.3+am_michael:0.7",
   "speed": 0.85,
-  "seconds": 121.12,
+  "seconds": 110.62,
   "cues": [
     {
       "scene": 3,
@@ -217,30 +217,6 @@
       "picture": "The ribbons on the staff stir. Then the wind drops completely.",
       "start": 107.62,
       "end": 110.62
-    },
-    {
-      "scene": 4,
-      "who": "NARRATOR",
-      "say": "Remember him: a father with a ransom, asking for his child. There will be another, before the end.",
-      "start": 110.62,
-      "end": 119.12,
-      "sentences": [
-        [
-          110.62,
-          115.7
-        ],
-        [
-          116,
-          119.12
-        ]
-      ],
-      "phonemes": "ɹᵻmˈɛmbɚ hˌɪm: ɐ fˈɑːðɚ wɪð ɐ ɹˈænsəm, ˈæskɪŋ fɔːɹ hɪz tʃˈaɪld. ðɛɹ wɪl biː ɐnˈʌðɚ, bᵻfˌoːɹ ðɪ ˈɛnd."
-    },
-    {
-      "scene": 4,
-      "pause": 2,
-      "start": 119.12,
-      "end": 121.12
     }
   ]
 }
