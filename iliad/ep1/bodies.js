@@ -17,6 +17,7 @@
 //   BODY.grazer(o)          a horse at pasture, o.up 0 (eating) to 1 (its head raised); BODY.clover(n, seed, t) what it eats
 //   BODY.athlete(i, q, what)  soldier i without his arms in any pose q; BODY.stand(hx, hy, near, far): legs for two feet that stay where they are;
 //                           BODY.held(q): where his near hand is; BODY.DISCUS. q.who: one of our people instead ('odysseus'); q.has, q.hasF: [turn, drawing] in his hands
+//                           q.who 'achilles' has his star; q.cloak, q.wind (how it blows), q.sword: the red sheath; q.blood 0 to 1: his open hands are red
 //   BODY.moves(keys, t)     a pose q between keys [time, q, how (a power: he speeds up; none: he starts and stops softly)]
 //   BODY.runner(i, o)       the same man at a run; o.d how far he has run, o.mode which arm is thrown up. BODY.achilles(o): lying with his back to us, o.b his breath
 //   BODY.stab(p, back)      a spear thrust, for soldier, trojan or hector; BODY.slain(i, s, o) falls by one on his back, BODY.fleeing(i, s, o) on his face; s: seconds since the blow

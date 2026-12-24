@@ -26,7 +26,7 @@ const T = {
 };
 
 // ---------------------------------------------------------------- who stands where
-const S = 1.1, SA = S * CAST.size('achilles'), STEP = 84, ACH = -110, AGA = 235, NES = 31, HAND = ACH + SA * 76, HIT = 44;
+const S = 1.1, SA = S * CAST.size('achilles'), ACH = -110, AGA = 235, NES = 31, HAND = ACH + SA * 76, HIT = 44;
 const MEN = [...[-742, -662, -582, -502].map((u) => [u, false]), ...[470, 550, 630, 710].map((u) => [u, true])];      // as in scenes 1, 6 and 7
 const MT = 3200, BAT = 5600, LON = 7200, TRO = 9400, CEN = 11800;
 const X = (u, rot = 0) => V.CX + V.R * Math.sin(clamp((u - rot) / V.R, -1.5, 1.5));
@@ -115,7 +115,7 @@ const PANEL = {
     { k: 'pri', u: TRO, s: 0.79, svg: priam() }, ...V.troy('tw', TRO - 660, TRO + 660, 3), word('ipri', TRO - 92, 450, 'ПРИАМ'), { k: 'bt0', u: TRO - 700, s: 1, svg: CAST.border() }, { k: 'bt1', u: TRO + 700, s: 1, svg: CAST.border() },
     // the centaurs
     ...RANGE.map((i) => ({ k: 'cf' + i, u: CEN + (i - 5) * 132, s: 1, svg: peak(i + 7, true) })), ...[-900, -760, -640, 720, 850, 990].map((d, i) => ({ k: 'cn' + i, u: CEN + d, s: 0.8, svg: peak(i + 60, false) })),
-    ...CENTAURS.map(([d, f], i) => ({ k: 'c' + i, u: CEN + d, flip: true, s: 0.98, svg: f() })), ...[[-60, 1], [-200, 6]].map(([d, m], i) => ({ k: 'l' + i, u: CEN + d, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, level: true }) })), { k: 'ne2', u: CEN - 400, svg: nestor() }, over('ine2', CEN - 392, 408, 'НЭСТОР'),
+    ...[[-60, 1], [-200, 6]].map(([d, m], i) => ({ k: 'l' + i, u: CEN + d, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, level: true }) })), ...CENTAURS.map(([d, f], i) => ({ k: 'c' + i, u: CEN + d, flip: true, s: 0.98, svg: f() })), { k: 'ne2', u: CEN - 400, svg: nestor() }, over('ine2', CEN - 392, 408, 'НЭСТОР'),
   ],
 };
 
@@ -125,12 +125,42 @@ function name(el, lit) {
   const s = el.firstChild.style;
   s.paintOrder = 'stroke'; s.stroke = 'var(--lit,#F1E6D2)'; s.strokeWidth = (3.4 * lit).toFixed(2); s.strokeLinejoin = 'round'; s.strokeOpacity = lit.toFixed(2); s.fillOpacity = lerp(0.72, 1, lit).toFixed(2);
 }
-const walk = (w, F, k, p, f) => { F[k].y = 704 + walkLegs(V, w.el[k], p, f); };
 const face = (F, k, p) => { const c = Math.cos(Math.PI * p); F[k].sx *= Math.abs(c) < 0.2 ? 0.2 * (p < 0.5 ? 1 : -1) : c; };       // p from 0 to 1: he turns round
 const flap = (el, f) => el.querySelectorAll('.wg').forEach((g, i) => setT(g, 'translate(0 -5) scale(1 ' + (i ? f * 0.95 : f).toFixed(3) + ') translate(0 5)'));
 const lie = (F, k, r, y) => { F[k].r = r; F[k].y = y; };
-const spear = (el, p, x0, y0) => { const h = [lerp(x0, x0 + 46, p), lerp(y0, y0 - 6, p)]; CAST.reach(el, 'fa', h, { turn: 80 }); setT(el.querySelector('.spr'), 'translate(' + n1(h[0]) + ' ' + n1(h[1]) + ')'); };
 const HOLD = [72, -150];
+
+// ---------------------------------------------------------------- whole bodies (bodies.js), in the place of the standing figures where somebody does more than speak
+const { whole } = BODY, { add } = FG;
+
+// ---- Achilles with the staff: back over his far leg, then his whole weight behind it; he stands over it, and sits down
+const HIS = { who: 'achilles', cloak: true, sword: 1 };
+const HURL = [
+  [T.raise, { hx: 0, hy: -131, near: [16], far: [-24], lean: 1, head: 0, armN: [58, 42], armF: [-22, 50], tn: 0, wind: 1 }],
+  [T.raise + 0.27, { hx: -17, hy: -124, near: [20, 0, 16], far: [-38], lean: -15, head: 8, armN: [150, 38], armF: [44, 38], tn: -36, wind: -3 }],
+  [T.throw - 0.14, { hx: -20, hy: -122, near: [22, 0, 20], far: [-38], lean: -18, head: 10, armN: [154, 40], armF: [50, 34], tn: -42, wind: -3 }],
+  [T.throw, { hx: 10, hy: -113, near: [46], far: [-42, 34], lean: 19, head: -8, armN: [92, 10], armF: [-44, 26], tn: -10, wind: 6 }, 1.8],
+  [T.throw + 0.12, { hx: 15, hy: -105, near: [46], far: [-42, 42], lean: 35, head: -18, armN: [36, 14], armF: [-60, 20], tn: 0, wind: 9 }, 0.7],
+  [T.hit + 0.42, { hx: 16, hy: -107, near: [46], far: [-42, 42], lean: 31, head: -17, armN: [24, 18], armF: [-40, 30], tn: 0, wind: 3 }],
+  [T.hit + 1.2, { hx: 27, hy: -130, near: [46], far: [6], lean: 2, head: 0, armN: [12, 32], armF: [-14, 44], tn: 0, wind: 0 }],
+  [T.sit, { hx: 27, hy: -130, near: [46], far: [6], lean: 2, head: 0, armN: [12, 32], armF: [-14, 44], tn: 0, wind: 0 }],
+  [T.sit + 0.34, { hx: 20, hy: -102, near: [56], far: [-18, 34], lean: 15, head: -2, armN: [22, 52], armF: [-8, 50], tn: 0, wind: 4 }],
+  [T.sit + 0.66, { hx: 10, hy: -73, near: [56], far: [-44, 60], lean: 9, head: 6, armN: [40, 58], armF: [-12, 58], tn: 0, wind: 0 }],
+  [T.nestor, { hx: 10, hy: -73, near: [56], far: [-44, 60], lean: 5, head: 10, armN: [40, 56], armF: [-12, 58], tn: 0, wind: 0 }],
+];
+const RISE = [
+  [T.up, { hx: 10, hy: -73, near: [56], far: [-44, 60], lean: 6, head: 4, armN: [40, 58], armF: [-12, 58], wind: 0 }],
+  [T.up + 0.22, { hx: 24, hy: -98, near: [54], far: [-24, 34], lean: 20, head: -10, armN: [20, 60], armF: [-20, 58], wind: 4 }],
+  [T.up + 0.5, { hx: 20, hy: -131, near: [30], far: [6], lean: 1, head: 0, armN: [8, 34], armF: [-6, 40], wind: 0 }], [T.up + 1, { hx: 0, hy: -131, near: [13], far: [-13], lean: 1, head: 0, armN: [8, 34], armF: [-6, 40], wind: 0 }],
+];
+const RELEASE = HURL[3][1], GONE = 2.52;                               // the staff leaves his hand there; how many whole steps of two he goes at the end
+
+// ---- the centaurs, unturned: the hind hooves stay where they are, the body rises at the hip (a, degrees), the fore legs beat
+const beast = (i, a, paw, na, fa, rock, bend = 0) => {
+  const beat = Math.sin(paw), legs = [[8 - a, -10 - a, 6 - a], [-6 - a, -18 - a, 2 - a], [lerp(6, 62, seg(a, 0, 14)) + 16 * beat, lerp(0, -26, seg(a, 0, 14)) - 14 * beat, lerp(6, -38, seg(a, 0, 14))], [lerp(18, 40, seg(a, 0, 14)) - 18 * beat, lerp(-14, -52, seg(a, 0, 14)) + 16 * beat, lerp(-10, -50, seg(a, 0, 14))]];
+  const svg = CAST.centaur({ old: i === 1, legs, add: '<g class="rk" transform="' + rock + '">' + (i ? PINE : ROCK) + '</g>' }), box = document.createElementNS('http://www.w3.org/2000/svg', 'g'); box.innerHTML = '<g transform="rotate(' + n1(-a) + ' -84 -118)">' + svg + '</g>';
+  CAST.reach(box, 'na', na); CAST.reach(box, 'fa', fa, { side: -1 }); setT(box.querySelector('.w-up'), 'rotate(' + n1(bend) + ' 0 -145)'); return box.innerHTML;
+};
 
 function anim(t, F, w) {
   const E_ = w.el, br = Math.sin(t * 2.4);
@@ -146,8 +176,8 @@ function anim(t, F, w) {
       CAST.reach(q, 'na', mix([44, -146], [84 + 3 * sway, -214 + 5 * sway], p)); CAST.reach(q, 'fa', mix([-26, -146], [58 - 3 * sway, -232 - 4 * sway], p), { side: -1 }); CAST.nod(q, -6 * p);
     }
     if (stands) {                                                       // everyone goes to the right: those on the left come past him
-      const d = 205 * Math.max(0, t - T.up - 0.55 - 0.07 * far); v.u += d; if (flip) v.sx *= -1; walk(w, F, 'v' + i, clamp(d / 30), t * 8.4 + i * 1.3);
-    }
+      const d = 205 * Math.max(0, t - T.up - 0.55 - 0.07 * far); v.u += d; if (flip) v.sx *= -1; whole(w, 'v' + i, BODY.soldier(i, { d: d / CAST.tall(i) + 23 * i, m: clamp(d / 30), t, bare: true }));
+    } else whole(w, 'v' + i, '');
   });
   const fl = F.b1; fl.u = 534 + 170 * t; fl.y = 338 - 10 * t; fl.op = t < T.drunk ? 1 : 0; fl.r = -6; flap(E_.b1, 0.18 + 0.82 * Math.cos(t * 9.5 + 1));
 
@@ -171,15 +201,20 @@ function anim(t, F, w) {
   CAST.nod(A, 1.6 * beat - 5 * between(t, T.swear + 0.4, T.day, 0.3) + 9 * between(t, T.sit + 0.3, T.king + 0.9, 0.6) + 7 * sulk * (1 - glare) + 8 * hot, Math.cos(Math.PI * sulk * (1 - glare)));
   setT(A.querySelector('.w-up'), 'translate(0 ' + n1(44 * sit) + ') rotate(' + n1(-7 * sit + 7 * hot) + ' 0 -120)'); A.querySelector('.w-legs').style.opacity = sit < 0.3 ? 1 : 0; A.querySelector('.w-kneel').style.opacity = sit < 0.3 ? 0 : 1;
   ach.r = 0.4 * br * (1 - sit);
-  const turnL = go(t, T.off - 0.25, T.off + 0.1), n = 7 * seg(t, T.off, T.end - 0.55) ** 0.94;                    // and he goes, in whole steps, the other way
-  if (turnL) { face(F, 'ach', turnL); ach.u = ACH - STEP * n; ach.y += SA * CAST.gait(A, STEP * n, STEP); }
+  const turnL = go(t, T.off - 0.25, T.off + 0.1), went = GONE * BODY.stride * seg(t, T.off, T.end - 0.5) ** 1.12, m = seg(t, T.off - 0.05, T.off + 0.3) * (1 - seg(t, T.end - 0.62, T.end - 0.5));                    // and he goes the other way
+  if (turnL) { face(F, 'ach', turnL); ach.u = ACH - SA * went; }
+  if (on(t, T.raise, T.nestor)) { const q = BODY.moves(HURL, t); ach.r = 0; whole(w, 'ach', BODY.athlete(0, { ...q, ...HIS, ...(t < T.throw ? { has: [q.tn, STICK] } : { handN: t < T.sit ? 'open' : 'fist' }) })); }
+  else if (off) {
+    const q = BODY.moves(RISE, t), p = BODY.phase(went), v = Math.sin(p * 2 * Math.PI); ach.r = 0;
+    whole(w, 'ach', BODY.athlete(0, { ...q, ...HIS, ...(t > T.off - 0.05 ? { legs: FG.walk(p, m), hy: undefined, hx: 0, lean: 1 + 7 * m, head: -3 * m, armN: [8 - 26 * m * v, 34 + 14 * m], armF: [-6 + 28 * m * v, 40 + 12 * m], wind: 9 * m } : {}) }));
+  } else whole(w, 'ach', '');
   ach.op = 1 - want2; F.gho.op = 0.9 * go(t, T.day + 0.3, T.day + 0.9) * (t < T.fall ? 1 : 0); if (F.gho.op) { CAST.use(E_.gho, 'na', 'staff', [66, -194], { turn: -4 }); CAST.draw(E_.gho, 0); CAST.nod(E_.gho, -5); }       // when they want him he is not there: only his outline, scratched
 
   // ---- the staff thrown down: it strikes the border, cracks it, falls over, rolls
   const st = F.stf; st.op = t >= T.throw ? 1 : 0;
   if (st.op) {
     const a = seg(t, T.throw, T.hit) ** 1.6, b = seg(t, T.hit, T.hit + 0.46), roll = eo(seg(t, T.hit + 0.5, T.hit + 1.9)), hop = 9 * Math.sin(Math.PI * seg(t, T.hit + 0.46, T.hit + 0.66)) + 3 * Math.sin(Math.PI * seg(t, T.hit + 0.66, T.hit + 0.8));
-    const low = SA * FOOT, lean = (r, foot) => [foot + low * Math.sin(r * RAD), 704 - low * Math.cos(r * RAD), r], P0 = [ACH + SA * 82, 704 - SA * 226, -8];
+    const low = SA * FOOT, lean = (r, foot) => [foot + low * Math.sin(r * RAD), 704 - low * Math.cos(r * RAD), r], h = BODY.held(RELEASE, 42), P0 = [ACH + SA * h[0], 704 + SA * h[1], RELEASE.tn];
     if (t < T.hit) [st.u, st.y, st.r] = mix(P0, lean(14, HIT), a);
     else { [st.u, st.y, st.r] = lean(lerp(14, 90, b * b), HIT - 84 * b * b); st.u += 26 * roll; st.y -= 6 * b * b + hop; st.r -= hop * 0.6; }       // (it stands on its foot for a moment, and the foot slips back)
     const f = roll * 4 * Math.PI, nl = E_.stf.querySelector('.nl'); setT(nl, 'translate(' + n1(3.2 * Math.sin(f)) + ' 0)'); nl.style.opacity = Math.cos(f) > -0.15 ? 1 : 0;
@@ -229,14 +264,16 @@ function anim(t, F, w) {
   RANGE.forEach((i) => { F['pf' + i].u += 0.22 * (w.rot - MT); F['cf' + i].u += 0.22 * (w.rot - CEN); });
 
   // ---- Hector goes through them
-  const WAY = T.you + 0.1 - T.fall, HX = lerp(HEC0, HEC1, seg(t, T.fall + 0.1, T.fall + 0.1 + WAY)); F.hec.u = HX; walk(w, F, 'hec', 1, t * 6.6); F.ihec.u = HX - 122;
-  let hitting = 0; FIGHT.forEach((f, i) => {
-    const o = F['k' + i], q = E_['k' + i], a = T.fall + 0.1 + (f.u + (f.run ? -10 : -30) - 190 - HEC0) / (HEC1 - HEC0) * WAY, p = seg(t, a, a + 0.62), fall = p * p; hitting = Math.max(hitting, bump(t, a - 0.22, a + 0.2));
-    if (f.run) { o.u += 34 * Math.max(0, Math.min(t, a) - T.fall) * 0.55 + 70 * p; if (p < 0.25) walk(w, F, 'k' + i, 1, t * 11 + i); const h = Math.sin(t * 11 + i); CAST.reach(q, 'na', mix([62, -176 + 10 * h], [70, -250], p)); CAST.reach(q, 'fa', mix([-48, -176 - 10 * h], [30, -270], p), { side: p > 0.3 ? -1 : 1 }); CAST.nod(q, 0, p < 0.3 && t > a - 1.2 ? -1 : 1); }
-    else { o.u -= 8 * Math.max(0, a - t); spear(q, (0.5 + 0.5 * Math.sin(t * 5 + i)) * (1 - p), -42, -150); if (p > 0) { CAST.nod(q, -26 * p); setT(q.querySelector('.spr'), 'translate(' + n1(-42 - 14 * p) + ' ' + n1(-150 + 20 * p) + ') rotate(' + n1(-88 * p) + ')'); } o.u += 34 * p; }
-    if (p > 0) { const bounce = 3 * Math.sin(Math.PI * seg(t, a + 0.62, a + 0.8)); o.r = (f.run ? 87 : 85) * fall - bounce; o.y = 704 - (f.run ? 34 : 26) * fall - 22 * (i % 3 === 2 ? 1 : 0) * fall; const eye = q.querySelector('.hd .open'); if (eye) setT(eye, 'translate(18 -30) scale(1 ' + n1(Math.max(0.12, 1 - 1.4 * p)) + ') translate(-18 30)'); }
-  });
-  spear(E_.hec, hitting, -48, -150); F.hec.r = 3 * hitting; F.hec.y -= 1;
+  const WAY = T.you + 0.1 - T.fall, HX = lerp(HEC0, HEC1, seg(t, T.fall + 0.1, T.fall + 0.1 + WAY)); F.hec.u = HX; F.ihec.u = HX - 122;
+  if (on(t, T.fall - 0.1, T.you + 1.1)) {
+    let hitting = 0, back = 0; FIGHT.forEach((f, i) => {
+      const o = F['k' + i], a = T.fall + 0.1 + (f.u + (f.run ? -10 : -30) - 190 - HEC0) / (HEC1 - HEC0) * WAY, s = t - a, p = seg(s, 0, 0.61);
+      hitting = Math.max(hitting, seg(s, -0.16, 0) ** 2 * (1 - go(s, 0.1, 0.42))); back = Math.max(back, bump(s, -0.5, 0));
+      o.u += f.run ? 15 * Math.max(0, Math.min(t, a - 0.45) - T.fall) * 0.5 - 40 + 78 * seg(s, -0.45, 0) ** 1.6 + 62 * eo(p) : 26 * eo(p); o.y -= 22 * (i % 3 === 2 ? 1 : 0) * p * p;
+      whole(w, 'k' + i, BODY[f.run ? 'fleeing' : 'slain'](f.m, s, { t }), clamp(3 * (s - 0.3)));
+    });
+    whole(w, 'hec', BODY.hector({ d: (HX - HEC0) / 1.03, m: 1, t, ...BODY.stab(hitting,back * (1 - hitting)) }));
+  }
   DEAD.forEach(([, m, h, r], i) => { const k = 'd' + i, q = E_[k]; lie(F, k, r, 704 - 25 - h); V.stride([q.querySelector('.wl-a'), q.querySelector('.wl-b')], 0.25 + 0.5 * hash(i, 3)); CAST.reach(q, 'na', [[60, -262], [70, -200], [44, -146]][i % 3]); CAST.reach(q, 'fa', [[-30, -146], [-62, -232], [-50, -262]][i % 3]); CAST.nod(q, -14 + 20 * hash(i, 4)); setT(q.querySelector('.hd .open'), 'translate(18 -30) scale(1 .14) translate(-18 30)'); });
 
   // ---- the king alone
@@ -250,8 +287,20 @@ function anim(t, F, w) {
 
   // ---- better men than these, and they listened to him
   const hush = go(t, T.listened - 0.1, T.listened + 0.5), tt = t < T.listened ? t : lerp(T.listened, T.listened + 0.35, seg(t, T.listened, T.listened + 0.5));
-  CENTAURS.forEach(([d], i) => { const o = F['c' + i], q = E_['c' + i], s = Math.sin(tt * 4.6 + i * 2); o.r = 4 + 5 * s; o.y -= 6 + 7 * s; o.u = CEN + d - 26 * s + 40 * hush; setT(q.querySelector('.rk'), i ? 'translate(68 -252) rotate(' + n1(64 + 14 * s) + ')' : 'translate(' + n1(64 + 4 * s) + ' ' + n1(-291 - 5 * s) + ') rotate(' + n1(6 * s) + ')'); CAST.reach(q, 'fa', i ? [44, -178] : [44, -266 - 4 * s], { side: -1 }); });
-  [0, 1].forEach((i) => { const o = F['l' + i], q = E_['l' + i], s = Math.sin(tt * 5.2 + i * 1.8); spear(q, (0.5 + 0.5 * s) * (1 - hush), -42, -150); o.u += 12 * s * (1 - hush) - 14 * i; o.r = 3 * s * (1 - hush); CAST.nod(q, 0, Math.cos(Math.PI * hush)); });
+  if (on(t, T.fought - 0.1, T.so + 0.1)) {
+    // the rock comes down on the shield (ROCKS), he springs up under it and drives the beast back (T.fought + 3.1), and then they hear the old man and it stands on four feet again
+    const down = T.fought + 2.2, up = T.fought + 3.1, hit = seg(tt, down - 0.2, down) ** 2 * (1 - go(tt, down + 0.16, down + 0.62)), low = go(tt, down - 0.05, down + 0.1) * (1 - go(tt, up - 0.24, up - 0.02)), first = seg(tt, T.fought + 0.9, T.fought + 1.1) ** 2 * (1 - go(tt, T.fought + 1.25, T.fought + 1.6)), blow = Math.max(hit, first);
+    const drive = seg(tt, up - 0.16, up) ** 2 * (1 - 0.5 * go(tt, up + 0.1, up + 0.5)), rear = (18 + 2 * Math.sin(tt * 3)) * (1 - 0.8 * blow) + 5 * drive, stoop = go(t, T.listened + 0.2, T.listened + 0.45), a0 = lerp(rear, 0, stoop), sink = go(t, T.listened + 0.35, T.listened + 0.95);
+    const R0 = mix(mix([52, -282], [100, -244], blow), [56, -170], sink);
+    F.c0.u += -8 * blow + 26 * drive + 46 * stoop; whole(w, 'c0', beast(0, a0, tt * 9, add(R0, [12, 34]), add(R0, [-14, 30]), 'translate(' + n1(R0[0]) + ' ' + n1(R0[1]) + ') rotate(' + n1(-14 + 40 * blow) + ')', 16 * blow - 6 * drive + 0.7 * a0));
+    const sw = Math.sin(tt * 3.4 + 0.6), land = 0.5 - 0.5 * Math.cos((tt - T.fought - 2.55) * 3.4), a1 = lerp(20 * land, 0, stoop), P1 = mix([62, -252], [66, -206], sink);
+    F.c1.u += -14 * sw + 18 * stoop; whole(w, 'c1', beast(1, a1, tt * 8 + 1, add(P1, [3, 3]), add(P1, [-22, 40]), 'translate(' + n1(P1[0]) + ' ' + n1(P1[1]) + ') rotate(' + n1(lerp(62 + 18 * sw, 82, sink)) + ')', 6 * sw + 0.6 * a1));
+    const S0 = { ...BODY.stand(0, -121, [32], [-36]), lean: 6, head: -10, arm: [118, 70], armN: [58, 72], sp: -8 }, S1 = { ...BODY.stand(-8, -84, [36], [-46, 44]), lean: -8, head: -16, arm: [60, 60], armN: [104, 38], sp: -28 }, S2 = { ...BODY.stand(14, -118, [50], [-40, 22]), lean: 17, head: -20, arm: [122, 14], armN: [74, 34], sp: -22 }, S3 = { ...BODY.stand(0, -131, [13], [-13]), lean: 0, head: 0, arm: [32, 95], armN: [22, 78], sp: -83 };
+    const show = (m, q, o = {}) => BODY.soldier(m, { m: 0, t, legs: q.legs, hy: q.hy, lean: q.lean, head: q.head, arm: q.arm, armN: q.armN, spear: [q.sp, 124, 160], ...o }), P = (A, B, p) => BODY.moves([[0, A], [1, B]], p);
+    whole(w, 'l0', show(1, P(P(P(S0, S1, Math.max(low, 0.5 * first)), S2, drive), S3, hush)));
+    const jab = seg((tt * 0.8) % 1, 0.5, 0.64) ** 2 * (1 - go((tt * 0.8) % 1, 0.68, 0.95)), J0 = { ...BODY.stand(-8, -120, [28], [-42]), lean: -1, head: -4, arm: [124, 82], armN: [40, 76], sp: -4 }, J1 = { ...BODY.stand(14, -112, [46], [-42, 28]), lean: 17, head: -12, arm: [98, 12], armN: [44, 66], sp: -2 };
+    F.l1.u -= 14; whole(w, 'l1', show(6, P(P(J0, J1, jab), S3, hush)));
+  }
   const M = E_.ne2; F.ne2.op = t > T.listened - 0.4 ? 1 : 0; F.ne2.u += -120 * (1 - go(t, T.listened - 0.35, T.listened + 0.4)); M.querySelector('.stick').style.opacity = 0; CAST.use(M, 'na', 'open', [84, -196 + 6 * nb]); CAST.use(M, 'fa', 'open', [-40, -150], { side: -1 }); CAST.nod(M, 2 * nb); F.ine2.op = go(t, T.listened + 0.3, T.listened + 0.7);
 
   // ---- the names
@@ -276,7 +325,7 @@ const SHOTS = [
   [T.better, 0, [2.5, 60, 520], [2.6, 60, 516]], [T.fought, CEN - 640, [1.75, CEN - 640, 530], [1.85, CEN + 90, 530], CEN + 90, 1.2], [T.fought + 1.2, CEN + 90, [1.85, CEN + 90, 530], [1.95, CEN + 110, 530]], [T.listened - 0.35, CEN + 90, [1.95, CEN + 110, 530], [1.95, CEN - 210, 530], CEN - 190, 0.8],
   [T.so, 0, [2.3, 60, 530], [2.4, 60, 526]], [T.girl - 0.1, 0, [2.9, 120, 540], [2.8, 84, 540]], [T.king, 0, [2.7, -40, 530], [2.9, -44, 530]],
   [T.yes, 0, [3.0, 196, 470], [3.15, 190, 466]], [T.orders - 0.1, 0, [3.7, 172, 440], [4.0, 168, 436]],
-  [T.up, 0, [1.75, 0, 540], [1.75, 0, 540]], [T.off + 0.25, 0, [1.75, 0, 540], [1.95, ACH - 7 * STEP + 10, 536], ACH - 7 * STEP + 10, T.end - 0.75 - T.off],
+  [T.up, 0, [1.75, 0, 540], [1.75, 0, 540]], [T.off + 0.25, 0, [1.75, 0, 540], [1.95, ACH - SA * GONE * BODY.stride + 10, 536], ACH - SA * GONE * BODY.stride + 10, T.end - 0.75 - T.off],
 ];
 
 kit.scene('s8', {

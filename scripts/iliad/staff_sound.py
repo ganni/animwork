@@ -98,7 +98,7 @@ scratch(DAY + 0.3, 1.0, 1.1, -0.1)                                              
 # ---------------------------------------------------------------- Hector
 s.turn(FALL, 1.3, 1.2)
 s.bed(noise(38, 110), 0.028, (0, 0), (FALL + 0.1, 0), (FALL + 0.8, 1), (YOU - 0.1, 1), (YOU + 0.5, 0), (999, 0))
-s.steps(FALL + 0.3, YOU, 0.476, 1.5, -0.1, 0.1)
+s.steps(FALL + 0.55, YOU, 0.776, 1.6, -0.1, 0.1)                                                  # (when his feet come down: BODY's stride)
 for i in range(6):                                                                                # the men he comes to, as in FIGHT
     u = -190 + 122 * i - (40 if i % 2 else 0)
     t = FALL + 0.1 + (u - (10 if i % 2 else 30) - 190 + 560) / 770 * (YOU + 0.1 - FALL)
@@ -168,7 +168,7 @@ for t in rng.uniform(UP + 0.1, UP + 0.9, 14):
 for t in (UP + 0.25, UP + 0.45, UP + 0.7):
     s.shield(t, 0.7, rng.uniform(-0.7, 0.7))
 s.steps(UP + 0.6, UP + 2.6, 0.16, 0.6, 0.2, 0.9, 3)
-s.steps(OFF + 0.2, END - 0.5, 0.40, 1.25, -0.1, -0.1)
+s.steps(OFF + 0.38, END - 0.4, 0.51, 1.35, -0.1, -0.1)
 s.turn(OFF + 0.2, 2.6, 0.8)
 
 s.write()
