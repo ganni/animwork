@@ -93,7 +93,7 @@ s.add(ring(0.9, (1318, 1, 0.20), (2637, 0.4, 0.12)), 0.0045, 0.0, WIFE + 0.5)   
 for i in range(8):
     scratch(NOTHING + 0.1 + 0.1 * i, 0.42, 0.75, -0.7 if i < 4 else 0.7)
 s.turn(PRIZE, 1.4)
-s.add(ring(1.4, (392, 1, 0.26), (901, 0.6, 0.18), (1607, 0.3, 0.09)), 0.020, 0.1, PRIZE + 1.45)      # it is set down before him
+s.add(ring(1.4, (392, 1, 0.26), (901, 0.6, 0.18), (1607, 0.3, 0.09)), 0.020, 0.1, PRIZE + 1.45)      # it is put into his hands
 s.shout(PRIZE + 1.8, 1.5, 0.75)
 for i in range(6):                                                                                # spears on the ground
     t = PRIZE + 1.9 + 0.604 * i
@@ -102,6 +102,8 @@ for i in range(6):                                                              
             s.add(thud(rng.uniform(85, 115), 0.18), 0.026, rng.uniform(-0.8, 0.8), t + rng.uniform(0, 0.05))
 s.add(puff(300, 1700, 0.9, 0.4), 0.014, 0.4, LOSE + 0.5)                                         # it is dragged away, and they turn their backs
 s.steps(LOSE + 0.9, LOSE + 1.6, 0.17, 0.7, -0.4, 0.4, 2)
+s.steps(LOSE + 1.6, LOSE + 2.9, 0.30, 0.5, -0.8, -0.9, 2)                                        # and go, to both sides
+s.steps(LOSE + 1.7, LOSE + 2.9, 0.30, 0.5, 0.8, 0.9, 2)
 for i, t in enumerate((THREE - 0.5, THREE - 0.15, THREE + 0.2, FOUR)):
     scratch(t, 0.5, 1.1, -0.4)
 s.add(puff(300, 2000, 0.7, 0.7), 0.018, 0.2, COME + 0.7)                                         # the staff comes down
@@ -127,8 +129,11 @@ s.bed(noise(36, 95), 0.022, (0, 0), (HILLS + 0.8, 0), (SEA, 1), (DOG - 0.12, 0.8
 s.shore((0, 0), (SEA - 0.8, 0), (SEA + 0.9, 1.5), (DOG - 0.12, 1.7), (DOG + 0.05, 0), (999, 0))       # and all of it is cut off
 s.add(puff(120, 2400, 1.8, 0.6, 1.2), 0.040, 0, SEA)
 scratch(FACE, 0.75, 1.5, 0.1)
+s.steps(DOG + 0.32, DOG + 0.4, 1, 1.5, -0.1)                                                      # his foot, a step nearer to the king
 s.add(puff(70, 260, 0.8, 0.3, 1.2) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 31 * np.arange(int(0.8 * SR)) / SR))), 0.026, 0.1, FACE + 0.35)        # very low, a dog
-s.add(thud(58, 0.7), 0.10, 0, HANDS + 0.4)
+s.add(thud(58, 0.7), 0.10, 0, HANDS + 0.4)                                                       # the blow, and the man of Troy on the ground with his shield
+s.add(thud(82, 0.4), 0.060, 0.3, HANDS + 0.97)
+s.add(ring(0.5, (1180, 1, 0.09), (2870, 0.5, 0.05)), 0.012, 0.3, HANDS + 0.99)
 for i, f in enumerate((420, 0, 510, 0, 380, 455)):                                                # his prizes, one on another
     t = GREAT + 0.18 + 0.16 * i
     s.add(ring(1.2, (f, 1, 0.20), (f * 2.3, 0.6, 0.14), (f * 4.1, 0.3, 0.07)) if f else puff(90, 700, 0.18, 0.08), 0.018, -0.3 + 0.1 * i, t)

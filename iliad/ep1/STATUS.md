@@ -4,14 +4,14 @@ Rough cut, 2026-12-23: `renders/iliad/ep1/ep1_rough_v15.mp4`, 17:11, half size, 
 
 | # | Scene | World | Starts | Length | Script | State |
 |---|---|---|---|---|---|---|
-| 1 | The sword | Vase | 0:00 | 0:38 | 0:35 | Made, with sound, verdict awaited |
+| 1 | The sword | Vase | 0:00 | 0:38 | 0:35 | Made, with sound, verdict awaited. Mended since v15 (`renders/iliad/ep1_sword_dev.mp4`: he leans into the draw, her hand throws him back; it is scene 7's code, so a change there changes this one too) |
 | 2 | The wrath | Vase | 0:38 | 1:21 | 1:05 | Made, with sound (`renders/iliad/ep1_wrath_dev.mp4`), verdict awaited; not in the cut yet, v15 still shows the rough one |
 | 3 | The father | Vase | 1:59 | 1:11 | 1:05 | Made, with sound |
 | 4 | The shore | 3D | 3:11 | 0:52 | 0:40 | Made at half size, with sound |
 | 5 | The arrows | Vase | 4:02 | 0:41 | 0:25 | Made, with sound, verdict awaited |
-| 6 | The assembly | Vase | 4:43 | 2:48 | 2:45 | Made, with sound, verdict awaited |
-| 7 | The hand | Vase | 7:31 | 0:59 | 0:45 | Made, with sound, verdict awaited |
-| 8 | The staff | Vase | 8:30 | 1:19 | 1:15 | Made, with sound, verdict awaited |
+| 6 | The assembly | Vase | 4:43 | 2:48 | 2:45 | Made, with sound, verdict awaited. Mended since v15 (`renders/iliad/ep1_assembly_dev.mp4`: the prize is lifted and pulled away, a fight at "my hands do the work", Achilles speaks with his whole back) |
+| 7 | The hand | Vase | 7:31 | 0:59 | 0:45 | Made, with sound, verdict awaited. Mended since v15 (`renders/iliad/ep1_hand_dev.mp4`: the same lean and jerk as in 1) |
+| 8 | The staff | Vase | 8:30 | 1:19 | 1:15 | Made, with sound, verdict awaited. Mended since v15 (`renders/iliad/ep1_staff_dev.mp4`: Hector and the men he kills, the throw, the centaurs, all with the whole body; Hector's white rim) |
 | 9 | Briseis | Vase | 9:50 | 0:59 | 0:40 | Made, with sound, verdict awaited (moved from 3D to the vase on 2026-12-23) |
 | 10 | The mother | 3D | 10:48 | 1:24 | 1:15 | Made at half size, with sound (`renders/iliad/mother/mother_dev.mp4`), verdict awaited. The quick grey version is `mother_grey_v2.mp4` beside it |
 | 11 | The daughter | Vase | 12:12 | 0:29 | 0:25 | Made, with sound (`renders/iliad/ep1_daughter_dev.mp4`), verdict awaited; not in the cut yet, v15 still shows the rough one |
@@ -20,10 +20,10 @@ Rough cut, 2026-12-23: `renders/iliad/ep1/ep1_rough_v15.mp4`, 17:11, half size, 
 | 14 | The ships | Vase | 15:44 | 0:54 | 0:45 | Made, with sound; the user loves it. Mended since v15 (`renders/iliad/ep1_ships_dev.mp4`: each leader's own sails, fleets with the right number of ships, a solid gate, Hector's white rim) |
 | 15 | The one who stayed | Vase | 16:39 | 0:32 | 0:25 | Made, with sound (`renders/iliad/ep1_stayed_dev.mp4`), verdict awaited; not in the cut yet, v15 still shows the rough one |
 
-Made: all fifteen scenes, at half size. Scenes 2, 11 and 15 are not in a cut yet. Scene 8 has to be rendered again some day, for Hector's white rim.
+Made: all fifteen scenes, at half size. Scenes 2, 11 and 15 are not in a cut yet.
 
 - Looks: 23 people, each with their own black shape. `people.js` drew them first; `people_fine.js` draws them again on the same joints, with muscles, folds, real hands and faces, and is loaded after it. `cast.js` is what moves them. Every vase scene, finished or rough, takes its people from there: a change to one of them is a change in all scenes, which then have to be rendered again.
-- Whole bodies in movement are in `iliad/ep1/bodies.js` (`BODY`): walking and running men whose feet keep to the ground, a blow, a throw, ships, horses, the lying Achilles of 15. Use it wherever somebody of `CAST` would only move his arms; `whole()` in `dream.js` puts such a body in the place of a standing figure. Helen, Paris and Peleus are in the finer hand since scene 2. Since scene 13 Thersites is in the finer hand (`P.thersites`: he stands or sits on the ground, `.welt` is the mark on his back), and `P.agamemnon({ bust: true })` is the king from the hips up, for a bed.
+- Whole bodies in movement are in `iliad/ep1/bodies.js` (`BODY`): walking and running men whose feet keep to the ground, a blow, a throw, ships, horses, the lying Achilles of 15. Use it wherever somebody of `CAST` would only move his arms; `BODY.whole(w, k, svg)` puts such a body in the place of a standing figure (13 has its own copy of it). A fight is `BODY.stab`, `BODY.slain` and `BODY.fleeing` (8 and 6). Helen, Paris and Peleus are in the finer hand since scene 2. Since scene 13 Thersites is in the finer hand (`P.thersites`: he stands or sits on the ground, `.welt` is the mark on his back), and `P.agamemnon({ bust: true })` is the king from the hips up, for a bed.
 - The gods since scene 12: Zeus sits (`P.zeus`, his throne can be left out), and his locks hang when he nods (`CAST.mane`); Thetis stands or kneels (`CAST.kneel`); `CAST.sitter(name)` is a god on a stool; `CAST.head(name)` only a head, its zero still at the feet.
 - The army is `CAST.soldier(i)`: eight heads, eight shields, no two men beside each other alike, and the same man in the same place in 1, 6, 7 and 8. He sits, stands, walks, and lies dead (`CAST.fallen(i)`, eyes shut).
 - An arm in the finer hand is an outline with lines in it, not a line that can be given two ends: move it with `CAST.reach` or `CAST.lay`, never by setting `d`.
