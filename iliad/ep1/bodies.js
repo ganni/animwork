@@ -232,10 +232,10 @@ window.BODY = (() => {
   const LOWER = [[0.34, { hx: -2, hy: -119, near: [42, 0, 0], far: [-60, 34, 12], lean: 11, head: -5 }], [0.72, { hx: -8, hy: -93, near: [42, 0, 0], far: [-78, 58, 0], lean: 12, head: -7 }], [1, { hx: -14, hy: -82, near: [42, 0, 0], far: [-80, 66, 0], lean: 1, head: 0 }]];
   const REACHES = (() => { let d = 0, a = -99; for (let i = 0; i < 100; i++) { const [n, f] = FG.walk(phase(i / 100 * stride), 1), k = n[0] - f[0]; if (k > a) { a = k; d = i / 100 * stride; } } return d; })();       // where in his step his near foot is farthest forward
   const STEP = (() => { const legs = FG.walk(phase(REACHES), 1), hy = FG.hipY(...legs), foot = (l, off) => { const [x, y] = FG.legGeo(l).A, c = Math.cos(l[2] * R), s = Math.sin(l[2] * R); return [x + off, l[2], Math.max(0, -Math.max(-8 * s + 9 * c, 25 * s + 9 * c) - hy - y)]; }; return { hx: 0, hy, near: foot(legs[0], 3), far: foot(legs[1], -2), lean: 4, head: 0 }; })();      // and how he stands then, as stand() wants it
-  function kneels(i, p, { t = 0, far } = {}) {
-    if (far) return soldier(i, { d: REACHES - far, t, bare: true, arm: [-30, 62] });
+  function kneels(i, p, { t = 0, far, low = 0 } = {}) {                  // (low: how far his head hangs)
+    if (far) return soldier(i, { d: REACHES - far, t, bare: true, arm: [-30, 62], ...(low ? { head: low } : {}) });
     const q = moves([[0, far == null ? WIDE : STEP], ...LOWER], p);
-    return '<g transform="translate(' + f1(q.hx) + ' 0)">' + soldier(i, { ...stand(q.hx, q.hy, q.near, q.far), lean: q.lean, head: q.head, m: 0, t, bare: true, arm: [-30, 62] }) + '</g>';
+    return '<g transform="translate(' + f1(q.hx) + ' 0)">' + soldier(i, { ...stand(q.hx, q.hy, q.near, q.far), lean: q.lean, head: q.head + low, m: 0, t, bare: true, arm: [-30, 62] }) + '</g>';
   }
   // puts a body in the place of figure k of a scene (its own drawing is hidden); '' gives the figure back. It gives the group, for its eye (shut 0 to 1)
   function whole(w, k, svg, shut = 0) {

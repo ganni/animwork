@@ -19,9 +19,11 @@ L, E = s.L, s.E
 # as in assembly.js
 SEER, SWALLOW, BACK, MEAN, HE, PLAGUE = L(0, 1) - 0.25, L(1, 1) + 1.5, L(1, 1) + 3.55, L(2, 2) + 0.95, L(3) - 0.35, L(3, 1) - 0.2
 RISE, EYES, UP, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE = E(3) + 0.35, E(3) + 2.0, E(3) + 3.5, L(4, 2) - 0.1, L(5) - 0.25, L(5, 1) - 0.15, L(5, 2) - 0.2, L(6) - 0.35, L(6, 1) - 0.2
-WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN = L(7) - 0.35, 92.75, 94.5, L(8, 1) - 0.1, 101.45, 102.35, 103.35, E(8) + 0.1
-WHAT, CATTLE, HILLS, SEA, DOG, FACE, HANDS, GREAT, SMALL, HOME, AWAY = L(9) - 0.4, L(9, 1) - 0.2, L(9, 2) - 0.6, 118.7, L(9, 3) - 0.1, 121.95, L(9, 4) + 0.05, 127.55, 129.75, L(10) - 0.55, L(10) + 0.75
-RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL = L(11) - 0.35, L(11, 2) - 0.05, 145.35, L(11, 3) - 0.1, L(12) - 0.4, L(12, 1) - 0.15, 159.05, 160.75, 162.05, E(12) + 0.05
+WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN = L(7) - 0.35, L(7, 1) + 3, L(7, 1) + 4.75, L(8, 1) - 0.1, L(8, 1) + 2.18, L(8, 1) + 3.08, L(8, 1) + 4.08, E(8) + 0.1
+WHAT, CATTLE, HILLS, SEA, DOG, FACE = L(9) - 0.4, L(9, 1) - 0.2, L(9, 2) - 0.6, L(9, 2) + 4.46, L(9, 3) - 0.1, L(9, 3) + 0.76
+FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY = L(9, 5) - 0.1, L(9, 5) + 1.74, L(9, 6) + 0.05, L(9, 6) + 2.06, L(9, 6) + 4.26, L(10) - 0.55, L(10) + 0.75
+RUN, OTHERS, ZEUS, SHIPS, BUT, HUT = L(11) - 0.35, L(11, 2) - 0.05, L(11, 2) + 2.19, L(11, 3) - 0.1, L(12) - 0.4, L(12, 1) - 0.15
+TAKE, YOUR, GREATER, STILL = L(12, 1) + 2.56, L(12, 1) + 4.26, L(12, 1) + 5.56, E(12) + 0.05
 END = s.end
 
 
@@ -39,7 +41,7 @@ def breath(t, gain=1.0):
 
 
 # ---------------------------------------------------------------- the place
-away = [(PLAGUE, RISE), (PRIZE, WHERE), (CATTLE, DOG), (HANDS, HOME), (HUT, YOUR)]                  # the vase is turned to somewhere else
+away = [(PLAGUE, RISE), (PRIZE, WHERE), (CATTLE, DOG), (FOUGHT, HOME), (HUT, YOUR)]                # the vase is turned to somewhere else
 
 
 def camp(*keys):
@@ -93,17 +95,25 @@ s.add(ring(0.9, (1318, 1, 0.20), (2637, 0.4, 0.12)), 0.0045, 0.0, WIFE + 0.5)   
 for i in range(8):
     scratch(NOTHING + 0.1 + 0.1 * i, 0.42, 0.75, -0.7 if i < 4 else 0.7)
 s.turn(PRIZE, 1.4)
-s.add(ring(1.4, (392, 1, 0.26), (901, 0.6, 0.18), (1607, 0.3, 0.09)), 0.020, 0.1, PRIZE + 1.45)      # it is put into his hands
-s.shout(PRIZE + 1.8, 1.5, 0.75)
-for i in range(6):                                                                                # spears on the ground
-    t = PRIZE + 1.9 + 0.604 * i
-    if t < LOSE - 0.3:
-        for _ in range(4):
-            s.add(thud(rng.uniform(85, 115), 0.18), 0.026, rng.uniform(-0.8, 0.8), t + rng.uniform(0, 0.05))
-s.add(puff(300, 1700, 0.9, 0.4), 0.014, 0.4, LOSE + 0.5)                                         # it is dragged away, and they turn their backs
-s.steps(LOSE + 0.9, LOSE + 1.6, 0.17, 0.7, -0.4, 0.4, 2)
-s.steps(LOSE + 1.6, LOSE + 2.9, 0.30, 0.5, -0.8, -0.9, 2)                                        # and go, to both sides
-s.steps(LOSE + 1.7, LOSE + 2.9, 0.30, 0.5, 0.8, 0.9, 2)
+s.steps(PRIZE + 0.7, PRIZE + 2.2, 0.46, 0.7, 0.3, -0.05)                                          # a man of the ranks brings her
+s.add(puff(300, 2100, 0.5, 0.4, 1.3), 0.014, -0.1, PRIZE + 1.9)                                   # her hand is laid in his
+s.shout(PRIZE + 2.6, 1.5, 0.75)
+
+
+def spears(t, gain=1.0):
+    """Four spears strike the ground, not quite together."""
+    for _ in range(4):
+        s.add(thud(rng.uniform(85, 115), 0.18), 0.026 * gain, rng.uniform(-0.8, 0.8), t + rng.uniform(0, 0.05))
+
+
+for i in range(6):                                                                                # the army says what he is worth
+    if PRIZE + 2.7 + 0.604 * i < LOSE - 0.3:
+        spears(PRIZE + 2.7 + 0.604 * i)
+s.steps(PRIZE + 3.6, PRIZE + 5.7, 0.52, 0.4, 0.0, 0.3)                                            # the man goes back to the king's side
+s.add(puff(300, 2100, 0.6, 0.4, 1.3), 0.014, 0.35, LOSE + 0.2)                                    # and leads the other one away; no spears now
+s.steps(LOSE + 0.6, WHERE - 0.3, 0.46, 0.7, 0.35, 0.9)
+s.steps(LOSE + 1.2, LOSE + 3.4, 0.30, 0.6, 0.7, 0.95, 2)                                          # the ranks turn their backs on him
+s.shore((0, 0), (LOSE + 1.6, 0), (LOSE + 3.2, 0.5), (WHERE - 0.25, 0.5), (WHERE, 0), (999, 0))    # and round him there is only the sea
 for i, t in enumerate((THREE - 0.5, THREE - 0.15, THREE + 0.2, FOUR)):
     scratch(t, 0.5, 1.1, -0.4)
 s.add(puff(300, 2000, 0.7, 0.7), 0.018, 0.2, COME + 0.7)                                         # the staff comes down
@@ -131,7 +141,10 @@ s.add(puff(120, 2400, 1.8, 0.6, 1.2), 0.040, 0, SEA)
 scratch(FACE, 0.75, 1.5, 0.1)
 s.steps(DOG + 0.32, DOG + 0.4, 1, 1.5, -0.1)                                                      # his foot, a step nearer to the king
 s.add(puff(70, 260, 0.8, 0.3, 1.2) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 31 * np.arange(int(0.8 * SR)) / SR))), 0.026, 0.1, FACE + 0.35)        # very low, a dog
-s.add(thud(58, 0.7), 0.10, 0, HANDS + 0.4)                                                       # the blow, and the man of Troy on the ground with his shield
+s.steps(FOUGHT + 0.5, GAVE + 0.2, 0.46, 0.6, 0.45, 0.25)                                          # the giving again, close: she is brought, the spears, once
+s.add(puff(300, 2100, 0.5, 0.4, 1.3), 0.013, 0.0, GAVE - 0.05)
+spears(GAVE + 0.95, 0.9)
+s.add(thud(58, 0.7), 0.10, 0, HANDS + 0.4)                                                     # the blow, and the man of Troy on the ground with his shield
 s.add(thud(82, 0.4), 0.060, 0.3, HANDS + 0.97)
 s.add(ring(0.5, (1180, 1, 0.09), (2870, 0.5, 0.05)), 0.012, 0.3, HANDS + 0.99)
 for i, f in enumerate((420, 0, 510, 0, 380, 455)):                                                # his prizes, one on another

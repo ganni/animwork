@@ -4,6 +4,7 @@
 //   The staff is the scene: it is put into his hand, it was a tree, he swears by it, he throws it down, and it lies between them until they go.
 //   Its leaves are the only green thing in the episode, and the green goes out of them.
 //   As in scene 6, what is only said is scratched in the clay (the cup, the hound, the deer), or it is far round the vase, and the vase turns.
+//   At the end he stands up and says it to all of them: they gave her to him, and they have taken her back; and one after another they look down.
 //   Briseis too, whom they speak of and nobody looks at: as large as they are, only in line, between the two men. In scene 9 she comes in colour.
 //   It begins in the arrangement with which scene 7 ends.
 //   u 0 the ring    3200 the mountain where it grew    5600 Hector    7200 the king alone    9400 Priam's wall    11800 the centaurs
@@ -23,7 +24,7 @@ const T = {
   stump: 9.62, cut: 11.35, bronze: 12.8, leaves: 13.05, bark: 14.55, never: 16.45, swear: 19.0, day: 21.0, fall: 24.35, you: 30.4, tear: 31.95, honour: 34.05, best: 36.0,
   raise: 38.02, throw: 38.5, hit: 38.78, sit: 40.25,
   nestor: 41.55, oldest: 45.1, priam: 47.45, hear: 50.3, better: 52.3, fought: 54.75, listened: 58.3, so: 60.35, call: 63.6, girl: 65.5, army: 68.0, gave: 68.95, king: 70.62,
-  yes: 75.625, orders: 79.025, up: 81.825, off: 82.425, end: END,
+  yes: 75.625, orders: 79.025, rise: 82.1, all: 82.65, back: 85.55, down: 89.9, up: 93.575, off: 94.175, end: END,
 };
 
 // ---------------------------------------------------------------- who stands where
@@ -155,9 +156,9 @@ const HURL = [
   [T.nestor, { hx: 10, hy: -73, near: [56], far: [-44, 60], lean: 5, head: 10, armN: [40, 56], armF: [-12, 58], tn: 0, wind: 0 }],
 ];
 const RISE = [
-  [T.up, { hx: 10, hy: -73, near: [56], far: [-44, 60], lean: 6, head: 4, armN: [40, 58], armF: [-12, 58], wind: 0 }],
-  [T.up + 0.22, { hx: 24, hy: -98, near: [54], far: [-24, 34], lean: 20, head: -10, armN: [20, 60], armF: [-20, 58], wind: 4 }],
-  [T.up + 0.5, { hx: 20, hy: -131, near: [30], far: [6], lean: 1, head: 0, armN: [8, 34], armF: [-6, 40], wind: 0 }], [T.up + 1, { hx: 0, hy: -131, near: [13], far: [-13], lean: 1, head: 0, armN: [8, 34], armF: [-6, 40], wind: 0 }],
+  [T.rise, { hx: 10, hy: -73, near: [56], far: [-44, 60], lean: 6, head: 4, armN: [40, 58], armF: [-12, 58], wind: 0 }],
+  [T.rise + 0.22, { hx: 24, hy: -98, near: [54], far: [-24, 34], lean: 20, head: -10, armN: [20, 60], armF: [-20, 58], wind: 4 }],
+  [T.rise + 0.5, { hx: 20, hy: -131, near: [30], far: [6], lean: 1, head: 0, armN: [8, 34], armF: [-6, 40], wind: 0 }], [T.rise + 1, { hx: 0, hy: -131, near: [13], far: [-13], lean: 1, head: 0, armN: [8, 34], armF: [-6, 40], wind: 0 }],
 ];
 const RELEASE = HURL[3][1], GONE = 2.52;                               // the staff leaves his hand there; how many whole steps of two he goes at the end
 
@@ -177,12 +178,15 @@ function anim(t, F, w) {
     const wants = on(t, T.day, T.fall), stands = off && up > 0;
     b.op = wants ? 1 : 0; v.op = stands ? 1 : 0; m.op = b.op || v.op ? 0 : 1;
     m.r = 0.8 * Math.sin(t * 1.3 + i * 1.9) + side * (6 * flinch * (0.6 + 0.6 * hash(i)) + 3 * start * (0.5 + 0.6 * hash(i, 1)));
+    if (t > T.rise) {                                                   // they look up at him; and then, one after another, down
+      const low = go(t, T.down + 0.16 * far + 0.12 * hash(i, 2), T.down + 0.16 * far + 0.75); CAST.nod(E_['m' + i], -7 * go(t, T.rise + 0.1 * far, T.rise + 0.6 + 0.1 * far) * (1 - low) + 27 * low); m.r += (flip ? -1 : 1) * 3 * low;
+    }
     if (wants) {
       const p = clamp(want * 1.3 - 0.06 * far), q = E_['w' + i], sway = Math.sin(t * 2.2 + i * 1.7); b.u -= side * (18 + 26 * p); b.sy *= lerp(0.9, 1, clamp(p * 2)); b.r = -side * (4 + 5 * p + 1.2 * sway);
       CAST.reach(q, 'na', mix([44, -146], [84 + 3 * sway, -214 + 5 * sway], p)); CAST.reach(q, 'fa', mix([-26, -146], [58 - 3 * sway, -232 - 4 * sway], p), { side: -1 }); CAST.nod(q, -6 * p);
     }
     if (stands) {                                                       // everyone goes to the right: those on the left come past him
-      const s = Math.max(0, t - goes), d = 205 * s * Math.min(1, s / 0.5); v.u += d; if (flip) v.sx *= CAST.round(Math.cos(Math.PI * seg(t, goes - 0.1, goes + 0.14))); whole(w, 'v' + i, BODY.kneels(i, 1 - up, { t, far: -d / Math.abs(m.sx) }));
+      const s = Math.max(0, t - goes), d = 205 * s * Math.min(1, s / 0.5); v.u += d; if (flip) v.sx *= CAST.round(Math.cos(Math.PI * seg(t, goes - 0.1, goes + 0.14))); whole(w, 'v' + i, BODY.kneels(i, 1 - up, { t, far: -d / Math.abs(m.sx), low: 24 }));      // (nobody looks at him)
     } else whole(w, 'v' + i, '');
   });
   const fl = F.b1; fl.u = 534 + 170 * t; fl.y = 338 - 10 * t; fl.op = t < T.drunk ? 1 : 0; fl.r = -6; flap(E_.b1, 0.18 + 0.82 * Math.cos(t * 9.5 + 1));
@@ -192,7 +196,7 @@ function anim(t, F, w) {
   H.u += 30 * (1 - go(t, -0.6, T.give)); CAST.nod(E_.her, 7 * bump(t, T.take - 0.3, T.take + 0.7)); if (gone) face(F, 'her', gone); if (away) { H.u += 170 * away; H.y += walkLegs(V, E_.her, clamp(away * 4), t * 9); }
 
   // ---- Achilles, and the staff in his hand
-  const ach = F.ach, A = E_.ach, me = says('ACHILLES', t), beat = me * Math.sin(t * 2.6), sit = go(t, T.sit, T.sit + 0.7) * (1 - go(t, T.up, T.up + 0.45)), want2 = go(t, T.day + 0.4, T.day + 1.5) * (t < T.fall ? 1 : 0);
+  const ach = F.ach, A = E_.ach, me = says('ACHILLES', t), beat = me * Math.sin(t * 2.6), sit = go(t, T.sit, T.sit + 0.7) * (1 - go(t, T.rise, T.rise + 0.45)), want2 = go(t, T.day + 0.4, T.day + 1.5) * (t < T.fall ? 1 : 0);
   let arm = ['staff', HOLD], turn = 0;
   if (t < T.take) arm = ['open', mix([38, -146], [74, -158], go(t, 0.35, T.take))];
   else if (t < T.see) { const p = between(t, T.drunk - 0.1, T.see - 0.05, 0.35); arm[1] = mix(HOLD, [82, -164], p); turn = 70 * p + 3 * beat * p; }                // he points it at the king
@@ -203,16 +207,18 @@ function anim(t, F, w) {
   else if (t >= T.throw) { const q = eo(seg(t, T.throw, T.throw + 0.22)); arm = [q < 1 || t < T.throw + 0.7 ? 'open' : 'fist', mix(mix([78, -226], [70, -136], q), [40, -140], go(t, T.throw + 0.5, T.throw + 1.1))]; }
   if (arm[0] === 'staff') CAST.use(A, 'na', 'staff', arm[1], { turn }); else CAST.use(A, 'na', ...arm);
   CAST.draw(A, 0);
-  const sulk = go(t, T.king + 0.9, T.king + 1.5) * (1 - go(t, T.up, T.up + 0.3)), hot = bump(t, T.throw - 0.15, T.hit + 0.3), glare = go(t, T.orders + 0.2, T.orders + 0.6);
+  const sulk = go(t, T.king + 0.9, T.king + 1.5) * (1 - go(t, T.rise, T.rise + 0.3)), hot = bump(t, T.throw - 0.15, T.hit + 0.3), glare = go(t, T.orders + 0.2, T.orders + 0.6);
   CAST.nod(A, 1.6 * beat - 5 * between(t, T.swear + 0.4, T.day, 0.3) + 9 * between(t, T.sit + 0.3, T.king + 0.9, 0.6) + 7 * sulk * (1 - glare) + 8 * hot, Math.cos(Math.PI * sulk * (1 - glare)));
   setT(A.querySelector('.w-up'), 'translate(0 ' + n1(44 * sit) + ') rotate(' + n1(-7 * sit + 7 * hot) + ' 0 -120)'); A.querySelector('.w-legs').style.opacity = sit < 0.3 ? 1 : 0; A.querySelector('.w-kneel').style.opacity = sit < 0.3 ? 0 : 1;
   ach.r = 0.4 * br * (1 - sit);
-  const turnL = go(t, T.off - 0.25, T.off + 0.1), went = GONE * BODY.stride * seg(t, T.off, T.end - 0.5) ** 1.12, m = seg(t, T.off - 0.05, T.off + 0.3) * (1 - seg(t, T.end - 0.62, T.end - 0.5));                    // and he goes the other way
+  const turnL = go(t, T.back - 0.15, T.back + 0.25), went = GONE * BODY.stride * seg(t, T.off, T.end - 0.5) ** 1.12, m = seg(t, T.off - 0.05, T.off + 0.3) * (1 - seg(t, T.end - 0.62, T.end - 0.5));                    // and he goes the other way
   if (turnL) { face(F, 'ach', turnL); ach.u = ACH - SA * went; }
   if (on(t, T.raise, T.nestor)) { const q = BODY.moves(HURL, t); ach.r = 0; whole(w, 'ach', BODY.athlete(0, { ...q, ...HIS, ...(t < T.throw ? { has: [q.tn, STICK] } : { handN: t < T.sit ? 'open' : 'fist' }) })); }
-  else if (off) {
+  else if (t >= T.rise) {                                              // "I won't fight you" to the king; "all of you": he turns to them, and his hand goes out to them
     const q = BODY.moves(RISE, t), p = BODY.phase(went), v = Math.sin(p * 2 * Math.PI); ach.r = 0;
-    whole(w, 'ach', BODY.athlete(0, { ...q, ...HIS, ...(t > T.off - 0.05 ? { legs: FG.walk(p, m), hy: undefined, hx: 0, lean: 1 + 7 * m, head: -3 * m, armN: [8 - 26 * m * v, 34 + 14 * m], armF: [-6 + 28 * m * v, 40 + 12 * m], wind: 9 * m } : {}) }));
+    const speak = go(t, T.all + 0.2, T.all + 0.9) * (1 - go(t, T.down, T.down + 0.8)), show = go(t, T.back, T.back + 0.6) * (1 - go(t, T.back + 2.6, T.back + 3.2));
+    q.armN = mix(q.armN, mix([34, 52], [66, 24], show), speak); q.head += -2 * speak + 8 * go(t, T.down, T.down + 0.9);
+    whole(w, 'ach', BODY.athlete(0, { ...q, ...HIS, handN: 'open', ...(t > T.off - 0.05 ? { legs: FG.walk(p, m), hy: undefined, hx: 0, lean: 1 + 7 * m, head: -3 * m, armN: [8 - 26 * m * v, 34 + 14 * m], armF: [-6 + 28 * m * v, 40 + 12 * m], wind: 9 * m } : {}) }));
   } else whole(w, 'ach', '');
   ach.op = 1 - want2; F.gho.op = 0.9 * go(t, T.day + 0.3, T.day + 0.9) * (t < T.fall ? 1 : 0); if (F.gho.op) { CAST.use(E_.gho, 'na', 'staff', [66, -194], { turn: -4 }); CAST.draw(E_.gho, 0); CAST.nod(E_.gho, -5); }       // when they want him he is not there: only his outline, scratched
 
@@ -230,9 +236,9 @@ function anim(t, F, w) {
 
   // ---- the king
   const speaks = t >= T.yes || on(t, T.drunk, T.see), him = says('AGAMEMNON', t), hb = him * Math.sin(t * 2.3), red = t >= T.yes ? 0.35 + 0.65 * go(t, T.orders, T.orders + 0.5) * (0.85 + 0.15 * Math.sin(t * 19)) : 0.35 + 0.65 * between(t, T.dog, T.see, 0.3);
-  F.aga.op = speaks ? 0 : 1; F.agg.op = speaks ? 1 : 0; F.aga.r = 0.7 * Math.sin(t * 1.7) - 2.4 * start; F.agg.r = 0.8 * Math.sin(t * 1.5) * him - 2.2 * between(t, T.orders, T.up, 0.3) - 2.4 * start;
-  CAST.nod(E_.aga, -5 * between(t, T.girl + 0.9, T.king, 0.5)); CAST.nod(E_.agg, -4 * between(t, T.dog, T.deer, 0.25) + 6 * between(t, T.deer + 0.2, T.see + 0.5, 0.3) + 8 * (bump(t, T.yes + 0.35, T.yes + 1.1) + 0.7 * bump(t, T.yes + 1.2, T.yes + 1.9)) - 3 * between(t, T.orders, T.up, 0.3));
-  if (t < T.yes) CAST.use(E_.agg, 'na', t < T.deer ? 'fist' : 'open', mix([66, -138], [44, -158], go(t, T.deer, T.deer + 0.3)), { side: 1 }); else if (t < T.orders - 0.05) CAST.use(E_.agg, 'na', 'open', [92, -160 + 6 * hb]); else if (!off) CAST.use(E_.agg, 'na', 'point', mix([84, -160], [108, -236 + 4 * hb], go(t, T.orders - 0.05, T.orders + 0.35))); else CAST.use(E_.agg, 'na', 'fist', mix([108, -236], [70, -138], go(t, T.up, T.up + 0.5)));
+  F.aga.op = speaks ? 0 : 1; F.agg.op = speaks ? 1 : 0; F.aga.r = 0.7 * Math.sin(t * 1.7) - 2.4 * start; F.agg.r = 0.8 * Math.sin(t * 1.5) * him - 2.2 * between(t, T.orders, T.rise + 0.4, 0.3) - 2.4 * start;
+  CAST.nod(E_.aga, -5 * between(t, T.girl + 0.9, T.king, 0.5)); CAST.nod(E_.agg, -4 * between(t, T.dog, T.deer, 0.25) + 6 * between(t, T.deer + 0.2, T.see + 0.5, 0.3) + 8 * (bump(t, T.yes + 0.35, T.yes + 1.1) + 0.7 * bump(t, T.yes + 1.2, T.yes + 1.9)) - 3 * between(t, T.orders, T.rise + 0.4, 0.3));
+  if (t < T.yes) CAST.use(E_.agg, 'na', t < T.deer ? 'fist' : 'open', mix([66, -138], [44, -158], go(t, T.deer, T.deer + 0.3)), { side: 1 }); else if (t < T.orders - 0.05) CAST.use(E_.agg, 'na', 'open', [92, -160 + 6 * hb]); else if (t < T.rise + 0.1) CAST.use(E_.agg, 'na', 'point', mix([84, -160], [108, -236 + 4 * hb], go(t, T.orders - 0.05, T.orders + 0.35))); else CAST.use(E_.agg, 'na', 'fist', mix(mix([108, -236 + 4 * hb], [46, -188], go(t, T.rise + 0.1, T.rise + 0.45)), [70, -138], go(t, T.rise + 0.35, T.rise + 0.8)));
   setT(E_.agg.querySelector('.back'), 'translate(-70 0)'); CAST.reach(E_.agg, 'bk', [-58, -176]);        // (his staff is behind him here, away from his face)
   this.wraths.forEach((g) => { g.style.opacity = red.toFixed(3); });
   const hound = between(t, T.dog, T.deer + 0.1, 0.2); E_.agg.querySelector('.hound').style.opacity = hound.toFixed(3); if (hound) etch(E_.agg.querySelector('.hound'), t, T.dog, 0.08, 0.3);
@@ -249,7 +255,8 @@ function anim(t, F, w) {
   setT(N.querySelector('.stick'), 'translate(-20 0)');                  // (nearer to him, or he seems to hold the king's staff)
   if (!both) CAST.use(N, 'na', 'fist', inHis(lerp(67, 60, rise), lerp(-98, -152, rise))); else CAST.use(N, 'na', 'open', on(t, T.king, T.yes) ? [56, -160 + 7 * nb] : mix([70, -142 + 5 * nb], [66, -152 + 5 * nb], go(t, T.call - 0.1, T.call + 0.35)));
   const across = go(t, T.girl + 0.5, T.girl + 1.0) * (t < T.king ? 1 : 0); CAST.use(N, 'fa', 'open', both && !off ? [-58 - 8 * across, -172 + 4 * across - 5 * nb] : [-30, -140], { side: -1 }); N.querySelector('.fa-open').style.opacity = both ? 1 : 0; if (left) face(F, 'nes', left);
-  CAST.nod(N, 1.5 * nb + 8 * (1 - rise) - 3 * between(t, T.oldest, T.priam), 1);
+  if (t > T.rise) { const q = go(t, T.rise + 0.1, T.rise + 0.9); CAST.use(N, 'na', 'open', mix([66, -152], [30, -122], q)); CAST.use(N, 'fa', 'open', mix([-58, -172], [-30, -128], q), { side: -1 }); }      // (it was no use: he lets his hands sink)
+  CAST.nod(N, 1.5 * nb + 8 * (1 - rise) - 3 * between(t, T.oldest, T.priam) + 14 * go(t, T.down, T.down + 0.8), 1);
   // Briseis: she is drawn when he says her name, his hand goes across her, and when he turns to the other matter she is gone. (While the picture was with the centaurs Achilles has made room for her)
   const g = F.gir, eyes = go(t, T.gave, T.gave + 0.5); g.op = t < T.girl - 0.4 ? 0 : 1 - go(t, T.king + 0.05, T.king + 0.9);
   if (g.op) { inked(E_.gir, t, T.girl - 0.4, T.girl + 0.8); CAST.nod(E_.gir, -2 + 13 * eyes); E_.gir.querySelector('.open').style.opacity = eyes > 0.4 ? 0 : 1; E_.gir.querySelector('.low').style.opacity = eyes > 0.4 ? 1 : 0; }
@@ -318,7 +325,7 @@ function anim(t, F, w) {
   const M = E_.ne2; F.ne2.op = t > T.listened - 0.4 ? 1 : 0; F.ne2.u += -120 * (1 - go(t, T.listened - 0.35, T.listened + 0.4)); M.querySelector('.stick').style.opacity = 0; CAST.use(M, 'na', 'open', [84, -196 + 6 * nb]); CAST.use(M, 'fa', 'open', [-40, -150], { side: -1 }); CAST.nod(M, 2 * nb); F.ine2.op = go(t, T.listened + 0.3, T.listened + 0.7);
 
   // ---- the names
-  F.iach.u = off ? ach.u + 112 : ACH - 108 - room; F.iach.op = off ? go(t, T.off + 1.9, T.off + 2.3) : 1 - want2; F.ines.op = go(t, T.nestor + 1.4, T.nestor + 1.9) * (1 - go(t, T.girl - 0.9, T.girl - 0.5)); if (on(t, T.dog, T.see)) F.iach.op = 0;
+  F.iach.u = off ? ach.u + 112 : ACH - 108 - room; F.iach.op = off ? go(t, T.off + 1.9, T.off + 2.3) : t > T.back - 0.1 ? 0 : 1 - want2; F.ines.op = go(t, T.nestor + 1.4, T.nestor + 1.9) * (1 - go(t, T.girl - 0.9, T.girl - 0.5)); if (on(t, T.dog, T.see)) F.iach.op = 0;
   if (on(t, T.deer, T.see) || on(t, T.day, T.fall)) F.iaga.op = 0; if (t < T.take + 1) F.iach.op = go(t, 0, 0.5);
   name(E_.iach, me); name(E_.iaga, him); name(E_.ines, Math.max(he, between(t, T.nestor + 1.5, T.priam))); ['ihec', 'ipri', 'ine2'].forEach((x) => name(E_[x], 0.6));
 }
@@ -339,6 +346,7 @@ const SHOTS = [                      // (the first is close on the two hands: fr
   [T.better, 0, [2.5, 60, 520], [2.6, 60, 516]], [T.fought, CEN - 640, [1.75, CEN - 640, 530], [1.85, CEN + 90, 530], CEN + 90, 1.2], [T.fought + 1.2, CEN + 90, [1.85, CEN + 90, 530], [1.95, CEN + 110, 530]], [T.listened - 0.35, CEN + 90, [1.95, CEN + 110, 530], [1.95, CEN - 210, 530], CEN - 190, 0.8],
   [T.so, 0, [2.2, 52, 532], [2.55, 22, 528]], [T.army, 0, [5.0, -36, 492], [5.4, -44, 490]], [T.king, 0, [2.7, -58, 530], [2.9, -62, 530]],
   [T.yes, 0, [3.0, 196, 470], [3.15, 190, 466]], [T.orders - 0.1, 0, [3.7, 172, 440], [4.0, 168, 436]],
+  [T.rise - 0.05, 0, [1.95, 10, 540], [2.1, 10, 536]], [T.back - 0.1, 0, [3.0, ACH - 24, 484], [3.2, ACH - 28, 480]], [T.back + 2.35, -560, [2.3, -470, 545], [2.6, -500, 545]], [T.down + 1.75, 0, [1.72, 0, 540], [1.75, 0, 540]],
   [T.up, 0, [1.75, 0, 540], [1.75, 0, 540]], [T.off + 0.25, 0, [1.75, 0, 540], [1.95, ACH - SA * GONE * BODY.stride + 10, 536], ACH - SA * GONE * BODY.stride + 10, T.end - 0.75 - T.off],
 ];
 

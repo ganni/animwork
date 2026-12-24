@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 14:50, of which 1:55 in 3D.
+Books 1 and 2. Target 15:29, of which 1:55 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
@@ -135,7 +135,7 @@ With each word an arrow crosses the panel and something falls. Then one of the d
 
 ## 6. The assembly
 
-VASE · Il. 1.53-187 · 2:45
+VASE · Il. 1.53-187 · 2:57
 
 The fires thin out. The army sits in a ring. Achilles stands alone in the middle.
 
@@ -170,9 +170,9 @@ Agamemnon stands. His name brightens and stays bright. Red is added round his ey
 The painted crowd leans back. A space opens between the two men.
 
 **AS ACHILLES** (quiet at first)
-> What have the Trojans done to me? Did they drive off my cattle? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. My hands do the work, and you take the great prize, and I go back to my ships with some small thing that I'm fond of.
+> What have the Trojans done to me? Did they drive off my cattle? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. And now you want my prize? I fought for her, and the army gave her to me. My hands do the work, and you take the great prize, and I go back to my ships with some small thing that I'm fond of.
 >
-> I'm going home.
+> I'm going home. I won't stay here without honour, and make you rich.
 
 **AS AGAMEMNON** (enjoying the space he has)
 > Run, then. I won't go down on my knees to you. I have others who will honour me, and I have Zeus. Go home with your ships, and be king of your Myrmidons.
@@ -214,7 +214,7 @@ The sword goes home. One click. She is gone, and the clay where she stood is emp
 
 ## 8. The staff
 
-VASE · Il. 1.223-305 · 1:15
+VASE · Il. 1.223-305 · 1:25
 
 The crowd moves again. Achilles takes the speaker's staff, studded with gold.
 
@@ -237,6 +237,11 @@ Nestor rises, white-haired, a hand out to each of them.
 
 **AS AGAMEMNON**
 > Yes, old man, quite right. But he wants to give orders to me!
+
+**AS ACHILLES** (to all of them, quietly)
+> I won't fight you for the girl. You gave her to me, all of you, and you have taken her back.
+
+The men look down. (silence)
 
 The ring breaks up. Achilles walks one way, and everyone else the other. The vase follows Achilles, and stops.
 
@@ -271,7 +276,7 @@ She turns her head once. Where he was, there is only the edge. `[staging: the lo
 
 ## 10. The mother
 
-3D · Il. 1.348-430 · 1:15
+3D · Il. 1.348-430 · 1:22
 
 Achilles, sitting on the wet sand at the water's edge, alone, a long way from the huts. The sea is grey to the horizon. He cries, and then holds out both his hands to the water.
 
@@ -288,7 +293,12 @@ It reaches him and settles in front of him. A hollow appears in the sand, as if 
 **AS THETIS**
 > Child, why are you crying? Don't hide it. Tell me, so we both know.
 
-He talks. We hear only the sea, and watch his hands explain it. (silence)
+**AS ACHILLES**
+> Agamemnon has shamed me. He took my prize, and he keeps it.
+
+**Keep the second sentence word for word.** Homer has the same line three times (1.356, 1.507, 2.240), and so do we: Thetis says it to Zeus, and Thersites to the king.
+
+He goes on talking. We hear only the sea, and watch his hands explain it. (silence)
 
 **AS ACHILLES** (hard again)
 > Zeus is in your debt. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and have the good of their king.
@@ -327,7 +337,7 @@ The two of them hold still, father and daughter. Then the vase turns back, past 
 
 ## 12. The nod
 
-VASE · Il. 1.493-611 · 1:20
+VASE · Il. 1.493-611 · 1:27
 
 Upward, through cloud, to the highest ridge.
 
@@ -340,7 +350,7 @@ Zeus, alone on his throne. Thetis kneels in front of him. One hand goes round hi
 > This is how you beg, in this world: one hand on the knees, and the other under the chin. You will see it again.
 
 **AS THETIS**
-> Father Zeus, if I ever did anything for you, honour my son. No one's life is shorter than his. Let the Trojans win, until the Achaeans give him what he is owed.
+> Father Zeus, if I ever did anything for you, honour my son. No one's life is shorter than his. Agamemnon has shamed him. He took his prize, and he keeps it. Let the Trojans win, until the Achaeans give him what he is owed.
 
 Zeus doesn't move. (silence) She doesn't let go.
 
@@ -361,7 +371,7 @@ The vase turns down, away from the light, to the dark beach and the sleeping shi
 
 ## 13. The dream
 
-VASE · Il. 2.1-335 · 1:25
+VASE · Il. 2.1-335 · 1:28
 
 Card: **ХАЙЛААН II**, *Хөлөг онгоцны жагсаалт*. Night grade. Rows of sleepers. Over one of them stands a thin figure with Nestor's white hair.
 
@@ -386,7 +396,7 @@ The same staff comes down across a common soldier's shoulders. **AS ODYSSEUS**, 
 They sit. One man is left standing: bent, lame, thin-haired.
 
 **AS THERSITES** (shrill, and not wrong)
-> What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. And now you've robbed Achilles, who is worth far more than you. Let's go home, and leave this king here to chew on his prizes.
+> What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. And now you've shamed Achilles, who is worth far more than you. You took his prize, and you keep it. Let's go home, and leave this king here to chew on his prizes.
 
 The staff again. Laughter from the whole ring.
 

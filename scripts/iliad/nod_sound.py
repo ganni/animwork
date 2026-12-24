@@ -18,9 +18,9 @@ s.music = []
 END = s.end
 # as in nod.js
 FEAST, TWELVE, HOME, THERE, COMES, KNEEL, KNEE, CHIN = 3.3, 6.35, 7.75, 8.7, 10.35, 11.35, 12.45, 13.35
-AGAIN, FATHER, EVER, HONOUR, SHORT, SNAP, WIN, UNTIL, OWED, STILL, GRIP = 22.6, 25.45, 26.75, 28.62, 31.05, 32.75, 34.42, 36.28, 37.75, 39.3, 42.95
-PROMISE, GODS, BAD, WIFE, ALLDAY, LOOK, HERA, NOD, DOWN, LOW = 45.05, 49.25, 53.75, 57.85, 60.55, 63.05, 64.95, 67.4, 73.45, 75.15
-SEEN, QUARREL, HEPH, CUP, PUFF, LAUGH, DARK = 77.2, 79.45, 81.95, 84.0, 85.45, 86.75, 89.75
+AGAIN, FATHER, EVER, HONOUR, SHORT, SNAP, SHAME, TOOK, WIN, UNTIL, OWED, STILL, GRIP = 22.6, 25.45, 26.75, 28.62, 31.05, 32.75, 34.15, 37.75, 40.97, 42.83, 44.3, 45.85, 49.5
+PROMISE, GODS, BAD, WIFE, ALLDAY, LOOK, HERA, NOD, DOWN, LOW = 51.6, 55.8, 60.3, 64.4, 67.1, 69.6, 71.5, 73.95, 80.0, 81.7
+SEEN, QUARREL, HEPH, CUP, PUFF, LAUGH, DARK = 83.75, 86.0, 88.5, 90.55, 92.0, 93.3, 96.3
 
 
 def cloth(t, dur=0.45, gain=1.0, pan=0.0):
@@ -95,6 +95,10 @@ s.add(ring(0.7, (740, 1, 0.09), (1486, 0.6, 0.06), (3010, 0.4, 0.03)), 0.055, 0.
 s.add(puff(1800, 7000, 0.07, 0.03), 0.030, 0.2, SNAP)
 for d, g in ((0.455, 1), (0.60, 0.5), (0.70, 0.28)):
     s.add(ring(0.18, (330, 1, 0.03), (890, 0.6, 0.02), (1700, 0.3, 0.012)), 0.060 * g, 0.25, SNAP + d)
+s.steps(SHAME + 0.1, SHAME + 1.45, 0.48, 0.9, 0.7, 0.35)                                          # the king comes, and takes her with him; and then there is only the sea
+cloth(TOOK - 0.55, 0.5, 1.4, 0.2)
+s.steps(TOOK + 0.5, WIN - 0.35, 0.52, 0.8, 0.3, 0.6)
+s.shore((0, 0), (SHAME - 0.1, 0), (SHAME + 0.5, 0.4), (TOOK, 0.4), (TOOK + 1.5, 0.8), (WIN - 0.25, 0.8), (WIN, 0), (999, 0))
 s.bed(noise(38, 130), 0.034, (0, 0), (WIN - 0.1, 0), (WIN + 0.15, 1), (UNTIL - 0.15, 1), (UNTIL + 0.05, 0), (999, 0))
 s.steps(WIN, UNTIL - 0.05, 0.145, 0.9, -0.5, -0.1, 3)
 s.steps(WIN, UNTIL - 0.05, 0.38, 1.7, 0.2, 0.2, 2)
@@ -106,7 +110,7 @@ gold(UNTIL + 0.7, 455, 1.0, 0.4, 1.2)
 cloth(OWED - 0.1, 0.8, 1.5, 0.1)
 
 # ---------------------------------------------------------------- he says nothing. She says it once more
-wings(41.35, 3, 0.09, 0.45, -0.3)                                                                 # the bird shakes itself: that is all there is
+wings(STILL + 2.05, 3, 0.09, 0.45, -0.3)                                                                 # the bird shakes itself: that is all there is
 s.add(puff(250, 1500, 0.35, 0.3), 0.020, 0.05, GRIP + 0.4)                                        # she holds on tighter
 s.turn(GODS - 0.1, 2.0, 0.9)
 for i in range(4):                                                                                # they stand there like stones

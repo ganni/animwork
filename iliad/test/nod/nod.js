@@ -20,9 +20,9 @@ const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), on = (t, a, b) => t 
 const T = {
   away: 2.11, feast: 3.3, twelve: 6.35, home: 7.75, there: 8.7, comes: 10.35, kneel: 11.35, knee: 12.45, chin: 13.35,
   beg: 15.67, hand1: 18.2, hand2: 19.88, both: 21.35, again: 22.6,
-  father: 25.45, ever: 26.75, honour: 28.62, short: 31.05, snap: 32.75, win: 34.42, until: 36.28, owed: 37.75, still: 39.3, grip: 42.95,
-  promise: 45.05, no: 47.8, gods: 49.25, least: 51.6, bad: 53.75, wife: 57.85, allday: 60.55, look: 63.05, hera: 64.95, nod: 67.4, never: 70.0, take: 71.75,
-  down: 73.45, low: 75.15, seen: 77.2, quarrel: 79.45, heph: 81.95, cup: 84.0, puff: 85.45, laugh: 86.75, dark: 89.75, end: END,
+  father: 25.45, ever: 26.75, honour: 28.62, short: 31.05, snap: 32.75, shame: 34.15, took: 37.75, keeps: 39.0, win: 40.97, until: 42.83, owed: 44.3, still: 45.85, grip: 49.5,
+  promise: 51.6, no: 54.35, gods: 55.8, least: 58.15, bad: 60.3, wife: 64.4, allday: 67.1, look: 69.6, hera: 71.5, nod: 73.95, never: 76.55, take: 78.3,
+  down: 80.0, low: 81.7, seen: 83.75, quarrel: 86.0, heph: 88.5, cup: 90.55, puff: 92.0, laugh: 93.3, dark: 96.3, end: END,
 };
 
 // ---------------------------------------------------------------- who is where
@@ -259,6 +259,13 @@ function anim(t, F, w) {
   const br1 = go(t, T.until - 0.1, T.owed + 0.2), bw = go(t, T.owed - 0.25, T.owed + 0.5); ['bri', 'aga', 'por', 'tri', 'tr2'].forEach((k, i) => { F[k].op = owed ? 1 : 0; F[k].u += 110 * (1 - br1) + (i === 2 || i === 3 ? 26 : 0); }); F.tr2.op = 0;
   ['bri', 'aga'].forEach((k) => { F[k].y -= 2.4 * Math.abs(Math.sin(t * 6.5)) * (1 - go(t, T.owed - 0.2, T.owed + 0.2)); }); walk(w, F, 'por', 1 - go(t, T.owed - 0.2, T.owed + 0.2), t * 8); CAST.nod(E_.bri, 6); CAST.reach(E_.por, 'na', [62, -214], { turn: -70 }); CAST.reach(E_.por, 'fa', [30, -210], { turn: -80, side: -1 }); F.tri.y = F.por.y - 152 - 60; F.tri.u = F.por.u - 44;
   F.aga.r = -5 * bw; CAST.nod(E_.aga, 30 * bw); CAST.use(E_.aga, 'na', 'open', mix([70, -160], [92, -140], bw));
+  // and before that, how it was taken from him: the king comes, takes her by the arm and leads her away, and she looks back
+  if (on(t, T.shame - 0.1, T.win)) {
+    const comes = go(t, T.shame - 0.1, T.shame + 1.5), takes = go(t, T.took - 0.75, T.took - 0.1), turn = go(t, T.took, T.took + 0.45), s = Math.max(0, t - T.took - 0.35), way = 74 * (s < 0.5 ? s * s : s - 0.25), side = turn < 0.5 ? 1 : -1, bob = Math.max(Math.sin(Math.PI * comes), clamp(way / 20));
+    [['bri', AC + 178 + way], ['aga', AC + 286 + 150 * (1 - comes) + way]].forEach(([k, u], i) => { F[k].op = 1; F[k].u = u; F[k].y = 704 - 2.4 * Math.abs(Math.sin(t * 5.5 + i)) * (i ? bob : clamp(way / 20)); F[k].r = 0; F[k].sx *= CAST.round(Math.cos(Math.PI * turn)); });
+    CAST.use(E_.aga, 'na', 'open', mix([48 * side, -140], [80 * side, -152], takes), { side }); CAST.nod(E_.aga, 2 - 6 * go(t, T.took + 0.5, T.took + 1.1)); CAST.reach(E_.bri, 'na', mix([17, -164], [-44 * side, -150], takes), { side: -side }); CAST.nod(E_.bri, 6 + 5 * go(t, T.keeps, T.keeps + 0.6), side);
+    CAST.nod(A, -8 + 1.2 * br - 5 * between(t, T.took + 0.2, T.keeps + 0.8, 0.5) + 6 * go(t, T.keeps + 0.7, T.keeps + 1.5));
+  }
 
   // ---- the Trojans win
   if (on(t, T.win - 0.3, T.until + 0.2)) {
@@ -306,7 +313,7 @@ const SHOTS = [
   [T.comes, 0, [2.2, 40, 492], [2.5, 40, 486]], [T.beg - 1.2, 0, [2.5, 40, 486], HOLD],
   [T.hand1, 0, [5.4, ...KN], [5.8, ...KN]], [T.hand2, 0, [5.0, ...CH], [5.4, ...CH]], [T.both, 0, HOLD, HOLD], [T.again - 0.05, 0, HOLD, [1.42, 0, 512], 0, 1.7],
   [T.father, 0, [3.5, 60, 442], [3.7, 60, 440]], [T.ever - 0.1, 0, [2.1, -20, 482], [2.24, -20, 478]],
-  [T.honour, AC, [2.5, AC + 34, 556], [2.62, AC + 40, 540]], [T.short - 0.1, AC, [2.3, AC + 40, 500], [2.4, AC + 44, 508]],
+  [T.honour, AC, [2.5, AC + 34, 556], [2.62, AC + 40, 540]], [T.short - 0.1, AC, [2.3, AC + 40, 500], [2.4, AC + 44, 508]], [T.shame - 0.1, AC + 130, [1.95, AC + 140, 540], [2.1, AC + 190, 540]],
   [T.win, BT, [1.85, BT - 60, 548], [1.9, BT - 210, 548], BT - 150], [T.until, AC + 130, [1.95, AC + 150, 540], [2.12, AC + 140, 540]],
   [T.still, 0, HOLD, [2.9, 36, 474]], [T.grip, 0, [5.4, ...KN], [5.7, ...KN]],
   [T.promise, 0, [4.4, 70, 440], [4.7, 66, 438]], [T.no, 0, [4.6, -14, 398], [4.8, -14, 398]], [T.gods - 0.1, 0, [2.6, 120, 492], [1.62, 380, 500], 370, 1.9],

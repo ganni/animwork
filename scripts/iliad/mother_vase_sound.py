@@ -18,7 +18,7 @@ s = S.Scene(10)
 s.music = []
 # as in mother.js
 DRAIN, MIST, RISES, TURNS, KNEELS, WHY, HIDE, TALKS, DEBT, KNEES, TROY, DIE, KING, STILL, CHILD, RAISED, TEARS, PAIN, LITTLE, GOES, KEEP, FIGHT, AWAY, LIGHT = \
-    25.33, 25.5, 26.0, 26.25, 27.05, 28.18, 31.14, 35.3, 41.68, 44.49, 47.84, 50.97, 54.26, 56.3, 58.53, 60.85, 64.16, 66.19, 67.51, 71.76, 74.31, 75.53, 76.3, 77.02
+    25.33, 25.5, 26.0, 26.25, 27.05, 28.18, 31.14, 38.95, 48.51, 51.32, 54.67, 57.8, 61.09, 63.13, 65.36, 67.68, 70.99, 73.02, 74.34, 78.59, 81.14, 82.36, 83.13, 83.85
 HOLLOW = s.B(6) + 1.2
 
 
@@ -54,14 +54,16 @@ breath(29.75, 0.9, 1.0, -0.15)                                                  
 breath(30.6, 0.35, 0.8, -0.15, False)
 touch(HIDE + 0.3, 1.0)
 breath(33.0, 0.8, 0.8, -0.15)
+breath(35.75, 0.35, 0.9, -0.15, False)                                                             # he says it, and his head goes down
+breath(38.3, 0.6, 1.0, -0.15)
 
 # ---------------------------------------------------------------- what he tells her, and what he wishes for: far off
 s.turn(TALKS, 1.4, 1.2)
 cloth(TALKS + 0.6, 0.5, 1.2, -0.3)
-s.steps(TALKS + 1.0, 40.6, 0.62, 0.55, -0.35, -0.7)                                               # the king leads Briseis away
-s.steps(TALKS + 1.3, 40.6, 0.62, 0.3, -0.25, -0.6)
-s.turn(40.4, 1.2, 0.9)
-breath(39.0, 0.9, 1.0, -0.1)
+s.steps(TALKS + 1.0, 47.4, 0.78, 0.55, -0.35, -0.7)                                               # the king leads Briseis away
+s.steps(TALKS + 1.36, 47.4, 0.78, 0.3, -0.25, -0.6)
+s.turn(47.23, 1.2, 0.9)
+breath(45.9, 0.9, 1.0, -0.1)
 cloth(DEBT - 0.3, 0.35, 1.3, -0.1)
 cloth(KNEES - 0.35, 0.5, 1.5, 0.0)
 touch(KNEES + 0.15, 1.6, 0.1)                                                                      # he takes hold of her knees
@@ -71,7 +73,7 @@ s.crowd(*[(a, 1.1 * v) for a, v in far])
 s.bed(noise(35, 140), 0.022, *far)
 s.steps(TROY - 0.2, DIE + 0.9, 0.21, 0.55, 0.4, -0.3, 3)                                          # they run past the two of them
 s.shout(DIE + 0.1, 1.9, 0.42)
-for x, p in ((51.75, 0.1), (52.3, -0.15), (52.75, -0.4)):                                         # three men fall: as in mother.js
+for x, p in ((58.58, 0.1), (59.13, -0.15), (59.58, -0.4)):                                        # three men fall: as in mother.js
     s.shield(x, 1.3, p)
     s.add(thud(88, 0.24), 0.06, p, x + 0.55)
     s.shield(x + 0.72, 0.6, p)
@@ -79,8 +81,8 @@ s.staff(KING + 0.3, 0.8, 0.05)                                                  
 
 # ---------------------------------------------------------------- she weeps
 s.turn(STILL - 0.4, 1.4, 1.0)
-breath(56.75, 0.4, 0.8, 0.15, False)
-breath(57.25, 1.1, 1.0, 0.15)
+breath(63.58, 0.4, 0.8, 0.15, False)
+breath(64.08, 1.1, 1.0, 0.15)
 touch(CHILD - 0.1, 1.1, 0.05)
 for x in np.arange(CHILD + 0.9, RAISED - 0.2, 1.43):
     touch(float(x), 0.6)
