@@ -1,6 +1,6 @@
 # Episode 9: Priam
 
-Books 23 and 24. Target 18:45, of which 10:20 in 3D.
+Books 23 and 24. Target 21:50, of which 8:00 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · АНТИЛОХ Antilochus · МЭНЭЛАЙ Menelaus · НЭСТОР Nestor · АГАМЭМНОН Agamemnon · АПОЛЛО Apollo · ЗЕВС Zeus · ТЭТИС Thetis · ИРИС Iris · ПРИАМ Priam · ХЭКУБА Hecuba · ХЭРМЭС Hermes · АНДРОМАХЭ Andromache · ХЭЛЭН Helen · ХЭКТОР Hector
 
@@ -8,14 +8,14 @@ Books 23 and 24. Target 18:45, of which 10:20 in 3D.
 
 ## 1. Smoke
 
-3D · Il. 23.54-107 · 1:35
+VASE · Il. 23.54-107 · 1:45
 
-Black. The sea. Then a beach at night, sleeping men, and one lying apart from them, where the waves come up. There is still blood on his hands. He wouldn't let them wash him.
+Black. The sea. Then the night side of the vase: black clay, and the figures red. Men asleep on a beach, and one lying apart from them, where the waves run along the border. There is still blood on his hands. He wouldn't let them wash him.
 
 **NARRATOR**
-> He has done what he said he would do. And he lies down beside the loud sea, in an open place, where the waves wash up on the sand, and at last sleep gets hold of him, because his legs are tired out from running after Hector. And Patroclus comes.
+> He has done what he said he would do. He lies down beside the loud sea, in an open place, where the waves wash up on the sand, and at last sleep gets hold of him, because his legs are tired out from running after Hector. And Patroclus comes.
 
-A man standing over him, with his back to us. He has his own clothes on, and he is dry, and whole. Firelight doesn't touch him.
+A man is standing over him. He has his own clothes on, and his own face, and he is whole. But he is only drawn: thin lines in the clay, and no paint in them, and the light on the vase goes past him.
 
 **AS PATROCLUS**
 > You're asleep. You've forgotten me, Achilles. You never did, when I was alive.
@@ -27,7 +27,7 @@ A man standing over him, with his back to us. He has his own clothes on, and he 
 **AS ACHILLES**
 > Dear heart, why did you have to come and tell me that? I'll do it all, just as you say. But stand closer. Let me hold you, even for a moment, and we'll have our cry.
 
-He reaches up with both arms. They close on nothing. A thread of smoke goes down into the sand, with a small, thin cry.
+He reaches up with both arms. They close on nothing. The lines come loose, and run together, and go down through the border like a thread of smoke, with a small, thin cry.
 
 (silence)
 
@@ -38,9 +38,9 @@ He reaches up with both arms. They close on nothing. A thread of smoke goes down
 
 ## 2. The pyre
 
-VASE · Il. 23.108-257 · 1:10
+VASE · Il. 23.108-257 · 1:15
 
-**Return**, on the seated man. Card: **ХАЙЛААН XXIII**, *Патроклын оршуулгын наадам*. A hill of timber. Men file past, and each cuts off a lock of hair.
+Card: **ХАЙЛААН XXIII**, *Патроклын оршуулгын наадам*. A hill of timber. Men file past, and each cuts off a lock of hair.
 
 **NARRATOR**
 > They cover him all over with their hair, and Achilles cuts off his own, the fair hair he has been growing for a river at home, because his father had promised it to the river, for the day he came back. He looks out over the dark sea, and he puts it in his friend's hands.
@@ -58,23 +58,27 @@ The wood doesn't light.
 Fire, the height of the vase, all night. A small man goes round and round it, pouring from a cup.
 
 **NARRATOR**
-> And all night long he pours wine on the ground, and calls him by his name. As a father cries when he is burning the bones of his son, who was only just married, so Achilles cries, burning the bones of his friend, dragging himself round the fire.
+> All night long he pours wine on the ground, and calls him by his name. As a father cries when he is burning the bones of his son, who was only just married, so Achilles cries, burning the bones of his friend, dragging himself round the fire.
 
 ---
 
 ## 3. The games
 
-VASE · Il. 23.257-897 · 1:25
+VASE · Il. 23.257-897 · 1:45
 
-Morning. The brightest panel in the whole series. Prizes are carried out of a hut: cauldrons, horses, iron. Then chariots.
+Morning. The brightest panel in the whole series. Prizes are carried out of a hut: cauldrons, horses, iron. They are Achilles' own, and he is giving them away. Everybody he gives something to grows a little, and he stays as he is. `[staging: the size]` Then chariots.
 
 **NARRATOR**
 > When a man like that is buried, there are games.
 >
 > Young Antilochus cuts in on Menelaus, where the road is narrow, and comes in second, and wins a horse. Achilles wants to give it to a better driver, who crashed.
 
+He puts out his hand for the horse. The boy stands in front of it. It is Episode 1 over again: a king's hand, and a young man about to lose his prize.
+
 **AS ANTILOCHUS**
-> If anybody wants my horse, he can come and fight me for it.
+> And now you want my prize? If you're sorry for him, you've got gold in your hut, and bronze. Give him that. If anybody wants my horse, he can come and fight me for it.
+
+(silence)
 
 **NARRATOR**
 > And Achilles smiles.
@@ -86,7 +90,7 @@ Morning. The brightest panel in the whole series. Prizes are carried out of a hu
 > Don't be hard on me. I'm much younger than you are, and you know how it is, when you're young, you're quick, and you don't think. Have the horse. I would give you anything I've got, rather than lose your love.
 
 **NARRATOR**
-> And Menelaus' heart grows warm, like the corn when the dew is on it, and he gives him back the horse.
+> Menelaus' heart grows warm, like the corn when the dew is on it, and he gives him back the horse.
 
 Achilles walks across the ring with a two-handled jar, to Nestor, who hasn't run, and puts it in his hands. The old man begins to talk. We don't hear it, but we know what it is.
 
@@ -95,11 +99,13 @@ Last, two men stand up to throw the spear. One of them is Agamemnon. They are wh
 **AS ACHILLES**
 > Son of Atreus, we know how much better you are than all of us. There's no need to throw. Take the prize.
 
+A herald carries it over. The two of them look at each other across the ring, and they are the same size. `[staging: the look, the size]`
+
 ---
 
 ## 4. The twelfth morning
 
-VASE · Il. 24.1-140 · 1:20
+VASE · Il. 24.1-140 · 2:00
 
 Card: **ХАЙЛААН XXIV**, *Эцгийн гуйлт*. Night. The ring is empty. One man lies awake, on his side, on his back, on his face.
 
@@ -109,12 +115,17 @@ Card: **ХАЙЛААН XXIV**, *Эцгийн гуйлт*. Night. The ring is emp
 The chariot, going round, and the sun, coming up, and the chariot. The body is whole and clean. Over it there is always a hand with a golden shield.
 
 **NARRATOR**
-> And on the twelfth morning Apollo speaks.
+> On the twelfth morning Apollo speaks.
 
 **AS APOLLO** (to the gods)
 > You are cruel, all of you. Did Hector never burn anything for you? Other men have lost somebody, somebody closer than this, a brother, or a son. And they cry, and then they stop, because the Fates gave mortal men a heart that can bear things. This man has killed pity. It is only earth now, what he is hurting. It can't feel it.
 
-Zeus nods. A woman in a dark veil takes a seat beside him. Then she is going down, through the sea, to a hut.
+A woman in a dark veil takes the seat beside Zeus. It is where she knelt in Episode 1, and he turns to her this time before she has touched him.
+
+**AS ZEUS** (gently)
+> You're crying already, Thetis, I know. They want me to have the body stolen away in the night. No. I promised you that I would honour your son, and this is the last of it. Let him give Hector back himself, and be paid for him. That is the honour I give him.
+
+Then she is going down, through the sea, to a hut. She sits down very close to him, and strokes his hair.
 
 **AS THETIS**
 > My child, how long are you going to go on eating your heart out? You haven't so very long. The gods are angry with you. Give him back, and take something for him.
@@ -126,12 +137,12 @@ Zeus nods. A woman in a dark veil takes a seat beside him. Then she is going dow
 
 ## 5. The road
 
-VASE · Il. 24.141-467 · 2:35
+VASE · Il. 24.141-467 · 2:55
 
 The courtyard in Troy. An old man, wrapped so tightly in his cloak that only the shape shows. There is dung on his head. (The cloak and the dung are Homer's, 24.163-165.)
 
 **NARRATOR**
-> In Troy, Priam has been lying in the yard, rolling in the dirt, and hasn't slept since Hector died. And a voice speaks to him, very softly, and he shakes all over. It's Iris. Zeus says, go to Achilles, and buy back your son, and take nobody with you but one old herald.
+> In Troy, Priam has been lying in the yard, rolling in the dirt, and hasn't slept since Hector died. A voice speaks to him, very softly, and he shakes all over. It's Iris. Zeus says, go to Achilles, and buy back your son, and take nobody with you but one old herald.
 
 **AS HECUBA**
 > Have you lost your mind? You want to go, by yourself, and look at the man who has killed your sons, one after another? Your heart must be iron. I'd like to get my teeth into his liver, and eat it.
@@ -147,7 +158,7 @@ He opens chests. Robes, twelve of them; twelve cloaks; gold; a cup he is fond of
 They load it. The gates. The mule cart goes out first, with the old herald, and behind it Priam, driving his own chariot.
 
 **NARRATOR**
-> And the family goes with him, as far as the plain, crying, as if he were going to his death. And then they turn back, and there are two old men, and the mules, and the dark.
+> The family goes with him, as far as the plain, crying, as if he were going to his death. And then they turn back, and there are two old men, and the mules, and the dark.
 
 By the river, a young man with his first beard steps out in front of them.
 
@@ -166,7 +177,7 @@ By the river, a young man with his first beard steps out in front of them.
 The young man takes the reins. Guards nod over their supper. A bar that three men lift goes up.
 
 **NARRATOR**
-> And when they are inside, he tells him that he is Hermes, and that he can't go in with him. Take hold of his knees, he says.
+> When they are inside, he tells him that he is Hermes, and that he can't go in with him. Take hold of his knees, he says.
 
 The vase stops, on a door.
 
@@ -174,9 +185,9 @@ The vase stops, on a door.
 
 ## 6. The hut
 
-3D · Il. 24.468-676 · 6:50
+3D · Il. 24.468-676 · 8:00
 
-**Step-off.** The same old man's back, the same bent neck, the same walk as Chryses in Episode 1. This time he is walking in. Nobody plays any music in this scene.
+**Step-off**, for the last time. The same old man's back, the same bent neck, the same walk as Chryses in Episode 1. This time he is walking in. Nobody plays any music in this scene. On the vase people grew when they were honoured, and shrank when they were shamed. In here nobody does. There are two men, the same size.
 
 Firelight. A table that hasn't been cleared. Achilles is sitting, seen from behind, and two men are on their feet, seeing to him. None of them has looked round.
 
@@ -233,14 +244,14 @@ Achilles goes out, like a lion. Priam sits down on the chair, on the very edge o
 Outside, from a distance, torches. The cart is being unloaded. Two robes and a tunic are left on it.
 
 **NARRATOR**
-> They bring in the ransom, and leave enough of the cloth to wrap Hector in. And Achilles has him washed, and rubbed with oil, round at the side, where his father won't see. Because if Priam saw him, he might not be able to keep his anger in, and then Achilles might not keep in his, and kill him.
+> They bring in the ransom, and leave enough of the cloth to wrap Hector in. Achilles has him washed, and rubbed with oil, round at the side, where his father won't see. Because if Priam saw him, he might not be able to keep his anger in, and then Achilles might not keep in his, and kill him.
 
 Water, a cloth, a still arm. The women stand back. Achilles bends down, puts his arms under the body, lifts it himself, and lays it on the bed.
 
 (silence)
 
 **AS ACHILLES**
-> Don't be angry with me, Patroclus, if you hear about this, down there. I've given him back to his father.
+> Don't be angry with me, Patroclus, if you hear about this, down there. I've given him back to his father. He paid well for him. You'll have your share of it.
 
 The hut. Two chairs, and a table between them.
 
@@ -251,6 +262,8 @@ Hands: a knife, bread in a basket. An old hand takes a piece, and holds it. Then
 
 **NARRATOR**
 > When they have eaten, Priam looks at Achilles, and wonders at him, how tall he is, and how beautiful, like one of the gods, and Achilles looks at Priam, and wonders at him, at his good face, and the way he talks. And they go on looking at each other, until they have looked enough.
+
+Both of them, from the side, across the table, and the fire between them. As long as we can bear it, and then a little longer.
 
 (silence)
 
@@ -281,7 +294,7 @@ Dark. The porch: two old men under heavy cloaks. The inner room: Achilles, aslee
 
 ## 7. Before dawn
 
-VASE · Il. 24.677-718 · 0:50
+VASE · Il. 24.677-718 · 0:55
 
 **Return**, on the old man asleep. Somebody is standing over him, in golden sandals.
 
@@ -291,7 +304,7 @@ VASE · Il. 24.677-718 · 0:50
 Cart wheels. The camp goes by, asleep. The river. The sky goes yellow along the rim, and the young man isn't there.
 
 **NARRATOR**
-> And nobody sees them coming, not a man, not a woman, until Cassandra, Priam's daughter, who has climbed up to the top of the city. She knows her father, standing in the chariot. And then she sees who is on the cart.
+> Nobody sees them coming, not a man, not a woman, until Cassandra, Priam's daughter, who has climbed up to the top of the city. She knows her father, standing in the chariot. And then she sees who is on the cart.
 
 **AS CASSANDRA**
 > Come and look at Hector, all of you! If you were ever glad to see him come home alive!
@@ -302,9 +315,9 @@ The whole city comes out. There is nobody left inside it.
 
 ## 8. Three women
 
-3D · Il. 24.719-776 · 1:55
+VASE · Il. 24.719-776 · 1:55
 
-**Step-off**, on Cassandra's raised arm. It comes down, and it is another woman's. A high room, morning. A carved bed. He lies in the cloth that was left for him. We see a hand, and a shoulder, and that he has been well looked after. Singers, low, at the far end, and women's voices answering.
+Cassandra's raised arm comes down, and it is another woman's. This is one of the oldest pictures on any Greek vase: a man lying on a high bed, and the women standing round him with their hands to their heads. He lies in the cloth that was left for him, and he has been well looked after. Singers, low, at the far end, and women's voices answering.
 
 A woman's hands are holding his head.
 
@@ -327,17 +340,17 @@ A third woman, standing further off than the others. They have left a space roun
 
 ## 9. The burial
 
-VASE · Il. 24.777-804 · 1:05
+VASE · Il. 24.777-804 · 1:20
 
-**Return**, on Helen, standing by herself. The vase as we first saw it, turning slowly, out of the dark. Nine suns go over it. Carts of wood.
+Helen, standing by herself. Then the vase as we first saw it, turning slowly, out of the dark. Nine suns go over it. Carts of wood.
 
 **NARRATOR**
-> For nine days they bring in the wood. And when the tenth dawn comes, they carry out brave Hector, crying, and lay him on the very top, and light the fire.
+> For nine days they bring in the wood. When the tenth dawn comes, they carry out brave Hector, crying, and lay him on the very top, and light the fire.
 
 It burns down. Small figures, bending.
 
 **NARRATOR**
-> And early the next day, when Dawn shows her rosy fingers, they put out the last of it with wine, and his brothers and his friends gather up the white bones, with the tears running down their faces, and they wrap them in soft purple cloth, and lay them in a golden box, and put the box in the ground, with great stones over it, close together, and pile up the earth, quickly, with men watching on every side, in case the Achaeans come too soon. Then they go back, and eat together, in the house of Priam.
+> Early the next day, when Dawn shows her rosy fingers, they put out the last of it with wine, and his brothers and his friends gather up the white bones, with the tears running down their faces, and they wrap them in soft purple cloth, and lay them in a golden box, and put the box in the ground, with great stones over it, close together, and pile up the earth, quickly, with men watching on every side, in case the Achaeans come too soon. Then they go back, and eat together, in the house of Priam.
 
 The plain, empty. One mound. The sea beyond it, and a ship, too small to have a name. `[staging: the ship, from Hector's speech in Episode 3]`
 

@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 15:29, of which 1:55 in 3D.
+Books 1 and 2. Target 15:29, of which 1:15 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
@@ -296,7 +296,7 @@ It reaches him and settles in front of him. A hollow appears in the sand, as if 
 **AS ACHILLES**
 > Agamemnon has shamed me. He took my prize, and he keeps it.
 
-**Keep the second sentence word for word.** Homer has the same line three times (1.356, 1.507, 2.240), and so do we: Thetis says it to Zeus, and Thersites to the king.
+**Keep the second sentence word for word.** Homer has the same line four times (1.356, 1.507, 2.240, 9.111), and so do we: Thetis says it to Zeus, Thersites to the king, and Nestor to the king in Episode 4.
 
 He goes on talking. We hear only the sea, and watch his hands explain it. (silence)
 

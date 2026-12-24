@@ -1,6 +1,6 @@
 # Episode 7: Grief and the shield
 
-Books 18 and 19. Target 13:55, of which 5:10 in 3D.
+Books 18 and 19. Target 15:40, of which 2:45 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АНТИЛОХ Antilochus · ТЭТИС Thetis · АФИНА Athena · ПОЛИДАМАС Polydamas · ХЭКТОР Hector · ПАТРОКЛ Patroclus · ХЭФАЙСТОС Hephaestus · АГАМЭМНОН Agamemnon · БРИСЭИС Briseis · КСАНТУС Xanthus, the horse
 
@@ -10,7 +10,7 @@ Books 18 and 19. Target 13:55, of which 5:10 in 3D.
 
 ## 1. The news
 
-3D · Il. 18.1-34 · 0:55
+3D · Il. 18.1-34 · 1:00
 
 Late sun, red. Achilles in front of the ships, seen from behind, watching the plain. In the distance, people are running the wrong way.
 
@@ -22,12 +22,14 @@ A boy comes up the beach, crying, and stops too far away from him.
 **AS ANTILOCHUS**
 > Patroclus is dead. They are fighting over his body. Hector has the armour.
 
-(silence) We stay on Achilles' back. Nothing happens for as long as we can bear it.
+(silence) We stay on Achilles' back. Nothing happens for as long as we can bear it. The sea.
+
+(silence)
 
 Then his knees go. Two hands push into the ash of a dead cooking fire, and come up full.
 
 **NARRATOR**
-> And he pours it over his head, and over his lovely face, and the ash settles on his clean shirt, and he lies down in it, all the great length of him, and tears his hair.
+> He pours it over his head, and over his lovely face, and the ash settles on his clean shirt, and he lies down in it, all the great length of him, and tears his hair.
 
 The boy is on his knees too, holding both of Achilles' wrists.
 
@@ -38,27 +40,31 @@ The boy is on his knees too, holding both of Achilles' wrists.
 
 ## 2. The choice
 
-3D · Il. 18.35-147 · 2:00
+3D, vase, 3D · Il. 18.35-147 · 2:30
 
 The scream, heard from under water: far off, a long way up.
 
 **NARRATOR**
-> And his mother hears it, at the bottom of the sea, and she screams too, and all her sisters come and sit round her, and she cries for him as if he were already dead.
+> His mother hears it, at the bottom of the sea, and she screams too, and all her sisters come and sit round her, and she cries for him as if he were already dead.
 
-The same beach as Episode 1, the same framing. The mist comes in low, and this time there is a great deal of it. It closes round his head. The hair moves at his temple. We are behind him again, and while he speaks we watch his hands. `[staging: the framing. In Homer she holds his head in her hands]`
+The same beach as in Episode 1, scene 10, the same framing, and made the same way. The mist comes in low, and this time there is a great deal of it. It closes round his head.
+
+**Return**, inside the mist. The clay comes up behind it, and she is there, and he sees her: his mother, sitting in front of him as she did the first time, holding his head in both her hands. (The hands are Homer's, 18.71.)
 
 **AS THETIS**
 > Child, why are you crying? What is it now? Hasn't Zeus done it, everything you asked me for?
 
 **AS ACHILLES**
-> He has. And what good is it to me? My friend is dead, the one I thought more of than all the others, as much as my own life. I've lost him.
+> He has. And what good is it to me? My friend is dead, the one I honoured more than all the others, as much as my own life. I've lost him.
 >
 > I don't want to live, I don't want to be among people, only long enough to kill Hector.
 
 **AS THETIS**
 > Then I won't have you long, my child. After Hector, it's you.
 
-He lifts his head. There is ash on his hands, and the tracks of water through it.
+(silence)
+
+**Step-off.** The beach, from behind him. Her hands are mist again, round his head. He lifts it. There is ash on his own hands, and the tracks of water through it.
 
 **AS ACHILLES** (at once)
 > Then let me die now, because he was a long way from home, and he needed me, and where was I? I was sitting here beside my ships, a dead weight on the earth.
@@ -81,7 +87,7 @@ The mist goes out over the water. The wave it leaves runs up to his hand.
 
 ## 3. The voice
 
-VASE · Il. 18.148-242 · 1:15
+VASE · Il. 18.148-242 · 1:30
 
 **Return**, on his back. Card: **ХАЙЛААН XVIII**, *Ахиллэсийн бамбай*. The body, with hands on it from both sides. Hector has it by the feet.
 
@@ -105,13 +111,13 @@ The hands let go. Other hands lift the body onto a bed, and Achilles walks besid
 The sun, on the rim, is pushed down by a woman's white hand.
 
 **NARRATOR**
-> And Hera sends the sun down, though it doesn't want to go, and the day is over.
+> Hera sends the sun down, though it doesn't want to go, and the day is over.
 
 ---
 
 ## 4. The advice
 
-VASE · Il. 18.243-313 · 1:10
+VASE · Il. 18.243-313 · 1:20
 
 Night grade. The Trojans holding a council on their feet. Nobody dares to sit.
 
@@ -121,20 +127,20 @@ Night grade. The Trojans holding a council on their feet. Nobody dares to sit.
 **AS HECTOR**
 > Haven't you had enough, all of you, of being shut up in there? Zeus has given me this, to win at the ships. If it's true that he is up again, so much the worse for him. I won't run from him. I'll stand there, and we'll see which of us wins. War is fair. It kills the man who came to kill.
 
-Every painted mouth opens in a cheer.
+Every painted mouth opens in a cheer. Hector grows with it, in another man's armour. Polydamas, next to him, gets smaller. `[staging: the size]`
 
 **NARRATOR**
-> And they cheer him, the fools, because Athena has taken their wits away. And nobody has a word for Polydamas, who is right. They were born on the same night, those two.
+> They cheer him, the fools, because Athena has taken their wits away. And nobody has a word for Polydamas, who is right. They were born on the same night, those two.
 
 ---
 
 ## 5. The promise
 
-3D · Il. 18.314-355 · 0:55
+VASE · Il. 18.314-355 · 1:00
 
-**Step-off.** A hut, at night. Warm water in a bronze bowl. Cloths. Women's hands, then they draw back.
+The other side of the trench, the same night. A hut, a lamp, warm water in a bronze bowl. Women with cloths, and then they draw back.
 
-Two larger hands are laid flat on a dead man's chest. We don't see either face.
+The vase comes close. Two hands are laid flat on a dead man's chest. Achilles' hair has fallen forward, and hides his face.
 
 **NARRATOR**
 > All that night he groans, like a lion when a hunter has taken his cubs out of the thick of the wood, and he comes home too late, and goes up one valley and down another, looking for the man's footprints.
@@ -148,9 +154,9 @@ Two larger hands are laid flat on a dead man's chest. We don't see either face.
 
 ## 6. The forge
 
-VASE · Il. 18.369-477 · 0:55
+VASE · Il. 18.369-477 · 1:00
 
-**Return**, and up. A house all of bronze, with stars on it. Small three-legged tables roll about on gold wheels, by themselves.
+Up. A house all of bronze, with stars on it. Small three-legged tables roll about on gold wheels, by themselves.
 
 Hephaestus limps to meet his visitor, wiping his face and his big neck with a sponge.
 
@@ -181,7 +187,7 @@ The centre. Then the first ring.
 **NARRATOR**
 > He makes two cities.
 >
-> In one of them there's a wedding, and they are bringing the brides through the streets by torchlight, and singing, and the women have come out to stand in their doorways and look. And in the marketplace two men are arguing about the price of a dead man. One of them says he has paid it all. The other won't take anything. And the old men sit on their smooth stones, and get up, one after another, and try to judge it well.
+> In one of them there's a wedding, and they are bringing the brides through the streets by torchlight, and singing, and the women have come out to stand in their doorways and look. And in the marketplace two men are arguing about the price of a dead man. One of them says he has paid it all. The other won't take anything. The old men sit on their smooth stones, and get up, one after another, and try to judge it well.
 
 (silence) Then the hammer again, harder.
 
@@ -198,14 +204,14 @@ The next ring. Wide, slow.
 Reapers. Boys running with armfuls of corn.
 
 **NARRATOR**
-> And a harvest, and the king standing there at the edge of it with his staff, saying nothing, and happy.
+> He makes a harvest, and the king standing there at the edge of it with his staff, saying nothing, and happy.
 >
-> And a vineyard, and girls and boys carrying the grapes in baskets, and one boy in the middle of them with a lyre, singing, in a thin voice, and the others coming along behind him, stamping in time.
+> He makes a vineyard, and girls and boys carrying the grapes in baskets, and one boy in the middle of them with a lyre, singing, in a thin voice, and the others coming along behind him, stamping in time.
 
 Cattle by a river. Two lions have a bull. The dogs bark, and stay back.
 
 **NARRATOR**
-> And a dance. They are holding each other by the wrist, and the girls have flowers in their hair, and now they run round, as light as anything, as when a potter sits down at his wheel, and gives it a turn with his hand, to see if it will run. And a crowd stands round them, enjoying it.
+> And a dance. They are holding each other by the wrist, and the girls have flowers in their hair, and now they run round, as light as anything, as when a potter sits down at his wheel, and gives it a turn with his hand, to see if it will run. A crowd stands round them, enjoying it.
 
 The dancers become the pattern of the ring. The ring turns.
 
@@ -220,7 +226,7 @@ The hammer stops. A strap is fixed to the back.
 
 ## 8. The peace
 
-VASE · Il. 19.1-275 · 1:05
+VASE · Il. 19.1-275 · 1:20
 
 Card: **ХАЙЛААН XIX**, *Ахиллэс зэвсэглэв*. Dawn. Armour drops at Achilles' feet with a crash. His men turn their faces away. He doesn't.
 
@@ -236,7 +242,13 @@ Agamemnon answers. **He stays in his seat, for the first time: his arm is bound 
 **AS AGAMEMNON**
 > Let me speak, and don't interrupt me. Blame Zeus for it, and Fate, and the Fury that walks in the dark. They put a madness in me that day, and what could I do? But I will pay.
 
-The wall of gifts from Episode 4 is carried in, piece by piece. Last comes a young woman.
+The wall of gifts from Episode 4 is carried in, piece by piece, and set down in front of Achilles. When he was given his prize in Episode 1, he grew. We wait for it. He doesn't grow.
+
+Last comes a young woman. **The same picture as in Episode 1, scene 6:** the same man of the ranks leads her across the ring, and holds out her hand, to lay it in his. The men lift their spears, to strike them on the ground. `[staging: the hand, the spears]`
+
+(silence)
+
+Achilles' hand stays where it is. The spears come down again, without a sound.
 
 **AS ACHILLES** (not looking)
 > Give it, or keep it, as you like. We're wasting time. The rest of you can eat. Nothing is going down my throat. He's lying in my hut, with his feet to the door.
@@ -245,11 +257,11 @@ The wall of gifts from Episode 4 is carried in, piece by piece. Last comes a you
 
 ## 9. Briseis speaks
 
-3D · Il. 19.282-339 · 1:20
+VASE · Il. 19.282-339 · 1:30
 
-**Step-off** on the woman's back, from Episode 1's angle: then she was walking away from this hut, and now she is walking into it. She stops.
+The man lets go of her hand, and she goes on by herself. **The picture of Episode 1, scene 9, the other way round:** then she was walking away from this hut, and looked back, and now she is walking into it. She stops.
 
-Past her shoulder, a bed, a sheet, a man's bare feet, turned toward the door.
+A bed, a sheet, a man's bare feet, turned toward the door.
 
 **AS BRISEIS**
 > Patroclus. You were alive when I went away.
@@ -261,9 +273,9 @@ Past her shoulder, a bed, a sheet, a man's bare feet, turned toward the door.
 (silence) The other women, along the wall, hands over their faces.
 
 **NARRATOR**
-> And the women cry with her, for Patroclus, they say, and each of them is crying for herself.
+> The women cry with her, for Patroclus, they say, and each of them is crying for herself.
 
-Achilles, outside in the grey light, his back against the wall of the hut. Somebody's hand puts bread down next to him. He doesn't touch it. We stay on the bread.
+The other side of the hut. Achilles, on the ground, his back against the wall. Somebody's hand puts bread down next to him. He doesn't touch it. We stay on the bread.
 
 **AS ACHILLES**
 > You used to get my breakfast, when they were all in a hurry to be off and fight. You were quick, and it was always good.
@@ -274,12 +286,12 @@ Achilles, outside in the grey light, his back against the wall of the hut. Someb
 
 ## 10. The horse
 
-VASE · Il. 19.349-424 · 1:05
+VASE · Il. 19.349-424 · 1:15
 
-**Return**, on his seated shape. Helmets and shields pour out from the ships, as thick as snow, until the clay is white with them.
+He sits where he was. Behind him helmets and shields pour out from the ships, as thick as snow, until the clay is white with them. He gets up.
 
 **NARRATOR**
-> And he puts on the god's armour, and tries it, to see if he can move, and it lifts him like wings. Then he takes his father's spear from its place, the one that Patroclus left behind.
+> He puts on the god's armour, and tries it, to see if he can move, and it lifts him like wings. Then he takes his father's spear from its place, the one that Patroclus left behind.
 
 Two horses at the yoke. He leans down to them.
 

@@ -1,6 +1,6 @@
 # Episode 6: Patroclus
 
-Books 16 and 17. Target 12:45, of which 3:30 in 3D.
+Books 16 and 17. Target 14:05, of which 1:35 in 3D.
 
 **On screen:** ПАТРОКЛ Patroclus · АХИЛЛЭС Achilles · ИХ АЯКС Ajax · ХЭКТОР Hector · САРПЭДОН Sarpedon · ГЛАВК Glaucus · ЗЕВС Zeus · ХЭРА Hera · ХИПНОС Sleep · АПОЛЛО Apollo · ЭВФОРБ Euphorbus · МЭНЭЛАЙ Menelaus · АНТИЛОХ Antilochus
 
@@ -10,11 +10,9 @@ Books 16 and 17. Target 12:45, of which 3:30 in 3D.
 
 ## 1. The little girl
 
-3D · Il. 16.1-100 · 2:15
+VASE · Il. 16.1-100 · 2:45
 
-Straight in, no card. The hut, its door open on daylight and noise. Patroclus stands just inside. We see his shoulders shaking before we hear anything.
-
-Achilles is seated, seen from behind.
+Straight in, no card. Patroclus stands in front of Achilles, and the tears run down his face in thin white lines, like water down a dark rock. Achilles is sitting. Between them, on a post, hangs the armour: bronze and silver, and the sun on the shield. Behind the hut, noise and smoke.
 
 **AS ACHILLES** (teasing, fond)
 > What's this, Patroclus? You look like a little girl, running along beside her mother, pulling at her dress, and looking up at her with her eyes full of tears, until she gets picked up. Is it bad news from home? Your father's alive, and so is mine. Or is it for that lot, dying by their ships? They asked for it. Tell me, so we both know.
@@ -27,16 +25,16 @@ Achilles is seated, seen from behind.
 **NARRATOR**
 > So he begs, like the great child he is, and he doesn't know what he is begging for. It's his own death.
 
-(silence) Achilles gets up. He goes to the door, and stands looking out with one hand on the frame.
+(silence) Achilles gets up. He turns his back on Patroclus, and looks out at the smoke.
 
 **AS ACHILLES**
-> What a thing to say to me. It's only this, it goes round and round in me: he took her out of my arms, like some stranger with no rights.
+> What a thing to say to me. It's only this, it goes round and round in me: I won her with my own spear, and the army gave her to me, and he took her out of my arms, like some stranger with no honour.
 >
 > Well. Let it go, it's done. Nobody can be angry for ever. But I did say I wouldn't stop until the shouting got as far as my own ships.
 >
-> Take the armour, then, and take my men. Drive them off the ships. And then come back. Do you hear me? However well it goes. Don't go on to Troy without me. Apollo is very fond of those people.
+> Take the armour, then, and take my men. Drive them off the ships, and win me my honour back, and they will bring me the girl, and presents with her. And then come home. Do you hear me? However well it goes. If you go on fighting without me, you leave me with less honour. And don't go near Troy. Apollo is very fond of those people.
 
-Then, lower, almost to himself:
+He puts his hand on the back of his friend's neck. `[staging: the hand]` Then, lower, almost to himself:
 
 **AS ACHILLES**
 > I wish they would all die, every one of them, on both sides, and leave just you and me, to pull down the walls of Troy by ourselves.
@@ -45,12 +43,12 @@ Then, lower, almost to himself:
 
 ## 2. The ship
 
-VASE · Il. 16.101-129 · 0:35
+VASE · Il. 16.101-129 · 0:40
 
-**Return.** Card: **ХАЙЛААН XVI**, *Патроклын үхэл*. The last picture of Episode 5: the hand on the hull, the pike, the torch.
+Card: **ХАЙЛААН XVI**, *Патроклын үхэл*. The last picture of Episode 5: the hand on the hull, the pike, the torch.
 
 **NARRATOR**
-> And Ajax can't hold on any longer. The helmet is ringing round his ears, and his shoulder is dead from the weight of the shield. And Hector comes in close, and cuts the head clean off his spear, and he stands there waving a pole. Then he knows that Zeus is against him, and he steps back.
+> Ajax can't hold on any longer. The helmet is ringing round his ears, and his shoulder is dead from the weight of the shield. Hector comes in close, and cuts the head clean off his spear, and he stands there waving a pole. Then he knows that Zeus is against him, and he steps back.
 
 The torch goes in. Added red climbs the stern and runs along the rail.
 
@@ -61,19 +59,19 @@ The torch goes in. Added red climbs the stern and runs along the rail.
 
 ## 3. The cup
 
-3D · Il. 16.130-256 · 1:15
+3D · Il. 16.130-256 · 1:35
 
-**Step-off**, from the painted fire to its light on a bronze breastplate. Patroclus stands still inside it, with his arms held out from his sides. Hands buckling. Greaves, breastplate, sword, shield. Last, the helmet, lowered over Patroclus' head. From behind, he is Achilles.
+**Step-off**, from the painted fire to its light on a real bronze breastplate. This is the last time these two are alive in one room, and the only time the episode leaves the vase. Patroclus stands still inside it, with his arms held out from his sides. Hands buckling. Greaves, breastplate, sword, shield. Last, the helmet, lowered over Patroclus' head. From behind, he is Achilles.
 
 **NARRATOR**
 > He takes everything but the spear. That was an ash tree on the top of a mountain, once, and it was cut for Achilles' father, and there is nobody else who can lift it.
 
-It is leaning against the wall. It stays in the frame as he goes out.
+It is leaning against the wall. It stays in the frame as he goes out. (silence) He doesn't turn round in the doorway. `[staging: the doorway]`
 
 A chest is opened. Cloaks, then under them a cup.
 
 **NARRATOR**
-> And Achilles goes to the chest that his mother packed for him when he left home, with shirts in it, and warm cloaks, and woollen rugs. At the bottom there's a cup that nobody drinks from but him.
+> Achilles goes to the chest that his mother packed for him when he left home, with shirts in it, and warm cloaks, and woollen rugs. At the bottom there's a cup that nobody drinks from but him.
 
 He rinses it, and washes his hands, and carries it out. Wine falls on the ground. We are behind him, low down: one man, alone, his head tipped back, and a great deal of sky.
 
@@ -101,7 +99,7 @@ VASE · Il. 16.155-166, 16.257-418 · 0:50
 The sun shield, on the wrong man. A wave of heads turning.
 
 **NARRATOR**
-> And the Trojans see the armour, and every one of them looks round for a way out.
+> The Trojans see the armour, and every one of them looks round for a way out.
 >
 > He puts out the fire, with half the ship still there. And then he is after them, over the trench, and the chariots snap their poles and the horses run home without them.
 
@@ -109,7 +107,7 @@ The sun shield, on the wrong man. A wave of heads turning.
 
 ## 5. The son of Zeus
 
-VASE · Il. 16.419-683 · 1:45
+VASE · Il. 16.419-683 · 2:00
 
 One Trojan chariot goes the other way, toward him. Sarpedon steps down from it. Above, Zeus leans forward.
 
@@ -145,12 +143,12 @@ Two winged men, alike, carry a third between them. The vase goes dark blue-black
 
 ## 6. Three times
 
-VASE · Il. 16.684-711 · 0:45
+VASE · Il. 16.684-711 · 0:50
 
 The war again, and loud.
 
 **NARRATOR**
-> And if he had turned round now, as he was told, he would have lived.
+> If he had turned round now, as he was told, he would have lived.
 
 The narrator drops the third person here, as Homer does. From now until his death, speak to him.
 
@@ -171,7 +169,7 @@ He goes back, a long way. Then he stops.
 
 ## 7. The helmet
 
-VASE · Il. 16.712-867 · 2:45
+VASE · Il. 16.712-867 · 2:50
 
 Patroclus throws a stone. Hector's driver goes over the front of the chariot, head first.
 
@@ -181,12 +179,12 @@ Patroclus throws a stone. Hector's driver goes over the front of the chariot, he
 They drag the dead man between them, Hector by the head, Patroclus by the foot. The armies close over them.
 
 **NARRATOR**
-> And the man they are fighting over lies there in a whirl of dust, a great man, fallen greatly, and he has forgotten all about horses.
+> The man they are fighting over lies there in a whirl of dust, a great man, fallen greatly, and he has forgotten all about horses.
 
 The painted sun, which has stood still, moves.
 
 **NARRATOR**
-> And when the sun goes over, to the time when a man unyokes his oxen, you go at them again, Patroclus, three times, shouting, and each time you kill nine men. And the fourth time, there is the end of your life. Apollo is coming to meet you through the crowd, wrapped in mist, and you don't see him.
+> When the sun goes over, to the time when a man unyokes his oxen, you go at them again, Patroclus, three times, shouting, and each time you kill nine men. And the fourth time, there is the end of your life. Apollo is coming to meet you through the crowd, wrapped in mist, and you don't see him.
 
 Behind Patroclus the clay is empty. An open hand is painted there. It comes down, flat, between his shoulders.
 
@@ -200,12 +198,12 @@ The helmet rolls along the border, a whole turn of the vase. It lies still. Ther
 **NARRATOR**
 > That has never been allowed to happen before, not while it was on the head of Achilles.
 >
-> And your spear breaks in your hand, all of it, the long, heavy spear. And your shield falls off your shoulder. And he undoes your armour. And you stand there.
+> Your spear breaks in your hand, all of it, the long, heavy spear. Your shield falls off your shoulder. He undoes your armour. And you stand there.
 
 (silence)
 
 **NARRATOR**
-> And a boy throws a spear into your back, Euphorbus, and pulls it out again, and runs away, and you try to get back to your friends. And Hector sees you.
+> A boy throws a spear into your back, Euphorbus, and pulls it out again, and runs away, and you try to get back to your friends. And Hector sees you.
 
 Hector's spear, low. He stands over him.
 
@@ -234,9 +232,9 @@ VASE · Il. 17.1-60, 17.183-208 · 0:45
 Card: **ХАЙЛААН XVII**, *Ахиллэсийн морьд уйлав*. Menelaus over the body, his shield in front of it.
 
 **NARRATOR**
-> And Menelaus stands over him, like a cow over her first calf, lowing, who never knew till now what it was to have one. And the boy who threw the spear comes back for the armour, and Menelaus kills him.
+> Menelaus stands over him, like a cow over her first calf, lowing, who never knew till now what it was to have one. The boy who threw the spear comes back for the armour, and Menelaus kills him.
 
-Hector, away from the battle, hands his own serpent shield to his men, to carry home, and puts on the sun.
+Hector, away from the battle, hands his own serpent shield to his men, to carry home, and puts on the sun. He grows in it, until he is as large as Achilles. `[staging: the size. In Homer the armour fits him, because Zeus makes it fit, 17.210]`
 
 **AS ZEUS** (shaking his head)
 > Poor man, you don't feel how close it is. You have killed his friend, who was gentle, and strong. I will make you great today. It's to pay you for what comes after, because you won't be going home, for Andromache to help you out of it.
@@ -271,12 +269,12 @@ Dark mist is brushed over the whole panel until only the body shows, and hands p
 The mist lifts in one breath. Sun, low now.
 
 **NARRATOR**
-> And Zeus is sorry for him. And they find Antilochus, Nestor's son, who is young, and a fast runner, and hasn't heard. He stands there, for a long time, with no voice, and his eyes fill up. Then he gives somebody his armour, and runs.
+> Zeus is sorry for him. They find Antilochus, Nestor's son, who is young, and a fast runner, and hasn't heard. He stands there, for a long time, with no voice, and his eyes fill up. Then he gives somebody his armour, and runs.
 
 Two men stoop, and lift the body onto their shoulders. Two others turn round behind them, and lock shields.
 
 **NARRATOR**
-> And the others carry Patroclus, slowly, like mules bringing a great beam down a mountain path, straining, with the sweat running off them.
+> The others carry Patroclus, slowly, like mules bringing a great beam down a mountain path, straining, with the sweat running off them.
 
 The vase turns ahead of them, past them, to one boy running along the empty border, toward the ships. It stays with him.
 

@@ -1,12 +1,12 @@
 # Episode 5: The wall falls
 
-Books 11 to 15. Target 11:00, of which 3:15 in 3D.
+Books 11 to 15. Target 12:25, of which 0:30 in 3D.
 
 **On screen:** ПАТРОКЛ Patroclus · АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · ДИОМЭД Diomedes · ОДИССЭЙ Odysseus · НЭСТОР Nestor · ХЭКТОР Hector · ПОЛИДАМАС Polydamas · САРПЭДОН Sarpedon · ГЛАВК Glaucus · ЗЕВС Zeus · ПОСЭЙДОН Poseidon · ХЭРА Hera · АФРОДИТА Aphrodite · ХИПНОС Sleep · АПОЛЛО Apollo · ИХ АЯКС Ajax
 
 **This is Patroclus' episode.** He is sent on an errand that should take a few minutes. He stops to help a man, and four books go by outside the door.
 
-**The hut.** From Scene 5 on, every vase panel has the same small hut painted in one corner, with a man lying down in it and another bending over him. The battle gets closer to it each time.
+**The hut.** From Scene 5 on, every vase panel has the same small hut painted in one corner, with a man lying down in it and another bending over him. The battle gets closer to it each time. In Scene 9 we step into that painted hut, and it is a real room: the only time this episode leaves the vase.
 
 **The sun.** One day runs through Episodes 5, 6 and 7. The painted sun crosses the sky in every vase scene: low in the east here, overhead by the end.
 
@@ -14,7 +14,7 @@ Books 11 to 15. Target 11:00, of which 3:15 in 3D.
 
 ## 1. The road back
 
-VASE · Il. 11.15-595 · 1:05
+VASE · Il. 11.15-595 · 1:15
 
 Card: **ХАЙЛААН XI**, *Ахиллэс Патроклыг илгээв*. The whole turn of the vase is one road, from the battle to the ships. The battle is out of sight, to the right. Out of it come chariots, one at a time, going home.
 
@@ -34,14 +34,14 @@ The last chariot goes past the stern of a ship. There is somebody standing up th
 
 ## 2. The beginning of evil
 
-3D · Il. 11.596-617 · 0:30
+VASE · Il. 11.596-617 · 0:30
 
-**Step-off.** Achilles from behind, on the high stern. Below him, the dust of the last chariot is still hanging in the air.
+The vase stops. Achilles is standing on the high stern of his ship, with his back to the hut, looking out at the battle. Below him, the dust of the last chariot is still hanging in the air.
 
 **AS ACHILLES** (not turning round)
 > Patroclus! Was that the doctor? I only saw his back. Run and ask Nestor who it was. I think they will be down at my knees now, the whole lot of them. What else is left for them?
 
-A hut door opens behind him, and Patroclus comes out into the sun.
+Behind him, Patroclus comes out of the hut, into the sun.
 
 **NARRATOR**
 > He comes out, because he is called. And that is the beginning of evil for him.
@@ -50,34 +50,34 @@ A hut door opens behind him, and Patroclus comes out into the sun.
 
 ## 3. The old man's story
 
-3D · Il. 11.618-803 · 1:40
+VASE · Il. 11.618-803 · 1:50
 
-Another hut. An old hand round a gold cup with four handles. Patroclus is standing in the doorway, half in and half out.
+Another hut, open to us. Nestor, with a gold cup so big that it has four handles. Patroclus is standing at the edge of the picture, half in and half out: one foot is still over the border.
 
 **AS PATROCLUS**
 > No, I won't sit down, sir, thank you. I only came to see who was hurt, and now I have seen. You know what he's like. He can be angry with a man who has done nothing.
 
-The other old hand already has him by the sleeve. `[staging: the sleeve]`
+The old man's free hand already has him by the sleeve. `[staging: the sleeve]`
 
 **AS NESTOR**
 > So now he's sorry for us! They are all lying in there with holes in them. I wish I were as strong as I was when we had that trouble with our neighbours, over the cattle. Fifty herds I brought home, and as many sheep, and as many pigs, all in one night. And when they came to fight us for them my father hid my horses, because he said I was too young, so I went on foot, and I was the best man on the field. That was how I was, if I ever was.
 
-Patroclus looks over his shoulder, at the light outside. The hand doesn't let go.
+While he talks, his cattle and his sheep go past behind him, small and scratched, herd after herd. Patroclus looks over his shoulder, at the way out. The hand doesn't let go.
 
 **AS NESTOR** (and here he arrives)
 > And I was there, my boy, in the house, the day you two left home. I heard your father. He said: Achilles is better born than you, and much stronger. But you are the older one. Talk to him. He will listen, and it will be for his own good.
 >
 > You have forgotten that. Well, say it to him now. And if he still won't fight, let him send you, in his armour. They will take you for him, and our men could get their breath.
 
-(silence) The hand opens. Patroclus has stopped looking at the door.
+(silence) The hand opens. Patroclus has stopped looking at the way out. His other foot has come in over the border.
 
 ---
 
 ## 4. The man with the arrow
 
-3D · Il. 11.804-848 · 0:40
+VASE · Il. 11.804-848 · 0:40
 
-We are behind Patroclus, running along the line of ships, as fast as he can. A man comes the other way, dragging one leg, his head hanging and the sweat pouring off it, and an arrow through his thigh. We stay behind Patroclus.
+Patroclus is running, ship after ship after ship, as fast as he can. A man comes the other way, dragging one leg, his head hanging and the sweat pouring off it, and an arrow through his thigh.
 
 **AS THE WOUNDED MAN**
 > There's nobody left, Patroclus. Everyone who was any good is lying by the ships. Help me. Cut it out, and wash it, and put something on it. They say Achilles taught you how.
@@ -90,15 +90,15 @@ He has stopped.
 **AS PATROCLUS**
 > But I can't leave you like this.
 
-A hut. Hands: a knife, warm water, a bitter root rubbed to powder between two palms. They take their time, and do it properly. Behind them, through the doorway, there is a noise that wasn't there before.
+A hut. Hands: a knife, warm water, a bitter root rubbed to powder between two palms. They take their time, and do it properly. From the other side of the vase there is a noise that wasn't there before.
 
 ---
 
 ## 5. The eagle
 
-VASE · Il. 12.195-250 · 1:15
+VASE · Il. 12.195-250 · 1:20
 
-**Return**, on the two bent heads, which shrink into the corner of the panel and stay there. Card: **ХАЙЛААН XII**, *Хэктор ахэйчуудын хаалгыг бут цохив*. The Trojans on foot, at the lip of the trench.
+The hut with the two bent heads shrinks into the corner of the panel, and stays there. Card: **ХАЙЛААН XII**, *Хэктор ахэйчуудын хаалгыг бут цохив*. The Trojans on foot, at the lip of the trench.
 
 **NARRATOR**
 > As they stand at the trench, longing to cross it, an eagle comes over them, very high, with a snake in its claws, as red as blood, and still alive. And the snake hasn't finished fighting. It bends back, and bites the eagle beside the neck, and the eagle screams, and drops it in the middle of the army, and goes off down the wind.
@@ -117,19 +117,19 @@ The snake slides away under the border.
 
 ## 6. The gate
 
-VASE · Il. 12.290-471 · 1:30
+VASE · Il. 12.290-471 · 1:50
 
 Two Lycians under the wall, with arrows going over them. They might be sitting at a table.
 
 **AS SARPEDON**
-> Glaucus, why is it that at home they give us the best seats, and the best cuts of meat, and never let our cups stand empty? Why do people look at us as if we were gods? And that land we have, down by the river, with the orchards and the wheat? It's so that when a day like this comes, we will be standing in front.
+> Glaucus, why is it that at home they honour us, you and me, above everybody else? Why do we get the best seats, and the best cuts of meat, and a cup that is never empty? Why do people look at us as if we were gods? And that land we have, down by the river, with the orchards and the wheat? It's so that when a day like this comes, we will be standing in front. So that some man at home can say: they eat well, our kings, and they drink the best wine there is, but they earn it.
 >
 > My friend, if you and I could get away from this war, and then never grow old, and never die, I wouldn't fight in the front line, and I wouldn't send you there. But death is standing round us in ten thousand shapes, whatever we do, and nobody gets away from it. So let's go. Either we will give some man his glory, or he will give us ours.
 
 Two hands close on the top of the wall, and pull, and a whole length of it comes away.
 
 **NARRATOR**
-> And at the gate Hector picks up a stone, broad at the bottom and sharp at the top, that the two best men in any town today could hardly lever onto a cart. He carries it as a shepherd carries one fleece, in one hand. He sets his feet apart.
+> At the gate Hector picks up a stone, broad at the bottom and sharp at the top, that the two best men in any town today could hardly lever onto a cart. He carries it as a shepherd carries one fleece, in one hand. He sets his feet apart.
 
 (silence)
 
@@ -144,7 +144,7 @@ In the corner, the hut. The man bending over the wound hasn't looked up.
 
 ## 7. The trick
 
-VASE · Il. 13.1-135, 14.153-353 · 1:25
+VASE · Il. 13.1-135, 14.153-353 · 1:40
 
 Card: **ХАЙЛААН XIII**, *Посэйдон ахэйчуудад туслав*. Zeus, on his mountain, has turned his head away.
 
@@ -173,7 +173,7 @@ A gold cloud closes round them. Crocuses and hyacinths push up through the paint
 
 ## 8. What will happen
 
-VASE · Il. 14.402-15.77, 15.220-366 · 1:25
+VASE · Il. 14.402-15.77, 15.220-366 · 1:40
 
 **NARRATOR**
 > While he sleeps, the line goes the other way. Ajax picks up one of the stones that prop the ships, and hits Hector in the chest with it, so that he spins like a top, and they carry him off, spitting blood.
@@ -186,7 +186,7 @@ Card: **ХАЙЛААН XV**, *Хөлөг онгоцны төлөөх тулаа�
 (silence) Then, worn out, like a man reading from a list:
 
 **AS ZEUS**
-> Now this is what will happen. Hector will get up, and drive them back to the ships. Achilles will send out Patroclus. Patroclus will kill a great many men, and one of them will be Sarpedon, my own son. Then Hector will kill Patroclus. And because of that, Achilles will kill Hector. And after that, some day, Troy.
+> Achilles' mother had me by the knees, that day, and begged me to honour him, and I nodded my head. Well, this is how he will be honoured. Hector will get up, and drive them back to the ships. Achilles will send out Patroclus. Patroclus will kill a great many men, and one of them will be Sarpedon, my own son. Then Hector will kill Patroclus. And because of that, Achilles will kill Hector. And after that, some day, Troy.
 
 At each name, the small painted man looks up, and goes on with what he was doing. In the corner, Patroclus is changing a bandage.
 
@@ -197,11 +197,11 @@ At each name, the small painted man looks up, and goes on with what he was doing
 
 ## 9. The door
 
-3D · Il. 15.390-404 · 0:25
+3D · Il. 15.390-404 · 0:30
 
-**Step-off**, from the hut in the corner. Quiet. We see it from the bed, and Patroclus is dark against the open doorway. The wounded man is sitting up, and Patroclus is telling him something, with his hands, to make him laugh. `[staging: Homer says he was cheering him with talk]`
+**Step-off**, into the painted hut in the corner of the panel, which has been there all this time. It is a room. Quiet. We see it from the bed, and Patroclus is dark against the open doorway. The wounded man is sitting up, and Patroclus is telling him something, with his hands, to make him laugh. `[staging: Homer says he was cheering him with talk]`
 
-The daylight in the doorway goes brown. Patroclus turns his head. He stands up, and hits both his thighs with the flat of his hands.
+The daylight in the doorway goes brown. (silence) Patroclus turns his head. He stands up, and hits both his thighs with the flat of his hands.
 
 **AS PATROCLUS**
 > I can't stay any longer. I know you still need somebody. I have to go to him. Perhaps he will listen. He might, to a friend.
@@ -212,14 +212,14 @@ The wounded man, the bowl, the root. Then the doorway, and Patroclus in it, blac
 
 ## 10. Fire
 
-VASE · Il. 15.592-746 · 1:05
+VASE · Il. 15.592-746 · 1:10
 
 **Return**, on that step. Ships from end to end of the panel. Under them, along the border, he is one small man, running, and he runs through the whole scene.
 
 **NARRATOR**
 > Ajax is striding from ship to ship, from one deck to the next, with a pike as long as six men, like a rider who gallops four horses down the road to town, and jumps from back to back, and people come out to stare.
 >
-> And Hector gets his hand on one. It belonged to the first man who jumped ashore at Troy, who was the first to die there, and it never took him home.
+> Hector gets his hand on one. It belonged to the first man who jumped ashore at Troy, who was the first to die there, and it never took him home.
 
 A hand, flat and black, on the curve of the hull.
 

@@ -1,10 +1,10 @@
 # Episode 2: The duel and the broken truce
 
-Books 3 to 5. Target 11:10, of which 2:20 in 3D.
+Books 3 to 5. Target 12:45, of which 0:55 in 3D.
 
 **On screen:** ХЭЛЭН Helen · ПАРИС Paris · МЭНЭЛАЙ Menelaus · ХЭКТОР Hector · ИРИС Iris · ПРИАМ Priam · ОДИССЭЙ Odysseus · ИХ АЯКС Ajax · АГАМЭМНОН Agamemnon · АФРОДИТА Aphrodite · ЗЕВС Zeus · ХЭРА Hera · АФИНА Athena · ПАНДАР Pandarus · ДИОМЭД Diomedes · ЭНЭЙ Aeneas · АПОЛЛО Apollo
 
-**This is Helen's episode.** It begins and ends at her loom. Everyone in it fights over her, and the goddess who runs her life gets hurt.
+**This is Helen's episode.** It begins and ends at her loom. Everyone in it fights over her, and the goddess who runs her life gets hurt. It leaves the vase only for her loom.
 
 ---
 
@@ -25,7 +25,7 @@ We see her from behind. Her hand stops at the edge of the work, where the thread
 
 ## 2. One man for all
 
-VASE · Il. 3.1-120 · 1:20
+VASE · Il. 3.1-120 · 1:25
 
 **Return.** The woven men turn black, and the purple turns to clay. Card: **ХАЙЛААН III**, *Мэнэлай, Парис хоёрын тулаан*. Two armies close in round the curve. One is all open mouths. The other is all closed ones.
 
@@ -49,7 +49,7 @@ Spears go into the ground, butt down, points up, a whole forest of them.
 
 ## 3. The wall
 
-VASE · Il. 3.121-244 · 1:30
+VASE · Il. 3.121-244 · 1:40
 
 Helen at her loom, small and black, and a girl running in. Behind the girl's shoulder, a trace of wing.
 
@@ -84,7 +84,7 @@ The vase turns away from her, over the whole width of the sea, to a green hill w
 
 ## 4. The strap
 
-VASE · Il. 3.245-382, 3.448-454 · 1:15
+VASE · Il. 3.245-382, 3.448-454 · 1:30
 
 Red wine on the ground between the armies. Helen, up on the wall, stays in the corner of the panel through the whole fight. Nobody looks at her.
 
@@ -115,14 +115,14 @@ Menelaus staggers back. The helmet in his hands is empty. A wisp of mist goes ov
 
 ## 5. The old woman
 
-3D · Il. 3.383-447 · 1:25
+VASE · Il. 3.383-447 · 1:45
 
-**Step-off**, from the small black Helen in the corner of the panel. Wind. The women of Troy are all round her on the wall, but we see only the nearest shoulders and veils, and an old servant with wool on her fingers is pulling at her dress.
+The vase comes close, for the first time, to the small Helen who has stood in the corner through the whole fight. Wind. Behind her the women of Troy are talking, a row of white faces along the wall, and an old servant with wool on her fingers is pulling at her dress.
 
 **AS THE OLD WOMAN**
 > Come along, dear, Paris wants you. He's on the bed, and he's shining. You would never think he had been fighting a man. You would think he was just off to a dance, or just back from one.
 
-Helen turns. The old woman's neck is smooth and young, and lit from nowhere. We see her see it, and then we stay on that neck while she speaks.
+Helen turns. The old woman's shawl has slipped. The neck under it is smooth and young, and something at it catches the light, as only a god's gold does. We see Helen see it. `[staging: the necklace. Homer has the neck, the breast and the shining eyes, 3.396-397]`
 
 **AS HELEN**
 > It's you. Where are you going to take me this time? Have you found another man you like, in some other town? Go and sit with him yourself. Stop being a goddess, and fuss over him, until he makes you his wife, or his slave. I'm not going to that bed. The women here will all talk about me, and I have enough to bear.
@@ -135,7 +135,7 @@ The wind stops. The other women go on chatting, and there is no sound.
 **NARRATOR**
 > And Helen is afraid, and goes, without a word, and none of the women sees her leave.
 
-A bedroom, seen from the bed. She sits down with her back to us, and doesn't turn round. All we see of Paris is a sandal, quite clean, at the edge of the frame. `[staging: the sandal]`
+An open hall, two columns and a bed. Paris lies on it, shining, and his sandals are quite clean. `[staging: the sandals]` She sits down with her back to him, and doesn't turn round.
 
 **AS HELEN**
 > So you're back from the war. I wish you had died in it. You used to say you were the better man. Well, go and call him out again. No, don't. He would kill you.
@@ -143,7 +143,7 @@ A bedroom, seen from the bed. She sits down with her back to us, and doesn't tur
 **AS PARIS** (from the bed)
 > Don't scold, my love. Today he won. Another day it will be me. Come here.
 
-The door closes.
+Her face stays where it is. The lamp goes out, and the picture with it.
 
 ---
 
@@ -151,7 +151,7 @@ The door closes.
 
 VASE · Il. 4.1-72 · 0:50
 
-**Return**, on the closed door. Card: **ХАЙЛААН IV**, *Пандарын сум*. Then up, to a gold floor and the gods with their cups.
+Card: **ХАЙЛААН IV**, *Пандарын сум*. Then up, to a gold floor and the gods with their cups.
 
 **NARRATOR**
 > Menelaus has won. By the oath, she goes home, and Troy goes on standing. And Hera can't keep it in.
@@ -168,7 +168,7 @@ Two cups touch. Far below, very small, men are lying on the grass beside their a
 
 ## 7. The arrow
 
-VASE · Il. 4.73-222 · 1:25
+VASE · Il. 4.73-222 · 1:30
 
 A star falls, spitting sparks. Where it lands, a Trojan soldier is sitting who wasn't there before. He leans over to an archer.
 
@@ -197,7 +197,7 @@ All round the vase, the spears are pulled out of the ground.
 
 ## 8. The boy from the river
 
-VASE · Il. 4.422-489, 4.536-544 · 0:55
+VASE · Il. 4.422-489, 4.507-513, 4.536-544 · 1:20
 
 The lines meet, with one sound, like two rivers in flood falling into the same ravine. Then the vase turns away from it, up a mountain path, where a young woman is walking down behind some sheep.
 
@@ -209,13 +209,24 @@ The path brings us back down to the battle. He is standing in the front row.
 **NARRATOR**
 > He never married, and he never had time to pay his parents back for bringing him up. Ajax's spear takes him in the chest, and he goes down in the dust like a poplar that has grown up smooth and straight in a wet meadow, with its branches all at the top, and a man cuts it down to make a wheel, and leaves it to dry beside the river.
 
-A poplar, on the ground, by the water. Trojans and Achaeans lie next to it, side by side.
+A poplar, on the ground, by the water. (silence)
+
+Then the noise again. The Trojans are giving ground. High on the city behind them a larger figure stands up, with a bow.
+
+**AS APOLLO** (shouting down from the city)
+> Get up, Trojans! They aren't made of stone, or of iron. And Achilles isn't even fighting. He's sitting by his ships, chewing on his anger.
+
+The vase turns, along the whole battle, as far as its other end. A row of ships, and one man in front of them with his back to it all. He doesn't look round. `[staging: the picture]`
+
+(silence)
+
+It turns back. The poplar is still there by the water, and Trojans and Achaeans lie next to it, side by side.
 
 ---
 
 ## 9. The wrist
 
-VASE · Il. 5.1-430 · 1:35
+VASE · Il. 5.1-430 · 1:50
 
 Card: **ХАЙЛААН V**, *Диомэд Афродитаг шархдуулав*. A young warrior with his star on his shield: the bright one of harvest time, which Homer compares him to here (5.5). Fire stands on his helmet.
 
@@ -233,7 +244,7 @@ The glaze thins, and behind the fighting men there are larger figures who were t
 Diomedes goes straight through the crowd.
 
 **NARRATOR**
-> And he jumps, and cuts her, on the wrist, just above the palm of the hand.
+> He jumps, and cuts her, on the wrist, just above the palm of the hand.
 
 A few drops fall, as clear as water. `[staging: the colour. Homer calls it ichor, 5.340]` She screams, and her arms open.
 

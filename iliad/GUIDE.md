@@ -1,6 +1,6 @@
 # The Iliad: guide
 
-Nine episodes, about two hours, all 24 books. This file holds the rules every episode follows. `OUTLINE.md` has the scenes, `screenplay/` has the scripts.
+Nine episodes, about two hours and twenty minutes, all 24 books. This file holds the rules every episode follows. `OUTLINE.md` has the scenes, `screenplay/` has the scripts.
 
 ## The story we are telling
 
@@ -9,6 +9,8 @@ Nine episodes, about two hours, all 24 books. This file holds the rules every ep
 **The thread.** Achilles' wrath. It changes its object twice: Agamemnon (Episodes 1 to 6), Hector (7 and 8), then it has nobody left to fall on (9).
 
 **The question.** What is a short life owed? Thetis raises it in Episode 1. In Episode 4 Achilles says he still has a choice: go home and live long unknown, or stay, die, and be remembered. In Episode 7 he chooses, for Patroclus. In Episode 9 he sits with Priam and talks about his own father, who will never see him again.
+
+**Honour, and the spoils of war.** A prize from the spoils is honour that everybody can see, and so it is honour that can be taken away in front of everybody. That is what Agamemnon does in Episode 1, and "He took my prize, and he keeps it" is said four times. From there each episode has one place where honour is weighed: Achilles sits out, and it is noticed (2); Hector stays outside for his name (3); Agamemnon offers a list of things, and Achilles asks what they are worth to a man who dies (4); Sarpedon says what it is for (5); Achilles sends Patroclus out to win his honour back (6); it all comes back, with Briseis, and he doesn't put out his hand (7); he has the greatest glory of the war, and thinks of Patroclus (8); he gives the prizes himself, and then gives up the one thing he wanted to keep (9).
 
 **The other half.** Hector gets equal weight: commander, son, brother, husband, father. The Trojans are never "the enemy".
 
@@ -20,7 +22,7 @@ Nine episodes, about two hours, all 24 books. This file holds the rules every ep
 4. **Show the custom, then name it once.** Prizes, supplication, guest-friendship and burial each get one short explanation, at the first scene that needs it.
 5. **No moral at the end of a scene.** Stop on the image or the fact.
 6. **Background is kept short** and limited to what the poem itself refers to.
-7. **Lines with breath in them.** The narrator's normal sentence is long: clause after clause, each one a picture, so that it can be sung, and so that it can be cut at any comma in Mongolian. Homer's similes are told whole. A very short sentence is a blow, and a scene gets one or two. Present tense.
+7. **Lines with breath in them.** The narrator's normal sentence is long: clause after clause, each one a picture, so that it can be sung, and so that it can be cut at any comma in Mongolian. Homer's similes are told whole. A very short sentence is a blow, and a scene gets one or two. Present tense. At most about one of the narrator's sentences in four begins with "And": Homer does it, but read aloud for an hour it becomes a habit that is heard. Keep it for the sentence that needs it.
 8. **Let the picture do its work.** The narrator never says what we can already see. If a line describes the image, one of the two goes.
 9. **Say a thing directly.** Avoid the "not X but Y" pattern, which reads as a tic in Mongolian.
 
@@ -57,18 +59,20 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 
 | | Vase | 3D |
 |---|---|---|
-| What lives there | Gods, armies, battles, assemblies, crowds, tales told inside the story | People alone or nearly alone: a shore, a hut, a gate, a loom |
+| What lives there | The whole story: gods, armies, assemblies, and rooms too, as open halls | The one moment of an episode when somebody is alone with it |
 | How it feels | Public, fixed, already legend | Private, happening now |
-| Share | About 80 min | About 44 min |
+| Share | About 2 h | About 23 min |
 
 **Why it divides this way.** On the vase these people are famous. Off it, they are only people. The story steps off the vase when fame stops helping someone.
 
-**Gods.** On the vase they have bodies. In 3D an undisguised god is never a figure, only an effect: mist, wind, a shifted light, a dent in the sand. A god disguised as a mortal looks like that mortal in both worlds. The dead man in Achilles' dream (Episode 9) looks like himself, but firelight doesn't touch him.
+**Once an episode, at its heart** (agreed 2026-12-24, in place of 44 minutes of 3D). The vase is strong enough to carry rooms and quiet talk, and the step off it means more when it is rare. Helen's loom, first and last (2). The farewell (3). "There are two roads to my death" (4). Patroclus in the doorway (5). He puts on the armour, and Achilles prays (6). The news, and "Then let me die now" (7). "Nobody", and Andromache's bath (8). Priam in the hut (9). Only Episode 1 (the shore, the mother) and Episode 8 have two. A new 3D scene has to take the place of one of these.
+
+**Gods.** On the vase they have bodies. In 3D an undisguised god is never a figure, only an effect: mist, wind, a shifted light, a dent in the sand. A god disguised as a mortal looks like that mortal in both worlds. When Thetis talks to her son, the mist closes round him and the scene goes to the vase inside it, where he sees her; it thins, and he is alone on real sand again (Episode 1, scene 10, and Episode 7, scene 2). The dead man in Achilles' dream (Episode 9) is on the vase, and is only the painter's scratched lines, with no glaze inside them.
 
 **Crossing over**
 - **Step-off (vase to 3D):** the vase stops turning, the camera pushes into one figure's black silhouette, and the glaze takes on light and depth. The figure is in the same pose on both sides of the cut.
 - **Return (3D to vase):** the person goes still, light drains to a silhouette, the clay comes up behind it.
-- At most two or three crossings each way per episode, always on a held pose, or on one matched object: a thread, a door, a line of dust.
+- Always on a held pose, or on one matched object: a thread, a door, a line of dust.
 
 ## Look
 
@@ -79,6 +83,10 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 **The vase is a real one** (approved 2026-12-23). A vase scene is still drawn flat, in the kit, as before; as a last step `iliad/vase3d/` wraps each picture round a clay amphora and lights it: glaze that shines, brush streaks, fine cracks, a floor, handles. The scene's code doesn't change for it. `zsh iliad/vase3d/build.sh` once, then `film.py --stills NAME t,t` to look and `film.py --film NAME` for the film (about 4 seconds of work for each second of film, at 1280 wide). What a scene needs beside its own picture (a flame in the dark, a stretch of bare shoulder, the night's edge) is in `SCENES` in `unroll.mjs`.
 
 **Only the gods' metal shines** (agreed 2026-12-23). Gold and silver that belong to a god are real leaf on the 3D vase: they catch the light, and glitter when it turns. A mortal's gold is flat paint, however rich he is: Agamemnon's crown, Helen's jewels. So when Achilles puts on what Hephaestus made for him (Book 19), we see at once whose work it is. In code: the path has the class `gld` or `slv` (a line: `gld-line`, `slv-line`), and in its own style the colour `var(--gld,#EBC27A)` or `var(--slv,#DDE2E6)`; the 3D tool finds it by itself, and beats it into relief between its lines. `ep1/people_fine.js` has `metal` and `wire` for this, and Athena, Apollo, Zeus, Thetis and Hera wear it already. A cup or a jug is paint, until a scene puts it into a god's hand: `CAST.gilt(CAST.cup)`. Whoever stands under the filter `pale` doesn't shine; where a scene fades the paint itself (1 and 7), it also sets `--worn` from 0 to 1, how far the gold has lost its shine. What a god made or gave shines in a mortal's hands too: Agamemnon's staff, which Hephaestus made (2.101, `CAST.sceptre`; the speaker's staff beside it is only wood with white studs), and Achilles' first armour, which the gods gave his father (17.194; drawn 2026-12-24 for Episode 6: `PEOPLE.achilles`, `patroclus` or `hector` with `{ arms: true }`, or `'fight'`: the shield before him). It is of real bronze (class `brz`, colour `var(--brz,#C27843)`), with silver stars, silver clasps at the ankles, the sun on the shield and a white plume; a mortal's own bronze is flat paint, and the gold is kept for the new armour of Episode 7. It shines on Achilles, then on Patroclus, then on Hector, so we can follow it from one to the next.
+
+**Honour is size** (agreed 2026-12-24, first used in Episode 1). On the vase a person honoured in front of others grows, and a person shamed in front of others gets smaller, a little, and slowly enough that we notice it late. It is always caused by something we have just seen or heard, and it is `[staging]`. When his honour comes back in Episode 7, Achilles stays as he is. At the games he hands out the prizes, the others grow, and he and Agamemnon are the same size. In the hut in Episode 9 nobody grows and nobody shrinks: two men, the same size.
+
+**Two things happen only once.** A painted face turns and looks out at us: Helen, saying that people will make songs about them (Episode 3, scene 4). The Achaeans open their mouths: the victory song over Hector (Episode 8, scene 10).
 
 **What is only spoken of is scratched** in the clay, thin and without glaze; what happens is painted. Whole figures that would be lost as thin lines on Olympus' white ground are drawn in one pale brown instead (first in Episode 1, scene 12; proposed, not yet confirmed).
 
@@ -129,8 +137,9 @@ Vase emblems are the ones already in the panels.
 
 ## Images that return
 
-- **Hands on knees.** Supplication. Thetis to Zeus is granted (1). A Trojan to Menelaus (3), Dolon to Diomedes (4), Lycaon to Achilles (8) and Hector to Achilles (8) are refused. Priam to Achilles is granted (9). Frame them all alike.
-- **Repeated lines.** Homer repeats himself on purpose, and so do we, word for word. "He is afraid, and he does as he is told": Chryses (1), Priam (9). "A day will come when holy Troy will be destroyed": Agamemnon (2), Hector (3). "Tell me, so we both know": Thetis (1), Achilles (6). "Like some stranger with no rights": Achilles (4 and 6). "A mortal man, whose fate was settled long ago?": Hera (6), Athena (8). "And his soul went out of him, down to Hades": Patroclus (6), Hector (8). "Take me alive!": the Trojan in front of Menelaus (3), Dolon (4). "My own death I'll take whenever Zeus likes to send it": Achilles (7 and 8). Translate each pair identically.
+- **Hands on knees.** Supplication. Thetis to Zeus is granted (1). A Trojan to Menelaus (3), Dolon to Diomedes (4), Lycaon to Achilles (8) and Hector to Achilles (8) are refused. Priam to Achilles is granted (9). Frame them all alike. In Episode 4 the first of them comes back as a small scratched picture behind Athena, when the Achaeans run.
+- **A hand held out.** A man of the ranks leads Briseis across the ring and lays her hand in Achilles', and he grows (Episode 1, scene 6). The same picture in Episode 7, scene 8: her hand is held out, and he doesn't take it.
+- **Repeated lines.** Homer repeats himself on purpose, and so do we, word for word. "He is afraid, and he does as he is told": Chryses (1), Priam (9). "A day will come when holy Troy will be destroyed": Agamemnon (2), Hector (3). "Tell me, so we both know": Thetis (1), Achilles (6). "He took my prize, and he keeps it": Achilles, Thetis, Thersites (1), and Nestor to the king's face, "You took his prize, and you keep it" (4). "And now you want my prize?": Achilles (1), Antilochus to Achilles (9). "Like some stranger with no honour": Achilles (4 and 6). "Our men could get their breath": Nestor (5), Patroclus (6). "Why am I talking like this?": Hector and Achilles (8). "Your heart must be iron": Hecuba and Achilles to Priam (9). "A mortal man, whose fate was settled long ago?": Hera (6), Athena (8). "And his soul went out of him, down to Hades": Patroclus (6), Hector (8). "Take me alive!": the Trojan in front of Menelaus (3), Dolon (4). "My own death I'll take whenever Zeus likes to send it": Achilles (7 and 8). Translate each pair identically.
 - **The shore.** Chryses walks it, then Achilles. Every grief in the Achaean camp goes to the edge of the water.
 - **Fire.** Plague pyres (1), the Trojans' watch fires (4), the burning ship (6), the flame over Achilles' head (7), Patroclus' pyre and Hector's (9).
 - **The helmet.** Taken off for a child (3). Knocked off Patroclus into the dust (6). On Hector's head when Achilles looks for the gap (8).
@@ -150,7 +159,7 @@ Each scene has a number and title, then one line: world, Homer reference, length
 
 References are to book and line, checked against A. T. Murray's line-numbered translation and Samuel Butler's, both in the public domain.
 
-Timing assumes about 145 spoken English words a minute, close to the pace of the channel's Mongolian retellings (about 880 characters a minute). Recheck against the Mongolian text.
+Timing follows Episode 1 as it was recorded: the narrator reads about twelve characters a second, spaces included, and on top of that come the pictures and the silences. `node iliad/ep1/voice.mjs --ep=2` reads Episode 2, and so on. Recheck against the Mongolian text (the channel's Mongolian retellings run at about 880 characters a minute).
 
 ## How we work
 
@@ -164,8 +173,8 @@ One episode at a time, published before the next one is built. Agreed on 2026-12
    - The whole scene at half size (960x540), rendered once. After it, only mistakes are fixed.
    - Full size comes once, when the whole episode is approved.
 3. **Design around faces.** Backs, hands, silhouettes, distance, the listener.
-4. **A cast kit, not single sculpts.** One body serves several people: Chryses for Priam and Nestor, Andromache for Helen and Briseis, Hector or Achilles for Patroclus. Places are built once too. On the vase, each character is known from the black shape alone: the drawings are in `ep1/people_fine.js` (those not redrawn yet in `ep1/people.js`), what moves them is in `ep1/cast.js`, all side by side in `ep1/lineup.sh`. Every scene, rough or finished, takes its people from there, and the rough board grows into the finished scene.
-5. **Prove a new place or light on one still** before planning scenes around it. Achilles from behind comes first (Episode 1), then the firelit hut (Episode 4).
+4. **A cast kit, not single sculpts.** One body serves several people: Chryses for Priam, Andromache for Helen and Briseis, Hector or Achilles for Patroclus. Places are built once too. On the vase, each character is known from the black shape alone: the drawings are in `ep1/people_fine.js` (those not redrawn yet in `ep1/people.js`), what moves them is in `ep1/cast.js`, all side by side in `ep1/lineup.sh`. Every scene, rough or finished, takes its people from there, and the rough board grows into the finished scene.
+5. **Prove a new place or light on one still** before planning scenes around it. Achilles from behind comes first (Episode 1), then the firelit hut (Episode 4, scene 5, and again in 6 and 9).
 6. **Prepare once, then replay.** Bake the character's movement and cloth once, as the shore does, instead of rebuilding them for every render. Where the camera can stay still, render the background once and redraw only the person (not tried yet; scene 10 of Episode 1 is the test).
 7. **Let the computer check movement** before anyone watches it: sliding feet, creeping hems, boiling cloth, jumps at cuts. A mistake found twice becomes a check.
 8. **One 3D render at a time,** the long ones overnight. Vase scenes can be made beside it. Render shot by shot, make the film, and delete the frames: the disk is nearly full.

@@ -1,6 +1,6 @@
 # Episode 8: The death of Hector
 
-Books 20 to 22. Target 17:25, of which 5:30 in 3D.
+Books 20 to 22. Target 20:15, of which 3:15 in 3D.
 
 **On screen:** ЗЕВС Zeus · АХИЛЛЭС Achilles · ХЭКТОР Hector · АПОЛЛО Apollo · ЛИКАОН Lycaon · СКАМАНДР Scamander · ХЭФАЙСТОС Hephaestus · ПРИАМ Priam · ХЭКУБА Hecuba · АФИНА Athena · ДЭЙФОБ Deiphobus · АНДРОМАХЭ Andromache
 
@@ -8,7 +8,7 @@ Books 20 to 22. Target 17:25, of which 5:30 in 3D.
 
 ## 1. The gods come down
 
-VASE · Il. 20.1-75, 20.407-454 · 1:20
+VASE · Il. 20.1-75, 20.407-454 · 1:30
 
 Card: **ХАЙЛААН XX**, *Бурхад дайнд оров*. Olympus, every seat taken.
 
@@ -18,7 +18,7 @@ Card: **ХАЙЛААН XX**, *Бурхад дайнд оров*. Olympus, every 
 Gods drop down both sides of the vase like stones. The painted ground cracks.
 
 **NARRATOR**
-> And Poseidon shakes the earth, so hard that down below Hades jumps up off his throne and shouts, because he is afraid the ground will split over his head, and everyone will see that house of his, so dark and damp that even the gods can't stand it.
+> Poseidon shakes the earth, so hard that down below Hades jumps up off his throne and shouts, because he is afraid the ground will split over his head, and everyone will see that house of his, so dark and damp that even the gods can't stand it.
 
 Achilles, in gold added over the black, coming through men as a fire comes through a dry wood. A boy is running along the front of the line, for the pleasure of it.
 
@@ -39,17 +39,17 @@ He throws. Athena breathes out, and the spear floats round, and lands at his own
 
 ## 2. Lycaon
 
-VASE · Il. 21.1-135 · 2:00
+VASE · Il. 21.1-135 · 2:20
 
 Card: **ХАЙЛААН XXI**, *Скамандр голын уур*. A river runs right round the vase, full of heads.
 
 **NARRATOR**
-> He drives half of them into the river, like locusts in front of a grass fire. And when his arms are tired of killing he pulls out twelve boys, alive, as dazed as fawns, and ties their hands behind them with their own belts. They are for Patroclus.
+> He drives half of them into the river, like locusts in front of a grass fire. When his arms are tired of killing he pulls out twelve boys, alive, as dazed as fawns, and ties their hands behind them with their own belts. They are for Patroclus.
 
 A man crawls out onto the bank, without helmet, shield or spear.
 
 **NARRATOR**
-> And there he meets somebody he knows. Lycaon is a son of Priam, and Achilles had caught him once before, at night, in his father's orchard, cutting branches from a fig tree, and sold him across the sea. He had been home for eleven days.
+> There he meets somebody he knows. Lycaon is a son of Priam, and Achilles had caught him once before, at night, in his father's orchard, cutting branches from a fig tree, and sold him across the sea. He had been home for eleven days.
 
 The spear goes over his back and sticks in the earth. He has run in under it. One hand holds Achilles' knees, and the other holds the spear. **The framing of the knees.**
 
@@ -73,7 +73,7 @@ The sword. The river takes him, and turns him over once, and carries him away ro
 
 ## 3. The river
 
-VASE · Il. 21.211-382 · 1:30
+VASE · Il. 21.211-382 · 1:40
 
 The water stands up. There is a face in it.
 
@@ -86,7 +86,7 @@ The water stands up. There is a face in it.
 And he jumps into the middle of it.
 
 **NARRATOR**
-> So the river gets up, roaring like a bull, and throws the dead out onto its banks, and comes for him, and he runs. And as when a man is letting the water into his garden, and takes his spade and clears the ditch, and the water starts to run, and carries the pebbles along, chattering, downhill, until it's in front of the man who was leading it: so the river keeps catching Achilles, fast as he is. Gods are stronger than men.
+> So the river gets up, roaring like a bull, and throws the dead out onto its banks, and comes for him, and he runs. As when a man is letting the water into his garden, and takes his spade and clears the ditch, and the water starts to run, and carries the pebbles along, chattering, downhill, until it's in front of the man who was leading it: so the river keeps catching Achilles, fast as he is. Gods are stronger than men.
 
 A wall of water, the height of the panel, breaks over a pair of shoulders.
 
@@ -109,7 +109,7 @@ VASE · Il. 21.520-22.24 · 0:45
 Priam on the wall, his arm up. The gates swing open. The whole Trojan army pours in, with dust in their throats.
 
 **NARRATOR**
-> Nobody waits to ask who is alive and who isn't. And Achilles would have come in with them, if Apollo hadn't made himself look like one of the Trojans, and run the other way, and kept a little in front, always just out of reach, all across the corn.
+> Nobody waits to ask who is alive and who isn't. Achilles would have come in with them, if Apollo hadn't made himself look like one of the Trojans, and run the other way, and kept a little in front, always just out of reach, all across the corn.
 
 Card: **ХАЙЛААН XXII**, *Хэкторын үхэл*. The running man stops, and turns round.
 
@@ -122,14 +122,14 @@ Far behind, the gates are closing. The Trojans are inside, leaning on the wall, 
 
 ## 5. The wall
 
-3D · Il. 22.25-130 · 2:35
+VASE · Il. 22.25-130 · 2:50
 
-**Step-off.** Hector, from behind, at the Scaean gate. The same stones and the same light as the farewell. His shield is propped against the tower. The gate beside him is closed. The plain is empty except for one bright point, a long way off, moving.
+The vase comes close to him. Hector, at the gate where he said goodbye to his wife. The two leaves are shut under the great stone, and his shield is propped against the tower. In front of him there is nothing but empty clay, a long way round, and at the end of it one point of real gold, moving. Each time somebody has finished speaking, there is less empty clay.
 
 **NARRATOR**
 > It's the old man who sees him first, coming over the plain, shining, like the star that rises at harvest time, the brightest of them all in the dark of the night, and a bad sign, because it brings the fever.
 
-High above him, small, an old man leans out with both arms down. We see him as Hector would, if he looked up. He doesn't look up.
+High above him, small, an old man leans out over the wall with both arms down. Hector doesn't look up.
 
 **AS PRIAM**
 > Hector! Dear child, don't wait for that man, not by yourself. He has taken so many of my sons. There are two I can't see today, Lycaon, and the youngest. If they are alive we can buy them back, we have the gold. Come inside, child.
@@ -141,7 +141,7 @@ Beside him an old woman has opened her dress.
 **AS HECUBA**
 > Hector, my child, look at this. If I ever gave you this breast, and you forgot what hurt you, then think of it now, and come in. He's a savage. If he kills you, I'll never lay you on a bed and cry over you, my own branch, that I bore.
 
-(silence) The bright point is the size of a man now. Hector's hand, on the rim of his shield. It opens and closes.
+(silence) The gold is the size of a man now. Close: Hector's hand, on the rim of his shield. It opens and closes.
 
 **AS HECTOR** (to himself, fast and low)
 > If I go in there, Polydamas will be the first to say it. He told me to bring them back last night, and I wouldn't. Now I have killed them with my own stupidity, and some man who isn't worth what I am will say: Hector trusted himself, and lost his people.
@@ -152,23 +152,23 @@ Beside him an old woman has opened her dress.
 >
 > Better to fight.
 
-He picks up the shield. A light slides over the stones beside him, like sun off water.
+He picks up the shield. A light slides over the clay beside him, like sun off water. It comes from the god's gold.
 
 ---
 
 ## 6. Three times round
 
-VASE · Il. 22.131-213 · 1:55
+VASE · Il. 22.131-213 · 2:05
 
-**Return.** Achilles arrives all at once, gold, with the great spear over his shoulder.
+There is no empty clay left. Achilles arrives all at once, gold, with the great spear over his shoulder.
 
 **NARRATOR**
-> And Hector sees him, close, with the bronze on him like a fire, like the sun coming up, and he begins to shake. And he runs.
+> Hector sees him, close, with the bronze on him like a fire, like the sun coming up, and he begins to shake. And he runs.
 
 The vase starts to turn. The city stands still in the middle, and the two of them run round the outside. Two pairs of feet, and breath.
 
 **NARRATOR**
-> Past the lookout, and the fig tree that bends in the wind, along the cart road under the wall, to the two springs. One of them runs warm, and there's smoke coming off it, as if from a fire, and the other even in summer is as cold as hail, or snow, or ice. And beside the springs there are wide stone basins, beautiful ones, where the wives of the Trojans, and their lovely daughters, used to wash their shining clothes. That was before, in the peace, before the Achaeans came.
+> Past the lookout, and the fig tree that bends in the wind, along the cart road under the wall, to the two springs. One of them runs warm, and there's smoke coming off it, as if from a fire, and the other even in summer is as cold as hail, or snow, or ice. Beside the springs there are wide stone basins, beautiful ones, where the wives of the Trojans, and their lovely daughters, used to wash their shining clothes. That was before, in the peace, before the Achaeans came.
 
 Faint under the running feet: women, laughing, water. `[staging: the sound]` Gone.
 
@@ -198,7 +198,7 @@ The beam. Two small weights. One goes down, all the way, off the bottom of the v
 
 ## 7. The brother
 
-VASE · Il. 22.214-293 · 1:15
+VASE · Il. 22.214-293 · 1:30
 
 Beside Hector there is suddenly another man, with a white shield.
 
@@ -217,7 +217,7 @@ Hector turns. The running stops, and the silence is enormous.
 > I won't run from you any more. But let's promise something first, with the gods to hear us. If I kill you, I won't do anything ugly to you. I'll take the armour, and give you back to your people. Will you do the same?
 
 **AS ACHILLES**
-> Hector, don't you dare talk to me about promises. Do lions sign treaties with men? Do wolves and lambs sit down and agree about things? There's nothing between you and me, until one of us is on the ground. Now you're going to pay for it, all at once, for every one of my friends.
+> Hector, don't you dare talk to me about promises. Do lions and men swear oaths to each other? Do wolves and lambs sit down and agree about things? There's nothing between you and me, until one of us is on the ground. Now you're going to pay for it, all at once, for every one of my friends.
 
 He throws. Hector drops to one knee, and it goes over. Athena puts it back in Achilles' hand. Hector doesn't see.
 
@@ -230,7 +230,7 @@ He throws. It strikes the shield in the very centre, among the stars, and spring
 
 ## 8. Nobody
 
-3D · Il. 22.294-305 · 0:35
+3D · Il. 22.294-305 · 0:45
 
 **Step-off**, on Hector, held in mid-throw. Dust. Hector's back, his arm still out. He reaches behind him, without looking, with his hand open.
 
@@ -241,7 +241,7 @@ The hand stays open. (silence)
 
 He turns round, and we turn with him.
 
-Grass, flattened by the wind. The long wall. Nobody. We stay on the empty grass, and hear him.
+Grass, flattened by the wind. The long wall. Nobody. (silence) We stay on the empty grass, and hear him.
 
 **AS HECTOR** (quite calm)
 > Ah. So the gods have called me. I thought he was here, and he's inside the wall. It was Athena.
@@ -254,19 +254,19 @@ His hand goes to his sword.
 
 ## 9. The gap
 
-VASE · Il. 22.306-366 · 2:05
+VASE · Il. 22.306-366 · 2:15
 
 **Return**, on that hand. He comes down like an eagle, sword out. Achilles stands behind the shield, and looks him over, from the top: first the helmet, with dust still on the plume. `[staging: the dust]`
 
 **NARRATOR**
-> He has bronze on him from head to foot, and it's the armour he took from Patroclus, and Achilles knows it very well, because it's his own. There's one place where it doesn't meet, by the collarbone, at the throat. And as a star moves among the other stars in the dark of the night, the evening star, the loveliest one in the sky: that is how the light moves on the point of the spear.
+> He has bronze on him from head to foot, and it's the armour he took from Patroclus, and Achilles knows it very well, because it's his own. There's one place where it doesn't meet, by the collarbone, at the throat. As a star moves among the other stars in the dark of the night, the evening star, the loveliest one in the sky: that is how the light moves on the point of the spear.
 
 It travels across the panel, quite slowly.
 
 (silence)
 
 **NARRATOR**
-> And it misses the windpipe, so he can still speak.
+> It misses the windpipe, so he can still speak.
 
 **AS ACHILLES**
 > You thought you were safe, didn't you, Hector, when you were stripping Patroclus? You never gave me a thought. The dogs are going to have you, and the birds. Him we'll bury.
@@ -292,33 +292,48 @@ Hector's hand moves across the ground, until it finds Achilles' knee. **The fram
 
 ## 10. The dust
 
-VASE · Il. 22.367-436 · 1:05
+VASE · Il. 22.367-436 · 2:05
 
-Men come up, one by one, and look.
-
-**NARRATOR**
-> And they all come running, to look at him, how tall he is, and how beautiful. And none of them goes away without sticking a spear in him. He's a good deal softer now, they say to each other, than when he was burning our ships.
-
-Achilles kneels at the feet. A strap. We see his back, and then the chariot moving. A cloud of dust goes along the border.
+Men come up, one by one, and look. Lying there, he is longer than any of them is tall. `[staging: the size. In Homer they wonder at it, 22.370]`
 
 **NARRATOR**
-> He has cut through the tendons, behind the heels, and threaded a strap through, and tied him to the chariot, so that his head drags. And the dust goes up from him, and his dark hair spreads out on both sides, and that head, that had been so lovely, lies in the dust, because Zeus let them do this to him, in his own country.
+> They all come running, to look at him, how tall he is, and how beautiful. And none of them goes away without sticking a spear in him. He's a good deal softer now, they say to each other, than when he was burning our ships.
+
+Achilles stands up among them, to speak to the army.
+
+**AS ACHILLES** (loud)
+> Friends, he's dead, the one who did us more harm than all the others together. Come on, let's go up to the walls, and see what they'll do now, without him.
+
+(silence) He has stopped.
+
+**AS ACHILLES** (quiet)
+> Why am I talking like this? There's a dead man lying by the ships, and we haven't mourned him yet, and we haven't buried him. Patroclus. I won't forget him, not while I can stand. They say that the dead forget each other, down there. I'll remember him even there.
+
+Then, loud again:
+
+**AS ACHILLES**
+> Sing, all of you! We're going back to the ships. We have won great glory. We have killed Hector, and in there they prayed to him as if he were a god.
+
+They sing. The Achaeans, who always come on without a sound, have their mouths open, all of them, right round the vase. His is shut. While they sing, he kneels down at the feet. A strap. We see his back, and then the chariot moving. A cloud of dust goes along the border, and the song goes with it, and stops.
+
+**NARRATOR**
+> He has cut through the tendons, behind the heels, and threaded a strap through, and tied him to the chariot, so that his head drags. The dust goes up from him, and his dark hair spreads out on both sides, and that head, that had been so lovely, lies in the dust, because Zeus let them do this to him, in his own country.
 
 On the wall: his mother, throwing off her veil. His father, held back by many hands, trying to get to the gate.
 
 **NARRATOR**
-> And they are all crying, all through the city, as if the whole of Troy were on fire, from the top to the bottom.
+> They are all crying, all through the city, as if the whole of Troy were on fire, from the top to the bottom.
 
 ---
 
 ## 11. The bath
 
-3D · Il. 22.437-515 · 2:20
+3D · Il. 22.437-515 · 2:30
 
 **Step-off**, from dust to wool. A high inner room, very quiet. A loom. A woman's hands put a red flower into purple cloth.
 
 **NARRATOR**
-> Nobody has told his wife. She is at the back of the house, at her loom, working flowers into a purple cloth. And she has called to the girls to put the big cauldron on the fire, so that there'll be a hot bath for Hector, when he comes home.
+> Nobody has told his wife. She is at the back of the house, at her loom, working flowers into a purple cloth. She has called to the girls to put the big cauldron on the fire, so that there'll be a hot bath for Hector, when he comes home.
 
 In the next room, water begins to steam.
 

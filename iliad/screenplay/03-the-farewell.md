@@ -1,6 +1,6 @@
 # Episode 3: Hector's farewell
 
-Books 6 and 7. Target 12:05, of which 6:20 in 3D.
+Books 6 and 7. Target 13:15, of which 4:00 in 3D.
 
 **On screen:** МЭНЭЛАЙ Menelaus · АГАМЭМНОН Agamemnon · ДИОМЭД Diomedes · ГЛАВК Glaucus · ХЭКТОР Hector · ХЭКУБА Hecuba · ПАРИС Paris · ХЭЛЭН Helen · АНДРОМАХЭ Andromache · АСТИАНАКС Astyanax · НЭСТОР Nestor · ИХ АЯКС Ajax · ПРИАМ Priam
 
@@ -8,7 +8,7 @@ Books 6 and 7. Target 12:05, of which 6:20 in 3D.
 
 ## 1. Soft heart
 
-VASE · Il. 6.37-118 · 1:05
+VASE · Il. 6.37-118 · 1:10
 
 Card: **ХАЙЛААН VI**, *Хэктор, Андромахэ хоёр*. Dust. A chariot on its side, horses running loose. A Trojan is on his knees in front of Menelaus, one hand round his legs, the other reaching for his chin. **The framing of Thetis and Zeus.** `[staging: the hand at the chin. Homer has only the knees, 6.45]`
 
@@ -16,7 +16,7 @@ Card: **ХАЙЛААН VI**, *Хэктор, Андромахэ хоёр*. Dust. 
 > Take me alive! My father has bronze, and gold, and iron, and he would give you more than you could count, if he heard I was alive.
 
 **NARRATOR**
-> And Menelaus is sorry for him, and is just going to tell his man to take him down to the ships, when Agamemnon comes running.
+> Menelaus is sorry for him, and is just going to tell his man to take him down to the ships, when Agamemnon comes running.
 
 **AS AGAMEMNON**
 > Soft heart! Did they treat you so well, in your own house? I don't want one of them to get away from us. Not one. Not the boy in his mother's belly.
@@ -24,13 +24,13 @@ Card: **ХАЙЛААН VI**, *Хэктор, Андромахэ хоёр*. Dust. 
 Menelaus' hand comes out, flat, and pushes the man away. Agamemnon's spear crosses the panel.
 
 **NARRATOR**
-> And the Trojans are losing, and there's nothing left to try but prayer. So Hector's brother, who can read the will of the gods, sends him into the city, to tell the women, and he goes, with the black rim of his great shield knocking against his neck and his ankles as he walks.
+> The Trojans are losing, and there's nothing left to try but prayer. So Hector's brother, who can read the will of the gods, sends him into the city, to tell the women, and he goes, with the black rim of his great shield knocking against his neck and his ankles as he walks.
 
 ---
 
 ## 2. The leaves
 
-VASE · Il. 6.119-236 · 1:20
+VASE · Il. 6.119-236 · 1:30
 
 The battle parts. Two chariots, nose to nose, in an empty space.
 
@@ -61,14 +61,14 @@ They jump down, and take each other's hands.
 
 ## 3. The women at the gate
 
-3D · Il. 6.237-311 · 1:05
+VASE · Il. 6.237-311 · 1:20
 
-**Step-off** on Hector's back as he comes under the gate. Late light, long shadows, dust hanging in it. He is filthy. Women run toward him. We see two or three of them, and behind those only hands, a great many, that stop just short of touching him.
+Troy's pale clay. The gate, with the one great stone across it. Hector bends under it and straightens up inside, and the clay fills with white arms, a great many, reaching for him from both sides and stopping just short of touching him. He is the only dark thing in the picture.
 
 **NARRATOR**
-> At the gate they come running to him, the wives and the daughters, asking for their sons, and their brothers, and their husbands. And he tells them all to pray, one after another. There is grief waiting for a great many of them.
+> At the gate they come running to him, the wives and the daughters, asking for their sons, and their brothers, and their husbands. He tells them all to pray, one after another. There is grief waiting for a great many of them.
 
-A courtyard. An old woman's hands hold out a cup.
+His father's hall, columns and a painted beam. An old woman holds out a cup.
 
 **AS HECUBA**
 > Child, why have you left the fighting? Stay there, till I bring you some wine, sweet as honey. Wine puts the strength back into a man, and yours is all used up, looking after us.
@@ -76,12 +76,12 @@ A courtyard. An old woman's hands hold out a cup.
 **AS HECTOR**
 > No wine, mother, it would take the strength out of my legs. And I can't pour any for Zeus, with my hands like this.
 
-He turns them over. She looks.
+He turns them over. They are red to the wrist. She looks.
 
 **AS HECTOR**
 > Take the best robe you have, the one you love most, and lay it on Athena's knees. Ask her to be sorry for the city, and the wives, and the small children.
 
-A robe is lifted from the bottom of a chest. It gives off its own light. Then it lies folded on the stone knees of a seated statue, too tall for us to see its face. Raised hands, lamp smoke.
+A robe is lifted from the bottom of a chest, and shines there like a star. Then it lies folded on the knees of a seated statue, so tall that her head is above the border and out of the picture. A row of raised hands, lamp smoke.
 
 (silence)
 
@@ -92,9 +92,9 @@ A robe is lifted from the bottom of a chest. It gives off its own light. Then it
 
 ## 4. Paris at home
 
-3D · Il. 6.312-368 · 1:15
+VASE · Il. 6.312-368 · 1:20
 
-A bright bedroom. Paris is bent over a breastplate that is already clean, with a cloth going round and round on it. Hector stands in the doorway with his spear, too big for the room. We stay behind him.
+The finest hall in Troy. Paris is bent over a breastplate that is already clean, with a cloth going round and round on it. Hector stands between the columns with his spear, too big for the room: his crest goes over the border.
 
 **AS HECTOR**
 > What are you doing in here? They are dying out there, round the walls, and it's for you.
@@ -102,10 +102,17 @@ A bright bedroom. Paris is bent over a breastplate that is already clean, with a
 **AS PARIS**
 > Yes, Hector, that's fair. I just wanted to sit and be sad for a while. She has been saying the same thing, and I think she's right. You go on, and I'll catch you up.
 
-Hector says nothing. Helen is among her women. We watch her hands, in her lap, while she speaks.
+Hector says nothing. The cloth goes on, round and round. Helen is among her women, her hands in her lap.
 
 **AS HELEN**
-> Brother. I wish a storm had picked me up the day I was born, bitch that I am, and dropped me in the sea. Or at least that I had a better man, one who could feel it when people are disgusted with him. Come in, and sit down. I think Zeus gave us this fate so that we would be a song, for people who aren't born yet.
+> Brother. I wish a storm had picked me up the day I was born, bitch that I am, and dropped me in the sea. Or at least that I had a better man, one who could feel it when people are disgusted with him. Come in, and sit down.
+
+Her head turns, and goes on turning, until a painted face looks straight out of the clay, at us. `[staging: the look]`
+
+**AS HELEN**
+> I think Zeus gave us this fate so that we would be a song, for people who aren't born yet.
+
+(silence) She turns back.
 
 **AS HECTOR** (gently)
 > Don't ask me to sit, Helen. I know you mean it kindly. I'm going home first, to see my wife, and my little boy. I don't know if I will come back to them again.
@@ -116,10 +123,10 @@ Hector says nothing. Helen is among her women. We watch her hands, in her lap, w
 
 3D · Il. 6.369-502 · 4:00
 
-The set and cast of the finished film (`out/hector_andromache_3d.mp4`). Shots 1 and 2 open the scene: Hector crossing the court at the gate, Andromache seeing him from the wall, the run down the stairs with the nurse behind her.
+**Step-off**, on Hector's back. This is where the episode leaves the vase, and the only time it does. The shots follow the finished 65-second film (`out/hector_andromache_3d.mp4`), with the sculpted people that have replaced its cartoon ones, and the wall of Troy as it is on the vase (`CAST.troy`: round humps, no square battlements). It opens as the film does: Hector crossing the court at the gate, Andromache seeing him from the wall, the run down the stairs with the nurse behind her.
 
 **NARRATOR**
-> And she isn't there. She has heard that the Trojans are losing, and run to the wall like a madwoman. So he goes back, all the way through the streets, as far as the gate. And there she comes, running.
+> She isn't at home. She has heard that the Trojans are losing, and run to the wall like a madwoman. So he goes back, all the way through the streets, as far as the gate. And there she comes, running.
 
 Hector looks at his son, in the nurse's arms. He smiles and says nothing.
 
@@ -135,7 +142,7 @@ Andromache takes his hand. We are behind her, and what we watch is him, listenin
 Past her, through the gate: the plain, the smoke, the fires of the camp. He is looking at it.
 
 **AS HECTOR**
-> I think about it too. But I would be ashamed to meet anyone in Troy, if I hid from this like a coward. And I don't know how to any more. I have learned to be in front.
+> I think about it too. But I would be ashamed to meet anyone in Troy, if I hid from this like a coward. And I don't know how to any more. I have learned to be in front, for my father's name, and for mine.
 >
 > I know this, in my heart: a day will come when holy Troy will be destroyed, and Priam, and the people of Priam.
 >
@@ -158,7 +165,7 @@ He gives the child to her. She takes him, smiling through her tears. He strokes 
 He picks up the helmet. She goes, and turns, and goes, and turns.
 
 **NARRATOR**
-> And when she comes into the house, and the women see her, they all begin to cry, and they mourn for Hector, in his own home, while he is still alive.
+> When she comes into the house, and the women see her, they all begin to cry, and they mourn for Hector, in his own home, while he is still alive.
 
 ---
 
@@ -180,7 +187,7 @@ Hector looks at him. Then they go out together.
 
 ## 7. The challenge
 
-VASE · Il. 7.17-282 · 1:35
+VASE · Il. 7.17-282 · 1:55
 
 Card: **ХАЙЛААН VII**, *Хэктор, Их Аякс хоёрын тулаан*. Hector walks out between the armies, holding his spear by the middle, and they sit down.
 
@@ -192,12 +199,15 @@ Card: **ХАЙЛААН VII**, *Хэктор, Их Аякс хоёрын тула
 The vase turns. A tiny ship, a tiny mound, and far too much sea. Then back, to rows of Achaeans looking at the ground.
 
 **NARRATOR**
-> And nobody says a word. They are ashamed to refuse, and afraid to accept.
+> Nobody says a word. They are ashamed to refuse, and afraid to accept.
 
 Old Nestor gets to his feet and shames them. Nine men stand up. Their marks go into a helmet, and it is shaken, and one jumps out: a tower.
 
 **NARRATOR**
 > It's Ajax, and he comes out smiling, with that terrible face, taking great long steps, behind a shield like a city wall, seven hides thick, and Hector's heart is pounding, but he can't go back now, because he was the one who asked for it.
+
+**AS AJAX**
+> Achilles isn't here. He's lying by his ships, angry. There are others. You start.
 
 Every blow is a separate picture, held.
 
@@ -210,7 +220,7 @@ They draw their swords. And two old men walk in between them.
 
 ## 8. The gifts
 
-VASE · Il. 7.274-432 · 1:10
+VASE · Il. 7.274-432 · 1:25
 
 Two thin staffs, held out across two swords. The clay is going dark from the top.
 
@@ -224,7 +234,7 @@ Two thin staffs, held out across two swords. The clay is going dark from the top
 > Then let's give each other something, so that people will say of us, on both sides: they fought with all the hate there is, and they parted friends.
 
 **NARRATOR**
-> And he gives him his sword, with the silver studs, and its scabbard, and Ajax gives him his belt, bright red.
+> He gives him his sword, with the silver studs, and its scabbard, and Ajax gives him his belt, bright red.
 
 The two walk away from each other round the vase. Night. Then the sky lightens, and the plain is covered.
 
