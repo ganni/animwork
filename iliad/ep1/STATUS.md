@@ -13,7 +13,7 @@ Rough cut, 2026-12-24: `renders/iliad/ep1/ep1_rough_v17.mp4`, 17:14, half size, 
 | 7 | The hand | Vase | 7:31 | 0:59 | 0:45 | Made, with sound, verdict awaited. New in v16: the same lean and jerk as in 1 |
 | 8 | The staff | Vase | 8:30 | 1:19 | 1:15 | Made, with sound, verdict awaited. New in v16: Hector and the men he kills, the throw, the centaurs, all with the whole body; Hector's white rim |
 | 9 | Briseis | Vase | 9:50 | 0:59 | 0:40 | Made, with sound, verdict awaited (moved from 3D to the vase on 2026-12-23) |
-| 10 | The mother | 3D | 10:48 | 1:24 | 1:15 | Made at half size, with sound (`renders/iliad/mother/mother_dev.mp4`), verdict awaited. The quick grey version is `mother_grey_v2.mp4` beside it |
+| 10 | The mother | 3D, vase, 3D | 10:48 | 1:24 | 1:15 | Made at half size, with sound; the user likes it ("very good", 2026-12-24). After v17 its middle moved to the vase, where her son sees her (`renders/iliad/ep1_mother_vase_dev.mp4`, made by `iliad/test/mother/`); the next cut takes it. v17 still has the all-3D one (`renders/iliad/mother/mother_dev.mp4`): keep it, scenes 9 and 11 take its first and last picture |
 | 11 | The daughter | Vase | 12:12 | 0:29 | 0:25 | Made, with sound, verdict awaited. New in v16 |
 | 12 | The nod | Vase | 12:42 | 1:32 | 1:20 | Made, with sound, verdict awaited. New in v16: Thetis dives |
 | 13 | The dream | Vase | 14:14 | 1:34 | 1:25 | Made, with sound, verdict awaited. New in v16: the run to the ships and both blows with the whole body |

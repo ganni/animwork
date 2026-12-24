@@ -283,7 +283,7 @@ Far out, the surface goes smooth. A mist lifts off it and comes in against the w
 **NARRATOR**
 > Down in the deep, Thetis hears him.
 
-It reaches him and settles at his side. A hollow appears in the sand, as if someone has sat down. The hair moves at his temple: a hand is stroking it. `[staging: the hollow; the stroking hand is Homer's]`
+It reaches him and settles in front of him. A hollow appears in the sand, as if someone has sat down. The hair moves at his temple: a hand is stroking it. `[staging: the hollow; the stroking hand is Homer's]`
 
 **AS THETIS**
 > Child, why are you crying? Don't hide it. Tell me, so we both know.
