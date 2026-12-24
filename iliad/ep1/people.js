@@ -10,8 +10,19 @@
 //   plain   at the size of the kit, in a full stride, for a scene that sets size and legs itself (PEOPLE.size(name))
 //   hang    (Achilles) the cloak hangs instead of flying      frown  he is angry      back  (Athena) the spear is behind her
 //   ages    (Chryseis) her hair a second time, white (.old, hidden)
+
+// Not a person, but every vase scene loads this file: the tongues over the pictures keep their colours when the vase turns. (The kit starts
+// the row anew every 40 units, but red and black come back only every 80, so the two changed places at every step.)
+if (window.VASE?.turn) {
+  const V = window.VASE, turn = V.turn;
+  V.turn = function (w, rot) {
+    turn.call(this, w, rot);
+    const odd = Math.floor(rot / 40) & 1;
+    if (w.odd !== odd) { w.odd = odd; w.g.forEach((g, i) => g.firstChild.setAttribute('class', (i + odd) % 2 ? 'red' : 'glaze')); }
+  };
+}
 window.PEOPLE = (() => {
-  let O = {}, last = 1;                                                 // what is asked for, while someone is drawn; and how large the last one was
+  let O = {}, last = 1;                                                // what is asked for, while someone is drawn; and how large the last one was
   const off = (c) => !!c && !!O.no && O.no.includes(c);
   const n1 = (x) => (+x).toFixed(1);
   const INK = 'stroke:var(--ground);stroke-width:2.2;stroke-linejoin:round', EDGE = 'stroke:var(--ground);stroke-width:2;stroke-linejoin:round', FAIR = '#F6DB8C';

@@ -15,12 +15,12 @@ import path from "node:path";
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
 const OUT = path.join(ROOT, "renders", "iliad", "ep1"), FPS = 24, DRAWN = 12;      // boards are drawn at half the rate
-const NAME = "ep1_rough_v18";
+const NAME = "ep1_rough_v19";
 const BOARDS = [1, 2, 6, 8, 9, 10, 11, 12, 13, 14, 15];
 const FILMS = {                                                        // finished scenes: each stands in ORDER in place of its boards, with its .srt beside it
   sword: { file: path.join(ROOT, "renders", "iliad", "ep1_sword_dev.mp4"), scenes: [[1, 0, "The sword"]] },
   wrath: { file: path.join(ROOT, "renders", "iliad", "ep1_wrath_dev.mp4"), scenes: [[2, 0, "The wrath"]] },
-  arrows: { file: path.join(ROOT, "renders", "iliad", "ep1_father_shore_arrows_dev.mp4"), scenes: [[3, 0, "The father"], [4, 71.29, "The shore"], [5, 123.125, "The arrows"]] },
+  arrows: { file: path.join(ROOT, "renders", "iliad", "ep1_father_shore_arrows_dev.mp4"), scenes: [[3, 0, "The father"], [4, 71.29, "The shore"], [5, 116.833, "The arrows"]] },
   assembly: { file: path.join(ROOT, "renders", "iliad", "ep1_assembly_dev.mp4"), scenes: [[6, 0, "The assembly"]] },
   hand: { file: path.join(ROOT, "renders", "iliad", "ep1_hand_dev.mp4"), scenes: [[7, 0, "The hand"]] },
   staff: { file: path.join(ROOT, "renders", "iliad", "ep1_staff_dev.mp4"), scenes: [[8, 0, "The staff"]] },

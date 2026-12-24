@@ -35,7 +35,8 @@ const patU = (t) => (t < T.dark + 0.8 ? lerp(PAT, DOOR, glide(seg(t, T.goes, T.d
 
 const Z = Object.fromEntries(Object.entries({ ach: 'achilles', pat: 'patroclus', ha: 'heraldOld', hb: 'heraldBoy', king: 'agamemnon' }).map(([k, n]) => [k, S * CAST.size(n)]));
 const gait = (el, d, z) => z * CAST.gait(el, d / z, STEP / z);          // d: how far he has walked, z: how large he is. The foot on the ground stays where it is
-const nod = CAST.nod;
+// Who looks back turns only his head. His neck is drawn twice, with the body and with the head; the head's own would stick out before a man who is bent, so it is cut off as long as he looks back
+const nod = (el, a, side = 1, cut = side < 0) => { CAST.nod(el, a, side); [...el.querySelector('.hd').children].slice(0, 2).forEach((e) => (cut ? e.setAttribute('clip-path', 'url(#s9-neck)') : e.removeAttribute('clip-path'))); };
 const turned = (p) => Math.cos(Math.PI * p);
 
 // ---------------------------------------------------------------- the drawings
@@ -83,7 +84,7 @@ const ashore = (k) => V.beached(k).replace(/<rect class="glaze" x="-112"[\s\S]*?
 const PANEL = {
   cap: '',
   figs: () => [
-    { k: 'defs', u: 0, svg: halo('s9-halo') }, { k: 'sea', u: 0, svg: '<path class="sea" d="M0 0"/>', raw: true },
+    { k: 'defs', u: 0, svg: halo('s9-halo') + '<defs><clipPath id="s9-neck"><path d="M-90 -120 H90 V2 H14 C4 3 -3 0 -7 -5 H-90 Z"/></clipPath></defs>' }, { k: 'sea', u: 0, svg: '<path class="sea" d="M0 0"/>', raw: true },
     { k: 'sh0', u: 760, y: 646, s: 0.8, svg: ashore('s9-a') }, { k: 'sh1', u: 1190, y: 646, s: 0.8, svg: ashore('s9-b') },
     { k: 'hall', u: DOOR - 48, svg: hall() }, { k: 'stk', u: 238, s: 1, svg: stakes(15) }, { k: 'gate', u: 222, s: 1, svg: gate() },
     { k: 'king', u: KING, flip: true, s: Z.king, svg: king() }, { k: 'pat', u: PAT, s: Z.pat, svg: CAST.patroclus({ plain: true }) }, { k: 'bri', u: DOOR, svg: woman() }, { k: 'grip', u: DOOR, svg: hand('gh') },
@@ -141,7 +142,7 @@ function drawPatroclus(t, F, el, G, grip) {
   F.y = 704 + bob * up;
   el.querySelector('.w-legs').style.opacity = kn < 0.3 ? 1 : 0; el.querySelector('.w-kneel').style.opacity = kn < 0.3 ? 0 : 1;
   setT(el.querySelector('.w-up'), 'translate(0 ' + n1(44 * kn - 0.6 * Math.sin(t * 1.8 + 1)) + ') rotate(' + n1(-5 * kn) + ' 0 -120)');
-  nod(el, keys(t, [0, 9], [T.sees + 0.6, 2], [T.friend + 0.5, -4, 0.4], [T.goes + 0.4, 10], [T.let + 0.9, 17, 0.8]), turned(eio(seg(t, T.wrist - 0.4, T.wrist)) * (1 - eio(seg(t, T.let + 0.5, T.let + 0.9)))));
+  nod(el, keys(t, [0, 9], [T.sees + 0.6, 2], [T.friend + 0.5, -4, 0.4], [T.goes + 0.4, 10], [T.let + 0.9, 17, 0.8]), turned(eio(seg(t, T.wrist - 0.4, T.wrist)) * (1 - eio(seg(t, T.let + 0.5, T.let + 0.9)))), t > T.wrist - 0.2);        // (and from then on he hangs his head, which would show it as well)
   const hold = out ? 1 - eio(seg(t, T.let + 0.1, T.let + 0.7)) : 0, H = mix(out ? [-30, -144] : [lerp(16, 36, kn), lerp(-146, -140, kn)], [((herU(t) - u) + 37 * S) / F.sy, -153 * S / F.sy], hold);
   const a = CAST.reach(el, 'na', H, out ? { a: [-22, -206], l: [36, 36], side: -1 } : {});                                  // (he leads her with the arm that is behind him)
   F.op = !out ? 1 - seg(t, T.dark + 0.1, T.dark + 0.55) : seg(u - DOOR, 4, 42);                       // (he is whole before he is out of the black)

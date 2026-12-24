@@ -101,8 +101,16 @@ const loom = () => {
 };
 const column = () => fill('M-15 -272 L15 -272 L19 -8 L-19 -8 Z') + line('M-6 -268 L-8 -12 M6 -268 L8 -12', 2, 'clay-line') + fill('M-26 -8 H26 V0 H-26 Z') +
   fill('M-15 -272 C-20 -282 -30 -286 -32 -292 H32 C30 -286 20 -282 15 -272 Z') + fill('M-36 -304 H36 V-292 H-36 Z', 'red');
-const wall = () => fill('M-150 0 L-150 -206 L-128 -206 L-128 -222 L-104 -222 L-104 -206 L-82 -206 L-82 -222 L-58 -222 L-58 -206 L-30 -198 L-20 -160 L-34 -128 L-8 -92 L4 0 Z') +
-  line('M-144 -40 H-6 M-144 -80 H-12 M-144 -120 H-36 M-144 -160 H-26 M-120 -200 V-162 M-84 -158 V-122 M-60 -198 V-162 M-120 -118 V-82 M-60 -118 V-82 M-90 -78 V-42 M-40 -78 V-42 M-120 -38 V-4 M-60 -38 V-4', 1.8, 'clay-line');
+// What is left of the town's wall. It is built as the wall of Troy is (CAST.troy): flat close stones that lean back, clay brick over them with the round ends of its beams, round humps on top; and it is broken off, and black with soot where it burns
+const wall = () => {
+  const LEFT = (y) => -196 + 0.11 * Math.min(y, 148), soot = (p) => 'fill:color-mix(in srgb, var(--accent) ' + p + '%, var(--ground));stroke-width:2';
+  const STONES = [[0, 34, [[-142, 84], [-92, 80], [-42, 70], [8, 54]]], [34, 65, [[-164, 84], [-112, 80], [-62, 68], [-6, 48]]], [65, 94, [[-136, 82], [-82, 72], [-26, 46]]], [94, 121, [[-158, 82], [-108, 74], [-62, 58], [-34, 42]]], [121, 148, [[-132, 78], [-80, 62], [-28, 40]]]];      // [from, to how high, [[where a stone ends, how much of its clay is still seen]]]
+  let s = '', x; for (const [a, b, row] of STONES) { x = null; for (const [e, p] of row) { s += fill('M' + (x ?? LEFT(a)) + ' ' + -a + ' L' + (x ?? LEFT(b)) + ' ' + -b + ' H' + (e - 1) + ' L' + e + ' ' + -a + ' Z', 'stone', soot(p)); x = e; } }
+  for (let i = 0; i < 3; i++) { const l = LEFT(148) + 37 * i; s += fill('M' + (l + 1) + ' -194 V-196 C' + (l + 4) + ' -221 ' + (l + 33) + ' -221 ' + (l + 36) + ' -196 V-194 Z', 'stone', soot(100 - 16 * i)); }
+  s += fill('M' + LEFT(148) + ' -148 V-196 H-66 L-56 -189 L-60 -181 L-42 -173 L-46 -162 L-30 -156 L-32 -148 Z', 'stone', soot(92)) + line('M' + LEFT(148) + ' -162 H-46', 2.2);
+  for (let i = 0; i < 9; i++) s += '<circle class="glaze" cx="' + (-171 + 16 * i) + '" cy="-155" r="3.4"/>';
+  return s;
+};
 
 // ---------------------------------------------------------------- who stands where
 // The men along his way step aside for him and close again behind; [home, which man of CAST.soldier].
@@ -111,7 +119,7 @@ const WAY = [[-1590, 2], [-1545, 7], [-1500, 4], [-1260, 1], [-1215, 6], [-1010,
 const FRONT = [[50, 1, 500], [98, 2, 548], [146, 3, 596]];
 const REAR = [[640, 4], [688, 7]];
 const AGA = 345, AGA_UP = 262;
-const FIRE = [[1030, -216, 1.25], [1062, -202, 0.9], [1096, -126, 1.15], [985, -202, 0.8], [1124, -88, 0.8], [1158, 0, 1.0]];
+const FIRE = [[1066, -192, 1.3], [1092, -160, 0.95], [1106, -124, 1.1], [1030, -204, 0.8], [1128, -84, 0.8], [1158, 0, 1.0]];
 const PANEL = {
   cap: '', turns: [[0, 1]],
   figs: () => [
@@ -245,10 +253,10 @@ function anim(t, F, w) {
   // the loom: up and down, and each time she is older
   const s = t < T.loom ? 0 : seg(t, T.loom, T.hears), years = eio(seg(t, T.loom + 0.7, T.hears - 0.3));
   const way = [[0, 0.16, -20, 105], [0.20, 0.48, 105, -125], [0.52, 0.80, -125, 95], [0.84, 1.08, 95, -40]];
-  let x = -20, dir = 1, move = 0;
-  way.forEach(([a, b, from, to]) => { if (s >= a && s > 0) { const q = eio(seg(s, a, b)); x = lerp(from, to, q); dir = Math.sign(to - from); move = Math.sin(Math.PI * q); } });
+  let x = -20, dir = 1, move = 0;                                       // dir: 1 to -1, which way she looks; at each end she turns round
+  way.forEach(([a, b, from, to], i) => { if (s >= a && s > 0) { const q = eio(seg(s, a, b)); x = lerp(from, to, q); move = Math.sin(Math.PI * q); } if (i) dir = lerp(dir, Math.sign(to - from), 0.5 - 0.5 * Math.cos(Math.PI * seg(s, way[i - 1][1] - 0.02, a + 0.02))); });
   const tired = 1 - 0.05 * years, tall = lerp(GIRL, 1.08, clamp(years * 3));        // (she is a girl when it begins)
-  F.old.u = LOOM + x; F.old.sx = tall * dir; F.old.sy = tall * tired; F.old.r = dir * (7.5 * years + (t < T.loom ? 3.5 * eio(seg(t, T.mine + 0.5, T.mine + 2.2)) : 0));
+  F.old.u = LOOM + x; F.old.sx = tall * CAST.round(dir); F.old.sy = tall * tired; F.old.r = dir * (7.5 * years + (t < T.loom ? 3.5 * eio(seg(t, T.mine + 0.5, T.mine + 2.2)) : 0));
   F.old.y = 704 - 3 * move * Math.abs(Math.sin(x * 0.09));
   CAST.reach(E.old, 'fr', t < T.loom ? mixPts(WEAVE, REST, eio(seg(t, T.mine + 0.3, T.mine + 1.7))) 
     : mixPts(REST, mixPts(WEAVE, REACH, 0.5 + 0.5 * Math.sin(t * 5.2)), eio(clamp((158 - Math.abs(x + 64 * dir - 20)) / 34))));   // (only while there is web before her)

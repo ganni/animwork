@@ -209,7 +209,7 @@ const PANEL = {
 
 // ---------------------------------------------------------------- the camera: [from, to, from what, to what] each [turn of the vase, scale, u in the middle, y in the middle]
 const cam = (r, s, y, u = r) => [r, s, u, y];
-const VIEWS = [[0, 0.95, cam(0, SC, YC), cam(0, 2.74, YC + 1)], [0.95, 2.7, 0, cam(1030, 1.62, 536)], [2.7, 3.85, 0, cam(1186, 2.5, 550)], [3.85, 4.1, 0, cam(1198, 2.55, 549)], [4.1, 5.25, 0, cam(1830, 1.74, 538)], [5.25, 6.4, 0, cam(1800, 1.84, 536)], [6.4, 7.55, 0, cam(1880, 2.1, 526)], [7.55, 8.6, 0, cam(1908, 2.85, 500)], [8.6, 10.2, 0, cam(1911, 3.05, 496)],
+const VIEWS = [[0, 0.95, cam(0, SC, YC), cam(0, 2.74, YC + 1)], [0.95, 2.7, 0, cam(1030, 1.62, 536)], [2.7, 3.85, 0, cam(1186, 2.5, 550)], [3.85, 4.1, 0, cam(1198, 2.55, 549)], [4.1, 5.25, 0, cam(1960, 1.9, 534)], [5.25, 6.4, 0, cam(1900, 2.05, 530)], [6.4, 7.55, 0, cam(1880, 2.1, 526)], [7.55, 8.6, 0, cam(1908, 2.85, 500)], [8.6, 10.2, 0, cam(1911, 3.05, 496)],
   [10.2, 11.5, 0, cam(2070, 1.86, 528)], [11.5, 13.04, 0, cam(2100, 1.95, 522)], [13.04, 14.19, 0, cam(AP - 20, 2.05, 520)], [14.19, 15.79, 0, cam(AP - 10, 2.25, 512)], [15.79, 16.84, 0, cam(2465, 1.4, 536)], [16.84, 18.14, 0, cam(2450, 1.45, 536)], [18.14, 19.2, 0, cam(1948, 2.75, 502)], [19.2, T.on, 0, cam(1947, 2.85, 500)],
   [T.on, 21.2, 0, cam(AS - 90, 1.62, 538)], [21.2, 22.5, 0, cam(AS - 40, 2.05, 566)], [22.5, 23.75, 0, cam(AC - 70, 1.6, 540)], [23.75, 25.0, 0, cam(AC - 30, 1.95, 560)], [25.0, 25.9, 0, cam(AC + 14, 3.0, 582)], [25.9, 26.4, 0, cam(AC + 16, 3.08, 580)], [26.4, 27.2, 0, cam(AC + 250, 1.5, 540)], [27.2, 99, 0, cam(AC + 225, 1.62, 545), END - 27.2]];
 VIEWS.forEach((v, i) => { if (!v[2]) v[2] = VIEWS[i - 1][3]; });
@@ -230,16 +230,16 @@ function anim(t, F, w, rot, half, set) {
   const E = w.el, br = Math.sin(t * 2.1), show = (ks, v) => ks.forEach((k) => { F[k].op = v ? 1 : 0; });
 
   // ---- the shore, and the ship that comes over its sea
-  const wet = t < 6; set('shore', t < 3.2 ? onShore(368, SHIPS, rot) + onShore(1625, ISLES, rot) + onShore(1215, HIMSELF, rot) + onShore(1455, line('M1392 806 C1420 801 1466 802 1500 809 M1408 815 C1440 811 1478 812 1512 818', 2.4), rot) : '');
+  const wet = t < 8.6; set('shore', t < 3.2 ? onShore(368, SHIPS, rot) + onShore(1625, ISLES, rot) + onShore(1215, HIMSELF, rot) + onShore(1455, line('M1392 806 C1420 801 1466 802 1500 809 M1408 815 C1440 811 1478 812 1512 818', 2.4), rot) : '');
   set('sea', wet ? sea(t, rot, half) : '');
-  const su = sails(t); set('ship', on(t, 0.9, 6) ? put(su, 642 + 4 * Math.sin(t * 1.9), -1, 1, rot, BODY.ship({ t, i: 5, cheeks: true, sail: 'w', band: 'gn', emblem: BODY.emblem(4), captain: ABOARD, pull: 1 - go(t, 4.4, 5.2) }), 1.1 * Math.sin(t * 1.6)) : '');
+  const su = sails(t); set('ship', on(t, 0.9, 8.6) ? put(su, 642 + 4 * Math.sin(t * 1.9), -1, 1, rot, BODY.ship({ t, i: 5, cheeks: true, sail: 'w', band: 'gn', emblem: BODY.emblem(4), captain: ABOARD, pull: 1 - go(t, 4.4, 5.2) }), 1.1 * Math.sin(t * 1.6)) : '');
 
   // ---- father and daughter
   const land = on(t, 4.0, T.on + 1.6), yard = land; show(['alt', 'stf', 'ody', 'chr', 'gir', 'ch2'], yard); set('tree', land ? put(TREE, 704, 1.12, 1.12, rot, laurel(t)) : ''); set('ox', land ? put(OX, 704, -1, 1, rot, ox(t)) : '');
   if (yard) {
     const flare = go(t, T.prays - 0.1, T.smoke + 0.3) * (1 - go(t, T.back, T.back + 1)); setT(E.alt.querySelector('.fl'), 'scale(' + n1(1.25 + 0.35 * flare) + ' ' + n1(1.3 + 0.24 * Math.sin(t * 9) + 0.12 * Math.sin(t * 21) + 0.9 * flare) + ') rotate(' + n1(4 * Math.sin(t * 6)) + ')');
     const G = F.gir, P = F.chr, A = F.ch2, O = F.ody, kG = CAST.size('chryseis'), kP = CAST.size('chryses'), kO = CAST.size('odysseus'), run = seg(t, T.goes, T.arms), hug = go(t, T.arms - 0.2, T.arms + 0.35), free = go(t, T.lifts - 0.2, T.lifts + 0.4), turn = go(t, T.lifts - 0.3, T.lifts + 0.4), hold = go(t, T.over + 0.1, T.over + 0.9), late = t > T.back + 0.9, since = Math.max(0, t - T.arms), rock = Math.sin((t - T.arms) * 2.1) * hug * (1 - free);
-    // she is brought (nobody sees them come before the ship is out of the picture), and runs the last steps by herself; when she stops, her hem and her plait go on
+    // she is brought (the vase turns so far that the ship is out of the picture before they walk into it: they still stand in its bow), and runs the last steps by herself; when she stops, her hem and her plait go on
     if (t < T.comes) G.op = O.op = 0;
     const g0 = 1345 + 165 * (Math.min(t, T.goes) - T.comes), ran = 190 * run + 147 * run * run; G.u = g0 + ran + 12 * free;
     const fast = go(t, T.goes, T.goes + 0.3) * (1 - go(t, T.arms - 0.12, T.arms + 0.16)), after = since > 0 ? Math.exp(-3.2 * since) : 0, m = lerp(0.42 * (1 - go(t, T.arms - 0.2, T.arms + 0.1)), 1, fast), dress = gown(((g0 - 1345) / 150 + ran / 262) * 2 * Math.PI, m, -12 * fast + 30 * after * Math.sin(since * 8.5));

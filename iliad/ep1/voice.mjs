@@ -23,7 +23,10 @@ const QUIET_DB = -5;
 const SAY = {
   Agamemnon: "Agga memnon", Achaeans: "a keeans", Calchas: "Kalkus", Thersites: "Thur sightees", Diomedes: "Dyo meedeez", Mycenae: "My seenee",
   Briseis: "Bry seeiss", Chryseis: "Cry seeiss", Thetis: "Theetiss", Hephaestus: "Hef eestus", Salamis: "Sallamiss", Menelaus: "Mennuh layuss", Argos: "Argoss", Pylos: "Pyloss",
+  Myrmidons: "Murmidons",
 };
+// A sentence whose spelling was changed after its scene had been made: it stays as long as it was (seconds), with silence at its end, so that picture and sound still fit.
+const LONG = { "Go home with your ships, and be king of your Myrmidons.": 4.375, "They are the Myrmidons, the army of Achilles.": 4.025 };
 // Pauses: [weight, least, most] in seconds.
 // A picture's time goes by how many things happen in it (its sentences). HOLD: pictures that need longer than that.
 const picture = (text) => { const n = text.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length; return [Math.min(4, n), 0.8 + 0.9 * Math.min(4, n), 7]; };
@@ -103,7 +106,10 @@ if (args.includes("--list")) {
   let sum = 0, planned = 0;
   for (const s of scenes()) {
     if (DONE.includes(s.n) || (only.length && !only.includes(s.n))) continue;
-    for (const c of s.cues) if (c.say) c.parts = await read(c.say);
+    for (const c of s.cues) if (c.say) {
+      c.parts = await read(c.say);
+      c.say.split(/(?<=[.!?])\s+/).forEach((x, i) => { if (LONG[x]) c.parts[i] = concat([c.parts[i], silence(Math.max(0, LONG[x] - c.parts[i].length / RATE))]); });
+    }
     const long = (c) => c.parts.reduce((x, p) => x + p.length / RATE, 0) + SENTENCE_GAP * (c.parts.length - 1);
     const speech = s.cues.filter((c) => c.say).reduce((x, c) => x + long(c), 0);
     const rests = s.cues.filter((c) => !c.say), rule = (c) => ({ silence: SILENCE, turn: TURN, breath: BREATH })[c.kind] ?? picture(c.picture);
