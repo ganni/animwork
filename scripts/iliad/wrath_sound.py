@@ -1,7 +1,7 @@
 """The sound of "The wrath" (Episode 1, scene 2), made with numpy, no recordings but one phrase of the duduk, at the title. It begins with
 one man's steps, and at the end the same steps come again: they are those of Achilles. Everything that falls is heard twice, the bronze and
 then the body. The souls squeak as they go under the earth (23.101). When Zeus' eagle has gone over, nothing is heard at all. The spindles
-at home whirr until the word "waiting".
+at home whirr until the word "waiting", and the looms knock nine times, once for every year.
 The times are those of iliad/test/wrath/wrath.js; the tools are those of iliad/ep1/sound.py.
 
     <Blender's python> scripts/iliad/wrath_sound.py        # renders/iliad/wrath/wrath_sound_mix.wav, with the voice in it
@@ -122,6 +122,10 @@ for x in np.sort(rng.uniform(BEACH + 1, PLAIN, 90)):                            
 t = np.arange(LOOP * SR) / SR                                                                     # three spindles
 s.bed(noise(420, 1500) * (0.5 + 0.5 * np.sin(2 * np.pi * round(3.02 * LOOP) / LOOP * t)) ** 2, 0.0075, (0, 0), (HOME + 0.2, 0), (HOME + 1.2, 1), (WAITING - 0.15, 1), (WAITING + 0.2, 0), (999, 0))
 s.bed(sum(np.sin(2 * np.pi * round(f * LOOP) / LOOP * t) * (0.6 + 0.4 * np.sin(2 * np.pi * k * t / LOOP)) for f, k in ((220, 3), (329.6, 5), (440, 4))), 0.0022, (0, 0), (HOME, 0), (HOME + 1.5, 1), (WAITING, 1), (WAITING + 0.9, 0), (999, 0))
+for j in range(9):                                                                                # the two looms: a row of cloth for every year (YEARS in wrath.js), knocked up; the weights click. The sound of the loom in scene 3, far away
+    at, side = CHILDREN - 0.2 + (WAITING - CHILDREN + 0.25) * (j + 1) / 9, -0.35 if j % 2 else 0.35
+    s.add(ring(0.13, (310 + 6 * j, 1, 0.020), (720, 0.7, 0.012), (1510, 0.3, 0.007)), 0.011, side, at)
+    s.add(ring(0.08, (1650 + 70 * (j * 5 % 9), 1, 0.011), (3300 + 60 * (j * 4 % 9), 0.5, 0.006)), 0.0022, side, at + 0.05)
 
 # ---------------------------------------------------------------- Troy, and the woman
 s.turn(PLAIN, 3.3, 1.4)

@@ -82,6 +82,8 @@ The narrator performs every role, the way a bard sang Homer and a tuulch sings a
 
 **What is only spoken of is scratched** in the clay, thin and without glaze; what happens is painted. Whole figures that would be lost as thin lines on Olympus' white ground are drawn in one pale brown instead (first in Episode 1, scene 12; proposed, not yet confirmed).
 
+**A house on the vase is an open hall** (the user's note of 2026-12-24: the gabled houses of scene 2 looked modern): two columns, a beam with the round ends of the logs over it, a floor. No walls, no gable, no window, though clay models of real houses have a steep roof: small and scratched, a gable looks like a house of today. What is in it says whose house it is and what goes on there: a loom, a chair that stays empty. Small scratched people are drawn for their size with clean lines (`wife`, `boy`, `girl` in `test/wrath/wrath.js`), not with a filter over the painted ones, which blurs their faces.
+
 **The picture that comes back.** "One hand on the knees, the other under the chin" (Episode 1, scene 12) returns in Episodes 3, 4, 8 and 9. Who is begged sits on the left, who begs kneels on the right, her left hand on his knees, her right under his chin. The framing is `HOLD` in `test/nod/nod.js`: 2.62 times as large, its middle at height 484, a little right of who sits. Keep it, so that it is recognised at once.
 
 **3D.** The look reached in the farewell film: low sun, long shadows, cool light in the shade, strand hair. Eevee. Few people, few objects, real distance between them.
