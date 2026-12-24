@@ -325,8 +325,8 @@ function anim(t, F, w) {
 
 // ---------------------------------------------------------------- the shots: from, how the vase is turned, [scale, u, y] at the start and at the end; and, for a turn, to where and how long
 const WIDE = [1.75, 0, 540], HY = 704 - SA * 150, SY = 704 - SA * (34 + FOOT) - 20;           // the heights of his hand on the staff, and of the same place on the staff in the mountains
-const SHOTS = [
-  [0, 0, [1.70, 0, 540], [1.92, -8, 532]], [T.drunk, 0, [2.35, 66, 512], [2.5, 76, 506]], [T.dog, 0, [4.3, 168, 432], [4.6, 164, 430]], [T.deer, 0, [2.6, 270, 500], [2.4, 390, 500]],
+const SHOTS = [                      // (the first is close on the two hands: from as far as scene 7 ends, the herald would appear out of nothing)
+  [0, 0, [3.7, -90, 472], [3.85, -92, 468]], [T.drunk, 0, [2.35, 66, 512], [2.5, 76, 506]], [T.dog, 0, [4.3, 168, 432], [4.6, 164, 430]], [T.deer, 0, [2.6, 270, 500], [2.4, 390, 500]],
   [T.see, 0, [5.2, HAND, 628], [5.2, HAND, 408]],
   [T.stump, MT - 620, [1.75, MT - 620, 530], [2.0, MT, 520], MT, 1.25], [T.stump + 1.25, MT, [2.0, MT, 520], [2.12, MT, 522]], [T.bronze, MT, [2.5, MT, 506], [2.62, MT, 510]], [T.never, MT, [2.5, MT, 532], [3.0, MT, SY + 4]],
   [T.swear, 0, [3.0, HAND, HY + 4], [2.5, -56, 500], 0, 1.3], [T.day, 0, [1.72, 0, 536], [1.86, 0, 530]],
