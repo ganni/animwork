@@ -137,6 +137,14 @@ function name(el, lit) {
 }
 // where a point of a head is on the vase (g: the figure's place)
 const inHead = (el, g, x, y) => { const h = el.querySelector('.hd').getCTM(), o = el.getCTM(), p = new DOMPoint(x, y).matrixTransform(o.inverse().multiply(h)); return [g.u + g.sx * p.x, g.y + g.sy * p.y]; };
+// CAST.reach, but nothing in it jumps: k: the elbow's side, 1 to -1, between them it swings through; w: how far the hand keeps its own angle (to), instead of the forearm's
+const bend = (el, c, b, to, w = 1, k = 1) => {
+  const g = el.querySelector('.' + c), num = (s) => s.split(' ').map(Number), a = num(g.dataset.a), [l1, l2] = num(g.dataset.l), dx = b[0] - a[0], dy = b[1] - a[1], r = Math.hypot(dx, dy) || 1, d = clamp(r, Math.abs(l1 - l2) + 1, l1 + l2 - 0.4);
+  const q = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), el2 = [-1, 1].map((s) => [a[0] + l1 * Math.cos(Math.atan2(dy, dx) + s * q), a[1] + l1 * Math.sin(Math.atan2(dy, dx) + s * q)]);
+  const e = mix(el2[0], el2[1], (k + 1) / 2), h = [a[0] + dx * d / r, a[1] + dy * d / r], own = Math.atan2(h[1] - e[1], h[0] - e[0]) / RAD, off = ((to - own) % 360 + 540) % 360 - 180;
+  CAST.lay(el, c, a, e, h, own + off * w);
+};
+const hangs = (el, c, x = 0) => { const g = el.querySelector('.' + c), [ax, ay] = g.dataset.a.split(' ').map(Number), [l1, l2] = g.dataset.l.split(' ').map(Number); return [ax + x, ay + l1 + l2 - 1]; };      // (where a hand is when the arm hangs down: through there it goes to the other side)
 // tears: [when, how long], each runs from the eye down the cheek
 const weeps = (el, t, list) => el.querySelectorAll('.tear').forEach((e, k) => { const w = list.filter((_, i) => i % 2 === k).findLast(([a]) => t >= a), p = w ? seg(t, w[0], w[0] + w[1]) : 0; e.style.opacity = p > 0 && p < 1 ? Math.min(1, p * 8, (1 - p) * 6).toFixed(3) : 0; setT(e, 'translate(' + n1(15.5 - 3.6 * p + 1.2 * Math.sin(p * 5)) + ' ' + n1(-24 + 20 * p * p) + ') scale(' + n1(0.75 + 0.35 * Math.min(1, p * 4)) + ')'); });
 
@@ -154,9 +162,10 @@ function anim(t, F, w, rot, half, set) {
   const s = Math.sin(lean * RAD), c = Math.cos(lean * RAD), K = (x, y) => { const p = x - 2, q = y - 100 + 128; return [p * c + q * s, -p * s + q * c - 128]; };       // (a point beside him, in the measure of his body)
   const LAP = K(76, -68), KNEE = K(84, -100), HERS = K((TU - 34) / Z, -50 / Z), HERS2 = K((TU - 26) / Z, -62 / Z);
   const na = moves(t, LAP, [T.talks + 0.2, [92, -196]], [36.9, [84, -166]], [38.5, LAP, 0.9], [T.debt - 0.35, [70, -252], 0.5], [43.4, [88, -214], 0.6], [T.knees - 0.35, HERS, 0.55], [T.troy - 0.35, [100, -212], 0.45], [T.still - 0.3, LAP], [T.goes, HERS2, 0.8], [T.goes + 2.3, [96, -190], 0.8], [T.fight + 0.2, [100, -198], 0.5], [T.away, LAP, 0.5]);
-  const fa = moves(t, KNEE, [T.talks + 0.7, [-92, -212], 0.8], [38.3, KNEE, 0.9], [T.knees - 0.25, HERS2, 0.55], [T.troy - 0.2, KNEE, 0.6]);
-  const fist = on(t, 38.9, T.debt - 0.2) || on(t, 48.8, T.still), rests = clamp(1 - Math.hypot(na[0] - LAP[0], na[1] - LAP[1]) / 40), S = NA[0], way = Math.atan2(na[1] - S[1], na[0] - S[0]) / RAD;      // (rests: his hand hangs over his shin)
-  CAST.use(E.arm, 'na', fist ? 'fist' : 'open', na, { side: 1, turn: on(t, T.debt - 0.1, 43.6) ? -58 : rests > 0 ? lerp(way, 74, rests) : undefined }); CAST.reach(a, 'fa', fa, { side: t > T.talks + 0.7 && t < 38.7 ? -1 : 1, turn: t > T.talks + 0.7 && t < 38.7 ? undefined : 62 });
+  const DOWN = hangs(a, 'fa', 6), fa = moves(t, KNEE, [T.talks + 0.55, DOWN, 0.4], [T.talks + 0.88, [-92, -212], 0.6], [38.2, DOWN, 0.5], [38.62, KNEE, 0.55], [T.knees - 0.25, HERS2, 0.55], [T.troy - 0.2, KNEE, 0.6]);
+  const fist = on(t, 38.9, T.debt - 0.2) || on(t, 48.8, T.still), rests = eio(clamp(1 - Math.hypot(na[0] - LAP[0], na[1] - LAP[1]) / 60)), aims = go(t, T.debt - 0.3, T.debt + 0.2) * (1 - go(t, 43.35, 43.95));      // (rests: his hand hangs over his shin; aims: it points to Zeus)
+  CAST.use(E.arm, 'na', fist ? 'fist' : 'open', na); bend(E.arm, 'na-' + (fist ? 'fist' : 'open'), na, aims > rests ? -58 : 74, Math.max(aims, rests));
+  bend(a, 'fa', fa, 62, 1 - go(t, T.talks + 0.55, T.talks + 0.9) + go(t, 38.6, 39.05));
   weeps(a, t, [[29.3, 1.8], [30.4, 1.6], [33.0, 1.9], [34.2, 1.6], [38.8, 1.8], [39.9, 1.6], [57.0, 1.8], [59.2, 1.8], [62.9, 1.7]]);      // ("Child, why are you crying?"; the last one is wiped away at "without tears")
 
   // ---- his mother: she rises out of the sea; sits down in front of him; is there; and goes again
@@ -170,9 +179,9 @@ function anim(t, F, w, rot, half, set) {
   const stroke = 7 * Math.sin((t - T.why) * 2.4) * between(t, T.why, 30.9), comb = 9 * Math.sin((t - T.child) * 2.2) * between(t, T.child - 0.2, T.raised);
   const wipe = go(t, T.tears + 0.5, T.tears + 1.1), W = [cheek[0] + 2 + 3 * wipe, cheek[1] - 5 + 8 * wipe];
   const right = moves(t, her(M.u - 46, 560), [T.kneels + 0.45, her(cheek[0], cheek[1] + stroke), 0.7], [T.hide - 0.15, her(...chin), 0.6], [T.talks, her(...hand), 0.8], [T.child - 0.45, her(hair[0] - 3, hair[1] + comb), 0.8], [T.raised + 0.1, her(...shoulder), 0.8], [T.tears - 0.2, her(...W), 0.7], [T.pain - 0.1, her(...breast), 0.7], [T.little + 0.5, her(...cheek), 0.9], [T.keep - 0.5, her(...hair), 0.8], [T.fight + 0.05, her(M.u - 78, 520), 0.8]);
-  const left = moves(t, her(M.u - 40, 610), [T.kneels + 0.6, her(...shoulder), 0.8], [T.talks + 2.6, her(own[0] - 3, own[1] + 15), 0.9], [T.debt - 0.4, her(...lap), 0.8], [T.still, her(own[0] - 3, own[1] + 15), 0.9], [T.child - 0.3, her(...shoulder), 0.9], [T.raised, her(M.u + 58, 574), 0.7], [T.tears - 0.6, her(...lap), 0.7], [T.goes, her(...shoulder), 0.8], [T.fight, her(M.u - 60, 560), 0.8]);
+  const LOW = hangs(e, 'fa', 4), left = moves(t, her(M.u - 40, 610), [T.kneels + 0.6, her(...shoulder), 0.8], [T.talks + 2.6, her(own[0] - 3, own[1] + 15), 0.9], [T.debt - 0.4, her(...lap), 0.8], [T.still, her(own[0] - 3, own[1] + 15), 0.9], [T.child - 0.3, her(...shoulder), 0.9], [T.raised - 0.1, LOW, 0.45], [T.raised + 0.28, her(M.u + 58, 574), 0.55], [T.tears - 0.7, LOW, 0.45], [T.tears - 0.32, her(...lap), 0.55], [T.goes, her(...shoulder), 0.8], [T.fight, her(M.u - 60, 560), 0.8]);
   const tn = moves(t, 10, [T.kneels + 0.45, 2], [T.hide - 0.15, -38, 0.6], [T.talks, 20], [T.child - 0.45, -6], [T.raised + 0.1, 24], [T.tears - 0.2, -16], [T.pain - 0.1, 6], [T.little + 0.5, 0], [T.keep - 0.5, 10], [T.fight, -14]), tl = moves(t, 30, [T.talks + 2.6, -62, 0.9], [T.debt - 0.4, 24, 0.8], [T.still, -62, 0.9], [T.child - 0.3, 24, 0.9], [T.raised, 150, 0.7], [T.tears - 0.6, 24, 0.7]);
-  CAST.reach(e, 'na', right, { turn: tn - k.r }); CAST.reach(e, 'fa', left, { turn: tl - k.r, side: on(t, T.raised + 0.3, T.tears - 0.3) ? -1 : 1 });
+  CAST.reach(e, 'na', right, { turn: tn - k.r }); bend(e, 'fa', left, tl - k.r, 1, 1 - 2 * go(t, T.raised + 0.2, T.raised + 0.44) * (1 - go(t, T.tears - 0.4, T.tears - 0.16)));
   weeps(e, t, [[56.9, 2.0], [58.0, 1.9], [59.3, 1.9], [60.0, 1.8], [68.4, 1.9], [70.0, 1.9]]);
   F.kid.op = kid; F.kid.y = G - 2;
 

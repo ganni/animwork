@@ -19,7 +19,7 @@ const FRAMES = Math.round(seconds * FPS);
 
 function assemble(dir) {
   mkdirSync(dir, { recursive: true });
-  const last = spawnSync("ffmpeg", ["-v", "error", "-sseof", "-0.3", "-i", BEFORE, "-an", "-vf", "reverse,scale=1920:1080:flags=lanczos", "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 26 }).stdout;
+  const last = spawnSync("ffmpeg", ["-v", "error", "-sseof", "-0.3", "-i", BEFORE, "-an", "-vf", "reverse,scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int", "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 26 }).stdout;
   if (!last?.length) throw new Error(`no last picture in ${BEFORE}`);
   writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, ...["people.js", "people_fine.js", "cast.js", "intro_figs.js", "bodies.js"].map((f) => path.join(ROOT, "iliad", "ep1", f))].map(read).join("\n") +
     `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\nwindow.LAST = "data:image/png;base64,${last.toString("base64")}";\n`);

@@ -19,7 +19,7 @@ const END = cues.at(-1).end, FRAMES = Math.floor(END * FPS);
 
 function assemble(dir) {
   mkdirSync(dir, { recursive: true });
-  const shore = spawnSync("ffmpeg", ["-v", "error", "-i", NEXT, "-frames:v", "1", "-vf", "scale=1920:1080:flags=lanczos", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 26 }).stdout;
+  const shore = spawnSync("ffmpeg", ["-v", "error", "-i", NEXT, "-frames:v", "1", "-vf", "scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 26 }).stdout;
   if (!shore?.length) throw new Error(`no first picture in ${NEXT}`);
   writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, path.join(ROOT, "iliad", "ep1", "people.js"), path.join(ROOT, "iliad", "ep1", "people_fine.js"), path.join(ROOT, "iliad", "ep1", "cast.js")].map(read).join("\n") + `\nwindow.CUES = ${JSON.stringify(cues)};\nwindow.SHORE = "data:image/png;base64,${shore.toString("base64")}";\n`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
