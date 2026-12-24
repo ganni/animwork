@@ -5,7 +5,7 @@
 #   $PY iliad/vase3d/film.py --stills NAME t,t,... [OUTDIR] [WIDTH]      NAME-t.png
 #   $PY iliad/vase3d/film.py --film NAME [FROM TO] [--out F.mp4] [--width 1920]     silent, 24 fps; 1280 wide, which is enough for the half size
 #   $PY iliad/vase3d/film.py --clay                   the last picture of "The father", with him and without: shore.sh turns it into the shore
-#   NAME: sword wrath father arrows assembly hand staff briseis nod dream ships stayed, or board2 ... board15
+#   NAME: sword wrath father arrows assembly hand staff briseis daughter nod dream ships stayed, or board2 ... board15
 import json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import cv2, numpy as np
@@ -16,11 +16,13 @@ FILMS = {                                                             # name: (f
     "sword": ("sword/export", "s1", "sword/sword_3d.mp4"), "father": ("father/export", "s3", "father/father_3d.mp4"), "arrows": ("arrows/export", "s5", "arrows/arrows_3d.mp4"),
     "assembly": ("assembly/export", "s6", "assembly/assembly_3d.mp4"), "hand": ("hand/export", "s7", "hand/hand_3d.mp4"), "staff": ("staff/export", "s8", "staff/staff_3d.mp4"), "briseis": ("briseis/vase/export", "s9", "briseis/vase/briseis_3d.mp4"),
     "nod": ("nod/export", "s12", "nod/nod_3d.mp4"), "dream": ("dream/export", "s13", "dream/dream_3d.mp4"), "ships": ("ships/export", "s14", "ships/ships_3d.mp4"), "stayed": ("stayed/export", "s15", "stayed/stayed_3d.mp4"), "wrath": ("wrath/export", "s2", "wrath/wrath_3d.mp4"),
+    "daughter": ("daughter/export", "s11", "daughter/daughter_3d.mp4"),
     "father-bare": ("father/export-bare", "s3", None), "arrows-bare": ("vase3d/arrows-bare", "s5", None),
     **{f"board{n}": (f"ep1/export/s{n}", f"s{n}", f"ep1/s{n}_3d.mp4") for n in (1, 2, 6, 7, 8, 9, 11, 12, 13, 14, 15)},
 }
 PINS = {                                                              # where a picture has to lie exactly on the 3D shore's man: [time, pin of vase.picture], eased from one to the next (pin.py finds them)
     "father": [(68.6, [1, 0, 0, 0, 0]), (71.25, [.9868, -.334, -1.674, 0, 0])], "arrows": [(1.55, [1.0237, 4.574, -2.878, 1, 3]), (3.7, [1, 0, 0, 0, 0])],
+    "daughter": [(.75, [1, 0, 0, 1, 0]), (2.6, [1, 0, 0, 0, 0])],
 }
 
 

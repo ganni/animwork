@@ -28,7 +28,7 @@ const SAY = {
 // A picture's time goes by how many things happen in it (its sentences). HOLD: pictures that need longer than that.
 const picture = (text) => { const n = text.split(/[.!?](?:\s|$)/).filter((x) => x.trim()).length; return [Math.min(4, n), 0.8 + 0.9 * Math.min(4, n), 7]; };
 const SILENCE = [1.5, 1.8, 5], TURN = [0.2, 0.6, 1.2], BREATH = [0.15, 0.5, 1.0];
-const HOLD = { "Patroclus gets up": 5.5, "She walks between": 6.5, "She turns her head": 3.4, "Step-off. Achilles, painted": 3.4, "Achilles, sitting on the wet": 6, "He talks. We hear": 4, "It thins": 6.5 };
+const HOLD = { "Patroclus gets up": 5.5, "She walks between": 6.5, "She turns her head": 3.4, "Step-off. Achilles, painted": 3.4, "Achilles, sitting on the wet": 6, "He talks. We hear": 4, "It thins": 6.5, "The two of them hold still": 3.7 };
 
 // ---------------------------------------------------------------- the script
 

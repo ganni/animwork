@@ -15,21 +15,24 @@ import path from "node:path";
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
 const OUT = path.join(ROOT, "renders", "iliad", "ep1"), FPS = 24, DRAWN = 12;      // boards are drawn at half the rate
-const NAME = "ep1_rough_v15";
+const NAME = "ep1_rough_v16";
 const BOARDS = [1, 2, 6, 8, 9, 10, 11, 12, 13, 14, 15];
 const FILMS = {                                                        // finished scenes: each stands in ORDER in place of its boards, with its .srt beside it
   sword: { file: path.join(ROOT, "renders", "iliad", "ep1_sword_dev.mp4"), scenes: [[1, 0, "The sword"]] },
+  wrath: { file: path.join(ROOT, "renders", "iliad", "ep1_wrath_dev.mp4"), scenes: [[2, 0, "The wrath"]] },
   arrows: { file: path.join(ROOT, "renders", "iliad", "ep1_father_shore_arrows_dev.mp4"), scenes: [[3, 0, "The father"], [4, 71.29, "The shore"], [5, 123.125, "The arrows"]] },
   assembly: { file: path.join(ROOT, "renders", "iliad", "ep1_assembly_dev.mp4"), scenes: [[6, 0, "The assembly"]] },
   hand: { file: path.join(ROOT, "renders", "iliad", "ep1_hand_dev.mp4"), scenes: [[7, 0, "The hand"]] },
   staff: { file: path.join(ROOT, "renders", "iliad", "ep1_staff_dev.mp4"), scenes: [[8, 0, "The staff"]] },
   briseis: { file: path.join(ROOT, "renders", "iliad", "ep1_briseis_dev.mp4"), scenes: [[9, 0, "Briseis"]] },
   mother: { file: path.join(ROOT, "renders", "iliad", "mother", "mother_dev.mp4"), scenes: [[10, 0, "The mother"]] },      // (scene 9 ends by turning into its first picture)
+  daughter: { file: path.join(ROOT, "renders", "iliad", "ep1_daughter_dev.mp4"), scenes: [[11, 0, "The daughter"]] },              // (and it begins with its last one)
   nod: { file: path.join(ROOT, "renders", "iliad", "ep1_nod_dev.mp4"), scenes: [[12, 0, "The nod"]] },
   dream: { file: path.join(ROOT, "renders", "iliad", "ep1_dream_dev.mp4"), scenes: [[13, 0, "The dream"]] },
   ships: { file: path.join(ROOT, "renders", "iliad", "ep1_ships_dev.mp4"), scenes: [[14, 0, "The ships"]] },
+  stayed: { file: path.join(ROOT, "renders", "iliad", "ep1_stayed_dev.mp4"), scenes: [[15, 0, "The one who stayed"]] },
 };
-const ORDER = ["sword", 2, "arrows", "assembly", "hand", "staff", "briseis", "mother", 11, "nod", "dream", "ships", 15];
+const ORDER = ["sword", "wrath", "arrows", "assembly", "hand", "staff", "briseis", "mother", "daughter", "nod", "dream", "ships", "stayed"];
 const read = (f) => readFileSync(f, "utf8"), voice = (n) => JSON.parse(read(path.join(OUT, "voice", `s${n}.json`)));
 const run = (cmd, ...a) => runFor(0, cmd, ...a);
 const runFor = (limit, cmd, ...a) => new Promise((ok, fail) => {

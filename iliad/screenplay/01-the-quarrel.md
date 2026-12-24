@@ -311,7 +311,12 @@ VASE · Il. 1.430-492 · 0:25
 **Return**, on his seated shape. The vase turns away from him to a ship coming in under sail, and an altar.
 
 **NARRATOR**
-> Odysseus takes Chryseis home, and puts her into her father's arms, and the old man lifts his hands and prays again, and Apollo hears him again. The plague is over.
+> Odysseus takes Chryseis home, and puts her into her father's arms,
+
+He holds her.
+
+**NARRATOR**
+> and the old man lifts his hands and prays again, and Apollo hears him again. The plague is over.
 
 The two of them hold still, father and daughter. Then the vase turns back, past the empty assembly ground.
 
