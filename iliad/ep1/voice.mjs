@@ -5,25 +5,29 @@
 //   node iliad/ep1/voice.mjs 6 7        only these
 //   node iliad/ep1/voice.mjs --list     the cues as they are read from the script, without a voice
 //   node iliad/ep1/voice.mjs --time     only how long it comes to, against what it is now; writes nothing
+//   node iliad/ep1/voice.mjs --ep=2     the same for another episode, into renders/iliad/ep2/voice/ (with any of the above)
 //
 // A cue is a line (who, say, sentences: when each begins and ends) or a pause (picture: what we see meanwhile).
 // A pause is as long as the script leaves room for: the scene's length less the speech, shared out by weight, and never
 // under the least a picture needs. Where the speech alone is too long, the scene is longer than the script says.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
-const SCRIPT = path.join(ROOT, "iliad", "screenplay", "01-the-quarrel.md");
-const OUT = path.join(ROOT, "renders", "iliad", "ep1", "voice"), CACHE = path.join(OUT, "lines");
-const DONE = [3, 4, 5];                  // these have their own narration, in iliad/test/audio
+const MAIN = process.argv[1] === new URL(import.meta.url).pathname;                             // (others import scenes(), of Episode 1)
+const EP = MAIN ? Number(process.argv.find((a) => a.startsWith("--ep="))?.slice(5) ?? 1) : 1;
+const PLAYS = path.join(ROOT, "iliad", "screenplay"), SCRIPT = path.join(PLAYS, readdirSync(PLAYS).find((f) => f.startsWith(`0${EP}-`)));
+const OUT = path.join(ROOT, "renders", "iliad", `ep${EP}`, "voice"), CACHE = path.join(OUT, "lines");
+const DONE = EP === 1 ? [3, 4, 5] : [];  // these have their own narration, in iliad/test/audio
 const VOICE = "af_heart:0.3+am_michael:0.7", SPEED = 0.85, SENTENCE_GAP = 0.3, LUFS = -18.3;   // as in iliad/test/make-scene.mjs
 const QUIET_DB = -5;
 // Spoken spellings for names the voice gets wrong; the script stays as written.
 const SAY = {
   Agamemnon: "Agga memnon", Achaeans: "a keeans", Calchas: "Kalkus", Thersites: "Thur sightees", Diomedes: "Dyo meedeez", Mycenae: "My seenee",
   Briseis: "Bry seeiss", Chryseis: "Cry seeiss", Thetis: "Theetiss", Hephaestus: "Hef eestus", Salamis: "Sallamiss", Menelaus: "Mennuh layuss", Argos: "Argoss", Pylos: "Pyloss",
-  Myrmidons: "Murmidons",
+  Myrmidons: "Murmidons", Pandarus: "Panderus", Aeneas: "a neeus", Simois: "Simmowiss",
+  ...(EP === 1 ? {} : { Priam: "Pryum" }),   // (Episode 1 was made with "Pree-um", in three lines)
   "see it again": "see it, again",       // (without the comma it swallows the "it")
 };
 // A sentence whose spelling was changed after its scene had been made: it stays as long as it was (seconds), with silence at its end, so that picture and sound still fit.
@@ -53,7 +57,7 @@ export function scenes() {
       cues.push({ kind, ...(picture ? { picture } : {}) });
     };
     for (const p of paras.slice(1)) {
-      if (/^\*\*Keep the (first|second)/.test(p)) continue;                   // (a note to us)
+      if (/^\*\*Keep the /.test(p)) continue;                                 // (a note to us)
       for (const block of p.split(/\n(?=>)|(?<=^>.*)\n(?!>)/m)) {
         if (block.startsWith(">")) {
           const line = clean(block.replace(/^>\s?/, ""));
@@ -61,7 +65,7 @@ export function scenes() {
           cues.push({ who, say: line, ...(/very quiet/.test(tone) ? { quiet: true } : {}) });
           continue;
         }
-        const sp = block.match(/\*\*(NARRATOR|AS [A-Z]+)\*\*(.*)$/s);
+        const sp = block.match(/\*\*(NARRATOR|AS [A-Z ]+)\*\*(.*)$/s);
         const seen = clean(sp ? block.slice(0, sp.index) : block);
         const parts = seen.split("(silence)");
         parts.forEach((x, i) => {
@@ -89,7 +93,7 @@ if (args.includes("--list")) {
     console.log(`\n${s.n}. ${s.title} (${s.world}, ${mmss(s.target)})`);
     s.cues.forEach((c) => console.log(c.say ? `   ${c.who}: ${c.say}` : `   [${c.kind}] ${c.picture ?? ""}`));
   }
-} else if (process.argv[1] === new URL(import.meta.url).pathname) {
+} else if (MAIN) {
   const { RATE, speak, concat, silence, wav, measure, loudTo } = await import("../test/kokoro.mjs");
   mkdirSync(CACHE, { recursive: true });
   const read = async (text) => {                                              // a line is only ever spoken once
