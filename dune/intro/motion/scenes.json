@@ -1,0 +1,128 @@
+{
+ "v": 1,
+ "stage": "final",
+ "prompt": "2",
+ "lang": "mn",
+ "look": "Told in sand: every picture is raked, poured and blown on one bed of desert sand in low sun",
+ "palettes": [
+  [
+   "#2A1A0E",
+   "#D9A45F",
+   "#F3E3C6",
+   "#1F7F84"
+  ]
+ ],
+ "theirs": 0,
+ "brand": "none",
+ "width": 1920,
+ "height": 1080,
+ "fps": 60,
+ "background": "#2A1A0E",
+ "fonts": {
+  "display": {
+   "family": "Forum",
+   "or": "fraunces-display",
+   "weights": [
+    400
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "name": "Arrakis",
+   "dur": 6,
+   "desc": "Wind rakes a banded desert planet and its two moons into golden sand. The caption reads: Арракис. Усгүй, элсэн гариг."
+  },
+  {
+   "id": "spice",
+   "name": "The spice",
+   "dur": 6,
+   "desc": "Rust-red grains well up in a spiral, and grooves run out from it to pale stars. The caption reads: Зөвхөн эндээс олдох амтлагч оддын замыг нээдэг.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "houses",
+   "name": "Two houses",
+   "dur": 6,
+   "desc": "Teal waves labelled Атрейдес spread from the left and black slabs labelled Харконнен from the right, with a thin line of sand between. The caption reads: Хоёр их угсаа түүний төлөө өрсөлдөнө.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "fall",
+   "name": "The betrayal",
+   "dur": 6,
+   "desc": "Black sand sweeps over a teal stepped palace and leaves rubble. The caption reads: Урвалт. Атрейдесийн өргөө нурав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "desert",
+   "name": "Into the desert",
+   "dur": 6,
+   "desc": "Two lines of footprints cross moonlit dunes side by side. The caption reads: Залуу Пол ээжийнхээ хамт цөл рүү зугтав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "fremen",
+   "name": "The Fremen",
+   "dur": 6,
+   "desc": "Many footprints gather from every side around a pool of water with spreading ripples. The caption reads: Цөлийн ард түмэн фримен тэднийг хүлээж авав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "worm",
+   "name": "The sandworm",
+   "dur": 6,
+   "desc": "A giant ringed worm ploughs through the sand, curls around one line of footprints and comes to rest. The caption reads: Пол аварга элсэн хорхойг номхруулж сурав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "throne",
+   "name": "The throne",
+   "dur": 6,
+   "desc": "Wind blows the black sand away and uncovers the palace in gold, and footprints walk up to its door. The caption reads: Пол гаригийг эргүүлэн авч, эзэн хаан болов.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "cost",
+   "name": "The cost",
+   "dur": 6,
+   "desc": "Footprints branch out from one point until hundreds cover the sand and it darkens to rust. The caption reads: Гэвч түүнийг шүтсэн сохор итгэл дайн дэгдээнэ.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  },
+  {
+   "id": "title",
+   "name": "Title card",
+   "dur": 9,
+   "desc": "A patch of green grows on the desert planet beside the carved title Дюн, Фрэнк Херберт, Номын тойм.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.7
+   }
+  }
+ ]
+}

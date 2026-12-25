@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "stage": "final",
+  "look": "Realistic clay amphora in soft studio light, black-figure painting with added red and white, after the user's reference photo",
+  "palettes": [
+    [
+      "#F3E6D3",
+      "#B5502A",
+      "#2A1A12",
+      "#2E6B6B"
+    ],
+    [
+      "#17110E",
+      "#9A3324",
+      "#F1E6D2",
+      "#E3A73A"
+    ],
+    [
+      "#10140F",
+      "#6E9B5A",
+      "#E8EDE2",
+      "#E07A3A"
+    ]
+  ],
+  "theirs": 0,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "background": "#17110E",
+  "fonts": {
+    "display": {
+      "family": "Forum",
+      "or": "fraunces-display",
+      "weights": [
+        400
+      ]
+    },
+    "sans": {
+      "family": "Alegreya Sans",
+      "or": "plus-jakarta-sans"
+    }
+  },
+  "scenes": [
+    {
+      "id": "band",
+      "name": "The vase",
+      "dur": 6,
+      "desc": "The whole vase turns slowly on a dark table, then the view glides in to the Muse playing her lyre before Achilles."
+    },
+    {
+      "id": "ships",
+      "name": "The ships",
+      "dur": 5.5,
+      "desc": "The vase turns to two Greek ships with rowers and helmsmen, dolphins leaping and birds overhead."
+    },
+    {
+      "id": "walls",
+      "name": "Troy's walls",
+      "dur": 5.5,
+      "desc": "The vase turns to Troy: its walls rise stone by stone, defenders appear on top, an eagle carries off a snake."
+    },
+    {
+      "id": "march",
+      "name": "The march",
+      "dur": 5,
+      "desc": "The Greek army marches past, every shield with its own device."
+    },
+    {
+      "id": "duel",
+      "name": "The duel",
+      "dur": 6,
+      "desc": "Achilles and Hector close in and clash between Athena and Apollo, and Hector falls to one knee."
+    },
+    {
+      "id": "chariot",
+      "name": "The chariot",
+      "dur": 6,
+      "desc": "Achilles rides behind four horses, dragging Hector's body around the vase."
+    },
+    {
+      "id": "priam",
+      "name": "Priam's plea",
+      "dur": 6,
+      "desc": "Old King Priam bends to beg for his son's body, and Achilles reaches out his hand."
+    },
+    {
+      "id": "title",
+      "name": "Title card",
+      "dur": 7,
+      "desc": "The view pulls back to the whole vase beside the title."
+    }
+  ]
+}

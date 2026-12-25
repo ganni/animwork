@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жангар storyboard</title>
+<meta name="claude:search" content="Storyboard for a 14-minute animated film in Mongolian of the epic Жангар, sewn in felt and silk appliqué. Scroll through 64 numbered scenes in 12 chapters, each with two stills, its Mongolian text and what moves. Also: scene list, shot list, film plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15203f;--ink:#fbf1da;--dim:#c3c6dc;--hot:#f0bf4f;--red:#b8261f}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Forum,Georgia,serif;overflow-x:clip}
+header img{display:block;width:100%;max-height:62vh;object-fit:cover;object-position:50% 30%}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:22px 0 8px}
+header p{margin:0 0 20px;max-width:64ch;color:var(--dim)}
+nav{position:sticky;top:0;z-index:2;background:var(--red);overflow-x:auto;display:flex;gap:4px;padding:0 12px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 10px;min-height:44px}nav a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section{padding:34px 0 10px}h2{font-weight:400;font-size:clamp(27px,3.6vw,40px);line-height:1.1;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+h2 span{color:var(--hot)}h2 small{font-size:17px;color:var(--dim)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:34px 24px}
+figure{margin:0}.p{display:grid;grid-template-columns:1fr 1fr;gap:4px}.p i{display:block;width:100%;aspect-ratio:16/9;background-color:#0b1228}.who img{display:block;width:100%;height:auto;margin:0 0 14px}
+figcaption{padding-top:10px}b{font-weight:400;font-size:22px;color:var(--hot)}time{color:var(--dim);margin-left:10px}
+.c{font-size:20px;line-height:1.35;margin:2px 0 4px}.a{color:var(--dim);margin:0}
+@media(max-width:600px){.p{grid-template-columns:1fr}}
+</style></head><body>
+<header><img src="top.jpg" alt="Title scene: Жангар rides across felt hills under a golden sun"><div class="w"><h1>Жангар storyboard</h1><p>64 scenes in 12 chapters, 14 minutes. Everything is sewn from felt, silk and cord, like зээгт наамал. Each scene shows an early and a late moment, the Mongolian text on screen, and what moves. To change something, use its number.</p></div></header>
+<nav aria-label="Chapters" id="nav"></nav><main class="w"><section class="who" id="who"><h2>Дүрүүд</h2><img src="faces.jpg" width="1920" height="1905" alt="Close-ups of 24 characters, each with their own face"><img loading="lazy" src="people.jpg" width="1920" height="2280" alt="The same characters full length, in their clothes"></section><div id="m"></div></main>
+<script src="board.js"></script><script>{
+const f=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+document.getElementById('nav').innerHTML='<a href="#who">Дүрүүд</a>'+BOARD.map((c,i)=>`<a href="#ch-${i}">${c.num?c.num+' ':''}${c.t}</a>`).join('');
+document.getElementById('m').innerHTML=BOARD.map((c,i)=>`<section id="ch-${i}"><h2>${c.num?`<span>${c.num}</span>`:''}${c.t}<small>${f(c.s)}</small></h2><div class="g">${c.shots.map((s,j)=>`<figure><div class="p">${[0,100].map(x=>`<i data-s="s${i}.jpg" style="background-size:200% ${c.shots.length*100}%;background-position:${x}% ${c.shots.length>1?j/(c.shots.length-1)*100:0}%"></i>`).join('')}</div><figcaption><b>${s.no}</b><time>${f(s.s)}</time><p class="c">${s.cap.map(x=>x.replace(/\n/g,' ')).join('<br>')}</p><p class="a" lang="en">${s.act}</p></figcaption></figure>`).join('')}</div></section>`).join('');
+const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(${e.target.dataset.s})`;o.unobserve(e.target)}}),{rootMargin:'900px'});document.querySelectorAll('[data-s]').forEach(e=>o.observe(e));
+}</script></body></html>

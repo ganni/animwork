@@ -1,0 +1,28 @@
+#stage { --ground:#17110E; --main:#9A3324; --second:#F1E6D2; --accent:#E3A73A; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:84px; line-height:1.05; font-weight:400 } .sub { font-size:36px }
+.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.clay { fill:var(--accent) }
+.clay-line { fill:none; stroke:var(--accent); stroke-linecap:round; stroke-linejoin:round }
+.glaze { fill:var(--ground) }
+.glaze-line { fill:none; stroke:var(--ground); stroke-linecap:square; stroke-linejoin:miter }
+.sea { fill:none; stroke:var(--ground); stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
+.vase-shade { position:absolute; top:300px; height:480px; width:420px; pointer-events:none }
+.vase-shade-l { left:0; background:linear-gradient(90deg, var(--ground) 6%, color-mix(in srgb, var(--ground) 55%, transparent) 45%, transparent) }
+.vase-shade-r { right:0; background:linear-gradient(270deg, var(--ground) 6%, color-mix(in srgb, var(--ground) 55%, transparent) 45%, transparent) }
+.title-name { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:210px; line-height:1; letter-spacing:.06em; padding-left:.06em; font-weight:400; color:var(--second); white-space:nowrap }
+.title-by { font-size:56px; letter-spacing:.2em; padding-left:.2em; font-weight:400; color:color-mix(in srgb, var(--second) 72%, var(--ground)) }
+.title-rule { height:6px; width:360px; background:var(--accent); border-radius:3px }
+.cap-wrap { left:0; width:1920px; align-items:center }
+.cap { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:62px; line-height:1.1; font-weight:400; color:var(--ground); letter-spacing:.03em; white-space:nowrap }
+.cap-small { font-family:var(--sans, system-ui, sans-serif); font-size:42px; letter-spacing:.24em; padding-left:.24em; color:color-mix(in srgb, var(--second) 72%, var(--ground)) }
+.ground { background:radial-gradient(70% 80% at 50% 45%, color-mix(in srgb, var(--ground) 80%, var(--main)), var(--ground) 75%) }
+.rim { fill:none; stroke:color-mix(in srgb, var(--second) 22%, transparent); stroke-width:2 }
+.grain-a { fill:var(--ground); opacity:.07 } .grain-b { fill:var(--main); opacity:.06 }
+.vbody { fill:var(--accent) }
+.vbody-line { fill:none; stroke:var(--ground); stroke-linecap:round }
+.inscr { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:30px; letter-spacing:.14em; fill:var(--ground) }
+.white { fill:var(--second) } .white-line { fill:none; stroke:var(--second); stroke-linecap:round }
+.red { fill:var(--main) } .red-line { fill:none; stroke:var(--main); stroke-linecap:round }
+.arm { fill:none; stroke:var(--ground); stroke-width:12; stroke-linecap:round; stroke-linejoin:round }

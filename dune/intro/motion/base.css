@@ -1,0 +1,4 @@
+#stage { --ground:#2A1A0E; --main:#D9A45F; --second:#F3E3C6; --accent:#1F7F84; color:var(--second); font-family:var(--display, Georgia, serif); background:var(--ground) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.film-v { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+@layer film-reset { #stage * { box-sizing:border-box } }

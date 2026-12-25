@@ -1,0 +1,8 @@
+#stage { --ground:#17110E; --main:#9A3324; --second:#F1E6D2; --accent:#E3A73A; color:var(--second); font-family:var(--sans, system-ui, sans-serif); background:var(--ground) }
+.film-v { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.words { position:absolute; margin:0; display:flex; flex-direction:column } .words > * { margin:0 }
+.title-words { left:960px; top:270px; width:860px; height:540px; gap:30px; align-items:center; justify-content:center; transform-origin:50% 50% }
+.title-name { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:236px; line-height:1; letter-spacing:.05em; padding-left:.05em; font-weight:400; color:var(--second); white-space:nowrap }
+.title-rule { height:3px; width:420px; background:var(--accent) }
+.title-by { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:66px; line-height:1; letter-spacing:.2em; padding-left:.2em; font-weight:400; color:color-mix(in srgb, var(--second) 78%, var(--accent)) }
+.title-tag { font-family:var(--sans, system-ui, sans-serif); font-size:38px; line-height:1; letter-spacing:.24em; padding-left:.24em; font-weight:400; color:color-mix(in srgb, var(--second) 72%, var(--ground)) }

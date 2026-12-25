@@ -1,0 +1,198 @@
+{
+ "v": 1,
+ "stage": "final",
+ "prompt": "2",
+ "lang": "mn",
+ "look": "A lapis cylinder seal rolls the whole epic into river clay: painted relief in blue, ochre, red and green with cuneiform cut through the paint, the story told in words above it",
+ "palettes": [
+  [
+   "#C9A97C",
+   "#1F3F9E",
+   "#F3E3C6",
+   "#E0A63A"
+  ]
+ ],
+ "theirs": 0,
+ "brand": "none",
+ "width": 1920,
+ "height": 1080,
+ "fps": 60,
+ "background": "#17110B",
+ "fonts": {
+  "display": {
+   "family": "Forum",
+   "or": "fraunces-display",
+   "weights": [
+    400
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "line",
+   "name": "The first line",
+   "dur": 5.4,
+   "desc": "Wedge-shaped signs press one by one into bare wet clay at dawn, beside a blue stone seal with gold caps. The caption reads: Далдын далдыг үзсэн эр… Story text: Дөрвөн мянган жилийн өмнө энэ түүхийг шавар дээр бичжээ."
+  },
+  {
+   "id": "uruk",
+   "name": "Uruk",
+   "dur": 5.6,
+   "desc": "The seal rolls across the clay and leaves a painted wall behind it, with King Gilgamesh towering over the walls of Uruk. The caption reads: Гилгамеш. Тэнцэх хүнгүй хаан. Story text: Урукийн хаан Гилгамешийн гуравны хоёр нь бурхан байв. Тэр ард түмнээ дарлана."
+  },
+  {
+   "id": "enkidu",
+   "name": "Enkidu",
+   "dur": 5.2,
+   "desc": "A bare shape in the paint swells into the wild man Enkidu while a gazelle stretches out to his hand. The caption reads: Шавраас төрсөн Энкиду. Story text: Ард түмэн залбирахад бурхад түүнтэй тэнцэх зэрлэг хүнийг бүтээв."
+  },
+  {
+   "id": "shamhat",
+   "name": "Shamhat",
+   "dur": 8.5,
+   "desc": "Enkidu stands with two gazelles that drink at a pool. Shamhat holds out bread, the gazelles walk away, and Enkidu steps toward her and takes it. The caption reads: Шамхат түүнийг хүн болгов. Story text: Энкиду гөрөөстэй хамт өвс идэж, ус уудаг байлаа. Шамхат түүнд талх өгч, хүний амьдралд хөтлөв.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "meet",
+   "name": "The meeting",
+   "dur": 5.2,
+   "desc": "Gilgamesh and Enkidu strain against each other between the city gates, and the grip becomes an embrace. The caption reads: Тэд анд бололцов. Story text: Урукийн хаалган дээр барилдсан ч хэн нь ч дийлсэнгүй.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "ninsun",
+   "name": "Ninsun's blessing",
+   "dur": 8.5,
+   "desc": "On the palace roof the goddess Ninsun raises her hands to the rising sun over a smoking incense stand, then holds out a sun pendant to Enkidu while Gilgamesh waits with his axe. The caption reads: Нинсун эхийн ерөөл. Story text: Гилгамеш нэрээ мөнхлөхөөр Хуш модны ойг зорив. Эх Нинсун нь наран бурханд залбирч, Энкидуг хүү болгон өргөв.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "road",
+   "name": "The cedar road",
+   "dur": 5.0,
+   "desc": "The two friends walk side by side through green cedars. The caption reads: Хуш модны ойд хамтдаа… Story text: Тэд сар хагасын замыг гуравхан хоногт туулав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "humbaba",
+   "name": "Humbaba",
+   "dur": 5.6,
+   "desc": "One coiling line draws the huge face of Humbaba; firelight fills it, then it cracks and goes dark. The caption reads: Ойн сахиул Хумбаба. Story text: Наран бурхны салхины тусаар тэд түүнийг ялж, ариун хушийг огтлов."
+  },
+  {
+   "id": "ishtar",
+   "name": "Ishtar",
+   "dur": 8.5,
+   "desc": "The seal rolls out the goddess Ishtar, who holds out a gold ring. Gilgamesh turns his head away and raises his hand, and her star glows red. The caption reads: Иштарын гуйлтыг Гилгамеш няцаав. Story text: Иштар бурхан баатрыг нөхрөө болооч гэж гуйв. Татгалзсанд нь уурлаж, тэр Тэнгэрийн бухыг газарт буулгав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "bull",
+   "name": "The Bull of Heaven",
+   "dur": 9,
+   "desc": "A huge winged bull with a lapis beard and a curled mane comes down from the sky and the ground cracks under it. The two friends stand firm, and the bull fades into a figure of stars. The caption reads: Тэнгэрийн бухыг хоёр анд дарав. Story text: Бухын амьсгалаар газар цуурч, олон зуун хүн ангалд унав. Энкиду сүүлнээс нь барьж, Гилгамеш бухыг дарав."
+  },
+  {
+   "id": "decree",
+   "name": "The verdict of the gods",
+   "dur": 9,
+   "desc": "Three gods on thrones raise their hands one by one, and the color drains out of Enkidu. The caption reads: Бурхад шийдлээ: Энкиду үхнэ. Story text: «Хумбаба, бух хоёрыг алсны төлөө нэг нь үхэх ёстой.» Энкиду арван хоёр хоног өвдөөд нас барав."
+  },
+  {
+   "id": "loss",
+   "name": "The loss",
+   "dur": 13,
+   "desc": "By moonlight Enkidu's colour flakes off and blows away until only his empty shape is left. Gilgamesh goes down on one knee before it. The caption reads: Анд минь шавар болжээ. Story text: Гилгамеш зургаан өдөр, долоон шөнө андаа гашуудан уйлав. «Би ч бас ингэж үхэх үү?» гэж тэр айн асуув.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "statue",
+   "name": "Enkidu's statue",
+   "dur": 8.5,
+   "desc": "A clay statue of Enkidu turns to gold and lapis on its pedestal as Gilgamesh reaches out to it. He turns, now long-haired and wearing a lion skin, and walks away. The caption reads: Андынхаа дурсгалд. Story text: Тэр андынхаа хөшөөг алт, номинаар бүтээлгэв. Дараа нь арслангийн арьс нөмөрч, мөнх амийг эрэхээр гарав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "gate",
+   "name": "The scorpion gate",
+   "dur": 9,
+   "desc": "Two scorpion-men guard a twin-peaked mountain. Gilgamesh walks into its dark gate, the light goes, and the sun comes up between the peaks. The caption reads: Нарны замаар, түнэр харанхуйгаар… Story text: Машу уулын хаалгыг хилэнцэт хүмүүс сахина. Тэр арван хоёр бээр газрыг тас харанхуйд туулав."
+  },
+  {
+   "id": "siduri",
+   "name": "Siduri",
+   "dur": 9,
+   "desc": "Among trees that bear jewels, the innkeeper Siduri holds out a cup to the weary Gilgamesh. The caption reads: Сидури: «Өдөр бүрдээ баярла» Story text: Далайн эрэгт Сидури түүнийг буцахыг ятгав. «Хоолло, бүжиглэ, үр хүүхдээ хайрла. Хүний хувь энэ» гэв."
+  },
+  {
+   "id": "sea",
+   "name": "The sea",
+   "dur": 4.5,
+   "desc": "Gilgamesh poles a reed boat over a turquoise sea. The caption reads: Мөнх амийг эрэн… Story text: Завьчин Уршанаби түүнийг Үхлийн усаар гаргав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "flood",
+   "name": "The flood",
+   "dur": 8.5,
+   "desc": "An ark with animals at its windows rides high waves in driving rain. The rain stops, a string of blue and gold beads arches over the sky, and Utnapishti lets a white bird go. The caption reads: Үерийг давж гарсан Утнапишти. Story text: Утнапишти бурхны сэрэмжлүүлгээр хөлөг барьж, амьтдыг аварчээ. Үер намжихад бурхад түүнд мөнх амь хайрлав.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "sleep",
+   "name": "The sleep test",
+   "dur": 9.5,
+   "desc": "Gilgamesh sleeps against a post while sun and moon take turns and seven loaves appear one by one. He wakes as Utnapishti points at them. The caption reads: Мөнх амь хүссэн ч нойрондоо дийлдэв. Story text: «Зургаан өдөр, долоон шөнө бүү унт» гэж тэр сорив. Гилгамеш шууд нойрсож, долоон талх түүнийг гэрчлэв."
+  },
+  {
+   "id": "dive",
+   "name": "The dive",
+   "dur": 9,
+   "desc": "Stones tied to his feet pull Gilgamesh down from a reed boat to the sea floor, where he reaches the red plant of youth and it begins to glow. The caption reads: Залуужуулах ургамал. Story text: Салахдаа Утнапишти нэгэн нууцыг дэлгэв. Гилгамеш хөлдөө чулуу уяж, далайн ёроолоос ургамлыг олов."
+  },
+  {
+   "id": "snake",
+   "name": "The plant of youth",
+   "dur": 5.05,
+   "desc": "Below the boat a snake pulls the plant of youth out of the ground and swims away with it. Story text: Түүнийг усанд орох зуур могой ургамлыг хулгайлж, хальсаа гуужив.",
+   "enter": {
+    "kind": "fade",
+    "dur": 0.45
+   }
+  },
+  {
+   "id": "title",
+   "name": "Home to Uruk",
+   "dur": 12.7,
+   "desc": "Gilgamesh stands on the walls of Uruk. Days and nights race past and the wind strips the paint until only the carving and the writing are left. The title reads: Гилгамеш, Номын тойм. Story text: Гилгамеш гэртээ ирж, Урукийн агуу хэрмийг харав. Хүн мөнх бус ч бүтээсэн нь, түүх нь үлддэг."
+  }
+ ]
+}

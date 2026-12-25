@@ -1,0 +1,93 @@
+{
+    "v": 1,
+    "stage": "final",
+    "look": "Painted vase: black-figure amphora in ochre clay with added red and white, after the user's reference photo",
+    "palettes": [
+        [
+            "#F3E6D3",
+            "#B5502A",
+            "#2A1A12",
+            "#2E6B6B"
+        ],
+        [
+            "#17110E",
+            "#9A3324",
+            "#F1E6D2",
+            "#E3A73A"
+        ],
+        [
+            "#10140F",
+            "#6E9B5A",
+            "#E8EDE2",
+            "#E07A3A"
+        ]
+    ],
+    "theirs": 0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "background": "#17110E",
+    "fonts": {
+        "display": {
+            "family": "Forum",
+            "or": "fraunces-display",
+            "weights": [
+                400
+            ]
+        },
+        "sans": {
+            "family": "Alegreya Sans",
+            "or": "plus-jakarta-sans"
+        }
+    },
+    "scenes": [
+        {
+            "id": "band",
+            "name": "The vase",
+            "dur": 6,
+            "desc": "The whole vase turns slowly, then the view glides in as a lone warrior comes to the front."
+        },
+        {
+            "id": "ships",
+            "name": "The ships",
+            "dur": 5.5,
+            "desc": "The vase turns to oared ships and leaping dolphins on painted waves."
+        },
+        {
+            "id": "walls",
+            "name": "Troy's walls",
+            "dur": 5.5,
+            "desc": "The vase turns to Troy, whose walls rise stone by stone, watch fires lit."
+        },
+        {
+            "id": "march",
+            "name": "The march",
+            "dur": 5,
+            "desc": "The Greek army marches around the turning vase toward Troy."
+        },
+        {
+            "id": "duel",
+            "name": "The duel",
+            "dur": 6,
+            "desc": "The vase turns to Achilles and Hector, who close in and clash."
+        },
+        {
+            "id": "chariot",
+            "name": "The chariot",
+            "dur": 6,
+            "desc": "Achilles' chariot gallops around the vase, dragging Hector's body."
+        },
+        {
+            "id": "priam",
+            "name": "Priam's plea",
+            "dur": 6,
+            "desc": "Old King Priam comes to Achilles to beg for his son, and Achilles reaches out to him."
+        },
+        {
+            "id": "title",
+            "name": "Title card",
+            "dur": 7,
+            "desc": "The view pulls back to reveal the whole amphora beside the title."
+        }
+    ]
+}

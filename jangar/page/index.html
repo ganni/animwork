@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жангар — The full story</title>
+<meta name="claude:search" content="A fourteen-minute animated film of the Oirat Mongol epic Жангар (Jangar), sewn in felt and silk appliqué, with English narration, Mongolian on-screen text and an original score. Press play to watch, or pick a chapter below the picture. Also: Dzhangar, video player, epic summary, animated story.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#141b36;--ink:#f7ead0;--dim:#b9bfdc;--hot:#eab23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Forum,Georgia,serif;overflow-x:clip}
+#stage{position:relative;background:#000;width:100%;max-width:calc((100vh - 120px)*16/9);margin:0 auto;aspect-ratio:16/9;overflow:hidden}
+#stage:fullscreen{max-width:none;display:grid;align-content:center}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}video.on{opacity:1}
+#big{position:absolute;inset:0;width:100%;border:0;background:#0000 url(poster.jpg) center/cover;color:#fff;cursor:pointer;display:grid;place-items:center;font:inherit}
+#big.off{background:none}#big.off svg{display:none}
+#big svg{width:clamp(72px,11vw,128px);filter:drop-shadow(0 4px 18px #0009)}
+#msg{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-size:20px;text-shadow:0 1px 8px #000,0 0 3px #000;pointer-events:none}
+#bar{display:flex;gap:10px;align-items:center;max-width:1240px;margin:0 auto;padding:10px 16px}
+button{font:inherit;color:inherit}
+#bar button{height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:#2b3566;cursor:pointer}
+#bar button:hover,li button:hover img{filter:brightness(1.18)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#seek{flex:1;height:44px;accent-color:var(--hot);background:none}
+#time{font-size:16px;color:var(--dim);white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:12px 16px 64px}
+h1{font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:18px 0 6px}h2{font-weight:400;font-size:clamp(25px,3.4vw,34px);margin:34px 0 12px}
+p{margin:0;color:var(--dim);max-width:62ch}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,186px),1fr));gap:18px 14px}
+li button{all:unset;cursor:pointer;display:block;width:100%}li button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+li img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+li b{display:block;font-weight:400;font-size:19px;line-height:1.2;margin-top:8px}li small{font-size:15px;color:var(--dim)}
+li.now b{color:var(--hot)}li.now img{box-shadow:0 0 0 3px var(--hot)}
+@media(max-width:560px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}#bar{flex-wrap:wrap}#seek{order:-1;flex:1 0 100%;height:44px}}
+</style></head><body>
+<div id="stage"><video id="v0" muted playsinline></video><video id="v1" muted playsinline></video>
+<button id="big" aria-label="Тоглуулах"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#6e1a22e6"/><path d="M40 29 73 50 40 71z" fill="#f6e3c0"/></svg></button><div id="msg" role="status"></div></div>
+<div id="bar"><button id="play">Тоглуулах</button><input id="seek" type="range" min="0" value="0" step="0.1" aria-label="Цаг"><span id="time"></span><button id="mute">Дуугүй</button><button id="full">Бүтэн дэлгэц</button></div>
+<main><h1>Жангар</h1><p>Ойрад Монголын баатарлаг туулийн тойм, эсгий, торгоор урлав. Монгол бичвэртэй, англи хэлээр өгүүлнэ. Хөгжим нь энэ кинонд зориулсан эх зохиол.</p><div id="parts"></div></main>
+<script src="film.js"></script>
+<script>{
+const $=i=>document.getElementById(i),{segs,chapters,total}=FILM,V=[$('v0'),$('v1')],au=new Audio(),url={},busy={};let cur=0,si=-1,on=false,wait=false,started=false,pos=0,seekTo=null,tok=0;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),say=t=>$('msg').textContent=t;
+$('seek').max=total;
+$('parts').innerHTML=`<h2>Бүлгүүд</h2><ul>${chapters.map((c,i)=>`<li id="c${i}"><button data-i="${i}"><img loading="lazy" src="${c.img}" alt=""><b>${c.t}</b><small>${fmt(c.s)}</small></button></li>`).join('')}</ul>`;
+const load=(f,show)=>url[f]?Promise.resolve(url[f]):(busy[f]??=(async()=>{for(let k=0;;k++)try{const r=await fetch(f);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),b=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;if(show||wait)say('Ачаалж байна… '+(n/1e6).toFixed(0)+' MB')}
+ return url[f]=URL.createObjectURL(new Blob(b,{type:f.endsWith('mp3')?'audio/mpeg':'video/mp4'}))}catch(e){if(k>2){delete busy[f];throw e}await new Promise(r=>setTimeout(r,800*(k+1)))}})()).finally(()=>delete busy[f]);
+const at=t=>{let i=segs.length-1;while(i&&segs[i].s>t+.001)i--;return i};
+const tidy=i=>{for(const f in url){const k=segs.findIndex(s=>s.f==f);if(k>=0&&(k<i-1||k>i+1)&&!V.some(v=>v.dataset.f==f)){URL.revokeObjectURL(url[f]);delete url[f]}}};
+const put=async(v,i,t)=>{const f=segs[i].f,u=await load(f);if(v.dataset.f!=f){v.dataset.f=f;v.src=u;await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=()=>j(Error('video'))})}if(Math.abs(v.currentTime-t)>.04){v.currentTime=t;await new Promise(r=>{v.onseeked=r;setTimeout(r,1500)})}};
+const show=async(i,t)=>{const m=++tok;wait=true;au.pause();V.forEach(v=>v.pause());try{if(!au.src)au.src=await load('sound.mp3',true);const v=V[1-cur],same=V[cur].dataset.f==segs[i].f;await put(same?V[cur]:v,i,t-segs[i].s);if(m!=tok)return;if(!same){cur=1-cur;V[cur].classList.add('on');V[1-cur].classList.remove('on')}V[cur].classList.add('on');si=i;au.currentTime=pos=t;wait=false;say('');if(on)await go();next()}catch(e){if(m==tok){wait=false;on=false;ui();say('Ачаалж чадсангүй. Дахин дарна уу.')}}};
+const next=()=>{const i=si+1;tidy(si);if(i<segs.length)put(V[1-cur],i,0).catch(()=>{})};
+const go=async()=>{try{await au.play();await V[cur].play()}catch(e){on=false;ui()}};
+const ui=()=>{$('play').textContent=on?'Зогсоох':'Тоглуулах';$('big').classList.toggle('off',started);$('big').setAttribute('aria-label',on?'Зогсоох':'Тоглуулах')};
+const jump=t=>{pos=t;on=true;started=true;ui();show(at(t),t)};
+const toggle=()=>{if(!started||si<0)return jump(pos);if(pos>=total-.2)return jump(0);on=!on;ui();if(wait)return;on?go():(au.pause(),V[cur].pause())};
+let lastC=-1;const tick=()=>{requestAnimationFrame(tick);if(!wait&&si>=0){pos=au.currentTime;const s=segs[si],e=s.s+s.d;if(on&&pos>=e-.008&&si<segs.length-1){const v=V[1-cur],n=segs[si+1];if(v.dataset.f==n.f&&v.readyState>1){v.play();v.classList.add('on');V[cur].classList.remove('on');V[cur].pause();cur=1-cur;si++;next()}else show(si+1,n.s)}
+ else if(on){const d=V[cur].currentTime-(pos-s.s);if(Math.abs(d)>.25&&!V[cur].seeking&&pos<e-.3)V[cur].currentTime=pos-s.s;else V[cur].playbackRate=d>.04?.95:d<-.04?1.05:1}if(au.ended&&on){on=false;ui()}}
+ if(document.activeElement!=$('seek')||!drag)$('seek').value=pos;$('time').textContent=fmt(pos)+' / '+fmt(total);let c=chapters.length-1;while(c&&chapters[c].s>pos+.05)c--;if(c!=lastC){$('c'+lastC)?.classList.remove('now');$('c'+c).classList.add('now');lastC=c}};
+let drag=false;$('seek').oninput=()=>{drag=true;pos=+$('seek').value};$('seek').onchange=()=>{drag=false;const t=+$('seek').value,k=on;jump(t);if(!k&&0)on=false};
+$('big').onclick=$('play').onclick=toggle;$('mute').onclick=()=>{au.muted=!au.muted;$('mute').textContent=au.muted?'Дуутай':'Дуугүй'};
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.();p?.catch?.(()=>{})};
+$('parts').onclick=e=>{const b=e.target.closest('button');if(b){jump(chapters[b.dataset.i].s+.01);$('stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(e.key==' '){e.preventDefault();toggle()}if(e.key=='ArrowRight'&&started)jump(Math.min(total-1,pos+10));if(e.key=='ArrowLeft'&&started)jump(Math.max(0,pos-10))});
+ui();tick();
+}</script></body></html>

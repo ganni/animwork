@@ -1,0 +1,86 @@
+{
+ "v": 1,
+ "stage": "final",
+ "prompt": "2",
+ "lang": "mn",
+ "look": "A lapis cylinder seal rolls the story into river clay: painted relief in Egyptian blue, ochre, red and green with cuneiform cut through the paint, one moving sun from dawn to moonlight, and in the end the paint wears away and the writing stays",
+ "palettes": [
+  [
+   "#C9A97C",
+   "#1F3F9E",
+   "#F3E3C6",
+   "#E0A63A"
+  ]
+ ],
+ "theirs": 0,
+ "brand": "none",
+ "width": 1920,
+ "height": 1080,
+ "fps": 60,
+ "background": "#17110B",
+ "fonts": {
+  "display": {
+   "family": "Forum",
+   "or": "fraunces-display",
+   "weights": [
+    400
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "line",
+   "name": "The first line",
+   "dur": 11.15,
+   "desc": "From very close by, a cut reed presses wedge after wedge into bare wet clay at dawn. Then the whole tablet, beside a blue stone seal with gold caps, as the reed finishes the line. The caption reads: Далдын далдыг үзсэн эр…"
+  },
+  {
+   "id": "uruk",
+   "name": "Uruk",
+   "dur": 6.83,
+   "desc": "The seal rolls across the clay and leaves a painted wall behind it: blue ground cut through with cuneiform, and King Gilgamesh towering over the walls of Uruk while workers file past with baskets. He strikes the ground with his staff; in a close-up he blinks and looks down. The caption reads: Гилгамеш. Тэнцэх хүнгүй хаан."
+  },
+  {
+   "id": "enkidu",
+   "name": "Enkidu",
+   "dur": 7.35,
+   "desc": "A bare shape in the paint swells into the wild man Enkidu. In a close-up colour flows into his hand as a gazelle touches it with its nose. The caption reads: Шавраас төрсөн Энкиду."
+  },
+  {
+   "id": "meet",
+   "name": "The meeting",
+   "dur": 6.28,
+   "desc": "Gilgamesh and Enkidu strain against each other between the city gates, eye to eye, and the grip becomes an embrace. The caption reads: Тэд анд бололцов."
+  },
+  {
+   "id": "road",
+   "name": "The cedar road",
+   "dur": 5.36,
+   "desc": "The two friends walk side by side through green cedars in moving leaf shade, seen last from below. The caption reads: Хуш модны ойд хамтдаа…"
+  },
+  {
+   "id": "humbaba",
+   "name": "Humbaba",
+   "dur": 6.86,
+   "desc": "One coiling line draws the huge face of Humbaba. His red eyes open in the firelight, narrow and turn to the two friends, his jaw drops to show long teeth, then he cracks and goes dark. The caption reads: Ойн сахиул Хумбаба."
+  },
+  {
+   "id": "loss",
+   "name": "The loss",
+   "dur": 16.22,
+   "desc": "By moonlight Enkidu's colour flakes off and blows away; from close by, his grey hand still lies in his friend's. He sinks back into the clay until only his empty shape is left in the blue. Gilgamesh goes down on one knee before it and lowers his eyes. The caption reads: Анд минь шавар болжээ."
+  },
+  {
+   "id": "sea",
+   "name": "The sea",
+   "dur": 13.23,
+   "desc": "Gilgamesh poles a reed boat over a turquoise sea. A snake pulls the plant of youth out of the ground; he sees it too late, lets go of the pole and reaches down, then his arm sinks. The caption reads: Мөнх амийг эрэн…"
+  },
+  {
+   "id": "title",
+   "name": "Centuries and title card",
+   "dur": 13.58,
+   "desc": "Gilgamesh stands on the walls of Uruk. Days and nights race past and the wind strips the paint from the whole wall, until only the carving and the writing are left. He opens his hand as the title Гилгамеш is inlaid in blue stone and gold on the bare clay, with Номын тойм below."
+  }
+ ]
+}
