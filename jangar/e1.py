@@ -1,13 +1,14 @@
 # Jangar, e1: Jangar sends Sanal out alone, and he weeps (Ovla, 1908: he takes off his helmet, bows, and names everyone he left;
 # Jangar strokes his hair: "You are alone, but I won't leave you in trouble").
 from stage import *; from e6 import spearsp
-VO=(('e1a',.45),('e1b',4.35),('e1c',9.0),('e1d',13.1)); C1,C2,C3=3.75,8.3,16.0
+VO=(('e1a',.45),('e1b',4.35),('e1c',8.75),('e1d',12.3),('e1e',13.45),('e1f',16.8),('e1g',20.9)); C1,C0,C2,C3=3.75,8.3,16.1,23.8
 class Scene(Film_):
-    DUR=20.6; CUTS=(C1,C2,C3)
-    CAPS=(('Зан тайж Бумбын орныг\nэзлэхээр завдав.',.45,C1),('Жангар Саналыг\nганцааранг нь илгээв.',4.35,C2),('«Би бүхнээ орхиж таныг дагасан.',9.0,12.9),('Харь газар намайг хэн санах вэ?»\nгэж Санал уйлав.',13.1,19.9))
+    DUR=28.4; CUTS=(C1,C0,C2,C3)
+    CAPS=(('Зан тайж Бумбын орныг\nэзлэхээр завдав.',.45,C1),('Жангар Саналыг\nганцааранг нь илгээв.',4.35,C0),('«Эв хүсвэл үгийг нь авчир.',8.75,12.15),('Дайн хүсвэл тугийг нь,\nадууг нь авчир» гэв.',12.3,C2),('«Би бүхнээ орхиж таныг дагасан.',16.8,20.7),('Харь газар намайг хэн санах вэ?»\nгэж Санал уйлав.',20.9,27.7))
     def make(s):
         s.B=bg('#2a1228','#b8482c',key='e1a',y0=0,y1=780); s.h=hills('#2c1420','#a8502c',40,5,n=2); s.h2=hills('#4a1f2c','#b8603a',90,8); s.sp=spearsp(); s.fl=flags(MOTLEY); s.pal=palace(.62,('#3a2430','#8a4a2a','#5a2a30','#a8683a'),'zan',4,dark=True)
-        s.foe=Foes(); s.zan=P('foekhan'); s.H=hall('e1n','#7a2a34','#c8954a'); s.th=throne(1.); s.J,s.S,s.T,s.K,s.V,s.G,s.M=(P(n) for n in('jangar','sanal','tseej','khongor','savar','gumbe','mingyan')); s.dr=cine.near('drape','#3a0f1c'); s.gr=cine.near('grass','#1a0c14'); s.st=seat(DRED)
+        s.foe=Foes(); s.zan=P('foekhan'); s.H=hall('e1n','#7a2a34','#c8954a'); s.th=throne(1.); s.J,s.S,s.T,s.K,s.V,s.G,s.M=(P(n) for n in('jangar','sanal','tseej','khongor','savar','gumbe','mingyan')); s.dr=cine.near('drape','#3a0f1c'); s.gr=cine.near('grass','#1a0c14'); s.st=seat(DRED); s.herd=gallop('black',None,k=.9,tag='h'); s.fl2=flags(MOTLEY,l=420,w=250,h=150,tag='o')
+        s.vis=mk('e1vis',560,560,280,280,lambda c:(c.fill(circ(0,0,236),'#c8582c',GOLD,12,h=14,r=26,tex='silk'),c.fill(cr([(-214,64),(-90,40),(40,60),(214,44),(196,120),(120,196),(0,222),(-120,196),(-196,120)]),'#6a2a24',GOLD,4,h=8,r=18)),1.5); s.halo=mk('e7halo',640,640,320,320,lambda c:[c.cord(circ(0,0,262),5,GOLD,True)]+[c.cord(spiral(280*cos(q),280*sin(q),16,1.3,q),4,GOLD) for q in np.arange(0,6.2,pi/8)],1.2)
     # the foreign khan: his banner, his host, and his arm
     def host(s,f,t):
         f.cam=cams(t,(0,930,470,1.02),(C1,1000,455,1.12)); f.b(s.B,0,0); f.b(s.pal,1500,705,1.,d=.5); strip(f,s.h2,0,760,.6); f.b(s.sp,-40+t*7,722,.9,d=.62,sh=0); f.b(s.sp,860+t*7,730,.9,d=.62,sh=0); strip(f,s.h,0,790)
@@ -28,11 +29,22 @@ class Scene(Film_):
         if up<.02: s.S.draw(f,1350,712,.88,t,-1,h=20,sit=True,hands=((-34,62),(38,64)))
         else: v=float(ss(2.2,4.3,u)); y=lerp(738,806,v); k=lerp(.96,1.2,v); s.S.draw(f,X,y,k,t,-1,h=lerp(40,150,up)+ri,lean=.42*sin(pi*min(1,up*1.0))*(1-up*.6),feet=ft,frot=fr,hands=((-44,56),(44,56)),grip=(0,0),feel='worn' if u>1.4 else 'calm')
         s.edge(f,s.dr,(-60,470,1.,1),(1990,470,1.,-1)); return HALLL
+    # what he is to bring back: a word, or a banner and a herd
+    def order(s,f,t):
+        u=t-C0; f.cam=cams(u,(0,930,470,1.10),(3.4,930,470,1.12),(7.8,960,455,1.20)); f.b(s.H,0,0); f.b(s.th,430,730,1.45); pk=float(ss(.3,.9,u)); wr=float(ss(3.5,4.0,u)); fist=wr
+        s.J.draw(f,430,730,1.45,t,1,h=22,sit=True,hands=((-44,66),(lerp(58,lerp(84,96,wr),pk),lerp(60,lerp(18,-34,wr),pk)+3*sin(u*4))),grip=(1,1 if fist>.5 else 0),palm=(None,None if fist>.5 else lerp(0,-1.9,pk)),nod=.03+.03*sin(u*3.1),feel='calm')
+        s.S.draw(f,1400,806,1.45,t,-1,h=150,nod=lerp(.05,.16,float(ss(6.3,7.3,u))),hands=((-46,56),(46,56)),grip=(0,0),feel='calm' if u<4.4 else 'worn')
+        a=float(ss(3.8,4.5,u)); X,Y=940,338; z=.84*(.35+.65*a)
+        if a>0:
+            f.b(s.halo,X,Y,z,t*.08,a=a,sh=.3); f.b(s.vis,X,Y,z,0,a=a,sh=.45); q=float(ss(.7,1.,a)); h_=float(ss(5.9,6.6,u))
+            if h_>0: [f.b(s.herd[int(t*60+p)%30],X+dx+90*(1-h_),Y+dy,.40,a=h_,sh=.3,mul=(.62,.60,.68)) for dx,dy,p in((-96,52,4),(66,58,17),(-14,92,9))]
+            f.b(s.fl2(t),X+(70 if 1 else 0),Y+58,.44*(.5+.5*q),0,a=q,sh=.35)
+        s.edge(f,s.dr,(-60,470,1.,1),(1990,470,1.,-1)); return HALLL
     # he kneels, bareheaded
     def kneel(s,f,t,X,k,Y,low=0.):
         u=t-C2; sob=float(ss(4.3,5.2,u)); q=sob*.5*(sin(u*9.5)*.5+.5)**3
         f.b(HELM(-1),X-128*k,Y+2*k,k*.92,-.06,sh=.4)
-        o=s.S.draw(f,X,Y,k,t,-1,h=88-2.5*q,lean=.16+.12*sob+.10*low+.03*q,feet=((-86,-4),(40,0)),frot=(1.15,0),nod=.06+.16*sob+.10*low+.05*q,feel='grief' if u<4.9 else 'weep',hands=((8,62),(62,66)),grip=(1,1),bare=True,sq=.62)
+        o=s.S.draw(f,X,Y,k,t,-1,h=88-9*low-2.5*q,lean=.16+.12*sob+.17*low+.03*q,feet=((-86,-4),(40,0)),frot=(1.15,0),nod=.06+.16*sob+.20*low+.05*q,feel='grief' if u<4.9 else 'weep',hands=((8,62),(62,66)),grip=(1,1),bare=True,sq=.62)
         return o
     def plead(s,f,t):
         u=t-C2; f.cam=cams(u,(0,860,470,1.12),(1.,860,470,1.14),(4.6,1010,470,1.75),(7.7,1035,480,1.92)); f.b(s.H,0,0); f.b(s.th,480,720,1.55); s.J.draw(f,480,720,1.55,t,1,h=22,sit=True,hands=((-44,66),(58,60)),nod=.05+.05*float(ss(3,5,u)),feel='calm' if u<2.3 else 'tender')
@@ -41,9 +53,9 @@ class Scene(Film_):
         return HALLL
     def comfort(s,f,t):                 # Jangar has come down to him, and strokes his hair
         u=t-C3; f.cam=cams(u,(0,965,468,1.42),(4.6,985,476,1.58)); f.b(s.H,0,0); f.b(s.th,300,712,1.55); lo=float(ss(.9,1.9,u)); o=s.kneel(f,t,1165,1.55,790,lo)
-        a=float(ss(.15,.95,u)); st=sin((u-1.)*2.6)*float(ss(1.,1.3,u)); hx,hy=on(o,'head',16-13*st,-90+3*abs(st)); r=a
-        s.J.draw(f,800,800,1.55,t,1,h=150-4*a,lean=.10+.14*a,nod=.14*a,feet=((-30,0),(30,0)),hands=((-20,44),('w',lerp(930,hx,r),lerp(560,hy,r))),grip=(1,0),side=(-1,-1),feel='tender',palm=(None,lerp(-1.0,-1.45,a)+.12*st))
+        a=float(ss(.15,.95,u)); st=sin((u-1.)*2.6)*float(ss(1.,1.3,u)); hx,hy=on(o,'head',-10-15*st,-100+4*abs(st)); r=a
+        s.J.draw(f,800,800,1.55,t,1,h=150-4*a,lean=.10+.14*a,nod=.14*a,feet=((-30,0),(30,0)),hands=((-20,44),('w',lerp(930,hx,float(ss(.40,1.0,u))),lerp(560,hy-26*sin(pi*float(ss(.1,1.0,u))),float(ss(.10,.62,u))))),grip=(1,0),side=(-1,-1),feel='tender',palm=(None,lerp(-1.0,-1.45,a)+.12*st))
         for t0,b in((.2,1),(2.4,0)): tear(s,f,o,u,t0,24 if b else -4,-38,1.,26)
         return HALLL
-    def pic(s,f,t): return s.host(f,t) if t<C1 else s.send(f,t) if t<C2 else s.plead(f,t) if t<C3 else s.comfort(f,t)
+    def pic(s,f,t): return s.host(f,t) if t<C1 else s.send(f,t) if t<C0 else s.order(f,t) if t<C2 else s.plead(f,t) if t<C3 else s.comfort(f,t)
 if __name__=='__main__': main(Scene)

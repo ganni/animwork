@@ -46,6 +46,6 @@ If you change the order or length of scenes, or `score.py`, delete `score.wav` t
 **The second version** (`SCRIPT.md`, begun with chapter V, Sanal):
 
 - `joints.py`, `bearer.py`: people with joints, and Sanal under his horse
-- `stage.py`: what the scenes share; `e1.py` to `e8.py`: the scenes. Stills: `python e1.py sheet out.jpg 1,2,3 640 3`
+- `stage.py`: what the scenes share; `e1.py` to `e8.py`: the scenes (`e7b.py` comes between `e7` and `e8`). Stills: `python e1.py sheet out.jpg 1,2,3 640 3`
 - `ch5.sh`: draws the chapter at half size, with its sound (`ch5_sound.py`, `e6_sound.py`) and voice lines (`ch5_voice.mjs`)
 - `Forum.ttf`: Forum, SIL Open Font License (`Forum-OFL.txt`)

@@ -1,6 +1,6 @@
 # Jangar, e8: Savar holds Sanal in the middle of the battle (Ovla, 1908: "My Sanal, come here! Let us drive away the longing of our separation;
 # where would those sheep go from us?" They jump off their horses, embrace and weep. Then the others come).
-from stage import *; from e2 import AX,SW,DG; from e3 import Rider,gal; from e7 import column,mount,REDD
+from stage import *; from e2 import AX,SW,DG; from e3 import Rider,gal; from e7 import column,mount,REDD; from e7b import Mir,stand; from e4 import Scene as E4
 VO=(('e8a',3.7),('e8b',7.0),('e8c',9.75),('e8d',13.6),('e8e',15.7),('e8f',18.3)); C1,C2,C3,C4=6.55,9.35,13.2,17.6
 G=800
 def spr(a,b,t,t0,t1): return lerp(a,b,float(ss(t0,t1,t)))
@@ -11,22 +11,23 @@ class Scene(Film_):
         s.B=bg('#5a86ba','#f4d9b0',key='e8a',y0=0,y1=780); s.h=hills('#d8d2e6','#a79cc6',26,5,n=2); s.h2=hills('#b8c0dc','#e8dcea',80,8); s.mt=mountain(1150,640,'#dcd8ec','#8f82b4','#ffffff',seed=4); s.S,s.V,s.foe=P('sanal'),P('savar'),Foes()
         s.bay=gallop('bay',None,dead=True,sadc=DRED,tag='e7'); s.gn=cine.near('grass','#4a4a6a'); s.gg=cine.near('grass','#5a3a14'); s.oth=[(JS(1),1.10),(KH(1),1.06),(GU(1),1.0),(MI(1),.96)]; s.fly=mk('e8sp',90,560,45,410,spear(300,120),1.)
         s.fl=flags((YEL,DRED),l=520,w=290,h=170,tag='bum'); s.B2=bg('#c86a4a','#f8dc98',key='e8e',y0=0,y1=780); s.g1=hills('#7a9a50','#e8d088',60,9); s.g2=hills('#5a7a3a','#d9b85a',34,5,n=2); s.sun=sunp(RED,GOLD,120); s.pal=palace(.55,(RED,GOLD,TURQ,IV),'e8',5)
-        s.W=[Rider('jangar','aranzal',RED),Rider('gumbe','black',GREEN),Rider(),Rider('savar','bay',DRED),Rider('khongor','grey',BLUE)]; s.graze=[gallop('black',None,k=.9,tag='h')]
+        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.H=Rider().F; s.H.gear=load(SEWN); s.zan=P('foekhan'); s.herd=gallop('black',None,k=.9,tag='h'); s.W=[Rider('jangar','aranzal',RED),Rider('gumbe','black',GREEN),Rider(),Rider('savar','bay',DRED),Rider('khongor','grey',BLUE),Rider('mingyan','gold',TURQ)]; s.W[2].F.gear=load(SEWN); s.graze=[gallop('black',None,k=.9,tag='h')]
     def land(s,f,t,mx=1500): f.b(s.B,0,0); f.b(s.mt,mx,800,1.,d=.4); strip(f,s.h2,0,744,.6); strip(f,s.h,0,G-6)
     def ring(s,f,t,L,back_=0.,feel='grit',sheep=0.,n0=0):       # the khan's men around them
         for i,(x,y,k,F) in enumerate(L):
             q=.5+.5*sin(t*1.7+i*2.3); w_=sin(t*1.3+i*1.9); turn_=sheep>.9 and w_>.35; s.foe.v(i+n0).draw(f,x-F*back_,y,k,t+i,-F if turn_ else F,h=147-3*abs(sin(t*3+i))*(1-sheep),lean=lerp(.12+.05*q,-.04,sheep),tw=max(.14,min(1.,abs(w_-.35)/.09)) if sheep>.9 else 1.,hands=((lerp(10,-56,sheep),lerp(22,30,sheep)),(lerp(62,48,sheep),lerp(8,46,sheep))),hold=((SPEAR,lerp(1.32,-.10+.06*sin(t+i),sheep)),None),feel=feel if not sheep else ('shock' if i%3==0 else 'worn'),nod=.12*sin(t*1.1+i*1.7)*sheep,look=1 if i%2 or sheep<.5 else -1)
-    SIDE=[(150,770,1.0,1),(290,790,1.08,1),(1640,768,1.0,-1),(1500,790,1.08,-1),(1790,790,1.05,-1)]
+    SIDE=[(150,770,1.0,1),(290,790,1.08,1),(1800,768,1.0,-1),(1690,790,1.08,-1),(1930,790,1.05,-1)]
     # he can hardly go on; then the red dust, and Savar
     def come(s,f,t):
         f.cam=cams(t,(0,1080,470,1.24),(1.7,1000,460,1.12),(3.2,930,450,1.08),(6.5,950,450,1.24)); hit=2.62; c=f.cam; f.cam=(c[0]+shake(t,hit,10,.5),c[1],c[2]); s.land(f,t); a=float(ss(.9,1.6,t)); column(f,lerp(-60,240,float(ss(1.,2.4,t))),770,t,1.1,9,a=a)
-        s.ring(f,t,s.SIDE[2:]); X=1180; j=float(ss(2.95,3.5,t)); run_=t>=3.0
+        s.ring(f,t,s.SIDE[2:]); stand(s.H,f,1330,G-8,1.02,t,neck=.10+.22*sin(t*2.3)**3+.05*sin(t*9)*(t<2),up=.3); X=1180; j=float(ss(2.95,3.5,t)); run_=t>=3.0
         for i,(x,y,k,F) in enumerate(((120,770,1.0,1),(300,790,1.08,1),(560,784,1.10,1))):        # these three are in Savar's way
             th=hit-.42+.2*i
             if t<th: s.ring(f,t+i,[(x,y,k,F)],n0=i)
             else: u=t-th; u<1.4 and s.foe.v(i).draw(f,x+(180+90*i)*u,y-(720-60*i)*u+640*u*u,k,t,-1,h=130,lean=-2.2*u-.3,feel='shock',feet=((-20,-10),(66,-46)),frot=(-.4,-.7),hands=((-70,-70),(86,-80)),grip=(0,0),blink=False)
-        cyc=t*2.1; sw=.5-.5*cos(min(cyc,2.75)*pi) if t<1.75 else 0.; lk=t>1.55          # two tired blows, then he looks round
-        wm,wf,wr_,wi=walk(t,5.35,2,34,.5); wf=tuple((x_,y_) for x_,y_ in wf); o=s.S.draw(f,X-(wm*1.3 if t>5.3 else 0),G+6,1.3,t,1 if not lk else -1,h=136-4*sw+5*float(ss(2.,2.6,t)),lean=(.12+.14*sw) if not lk else .02,nod=.08 if not lk else .06*(1-a),feet=((-34,0),(34,0)) if t<5.3 else wf,frot=(0,0) if t<5.3 else wr_,hands=((lerp(-36,84,sw),lerp(-76,6,sw)),(46,44)) if not lk else ((spr(40,-50,t,1.55,1.9),46),(spr(spr(46,70,t,3.3,4.2),44,t,4.55,4.95),spr(spr(44,8,t,3.3,4.2),-64,t,4.55,4.95)) if t<5.05 else (spr(44,74,t,5.05,5.6),spr(-64,6,t,5.05,5.6))),bare=t>=5.05,tw=turnw(t,1.55),hold=((YSWORD,lerp(-.7,1.75,sw) if not lk else spr(1.9,2.7,t,1.55,1.95)) if t<5.0 else None,None),side=(-1,1),back=((lambda F:AXE(-F),*AX),),wear=((SDAG,*DG),),feel='worn' if t<2.5 else 'tender',grip=(1 if t<5. else 0,0 if t>3.4 else 1))
+        for x_,th_,i_ in((872,.42,1),(850,1.22,2)): E4.bad(s,f,t,x_,G+2,1.2,1,th_,(640,560),2.4,.15,i_)          # two who came too near
+        cyc=t*2.1; sw=.5-.5*cos(min(cyc,2.75)*pi) if t<1.75 else 0.; lk=t>1.55; e_=float(ss(1.55,1.95,t))          # two tired blows, his horse behind his back; then he sees who is coming
+        wm,wf,wr_,wi=walk(t,5.35,2,34,.5); wf=tuple((x_,y_) for x_,y_ in wf); o=s.S.draw(f,X-(wm*1.3 if t>5.3 else 0),G+6,1.3,t,-1,h=136-4*sw+5*float(ss(2.,2.6,t)),lean=lerp(.12+.14*sw if not lk else .24,.02,e_),nod=lerp(.08,.06*(1-a),e_),feet=((-34,0),(34,0)) if t<5.3 else wf,frot=(0,0) if t<5.3 else wr_,hands=((lerp(-36,84,sw),lerp(-76,6,sw)),(46,44)) if not lk else ((lerp(66,-50,e_),lerp(-6,46,e_)),(spr(spr(46,70,t,3.3,4.2),44,t,4.55,4.95),spr(spr(44,8,t,3.3,4.2),-64,t,4.55,4.95)) if t<5.05 else (spr(44,74,t,5.05,5.6),spr(-64,6,t,5.05,5.6))),bare=t>=5.05,hold=((YSWORD,lerp(-.7,1.75,sw) if not lk else lerp(1.38,2.7,e_)) if t<5.0 else None,None),side=(-1,1),back=((lambda F:AXE(-F),*AX),),wear=((SDAG,*DG),)+BACK,feel='grit' if t<1.45 else 'worn' if t<2.5 else 'tender',grip=(1 if t<5. else 0,0 if t>3.4 else 1))
         if t>=5.: v=t-5.; e=min(1.,v/.42); hop=16*sin(pi*min(1,(v-.42)/.2)) if .42<v<.62 else 0; f.b(YSWORD(1),X+62*1.3+10*e,G+6-(150+46)*1.3*(1-e*e)-10*e-hop,1.3,-2.7+4.2*e,sh=.35)
         if t>=5.05: v=t-5.05; e=min(1.,v/.55); hop=26*sin(pi*min(1,(v-.55)/.25)) if .55<v<.80 else 0; f.b(HELM(-1),X-4+lerp(0,150,e)+min(max(v-.55,0),.25)*60,lerp(G+6-(141+119+56)*1.3,G+4,e*e)-34*sin(pi*e)-hop,1.3*.95,lerp(0,2*pi+.12,min(1.,v/.80)),sh=.35)
         # Savar: at a gallop, off his mare in a leap, arms wide
@@ -39,46 +40,49 @@ class Scene(Film_):
         s.edge(f,s.gn,(90,940,1.,1),(1880,940,.95,-1)); return DAYL
     # they hold each other
     def hold(s,f,t,X,Y,k,u):
-        g=float(ss(0,.8,u)); d=lerp(178,104,g); sob=.5+.5*sin(t*5.2); q=float(ss(.7,1.5,u)); xs,xv=X+d*k*.52,X-d*k*.48; hs=lerp(150,118,q)-2.5*q*sob; ls=.06*g+.12*q
+        g=float(ss(0,.8,u)); d=lerp(178,104,g); sob=.5+.5*sin(t*5.2); q=float(ss(.7,1.5,u)); xs,xv=X+d*k*.52,X-d*k*.48; hs=lerp(150,124,q)-2.5*q*sob; ls=.06*g+.12*q
         f.b(YSWORD(1),X+190*k,Y+16*k,k,1.50,sh=.3); f.b(HELM(-1),X+150*k,Y+2*k,k*.92,.12,sh=.3)                    # the sword lies where he dropped it
-        o2=s.V.draw(f,xv,Y,k,t,1,h=150-2*q*sob,lean=.05*g+.05*q,nod=.13*q,arms=(1,0),hands=((-44,lerp(10,44,g)),(60,0)),grip=(0,0),feet=((-30,0),(28,0)),feel='tender' if u<1.6 else 'weep')
-        o1=s.S.draw(f,xs,Y+6,k,t,-1,h=hs,lean=ls,nod=.16*q,arms=(1,0),hands=((-40,40),(60,0)),feet=((-30,0),(28,0)),back=((lambda F:AXE(-F),*AX),),feel='grief' if u<1.0 else 'weep') if 0 else s.S.draw(f,xs,Y+6,k,t,-1,h=hs,lean=ls,nod=.16*q,arms=(0,0),feet=((-30,0),(28,0)),back=((lambda F:AXE(-F),*AX),),wear=((SDAG,*DG),),bare=True,feel='grief' if u<1.0 else 'weep')
-        pat=9*sin(t*4.4)*q; B1,B2=o1['B'],o2['B']; m=lambda x:2*xs-x
-        p=B1.at(30,-96); p=(m(p[0]),p[1]); to=(lerp(xs-96*k,xv-6*k,g),lerp(p[1]+20*k,Y-(150+26)*k,g)); s.reach(f,s.S,p,to,k,-1)              # Sanal's arm around his waist
+        o2=s.V.draw(f,xv,Y,k,t,1,h=150-2*q*sob,lean=.05*g+.05*q,nod=.13*q,arms=(1,0),hands=(('w',lerp(xv-70*k,xs-26*k,g),lerp(Y-190*k,Y-158*k,g)),(60,0)),grip=(0,0),side=(-1,1),feet=((-30,0),(28,0)),feel='tender' if u<1.6 else 'weep')
+        o1=s.S.draw(f,xs,Y+6,k,t,-1,h=hs,lean=ls,nod=.16*q,arms=(1,0),hands=((-40,40),(60,0)),feet=((-30,0),(28,0)),back=((lambda F:AXE(-F),*AX),),feel='grief' if u<1.0 else 'weep') if 0 else s.S.draw(f,xs,Y+6,k,t,-1,h=hs,lean=ls,nod=.16*q,arms=(0,0),feet=((-30,0),(28,0)),back=((lambda F:AXE(-F),*AX),),wear=((SDAG,*DG),)+BACK,bare=True,feel='grief' if u<1.0 else 'weep')
+        pat=9*sin(t*4.4)*q; pat_=lambda t:9*sin(t*3.7+1); B1,B2=o1['B'],o2['B']; m=lambda x:2*xs-x
+        p=B1.at(30,-96); p=(m(p[0]),p[1]); to=(lerp(xs-96*k,xv-46*k,g),lerp(p[1]+20*k,Y-(150+58)*k+.6*pat_(t)*q,g)); s.reach(f,s.S,p,to,k,-1)              # Sanal's arm around his waist
         p=B2.at(34,-90); to=(lerp(xv+100*k,xs+36*k,g),lerp(p[1]+6*k,Y-(hs+52)*k+pat,g)); s.reach(f,s.V,p,to,k,1); return o1,o2           # Savar's arm around his shoulders
     def reach(s,f,w,S_,to,k,side,n='open'):      # one arm alone, over everything, to a place on the picture
         el,wr=ik(S_,to,58*k,58*k,side)
         for q_,p,q in(('ua',S_,el),('fa',el,wr)): f.b(w.piece(q_,1),*p,k*1.03,turn(p,q),sh=.35)
         f.b(w.piece(n,1),*wr,k*1.02,turn(el,wr),sh=.3)
+    def friend(s,f,x,y,k,t,u): stand(s.H,Mir(f,x),x,y,k,t,neck=lerp(.10,.40,float(ss(.9,1.9,u))),eye='open' if u<2.2 else 'half',up=.3)      # his horse, close behind them
     def near_(s,f,t):
-        u=t-C1; f.cam=cams(u,(0,960,450,1.30),(2.8,965,440,1.62)); s.land(f,t,1540); s.ring(f,t,[(300,760,.92,1),(430,776,.98,1),(1490,776,.98,-1),(1630,760,.92,-1)],10,sheep=float(ss(.6,1.4,u))); o1,o2=s.hold(f,t,960,G+30,1.62,u)
+        u=t-C1; f.cam=cams(u,(0,960,450,1.30),(2.8,965,440,1.62)); s.land(f,t,1540); s.ring(f,t,[(300,760,.92,1),(430,776,.98,1),(1700,776,.98,-1),(1840,760,.92,-1)],10,sheep=float(ss(.6,1.4,u))); s.friend(f,1535,G+12,1.30,t,u); o1,o2=s.hold(f,t,960,G+30,1.62,u)
         for t0 in(1.25,2.1): tear(s,f,o1,u,t0,22,-40,1.,24)
         tear(s,f,o2,u,1.7,22,-40,1.,24); return DAYL
     def sheep(s,f,t):                   # and all around them the khan's men don't know what to do
-        u=t-C2; f.cam=cams(u,(0,960,455,1.16),(3.8,960,440,1.0)); s.land(f,t,1540); s.ring(f,t,[(110,752,.86,1),(260,764,.94,1),(420,776,1.0,1),(1500,776,1.0,-1),(1660,764,.94,-1),(1810,752,.86,-1)],0,sheep=1.); s.hold(f,t,960,G+10,1.25,u+4); s.ring(f,t+9,[(-10,836,1.22,1),(200,846,1.28,1),(1720,846,1.28,-1),(1930,836,1.22,-1)],0,sheep=1.); return DAYL
+        u=t-C2; f.cam=cams(u,(0,960,455,1.16),(3.8,960,440,1.0)); s.land(f,t,1540); s.ring(f,t,[(110,752,.86,1),(260,764,.94,1),(420,776,1.0,1),(1640,776,1.0,-1),(1770,764,.94,-1),(1890,752,.86,-1)],0,sheep=1.); s.friend(f,1404,G-2,1.0,t,9.); s.hold(f,t,960,G+10,1.25,u+4); s.ring(f,t+9,[(-10,836,1.22,1),(200,846,1.28,1),(1720,846,1.28,-1),(1930,836,1.22,-1)],0,sheep=1.); return DAYL
     # the others
     def charge(s,f,t):
-        u=t-C3; f.cam=cams(u,(0,900,450,1.10),(2.0,960,440,1.0),(4.4,1090,440,1.06)); s.land(f,t,1640); go=float(ss(1.3,3.6,u))
+        u=t-C3; f.cam=cams(u,(0,900,450,1.10),(2.0,960,440,1.0),(4.4,1140,440,1.06)); s.land(f,t,1640); go=float(ss(1.3,3.6,u))
         for i in range(9):               # they throw down their spears and run
-            x0=1080+i*96; t0=1.25+.07*i; v=max(0.,u-t0); x=x0+430*v*min(1,v*1.4)*.8; a1=v*9+i; y=752+18*(i%3); k=.92+.05*(i%3)
+            x0=1210+i*96; t0=.95+.07*i; v=max(0.,u-t0); x=x0+430*v*min(1,v*1.4)*.8; a1=v*9+i; y=752+18*(i%3); k=.92+.05*(i%3)
             if v<=0: s.ring(f,t+i,[(x0,y,k,-1)],sheep=float(1-ss(.2,.7,u))*.88,n0=i)
             else: s.foe.v(i).draw(f,x,y-10*abs(sin(a1)),k,t+i,1,h=143,lean=.24,feet=((-40*sin(a1),-18*max(0,cos(a1))),(40*sin(a1),-18*max(0,-cos(a1)))),hands=((-50,-70+14*sin(a1)),(66,-76-14*sin(a1))),grip=(0,0),feel='shock',blink=False); e=min(v,.55); f.b(s.fly,x0-70*e,y-190+520*e*e+(0 if v<.55 else 0),k,-.3-2.3*e,sh=.35)
-        for (G_,k),x0,y,p,dl in zip(s.oth,(-260,-520,-420,-720),(596,640,560,612),(3,11,20,7),(.0,.1,.25,.3)): x=x0+max(0.,u-dl)*455; f.b(G_[int(t*60+p)%30],x,y,k,sh=.4); dust(f,x-50,y+150*k,t+p,k,'#e8e0f0'); x0==-260 and f.b(s.fl(t),x-46,y-10,.92,.06,sh=.35)
-        for w,x0,F,p in((s.S,980,1,0.),(s.V,800,1,1.5)):  # the two in front, on foot, side by side
-            v=max(0.,u-.9); x=x0+225*v*min(1,v); a1=v*7+p; r=float(ss(.3,.9,u)); mv=min(1,v*3); q=.5+.5*sin(t*6+p)*mv
-            s_=w is s.S; w.draw(f,x,G+14-9*abs(sin(a1))*mv,1.28,t+p,1,h=146,lean=.06+.16*mv,feet=((lerp(-28,-26*sin(a1),mv),-20*max(0,cos(a1))*mv),(lerp(28,26*sin(a1),mv),-20*max(0,-cos(a1))*mv)),hands=((lerp(-40,lerp(-30,60,q),r),lerp(40,lerp(-90,-40,q),r)),(56,20)),hold=((YSWORD if s_ else AXE,lerp(2.6,lerp(-.5,.9,q),r)),None),wear=((SDAG,*DG),) if s_ else (),feel='calm' if u<.8 else 'grit')
+        v=max(0.,u-.55); a1=v*9.5; x=1270+(500*v*min(1,v*2.2)*.9 if v>0 else 0); s.zan.draw(f,x,806-10*abs(sin(a1)),1.18,t,-1 if v<=0 else 1,h=146,lean=lerp(.02,-.10,float(ss(.15,.55,u))) if v<=0 else .24,feet=((-26,0),(26,0)) if v<=0 else ((-40*sin(a1),-18*max(0,cos(a1))),(40*sin(a1),-18*max(0,-cos(a1)))),hands=((-46,50),(lerp(56,84,float(ss(.1,.45,u))),lerp(50,-40,float(ss(.1,.45,u))))) if v<=0 else ((-50,-70+14*sin(a1)),(66,-76-14*sin(a1))),grip=(0,0),feel='grit' if u<.3 else 'shock',tw=turnw(u,.55),blink=False)      # their khan runs too
+        for i,(x0,y,k,p) in enumerate(((-560,588,.94,7),(-60,592,.95,20),(-310,622,1.02,11),(190,628,1.03,3),(395,650,1.10,14),(640,662,1.12,0))):      # all of them on horseback, Savar and Sanal in front
+            x=x0+30*sin(u*1.3+i)+u*312; dust(f,x-50,y+150*k,t+p,k,'#e8e0f0'); a1=.5+.5*sin(t*6+i*1.5)
+            if i<4: f.b(s.oth[(3,1,2,0)[i]][0][int(t*60+p)%30],x,y,k,sh=.4); i==3 and f.b(s.fl(t),x-46,y-10,.92,.06,sh=.35); continue
+            q=.828*k; X,Y,r,a=gal(f,s.go if i==5 else s.bay,x,y,t,k,p); i==5 and loaded(f,X,Y,r,k,SEWN); (s.S if i==5 else s.V).draw(f,X,Y,q,t,1,h=0,ride=True,lean=.18+.05*sin(a+3.3),feet=((40,108),(0,0)),frot=(-.1,0),hands=((lerp(-34,56,a1),lerp(-92,-46,a1)),(66,34)),hold=((YSWORD if i==5 else AXE,lerp(-.5,.8,a1)),None),wear=((SDAG,*DG),)+BACK if i==5 else (),feel='grit',nod=-.05)
         s.edge(f,s.gn,(90,940,1.,1),(1880,940,.95,-1)); return DAYL
     # home, in the middle of his friends
     def home(s,f,t):
         u=t-C4; f.cam=cams(u,(0,900,440,1.22),(2.6,930,430,1.02),(5.8,960,425,1.0)); f.b(s.B2,0,0); f.b(s.sun,1500,470+5*u,1.5,t*.05,d=.25); f.b(s.pal,1700,752,.9,d=.5); strip(f,s.g1,0,748,.6); strip(f,s.g2,0,804)
-        P_=[(0,250,744,.80,.2,(YEL,DRED)),(4,560,752,.84,.75,0),(1,1130,752,.84,.4,0),(3,664,806,1.0,.95,0),(2,850,832,1.04,.1,0)]
+        for i in range(16): X=-260+i*132+(i%3)*34+110*u; f.b(s.herd[int(t*46+i*7)%30],X,694+13*(i%3),.50,d=.8,sh=.3,mul=(.62,.60,.68))      # the black horses, on their way to Bumba
+        P_=[(0,60,744,.80,.2,(YEL,DRED)),(4,430,750,.84,.75,0),(5,262,806,.96,.35,0),(1,1130,752,.84,.4,0),(3,664,806,1.0,.95,0),(2,850,832,1.04,.1,0)]
         for i,x0,y,k,ph,fl in P_:
             R=s.W[i]; warm='warm' if i!=2 else 'calm'; look=1; kw={}
             if i==3: kw=dict(hands=((-34,52),(96,20)),arms=(1,0),back=((lambda F:AXE(-F),*AX),),feel='glad')          # Savar lays a hand on his shoulder
-            if i==2: kw=dict(look=-1 if 1.9<u<3.6 else 1,feel='calm' if u<1.9 else 'warm',nod=-.03,back=((YSWORD,*SW),))
+            if i==2: kw=dict(look=-1 if 1.9<u<3.6 else 1,feel='calm' if u<1.9 else 'warm',nod=-.03,back=((YSWORD,*SW),),wear=((SDAG,*DG),(SEWN,-30,-72,.7),(SEWN,-20,-40,-.5)))
             if fl: f.b(s.fl(t),x0+74*u-20,y-60,.86,.03,sh=.35)
             R.walk(f,u,x0,y,k,74.,t0=ph,**{**dict(feel=warm),**kw})
-        o3,o2=s.W[3].S.out['B'],s.W[2].S.out['B']; z=float(ss(1.2,2.0,u)); p=o3.at(38,-98); a_=o3.at(52,-46); b_=o2.at(-30,-104); s.reach(f,s.W[3].S,p,(lerp(a_[0],b_[0],z),lerp(a_[1],b_[1]+4*sin(u*5)*z,z)),1.0,1 if z<.02 else 1)
+        o3,o2=s.W[3].S.out['B'],s.W[2].S.out['B']; z=float(ss(1.2,2.0,u)); p=o3.at(38,-98); a_=o3.at(52,-46); b_=o2.at(-40,-94); s.reach(f,s.W[3].S,p,(lerp(a_[0],b_[0],z),lerp(a_[1],b_[1]+4*sin(u*5)*z,z)),1.0,1 if z<.02 else 1)
         s.edge(f,s.gg,(80,940,1.,1),(1890,940,.95,-1)); return (1200,430,1000,1.14,.60,(1.06,.99,.88))
     def pic(s,f,t): return (s.come if t<C1 else s.near_ if t<C2 else s.sheep if t<C3 else s.charge if t<C4 else s.home)(f,t)
 if __name__=='__main__': main(Scene)

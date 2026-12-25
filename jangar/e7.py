@@ -1,18 +1,21 @@
 # Jangar, e7: Altan Tseej sees it, the crowded door, and Savar (Ovla, 1908: the 6,012 heroes, crowding in the jade and silver door, get out with
 # difficulty; Savar the Heavy-handed can hardly hold his mare Kureng Galzan, and the column of dust over him is red).
 from stage import *; from e3 import Rider,gal
-VO=(('e7a',.6),('e7b',4.3),('e7c',9.6)); C1,C2=3.8,8.9
+VO=(('e7a',.6),('e7b',4.3),('e7c',9.3)); C1,C2=3.8,8.9
 REDD='#c2553c'
 def mount(f,G,who,x,y,t,k,lean=.20,**kw):   # any hero on a baked galloping horse
     X,Y,r,a=gal(f,G,x,y,t,k); return who.draw(f,X,Y,.92*k*.9,t,1,h=0,ride=True,lean=lean+.05*sin(a+3.3),feet=((40,108),(0,0)),frot=(-.1,0),**{**dict(hands=((44,38),(66,34))),**kw})
 def column(f,x,y,t,k,h=8,seed=0,a=1.):  # a column of red dust, up to the sky
     Q_=puff(REDD)
     for i in range(h*3): u=(t*.42+i/(h*3)+seed)%1; f.b(Q_,x-(u*150+30*sin(i*2.1+u*4))*k,y-u*h*62*k,k*(.35+1.15*u),i+u*2,a*(1-u)**.8*min(1,u*8),sh=.1)
+class Fade:                             # the same drawing, coming in from nothing, in the light of what he sees
+    def __init__(s,f,a,mul): s.f,s.a,s.mul=f,a,mul
+    def b(s,sp,x=0,y=0,k=1.,rot=0.,a=1.,mul=None,**kw): s.f.b(sp,x,y,k,rot,a=a*s.a,mul=s.mul,**kw)
 class Scene(Film_):
-    DUR=13.2; CUTS=(C1,C2)
-    CAPS=(('Алтан Цээж алсаас\nүүнийг харж хэлэв.',.6,C1),('Баатрууд үүдээр зэрэг\nгарах гэж чихцэлдэнэ.',4.3,C2),('Савар хамгийн түрүүнд\nхүрч ирэв.',9.6,12.8))
+    DUR=13.9; CUTS=(C1,C2)
+    CAPS=(('Алтан Цээж алсаас\nүүнийг харж хэлэв.',.6,C1),('Баатрууд үүдээр зэрэг\nгарах гэж чихцэлдэнэ.',4.3,C2),('Савар бүгдийнх нь өмнө,\nулаан тоос манарган давхина.',9.3,13.6))
     def make(s):
-        s.H=hall('e1n','#7a2a34','#c8954a'); s.T,s.S,s.V,s.K,s.G,s.M,s.J=(P(n) for n in('tseej','sanal','savar','khongor','gumbe','mingyan','jangar')); s.foe=Foes(); s.dr=cine.near('drape','#3a0f1c'); s.ge=cine.near('grass','#3a5a34'); s.gg=cine.near('grass','#4a3a14')
+        s.H=hall('e1n','#7a2a34','#c8954a'); s.T,s.S,s.V,s.K,s.G,s.M,s.J=(P(n) for n in('tseej','sanal','savar','khongor','gumbe','mingyan','jangar')); s.foe=Foes(); s.R=Rider(); s.R.F.gear=load(TORN); s.dr=cine.near('drape','#3a0f1c'); s.ge=cine.near('grass','#3a5a34'); s.gg=cine.near('grass','#4a3a14')
         def vis(c):                      # what he sees: a round of night, the white mountain, spears all around
             c.fill(circ(0,0,236),'#23305e',GOLD,12,h=14,r=26,tex='silk'); c.fill(cr([(-190,120),(-90,-20),(-30,-70),(10,-130),(50,-66),(110,-10),(196,110),(150,180),(0,222),(-150,180)]),'#dcd8ec','#8f82b4',5,h=10,r=22); c.fill(cr([(-34,-66),(10,-130),(52,-64),(26,-50),(8,-66),(-12,-48)]),'#ffffff','#8f82b4',3,h=6,r=9)
             for q,y in((-120,-120),(130,-140),(-60,-180),(80,-190)): c.fill(circ(q,y,4),IV,h=2,r=3)
@@ -34,9 +37,9 @@ class Scene(Film_):
         f.cam=cams(t,(0,930,440,1.12),(C1,960,430,1.24)); f.b(s.H,0,0); a=float(ss(.35,1.25,t)); X,Y=1270,362
         if a>0:
             z=.33+.60*a; f.b(s.halo,X,Y,z,t*.08,a=a,sh=.3); f.b(s.vis,X,Y,z,0,a=a,sh=.45)
-            if a>.6:                     # Sanal, small and alone, and the spears around him
-                q=float(ss(.6,1.,a)); k=.40; s.S.draw(f,X+4,Y+108,k,t,1 if sin(t*2.1)>-.2 else -1,h=138,lean=.10*sin(t*3.2),hands=((lerp(-30,40,.5+.5*sin(t*4.2)),lerp(-80,10,.5+.5*sin(t*4.2))),(50,20)),hold=((YSWORD,lerp(-.6,1.7,.5+.5*sin(t*4.2))),None),feel='worn',a=q,mul=(.86,.90,1.06))
-                for i in range(6): th=-2.6+i*.42 if i<3 else -.98+i*.42-.8; F=1 if i<3 else -1; s.foe.v(i).draw(f,X+(-150+i*42 if i<3 else 66+(i-3)*42),Y+118+(i%3)*8,.34,t+i,F,h=146,lean=.12+.05*sin(t*5+i),hands=((10,22),(62,8)),hold=((SPEAR,1.3),None),feel='grit',a=q,mul=(.8,.84,1.05))
+            if a>.6:                     # Sanal by his horse, small and alone, and the spears below
+                q=float(ss(.6,1.,a)); k=.44; Fq=Fade(f,q,(.86,.90,1.06)); hx_,hy_=X+22,Y-34; s.R.F.carry(Fq,hx_-62*k-34*k,hy_-92*k,k,.44+.03*sin(t*1.8),((hx_-108*k,hy_),(hx_-20*k,hy_)),(0,0),hrot=0.,neck=.90+.012*sin(t*2.5),eye='shut',face='worn',nod=.20,tail=.5,sq=.82,lie=(hx_,hy_-8*k,0.,0.,0.),grab=(0.,0.),pat=8*sin(t*2.1))
+                for i in range(8): F=1 if i<4 else -1; s.foe.v(i).draw(f,X+(-168+i*38 if i<4 else 54+(i-4)*38),Y+150+(i%3)*9-(8 if i in(0,7) else 0),.36,t+i,F,h=146,lean=.06+.04*sin(t*5+i),hands=((-30,30),(58,-34)),hold=(None,(SPEAR,.30+.05*sin(t*4+i))),feel='grit',a=q,mul=(.8,.84,1.05))
         up=float(ss(.5,1.1,t)); pt=float(ss(2.3,2.75,t)); s.T.draw(f,640,806,1.62,t,1,h=150,lean=.04-.08*up*(1-pt)+.05*pt,nod=-.12*up*(1-pt),hands=((lerp(-46,-10,up),lerp(52,30,up)),(lerp(lerp(46,36,up),106,pt),lerp(lerp(52,-44,up),-30,pt))),grip=(1,0),side=(-1,1),feel='calm' if t<.9 else 'tender' if t<2.3 else 'shock',palm=(None,lerp(lerp(0,-1.9,up),-1.5,pt)))
         s.edge(f,s.dr,(-70,470,1.,1),(1990,470,1.,-1)); return HALLL
     def crowd(s,f,t):

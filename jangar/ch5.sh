@@ -5,7 +5,7 @@
 #   Work files and the clip go to ../renders/jangar/ (not in git). The voice lines in ch5_voice/ come from ch5_voice.mjs, e6_voice.wav is e6's own.
 set -e
 cd "$(dirname "$0")"
-PY=${PY:-$HOME/codes/vase3d-test/venv/bin/python}; OUT=${OUT:-$(cd .. && pwd)/renders/jangar}; W=$OUT/ch5_parts; ALL="e1 e2 e3 e4 e5 e6 e7 e8"
+PY=${PY:-$HOME/codes/vase3d-test/venv/bin/python}; OUT=${OUT:-$(cd .. && pwd)/renders/jangar}; W=$OUT/ch5_parts; ALL="e1 e2 e3 e4 e5 e6 e7 e7b e8"
 mkdir -p "$W" cache; [ -f k.so ] || ./build.sh compile
 # ---- the pictures: each scene in parts, six at a time
 : > "$W/jobs"; : > "$W/err.txt"

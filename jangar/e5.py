@@ -1,6 +1,6 @@
 # Jangar, e5: the spears (Ovla, 1908: five thousand strike him in the back, five thousand his horse; it rears, shakes itself, and they fall out like rain).
-from stage import *; from e3 import Rider
-VO=(('e5a',.55),('e5b',3.4),('e5c',6.35),('e5d',7.75),('e5e',9.25)); C1=5.95
+from stage import *; from e3 import Rider,gal; from e4 import Scene as E4
+VO=(('e5a',.55),('e5b',3.4),('e5c',6.35),('e5d',7.75),('e5e',9.25)); C1,C2=5.95,12.3
 G=796
 def shaft(tip):                         # a spear, its point at 0,0 and the shaft going up; without its point when it is stuck
     def go(c):
@@ -9,10 +9,10 @@ def shaft(tip):                         # a spear, its point at 0,0 and the shaf
         else: c.fill(circ(0,0,9,6),INK,h=2,r=3)
     return mk(f'e5sh{tip}',60,280,30,264,go)
 class Scene(Film_):
-    DUR=13.2; CUTS=(C1,)
-    CAPS=(('Нуруунд нь таван мянган жад,',.55,3.3),('морины нь цээжинд\nтаван мянган жад шигдэв.',3.4,C1),('Хүлэг нь үсэрч,',6.35,9.1),('сүүлчийн жадыг унатал сэгсрэв.',9.25,12.7))
+    DUR=14.9; CUTS=(C1,C2)
+    CAPS=(('Нуруунд нь таван мянган жад,',.55,3.3),('морины нь цээжинд\nтаван мянган жад шигдэв.',3.4,C1),('Хүлэг нь үсэрч,',6.35,9.1),('сүүлчийн жадыг унатал сэгсрэв.',9.25,C2+.3))
     def make(s):
-        s.B=bg('#4a1f2c','#d9764a',key='e5a',y0=0,y1=790); s.h=hills('#3a1c26','#a85a34',34,5,n=2); s.h2=hills('#6a3038','#b86a4a',90,8); s.R=Rider(); s.foe=Foes(); s.gr=cine.near('grass','#1a0c14'); s.sh=(shaft(0),shaft(1)); s.far=mk('e5far',70,16,35,8,lambda c:(c.cord([(-30,0),(22,0)],3,'#2a1a2a',tw=False),c.fill(cr([(20,-4),(32,0),(20,4)]),'#c9b8c8',INK,1.4,h=2,r=2)))
+        s.B=bg('#4a1f2c','#d9764a',key='e5a',y0=0,y1=790); s.h=hills('#3a1c26','#a85a34',34,5,n=2); s.h2=hills('#6a3038','#b86a4a',90,8); s.R=Rider(); s.R.F.gear=load(); s.hurt=load(TORN); s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.herd=gallop('black',None,k=.9,tag='h'); s.foe=Foes(); s.gr=cine.near('grass','#1a0c14'); s.sh=(shaft(0),shaft(1)); s.far=mk('e5far',70,16,35,8,lambda c:(c.cord([(-30,0),(22,0)],3,'#2a1a2a',tw=False),c.fill(cr([(20,-4),(32,0),(20,4)]),'#c9b8c8',INK,1.4,h=2,r=2)))
         r=rn(31); s.J=[]                # where they stick: on him (0) or on his horse (1), the way the shaft points out, when they come, when they fall
         for i in range(15): s.J.append((0,-30+r.uniform(-8,10),-104+r.uniform(0,86),-1.35+r.uniform(-.42,.36),.75+i*.13+r.uniform(-.03,.03)))
         for i in range(15): u=i/14; s.J.append((1,lerp(128,20,(i*5%15)/14.)+r.uniform(-6,6),lerp(-12,34,r.uniform())+ (4 if i%2 else -4),1.55+r.uniform(-.40,.55)+(.5 if (i*5%15)>8 else 0),3.55+i*.12+r.uniform(-.03,.03)))
@@ -24,17 +24,27 @@ class Scene(Film_):
         u=t-C1; jolt=sum(exp(-(t-j[4])*9)*.8 for j in s.J if t>j[4]) if t<C1+.5 else 0.
         up=key(t,(C1+.35,0),(C1+1.35,1.),(C1+3.1,1.06),(C1+3.95,0.)); sh_=ss(C1+1.55,C1+1.8,t)*(1-ss(C1+3.2,C1+3.6,t))+.8*ss(10.65,10.8,t)*(1-ss(11.25,11.5,t)); q=float(sh_)*sin(t*33)
         return up,q,jolt
+    def out(s,f,t):                     # and he rides right through them
+        u=t-C2; f.cam=cams(u,(0,900,440,1.10),(2.6,1060,440,1.0)); f.b(s.B,0,0); strip(f,s.h2,0,742,.6)
+        for i in range(12): x=(-20+i*66) if i<5 else 1000+(i-5)*130; F=1 if i<5 else -1; s.foe.v(i).draw(f,x+F*(20*u if i<5 else -40*u),742+(i%2)*14,.70,t+i,F,h=146,lean=-.12,hands=((-30,30),(56,10)),hold=(None,(SPEAR,.05)),feel='shock',mul=(.80,.74,.78))
+        strip(f,s.h,0,G+4); x=560+470*u+60*u*u; y=632; k=1.28
+        for i,x0 in enumerate((1180,1360,1560,1760)): th=(x0-330-560)/545.+.02*i; E4.bad(s,f,u,x0,806+8*(i%2),1.22,-1,th,(560+60*i,640-50*i),2.2,seed=i+1)
+        dust(f,x-60,800,t,1.2,'#c79a78'); X,Y,r,a=gal(f,s.go,x,y,t,k); q=.92*k*.9; loaded(f,X,Y,r,k,TORN); sw=.5-.5*cos(u*5.2)
+        s.R.S.draw(f,X,Y,q,t,1,h=0,ride=True,lean=.22+.05*sin(a+3.3),feet=((40,108),(0,0)),frot=(-.1,0),hands=((lerp(-30,72,sw),lerp(-88,0,sw)),(66,34)),hold=((YSWORD,lerp(-.6,1.6,sw)),None),back=(s.R.back[0],),wear=s.R.wear+BACK,feel='grit',nod=-.04,blink=False); s.edge(f,s.gr,(90,935,1.,1),(1880,935,.9,-1)); return DUSK
     def pic(s,f,t):
-        k=1.3; hk=k*HS; X0=930; up,q,jolt=s.pose(t); c=cams(t,(0,960,440,1.10),(3.2,930,440,1.22),(C1,980,450,1.30)) if t<C1 else cams(t,(C1,960,425,1.0),(C1+1.6,960,410,1.),(10.4,960,425,1.02),(12.4,985,470,1.18)); land=shake(t,C1+3.9,10,.5); f.cam=(c[0],c[1]+land,c[2])
+        if t>=C2: return s.out(f,t)
+        if t>C1+1.: s.R.F.gear=s.hurt
+        k=1.3; hk=k*HS; X0=930; up,q,jolt=s.pose(t); c=cams(t,(0,960,440,1.10),(3.2,930,440,1.22),(C1,980,450,1.30)) if t<C1 else cams(t,(C1,960,425,1.0),(C1+1.6,960,410,1.),(10.4,960,425,1.02),(12.3,970,440,1.08)); land=shake(t,C1+3.9,10,.5); f.cam=(c[0],c[1]+land,c[2])
         f.b(s.B,0,0); strip(f,s.h2,0,742,.6); r=rn(6)
         for i in range(70):              # the sky is full of them
             x0,y0,v=r.uniform(-300,2200),r.uniform(20,430),r.uniform(1500,2100); d=1 if i<35 else -1; a=.5+1.9*r.uniform() if i<35 else 3.3+1.9*r.uniform(); w=t-a
             if 0<w<1.6: X=(-200+v*w) if d>0 else (2120-v*w); Y=y0-160*w+190*w*w; f.b(s.far,X,Y,.7+.5*r.uniform(),atan2((-160+380*w),v*1.)*d,sx=d,d=.7,sh=0)
+        for i in range(9): X=1040+i*74+(i%3)*22+430*t; X<2300 and f.b(s.herd[int(t*62+i*7)%30],X,664+14*(i%3),.42,d=.8,sh=.3,mul=(.62,.60,.68))      # the herd runs on, home
         for i in range(16):              # the khan's men, a ring around him
             x=(-40+i*62) if i<8 else 1390+(i-8)*70; F=1 if i<8 else -1; back_=60*float(ss(C1+1.,C1+2.2,t)); st=float(ss(C1+1.,C1+1.6,t)); s.foe.v(i).draw(f,x-F*back_,742+(i%2)*14,.66,t+i,F,h=146,lean=lerp(.10,-.16,st),hands=((-30,30),(56,lerp(-40,10,st))),hold=(None,(SPEAR,.35-.3*st)) if i%3 else (None,None),feel='grit' if st<.4 else 'shock',mul=(.80,.74,.78))
         strip(f,s.h,0,G+4)
         # the horse: it stands, rears over its hind hooves, and comes down
-        a=-.74*up; tr=.4*sin(t*27)*float(ss(12.,12.5,t)); px=X0-74*hk; hipy=G-164*hk+jolt*2.; hx,hy=px+16*hk*up,G-(164-34*up)*hk; rot=a+.05*q; x=hx+(74*cos(rot)-0)*hk; y=hy+(74*sin(rot))*hk
+        a=-.74*up; tr=0.; px=X0-74*hk; hipy=G-164*hk+jolt*2.; hx,hy=px+16*hk*up,G-(164-34*up)*hk; rot=a+.05*q; x=hx+(74*cos(rot)-0)*hk; y=hy+(74*sin(rot))*hk
         O=T_(x+7*q-jolt*2.+tr*4,y,rot,hk); paw=sin(t*8.5)*up
         fr=[(lerp(X0+90*hk,O.at(150+12*paw,58-22*paw)[0],up),lerp(G,O.at(150+12*paw,58-22*paw)[1],up)),(X0-86*hk,G),(lerp(X0+112*hk,O.at(168-10*paw,30+22*paw)[0],up),lerp(G,O.at(168-10*paw,30+22*paw)[1],up)),(X0-54*hk,G)]
         Hd0=None; S_=s.R; lean=.02+rot*.42+.10*up+.05*jolt*(1 if t<3.4 else -.5)-.04*q
@@ -52,7 +62,7 @@ class Scene(Film_):
                 elif t<to: wob=.10*exp(-(t-ti)*7)*sin((t-ti)*60); f.b(s.sh[0],X,Y,k*.92,A+wob+.05*q,sh=.35)
                 else: s.fall_(f,i,t,k)
         s.last=(t,B); spears_h=lambda:spears(1)
-        S_.S.draw(f,X,Y,k,t,1,h=0,ride=True,lean=lean,feet=((46,112),(0,0)),frot=(-.1,0),hands=(('w',*Hd.at(44,-26)),('w',*Hd.at(62,-40))) if up>.2 or t>3.4 else ((44,46),('w',X+50*k,Y-46*k)),grip=(1,1),back=S_.back,wear=S_.wear,feel='pain' if (.75<t<C1 or 7.6<t<9.4) else 'grit' if t<11.6 else 'worn',nod=-.06*up+.10*float(ss(.7,1.5,t))*(1-float(ss(C1+.4,C1+1.,t)))+.06*q,side=(-1,1),legs=True)
+        S_.S.draw(f,X,Y,k,t,1,h=0,ride=True,lean=lean,feet=((46,112),(0,0)),frot=(-.1,0),hands=(('w',*Hd.at(44,-26)),('w',*Hd.at(62,-40))) if up>.2 or t>3.4 else ((44,46),('w',X+50*k,Y-46*k)),grip=(1,1),back=S_.back,wear=S_.wear+(BACK if t>C1+1. else ()),feel='pain' if (.75<t<C1 or 7.6<t<9.4) else 'grit' if t<11.6 else 'worn',nod=-.06*up+.10*float(ss(.7,1.5,t))*(1-float(ss(C1+.4,C1+1.,t)))+.06*q,side=(-1,1),legs=True)
         spears(0); spears(1); burst(f,X0+80*hk,G-2,(t-C1-3.9)/.9,.9,9,'#c79a78'); s.edge(f,s.gr,(90,935,1.,1),(1880,935,.9,-1)); return DUSK
     def at_(s,i,to):                    # where a spear is when it lets go
         k=1.3; hk=k*HS; up,q,_=s.pose(to); rot=-.74*up+.05*q; hx,hy=930-74*hk+16*hk*up,G-(164-34*up)*hk; O=T_(hx+74*cos(rot)*hk+7*q,hy+74*sin(rot)*hk,rot,hk); w,bx,by,an,_=s.J[i]

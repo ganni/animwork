@@ -2,7 +2,7 @@
 # "You will need it in a strange land").
 from stage import *
 VO=(('e2a',.45),('e2b',4.5),('e2c',7.4),('e2d',10.25)); C1,C2,C3=3.95,6.85,9.75
-AX=(-14,-66,-.42); SW=(-34,-14,2.72); DG=(15,-4,-.55)              # where he carries them: over his shoulder, at his side, in his sash
+AX=(-14,-66,-.42); SW=(-36,-20,3.58); DG=(15,-4,-.55)              # where he carries them: over his shoulder, at his side, in his sash
 class Scene(Film_):
     DUR=15.6; CUTS=(C1,C2,C3)
     CAPS=(('Тэгэхэд нөхөд нь\nар араасаа босов.',.45,C1),('Савар сүхээ,',4.5,C2),('Хонгор сэлмээ,',7.4,C3),('Гүмбэ чинжаалаа өглөө.',10.25,14.6))

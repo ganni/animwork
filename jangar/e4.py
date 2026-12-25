@@ -1,7 +1,7 @@
 # Jangar, e4: out of the khan's hall with his friends' weapons, the banner, the black horses (Ovla, 1908: ten thousand warriors rush at him from
 # every side; he draws Gumbe's dagger, breaks out through fourteen doors, tears the black-motley banner, and drives off eighty thousand black horses).
 from stage import *; from e2 import AX,SW,DG; from e3 import Rider,gal
-VO=(('e4a',.6),('e4b',6.35),('e4c',9.35)); C1,C2=5.7,9.0
+VO=(('e4a',.5),('e4b',3.5),('e4c',9.25),('e4d',12.25)); C0,C1,C2=2.9,5.7,9.0      # C0: the khan chooses; after it the clock starts again
 def tread(t,*feet,d=.30):               # each foot: where it stands, and when it goes where; returns places, lifts and the middle
     o=[]
     for F in feet:
@@ -10,10 +10,10 @@ def tread(t,*feet,d=.30):               # each foot: where it stands, and when i
         o.append((x,up))
     return o,(o[0][0]+o[1][0])/2
 class Scene(Film_):
-    DUR=14.6; CUTS=(C1,C2)
-    CAPS=(('Нөхдийнхөө зэвсгээр хааны\nордноос тулалдан гарч,',.6,C1),('тугийг нь урж аваад,',6.35,C2),('наян мянган хар адууг нь\nхөөгөөд одов.',9.35,14.1))
+    DUR=17.5; CUTS=(C0,C0+C1,C0+C2)
+    CAPS=(('Хаан дайныг сонгов.',.5,C0),('Нөхдийнхөө зэвсгээр хааны\nордноос тулалдан гарч,',C0+.6,C0+C1),('тугийг нь урж аваад,',C0+6.35,C0+C2),('наян мянган хар адууг нь\nхөөгөөд одов.',C0+9.35,17.))
     def make(s):
-        s.H=hall('e4','#3a2430','#8a5a34'); s.foe=Foes(); s.S=P('sanal'); s.R=Rider(); s.dr=cine.near('drape','#14080e'); s.gr=cine.near('grass','#1a0c14'); s.gg=cine.near('grass','#5a3a12')
+        s.H=hall('e4','#3a2430','#8a5a34'); s.foe=Foes(); s.zan=P('foekhan'); s.th=throne(1.); s.S=P('sanal'); s.R=Rider(); s.dr=cine.near('drape','#14080e'); s.gr=cine.near('grass','#1a0c14'); s.gg=cine.near('grass','#5a3a12')
         s.B=bg('#2a1228','#b8482c',key='e1a',y0=0,y1=780); s.h=hills('#2c1420','#a8502c',40,5,n=2); s.pal=palace(.9,('#3a2430','#8a4a2a','#5a2a30','#a8683a'),'zan9',4,dark=True); s.fl=flags(MOTLEY,l=560,w=300,h=180,tag='big')
         s.pole=mk('e4pole',90,640,45,600,lambda c:(c.cord([(0,0),(0,-560)],9,BRWN,tw=False),c.fill(circ(0,-570,11),GOLD,INK,2.6,h=7,r=9,tex='silk',gloss=1.),c.fill(np.array([(0,-552),(-22,-548),(-14,-520),(-26,-500),(-10,-470),(-20,-440),(-6,-410),(-14,-384),(0,-374)],float),'#17151d',GOLD,3,h=4,r=6,tex='silk')))
         s.cl=[mk(f'e4cl{i}',400,300,340,110,lambda c,i=i:banner(c,-60,MOTLEY,2*pi*i/16,300,170)) for i in range(16)]
@@ -21,6 +21,12 @@ class Scene(Film_):
         s.leaf=mk('e4leaf',170,640,8,600,lambda c:(c.fill(np.array([(0,0),(0,-600),(70,-572),(140,-490),(140,0)],float),'#5a2a22',GOLD,5,h=10,r=16),[c.fill(circ(x,y,9),GOLD,h=6,r=7,tex='silk',gloss=.9) for x in(34,104) for y in range(-450,-20,84)]))
         s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.herd=[gallop('black',None,k=.9,tag='h')]; s.B2=bg('#c8862a','#f4d890',key='e4g',y0=0,y1=780); s.g1=hills('#c89a4a','#8a5a1a',60,9); s.g2=hills('#a8762e','#6a4414',34,5,n=2); s.sun=sunp(RED,GOLD,120)
         s.fsh=mk('e3fl',320,320,160,160,lambda c:c.fill(cr([(cos(q)*(150 if i%2 else 34),sin(q)*(150 if i%2 else 34)) for i,q in enumerate(np.arange(0,2*pi,pi/8))],n=2),'#fff3c0',h=2,r=6))
+    def refuse(s,f,t):                  # Jangar's word has been said; the khan gets up from his throne, and points
+        f.cam=cams(t,(0,900,455,1.12),(1.6,870,450,1.18),(2.9,850,445,1.26)); f.b(s.H,0,0); f.b(s.th,420,748,1.45,mul=(.80,.62,.72)); up=float(ss(.35,.95,t)); pt=float(ss(.95,1.2,t)); lw=float(ss(1.25,1.65,t)); f.cam=(f.cam[0]+shake(t,1.2,5,.4),)+tuple(f.cam[1:])
+        for i,(x,y,k) in enumerate(((1330,770,1.10),(1500,784,1.16),(1680,776,1.12))): s.foe.v(i+1).draw(f,x-40*lw,y,k,t+i,-1,h=147,lean=.12*lw,hands=((lerp(-46,10,lw),lerp(30,22,lw)),(lerp(52,62,lw),lerp(20,8,lw))),hold=(None,(SPEAR,lerp(.03,1.3,lw))),feel='calm' if lw<.4 else 'grit')
+        s.S.draw(f,1010,812,1.36,t,-1,h=150,nod=-.05,lean=-.03-.04*lw,hands=((-46,56),(46,56)),feel='calm' if t<1.7 else 'grit',back=s.R.back,wear=s.R.wear)
+        s.zan.draw(f,430+70*up,lerp(748,800,up),1.5,t,1,h=lerp(60,150,up),lean=.02+.14*pt,nod=.02-.04*pt+.03*sin(t*17)*pt,hands=((-44,56),(lerp(60,104,pt),lerp(60,-30,pt)+3*sin(t*13)*pt)),grip=(1,1),feel='calm' if t<.5 else 'grit' if int(t*5)%2 and pt>.5 else 'shock' if pt>.5 else 'grit',blink=False)
+        s.edge(f,s.dr,(-90,470,1.,1),(2010,470,1.,-1)); return (900,420,900,1.18,.50,(1.08,.97,.88))
     def bad(s,f,t,x,y,k,F,th,v=(620,560),spin=2.4,come=0.,seed=0):       # one of the khan's men: he comes at him, and flies away when he is struck
         if t<th:
             q=float(ss(th-.75-come,th-.1,t)); u=t*2.2+seed; X=x+F*(-150*(1-q)); o=s.foe.v(seed).draw(f,X,y,k,t+seed,F,h=146-4*abs(sin(u*2)),lean=.10+.08*q,feet=((-30,-9*max(0,sin(u*2))*(1-q)),(30,-9*max(0,-sin(u*2))*(1-q))),hands=((10,22),(62,8)),hold=((None,None) if seed%2 else ((SPEAR,1.35),None)),feel='grit'); return
@@ -32,7 +38,8 @@ class Scene(Film_):
         op=float(ss(H_3+.02,H_3+.40,t)); 
         for q in(-1,1): f.b(s.leaf,1640+q*140,744,1.,0,sx=-q*lerp(1.,.16,op),sh=.3)
         k=1.3; Y=800
-        for i,(x,F,th) in enumerate(((150,1,9),(330,1,9),(1230,-1,H_3+.05),(1440,-1,H_3+.10))): s.bad(f,t if th<9 else min(t,8),x+(0 if th<9 else 90*float(ss(2.6,5.,t))),760,1.12,F,th,(500,640),2.,seed=i+3)
+        for i,(x,F,th) in enumerate(((420,1,9),(1230,-1,H_3+.05),(1440,-1,H_3+.10))): s.bad(f,t if th<9 else min(t,8),x+(0 if th<9 else 90*float(ss(2.6,5.,t))),760,1.12,F,th,(500,640),2.,seed=i+3)
+        s.zan.draw(f,250,764,1.22,t,1,h=150,lean=.10+.03*sin(t*7),nod=.05*sin(t*11),hands=((-60+8*sin(t*9),-50),(92,-40+10*sin(t*8))),feel='shock' if int(t*4)%2 else 'grit',blink=False)      # "Take him!"
         (A,B_),m=tread(t,(724,(2.75,860),(3.35,1080),(4.35,1290),(4.95,1540)),(796,(.95,850),(1.7,800),(3.05,980),(3.65,1190),(4.65,1430),(5.25,1680)))
         # the strokes: dagger to the right, sword to the left, axe to the right with both hands
         F=1 if t<1.75 or t>=2.85 else -1; w=1 if t<1.75 else 2 if t<2.95 else 3
@@ -70,5 +77,6 @@ class Scene(Film_):
             if int(p*7)%3==0: dust(f,X-50,y+150*k,t+p,k*.8,'#e9cf98')
         x=lerp(250,330,float(ss(0,5,u))); y=690; k=1.12; X,Y,r_,a=gal(f,s.go,x,y,t,k); q=.92*k*.9; ln=.18+.05*sin(a+3.3); up=(-84,2+5*sin(t*9)); s.cloth(f,t,T_(X,Y,ln,q),up,.82); o=s.S.draw(f,X,Y,q,t,1,h=0,ride=True,lean=ln,feet=((40,108),(0,0)),frot=(-.1,0),back=s.R.back,wear=s.R.wear,feel='calm',hands=(up,(62,36)),nod=-.05)
         dust(f,x-60,y+150,t,1.1,'#e9cf98'); s.edge(f,s.gg,(1920-(t*2300)%2900,945,1.1,1)); return DAYL
-    def pic(s,f,t): return (s.fight if t<C1 else s.steal if t<C2 else s.horses)(f,t)
+    def pic(s,f,t): return s.refuse(f,t) if t<C0 else s.ride_(f,t-C0)
+    def ride_(s,f,t): return (s.fight if t<C1 else s.steal if t<C2 else s.horses)(f,t)
 if __name__=='__main__': main(Scene)

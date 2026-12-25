@@ -40,13 +40,14 @@ async function say(text, speed = 0.95) {
 }
 
 // Each line is spoken in one breath and then cut at its pauses (|), so that the pictures can wait for the words.   node voice_ch.mjs outdir
-const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / I left everyone I had to follow you, says Sanal. / Who will think of me, out there?",
+const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If he wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / I left everyone I had to follow you, says Sanal. / Who will think of me, out there?",
  e2: "Then the others stand up, one after another. / Savar gives him his axe.| Khongor gives him his sword.| The big one gives him his dagger.",
  e3: "On the road a lovely woman offers him food and drink.| Then he sees her beak of black steel. / She has almost caught his horse,| when Khongor's sword cuts off the beak.",
- e4: "With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
+ e4: "The khan chooses war. / With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
  e5: "Five thousand spears strike him in the back,| and five thousand strike his horse. / The horse rears up,| and shakes itself,| until the last one has fallen out.",
- e7: "Far away, Altan Tseej sees it.| The heroes all try to get through the door at once. / Savar gets there first.",
- e8: "Come here, my Sanal, he calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come. / They win the day,| and Sanal rides home among his friends." };
+ e7: "Far away, Altan Tseej sees it.| The heroes all try to get through the door at once. / Savar rides ahead of them all, under a cloud of red dust.",
+ e7b: "Sanal sees the red dust, and knows who is coming. / At every feast, he thinks, Savar will say:| I saved you, all by myself. / So he leads out his horse, and fights.",
+ e8: "Come here, my Sanal, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come. / They win the day,| and Sanal rides home among his friends." };
 for (const [n, l] of Object.entries(LINES)) {
   if (rest.length && !rest.includes(n)) continue;
   let k = 0; const o = [];

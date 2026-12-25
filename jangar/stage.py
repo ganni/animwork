@@ -16,6 +16,13 @@ def yellow(l=170):
 YSWORD=held('ysw',80,250,40,200,yellow()); HELM=held('helm',190,200,110,150,lambda c:(c.push(0,84),hat(c,'dark',NAVY),c.pop()))
 SCAB=held('scab',60,200,30,20,lambda c:(c.fill(limb([(0,0),(-4,80),(-16,158)],[8,8,6]),DRED,GOLD,3,h=6,r=8,tex='silk'),c.fill(limb([(-14,-2),(14,-2)],[5,5]),RED,GOLD,2.4,h=5,r=5,tex='silk'),c.cord([(0,-4),(2,-28)],8,DRED)))        # Khongor's yellow sword, in its sheath
 SDAG=held('sdag',50,120,25,34,lambda c:(c.fill(limb([(0,0),(0,56)],[8,4]),INK,GOLD,3,h=6,r=7,tex='silk'),c.fill(limb([(-11,-2),(11,-2)],[4.5,4.5]),GOLD,INK,2.2,h=4,r=4,tex='silk'),c.cord([(0,-4),(0,-24)],8,'#4a5266')))   # Gumbe's dagger
+TORN=held('torn',70,56,35,28,lambda c:(c.fill(cr([(-22,1),(-9,-10),(8,-9),(23,0),(8,10),(-10,9)]),'#f6ecd4','#2a1c24',3.4,h=7,r=7),c.cord([(-24,1),(-31,-5)],2.2,'#2a1c24',tw=False),c.cord([(23,0),(31,5)],2.2,'#2a1c24',tw=False)))      # where a spear was: the felt is torn, and the wool shows
+SEWN=held('sewn',70,56,35,28,lambda c:(c.cord([(-26,0),(26,0)],3,'#5a3a34',tw=False),[c.cord([(x-5,-10),(x+5,10)],4.2,'#f2c33c') for x in(-19,-6.5,6,18.5)]))       # and sewn with gold
+ROLL=held('roll',110,130,55,30,lambda c:(c.fill(cr([(-34,-6),(34,-6),(38,40),(30,82),(10,74),(-8,84),(-28,76),(-38,38)]),'#17151d',GOLD,3.4,h=7,r=12),[c.fill(circ(x,y,6.5),GOLD,h=4,r=5,tex='silk') for x,y in((-16,22),(14,34),(-8,54),(20,60))],c.fill(limb([(-36,-8),(36,-8)],[13,13]),'#17151d',GOLD,3.4,h=11,r=12),[c.cord([(x,-21),(x,5)],4,RED) for x in(-18,18)]))      # the khan's banner, tied behind the saddle
+HURT=((108,-2,.5),(80,20,-.4),(104,34,.2)); BACK=((TORN,-30,-72,.7),(TORN,-20,-40,-.5))      # where the spears were: on the horse's chest, and on his back
+def load(*marks): return ((ROLL(1),-78,-48,.05,'horse','roll',1.),)+tuple((m(1),x,y,r,'horse','over',1.) for m in marks for x,y,r in HURT)
+def loaded(f,X,Y,r,k,m=None):          # the same on a baked galloping horse; X,Y: where its rider sits
+    T=T_(X,Y,r,k*1.02); f.b(ROLL(1),*T.at(-66,16),k*.92,r+.05,sh=.3); m and [f.b(m(1),*T.at(x-2,y+46),k*.8,r+q,sh=.2) for x,y,q in HURT]
 def tear(s,f,o,t,t0,px=20,py=-40,k=1.,run=30,fall=1.):      # a tear: along the cheek, then down
     u=t-t0
     if not 0<u<1.6: return
