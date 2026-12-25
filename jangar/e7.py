@@ -1,0 +1,65 @@
+# Jangar, e7: Altan Tseej sees it, the crowded door, and Savar (Ovla, 1908: the 6,012 heroes, crowding in the jade and silver door, get out with
+# difficulty; Savar the Heavy-handed can hardly hold his mare Kureng Galzan, and the column of dust over him is red).
+from stage import *; from e3 import Rider,gal
+VO=(('e7a',.6),('e7b',4.3),('e7c',9.6)); C1,C2=3.8,8.9
+REDD='#c2553c'
+def mount(f,G,who,x,y,t,k,lean=.20,**kw):   # any hero on a baked galloping horse
+    X,Y,r,a=gal(f,G,x,y,t,k); return who.draw(f,X,Y,.92*k*.9,t,1,h=0,ride=True,lean=lean+.05*sin(a+3.3),feet=((40,108),(0,0)),frot=(-.1,0),**{**dict(hands=((44,38),(66,34))),**kw})
+def column(f,x,y,t,k,h=8,seed=0,a=1.):  # a column of red dust, up to the sky
+    Q_=puff(REDD)
+    for i in range(h*3): u=(t*.42+i/(h*3)+seed)%1; f.b(Q_,x-(u*150+30*sin(i*2.1+u*4))*k,y-u*h*62*k,k*(.35+1.15*u),i+u*2,a*(1-u)**.8*min(1,u*8),sh=.1)
+class Scene(Film_):
+    DUR=13.2; CUTS=(C1,C2)
+    CAPS=(('Алтан Цээж алсаас\nүүнийг харж хэлэв.',.6,C1),('Баатрууд үүдээр зэрэг\nгарах гэж чихцэлдэнэ.',4.3,C2),('Савар хамгийн түрүүнд\nхүрч ирэв.',9.6,12.8))
+    def make(s):
+        s.H=hall('e1n','#7a2a34','#c8954a'); s.T,s.S,s.V,s.K,s.G,s.M,s.J=(P(n) for n in('tseej','sanal','savar','khongor','gumbe','mingyan','jangar')); s.foe=Foes(); s.dr=cine.near('drape','#3a0f1c'); s.ge=cine.near('grass','#3a5a34'); s.gg=cine.near('grass','#4a3a14')
+        def vis(c):                      # what he sees: a round of night, the white mountain, spears all around
+            c.fill(circ(0,0,236),'#23305e',GOLD,12,h=14,r=26,tex='silk'); c.fill(cr([(-190,120),(-90,-20),(-30,-70),(10,-130),(50,-66),(110,-10),(196,110),(150,180),(0,222),(-150,180)]),'#dcd8ec','#8f82b4',5,h=10,r=22); c.fill(cr([(-34,-66),(10,-130),(52,-64),(26,-50),(8,-66),(-12,-48)]),'#ffffff','#8f82b4',3,h=6,r=9)
+            for q,y in((-120,-120),(130,-140),(-60,-180),(80,-190)): c.fill(circ(q,y,4),IV,h=2,r=3)
+        s.vis=mk('e7vis',560,560,280,280,vis,1.3); s.halo=mk('e7halo',640,640,320,320,lambda c:[c.cord(circ(0,0,262),5,GOLD,True)]+[c.cord(spiral(280*cos(q),280*sin(q),16,1.3,q),4,GOLD) for q in np.arange(0,6.2,pi/8)],1.2)
+        s.B=bg('#3f8fc0','#f2dca0',key='e7a',y0=0,y1=780); s.h=hills('#5a9a55',GOLD,30,5,n=2); s.h2=hills('#8ab870','#e8dca0',80,8)
+        def wall(c):                     # the palace front: yellow and motley, with the jade and silver door
+            c.fill(np.array([(-900,0),(-900,-640),(900,-640),(900,0)],float),'#d9a02e',RED,8,h=10,r=30)
+            for x in(-760,-420,420,760): c.fill(np.array([(x-34,0),(x-34,-640),(x+34,-640),(x+34,0)],float),'#b8322a',GOLD,6,h=14,r=28,tex='silk'); [c.cord(spiral(x,y,20,1.4,0,1),5,GOLD) for y in range(-590,-20,90)]
+            for x in(-590,590): c.fill(np.array([(x-100,-150),(x-100,-440),(x+100,-440),(x+100,-150)],float),TURQ,GOLD,6,h=9,r=18,tex='silk'); [c.cord([(x+q,-150),(x+q,-440)],5,GOLD) for q in(-50,0,50)]; [c.cord([(x-100,q),(x+100,q)],5,GOLD) for q in(-220,-295,-370)]
+            meander(c,-880,860,-600,30,RED,6); c.fill(np.array([(-300,0),(-300,-560),(300,-560),(300,0)],float),'#1c1420',GREY,8,h=3,r=10)
+        s.wall=mk('e7wall',1840,700,920,670,wall)
+        def jamb(c):                     # jade posts and a silver lintel, in front of those who are stuck
+            for q in(-1,1):
+                c.fill(np.array([(q*250,0),(q*250,-600),(q*330,-600),(q*330,0)],float),'#4fae8a','#dfe5ea',7,h=16,r=26,tex='silk',gloss=1.); [c.cord(spiral(q*290,y,22,1.4,0,q),5,'#dfe5ea') for y in range(-520,-30,86)]
+            c.fill(cr([(-370,-560),(-370,-640),(-180,-676),(0,-716),(180,-676),(370,-640),(370,-560),(0,-584)]),'#cfd6de','#2f8a6a',7,h=16,r=26,tex='silk',gloss=1.); c.fill(circ(0,-640,26),'#4fae8a',GOLD,5,h=11,r=16,tex='silk',gloss=1.); [c.cord(spiral(x,-624,18,1.4,0,1 if x>0 else -1),4.5,'#2f8a6a') for x in(-230,-120,120,230)]
+        s.jamb=mk('e7jamb',800,760,400,730,jamb); s.hd=[P(n) for n in('folk','elder','singer','shigshirge')]
+        s.bay=gallop('bay',None,dead=True,sadc=DRED,tag='e7'); s.oth=[(JS(1),1210,.86,3),(KH(1),1060,.80,11),(GU(1),900,.76,20),(MI(1),760,.72,7)]; s.mt=mountain(900,560,'#dcd8ec','#8f82b4','#ffffff',seed=4); s.B2=bg('#4a8ac0','#f4dca4',key='e7c',y0=0,y1=780); s.g1=hills('#a8b060','#e8d890',60,9); s.g2=hills('#8a9a48','#4a5a20',34,5,n=2); s.peb=star(9,GOLD)
+    def sees(s,f,t):
+        f.cam=cams(t,(0,930,440,1.12),(C1,960,430,1.24)); f.b(s.H,0,0); a=float(ss(.35,1.25,t)); X,Y=1270,362
+        if a>0:
+            z=.33+.60*a; f.b(s.halo,X,Y,z,t*.08,a=a,sh=.3); f.b(s.vis,X,Y,z,0,a=a,sh=.45)
+            if a>.6:                     # Sanal, small and alone, and the spears around him
+                q=float(ss(.6,1.,a)); k=.40; s.S.draw(f,X+4,Y+108,k,t,1 if sin(t*2.1)>-.2 else -1,h=138,lean=.10*sin(t*3.2),hands=((lerp(-30,40,.5+.5*sin(t*4.2)),lerp(-80,10,.5+.5*sin(t*4.2))),(50,20)),hold=((YSWORD,lerp(-.6,1.7,.5+.5*sin(t*4.2))),None),feel='worn',a=q,mul=(.86,.90,1.06))
+                for i in range(6): th=-2.6+i*.42 if i<3 else -.98+i*.42-.8; F=1 if i<3 else -1; s.foe.v(i).draw(f,X+(-150+i*42 if i<3 else 66+(i-3)*42),Y+118+(i%3)*8,.34,t+i,F,h=146,lean=.12+.05*sin(t*5+i),hands=((10,22),(62,8)),hold=((SPEAR,1.3),None),feel='grit',a=q,mul=(.8,.84,1.05))
+        up=float(ss(.5,1.1,t)); pt=float(ss(2.3,2.75,t)); s.T.draw(f,640,806,1.62,t,1,h=150,lean=.04-.08*up*(1-pt)+.05*pt,nod=-.12*up*(1-pt),hands=((lerp(-46,-10,up),lerp(52,30,up)),(lerp(lerp(46,36,up),106,pt),lerp(lerp(52,-44,up),-30,pt))),grip=(1,0),side=(-1,1),feel='calm' if t<.9 else 'tender' if t<2.3 else 'shock',palm=(None,lerp(lerp(0,-1.9,up),-1.5,pt)))
+        s.edge(f,s.dr,(-70,470,1.,1),(1990,470,1.,-1)); return HALLL
+    def crowd(s,f,t):
+        u=t-C1; P0=3.35; pop_=float(ss(P0,P0+.12,u)); st=(1-pop_)*float(ss(.35,.6,u)); jo=st*(sin(u*17)*4+sin(u*11+1)*5); f.cam=cams(u,(0,960,470,1.20),(P0,960,480,1.36),(P0+.5,1010,470,1.12)); c=f.cam; f.cam=(c[0]+shake(u,P0,14,.5),c[1],c[2]); G=796
+        f.b(s.B,0,0); f.b(s.wall,960,G-10,1.,sh=.3)
+        for i in (0,2,4,6,1,3,5): b_=float(ss(P0,P0+.8,u)); s.hd[i%4].draw(f,770+i*64+5*sin(u*7+i*2),G+(4 if i%2 else -10)-abs(sin(u*6+i*1.7))*20*(1-.7*b_),1.08 if i%2 else 1.02,t+i,1 if i<4 else -1,h=150,lean=.07*sin(u*8+i)*(1-b_),hands=((-40,lerp(-40,40,b_)),(50,lerp(-46,44,b_))),grip=(0,0),feel='shock' if b_>.3 else 'grit',mul=(.55,.52,.60),sh=.25)          # those behind them
+        come=float(ss(0,.45,u)); L=[(s.M,-196,1.10,-1,.6),(s.J,-96,1.12,1,1.3),(s.G,150,1.16,-1,2.2),(s.K,56,1.20,1,.2),(s.V,-14,1.22,1,3.)]
+        if u>P0: f.b(s.jamb,960,G-4,1.,0,sh=.45)
+        for j,(w,dx,k,F,p) in enumerate(L):  # four and one more, in one door
+            v=max(0.,u-P0); q=sin(u*(9+j)+p)*st; sq=st*(.5+.5*sin(u*13+p)); X=960+dx+jo+q*7; Y=G+6*(j>1); push=float(ss(0,.3,v))
+            if v<=0: a1=u*7+p; w.draw(f,X,Y-(1-come)*30,lerp(.9,1.,come)*k,t+p,F,h=146-7*sq,lean=.13*q+(-.0006*dx)*F*st*2,nod=.10*sin(u*8+p),feet=((-26,-7*max(0,sin(a1))),(24,-7*max(0,-sin(a1)))),hands=((-40+20*sin(a1),-60-34*sin(a1*.9)),(64+10*sin(a1*1.1),-52+34*cos(a1))),grip=(0,0),feel='pain' if (int(u*2.4+p)%2 and j!=2) else 'grit' if j!=2 else 'shock',blink=False); continue
+            if w is s.V: continue
+            d=float(ss(0,.62,v)); dirx=(-300,-110,250,90)[j]; L_=1.36*F*d if j!=1 else .9*d; Yg=G+(18,34,26,46)[j]     # the others fall over one another
+            w.draw(f,X+dirx*d,Yg-150*sin(pi*min(1,v/.5))*.35,k,t+p,F if j!=1 else 1,h=lerp(146,46,d),lean=abs(L_)*.98,nod=-.35*d,feet=((lerp(-26,-74,d),0),(lerp(24,-40,d),0)),frot=(.9*d,.9*d),hands=((lerp(-40,30,d),lerp(-50,-30,d)),(lerp(64,60,d),lerp(-40,-60,d))),grip=(0,0),feel='shock' if v<.5 else 'worn' if j!=2 else 'glad',blink=v>.7)
+        v=u-P0
+        if v<=0: f.b(s.jamb,960+jo*.4,G-4,1.,.004*jo*.4,sh=.45)
+        if v>0:                          # Savar is out, and runs
+            x=960+60*ss(0,.2,v)+720*max(0,v-.12); a1=v*11.7; s.V.draw(f,x,G+52-16*abs(sin(a1)),1.34,t,1,h=142,lean=.30,feet=((-46*sin(a1),-26*max(0,cos(a1))),(46*sin(a1),-26*max(0,-cos(a1)))),frot=(.3*sin(a1),-.3*sin(a1)),hands=((-46-44*sin(a1),26),(56+44*sin(a1),14)),feel='grit',blink=False)
+            burst(f,960,G,v/.8,1.1,9,'#e8d8a8')
+        s.edge(f,s.ge,(70,940,1.,1),(1860,940,.95,-1)); return DAYL
+    def race(s,f,t):
+        u=t-C2; f.cam=cams(u,(0,900,440,1.0),(4.3,1060,420,1.18)); f.b(s.B2,0,0); f.b(s.mt,1560,790,1.,d=.35); strip(f,s.g1,t*260,742,.6); strip(f,s.g2,t*840,800); fr=float(ss(0,2.9,u))
+        for G_,x,k,p in s.oth: X=x-900*fr; y=640-20*(1-k); f.b(G_[int(t*60+p)%30],X,y,k,sh=.4); dust(f,X-50,y+146*k,t+p,k*.8,'#e0cc9a')
+        x=lerp(960,1190,float(ss(0,3.2,u))); column(f,x-130,806,t,1.55,9); dust(f,x-60,806,t,1.25,REDD); mount(f,s.bay,s.V,x,650,t,1.24,hands=((50,34),(82,14)),lean=.32,nod=-.10,feel='grit'); s.edge(f,s.gg,(1920-(t*2500)%2900,945,1.1,1)); return DAYL
+    def pic(s,f,t): return (s.sees if t<C1 else s.crowd if t<C2 else s.race)(f,t)
+if __name__=='__main__': main(Scene)

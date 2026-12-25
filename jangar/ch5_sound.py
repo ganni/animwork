@@ -1,0 +1,109 @@
+# The sound of Sanal's chapter (e1 to e8): what is heard on the spot, the music with the instruments of score.py, and the voice on top.
+# e6 has its own (e6_sound.py) and is laid in whole.     python ch5_sound.py voicedir e6mix.wav out.wav
+import sys,wave,numpy as np
+src=open('score.py',encoding='utf-8').read().split('# ---- the tunes')[0]; assert 'T=846' in src; exec(src.replace('T=846','T=148'))
+import e1,e2,e3,e4,e5,e7,e8
+from scipy.signal import resample_poly
+from scipy.ndimage import gaussian_filter1d as gf,maximum_filter1d
+DU=dict(e1=e1.Scene.DUR,e2=e2.Scene.DUR,e3=e3.Scene.DUR,e4=e4.Scene.DUR,e5=e5.Scene.DUR,e6=30.6,e7=e7.Scene.DUR,e8=e8.Scene.DUR); O={}; a=0.
+for n_,d_ in DU.items(): O[n_]=a; a+=d_
+DUR=a; sec=lambda d:int(d*SR); U=lambda n:np.arange(n)/SR; R=np.random.default_rng(11)
+# ---- on the spot
+def wind(a,b,v,lo,hi,seed):
+    n=sec(b-a); q=np.random.default_rng(seed); t=U(n); g=.55+.30*np.sin(2*np.pi*t/5.3+seed)+.15*np.sin(2*np.pi*t/2.1+seed*2); add(np.stack([flt(q.normal(size=n),'band',(lo,hi))*g,flt(q.normal(size=n),'band',(lo,hi))*np.roll(g,sec(.5))])*env(n,.6,.8),a,v,0,.12)
+def steel(t,v,f=900.,d=1.2,pan=0.):     # a blade: a few high partials that don't fit together
+    n=sec(d+.3); u=U(n); x=sum(a*np.sin(2*np.pi*f*r*u+r)*np.exp(-u*k) for r,a,k in((1,.5,5),(1.52,.6,7),(2.41,.5,8),(3.77,.4,11),(5.2,.25,15)))+flt(R.normal(size=n),'high',3500)*np.exp(-u*70)*.8; add(x*env(n,.001,.3),t,v*.30,pan,.35)
+def swish(t,v,d=.32,lo=700,hi=3800,pan=0.): n=sec(d); u=np.linspace(0,1,n); add(flt(R.normal(size=n),'band',(lo,hi))*np.sin(np.pi*u**.7)**2,t,v,pan,.2)
+def rip(t,v,d=.42): n=sec(d); u=np.linspace(0,1,n); g=(R.uniform(size=n//240+1)>.35).repeat(240)[:n]; add(flt(R.normal(size=n)*(.4+.6*g),'band',(900,7000))*np.sin(np.pi*u**.5),t,v,.1,.25)
+def fallen(t,v,pan=0.): hit('frame',t,v,pan,.25); hit('sand',t+.04,v*.9,pan,.25)
+def step(t,v,pan=0.): hit('frame',t,v*.42,pan,.2); hit('sand',t+.01,v*.5,pan,.15)
+def gallop_(a,b,v,pan=0.,ph=0.,far=False):   # three beats and a rest, twice a second as in the picture
+    t=a+ph
+    while t<b:
+        g=min(1,(t-a)*2+.2)*min(1,(b-t)*2+.2)
+        for dt,w in((0,.8),(.11,.65),(.21,1.)): hit('frame' if not far else 'tap',t+dt,v*w*g,pan+R.uniform(-.1,.1),.25); hit('sand',t+dt,v*.7*w*g,pan,.2)
+        t+=.5
+def walk_(a,b,v,pan=0.,ph=0.,T=1.15):
+    t=a+ph
+    while t<b: hit('frame',t,v,pan,.2); hit('sand',t,v*.6,pan,.2); t+=T/4
+def rumble(a,b,v,lo=36,hi=190): n=sec(b-a); u=U(n); q=np.random.default_rng(3); add(np.stack([flt(q.normal(size=n),'band',(lo,hi))*(.7+.3*np.sin(2*np.pi*4*u+c)) for c in(0,2)])*env(n,.6,1.),a,v,0,.2)
+def sob(t,v): n=sec(.5); u=U(n)/.5; add(flt(np.random.default_rng(int(t*10)).normal(size=n),'band',(380,1700))*np.sin(np.pi*u)**2*(.6+.4*np.sin(2*np.pi*7*u*.5)),t,v,.05,.2)
+def drum(t,pat,v,st=.375):              # x: great drum, o: frame drum, .: rest
+    for i,c in enumerate(pat): c=='x' and hit('boom',t+i*st,v,0,.35); c=='o' and hit('frame',t+i*st,v*.75,.1,.3); c=='s' and hit('tap',t+i*st,v*.6,-.2,.25)
+bow=lambda t,ms,ds,v,pan=.12,send=.55:add(khuur(tuple(ms),tuple(ds)),t,v,pan,send)
+def bed(t,ms,d,v,ins='strings'): [note(ins,t,m,d,v,0,.55) for m in ms]
+def pl(t,ms,st,v,pan=-.25): [add(tov(m,i%3),t+i*st,v,pan,.3) for i,m in enumerate(ms) if m]
+# ---- e1: the host; one man sent; the lament
+o=O['e1']; A,B,C=(o+q for q in e1.Scene.CUTS); rumble(o,A,.5); drum(o+.1,'x.ooxoooxo',.62); add(khoomii(38,(6,6,7,6),.9),o,.26,0,.5); bed(o,(38,45,51),3.2,.14,'low')
+for i in range(12): steel(o+1.85+i*.045,.18,1500+90*(i%5),.4,-.5+i*.08)
+hit('boom',o+2.05,.8)
+bed(A,(43,50,58),2.4,.13); bed(A+2.4,(41,48,57),2.4,.13); pl(A+.35,(62,58,55,50,0,57,53),.55,.34); [step(A+2.2+i*.52+.45,.40,.2-.08*i) for i in range(4)]
+bed(B,(38,50,57),3.6,.13); bow(B+.35,(62,65,62,60,57),(1.0,.7,.6,.6,1.6),.46); bed(B+3.7,(43,50,55,58),3.6,.16); bow(B+4.7,(58,62,60,57,55,57),(.6,.7,.5,.5,.6,1.2),.50); [sob(B+q,.13) for q in(5.1,6.3,7.1)]
+bed(C,(46,53,58,62),2.6,.19); bed(C+2.5,(41,53,57,60),2.4,.18); bow(C+.5,(62,65,67,65,62),(.6,.6,.8,.6,1.7),.46); [note('felt',C+q,m,1.6,.30,.15,.6) for q,m in((.6,74),(1.5,72),(2.5,69),(3.4,65))]
+# ---- e2: they stand up; three gifts
+o=O['e2']; bed(o,(38,50,57),3.8,.12); [(hit('frame',o+t,.34,p,.3),add(tov(m,0),o+t,.55,p,.4),add(tov(m+7,1),o+t+.18,.34,p,.4)) for t,m,p in((.5,50,-.3),(1.4,53,.1),(2.25,57,.35))]
+for i,(c,m,f) in enumerate(((e2.C1,(41,53,57,60),620),(e2.C2,(43,55,58,62),1250),(e2.C3,(46,53,58,65),980))): c+=o; bed(c,m,2.7,.15+.02*i); step(c+.45,.3,-.2); steel(c+1.05,.26,f,1.4,.1); hit('frame',c+2.1,.42,0,.3); add(tov(m[1],0),c+.05,.5,-.2,.35); add(tov(m[2],1),c+.42,.34,-.2,.35)
+bow(o+e2.C1+.2,(57,60,62),(.8,.6,1.2),.34); bow(o+e2.C2+.2,(62,65,67),(.8,.6,1.2),.40); bow(o+e2.C3+.2,(67,69,70,69),(.6,.5,.6,1.),.46); bow(o+12.9,(69,72,74),(.45,.5,1.6),.50); bed(o+12.6,(38,50,57,62,65),2.6,.24)
+# ---- e3: a sweet tune on the road; the beak; the chase
+o=O['e3']; A,B,C,D=(o+q for q in(e3.C1,e3.C2,e3.C3,e3.C4)); walk_(o,A,.16,-.2); wind(o,A,.04,200,1200,21); bed(o,(43,50,58),4.6,.10); t=o+.3
+for m,d in((74,.55),(77,.35),(79,.8),(77,.35),(74,.35),(72,.7),(74,1.1)): add(flute(m,d*.95),t,.34,.25,.5); t+=d
+pl(o+.3,(50,57,62,57,50,58,62,58),.55,.26)
+bed(A,(50,57),1.1,.11); swish(A+.2,.20,.5,400,2500); swish(A+1.2,.28,.4,400,3200); bed(A+1.25,(38,50,51,56),2.4,.30); steel(A+1.35,.42,410,1.8); hit('boom',A+1.3,.75); add(khoomii(38,(11,10,11),.7),A+1.4,.26,0,.6); note('stac',A+2.2,75,.3,.4); note('stac',A+2.45,74,.3,.4); note('stac',A+2.7,75,.3,.4)
+gallop_(B,D+2.0,.34,.2); wind(B,D+2.,.10,300,1800,22); drum(B,'x.oox.oox.oox.oox.oo',.42,.25)
+for i in range(12): add(tov((38,45,50,45)[i%4],i%3),B+i*.25,.50,-.3,.25); note('stac',B+i*.25+.125,(62,63)[i//4%2],.2,.24+.02*i)
+bow(B+.2,(62,63,65,66,67),(.5,.5,.45,.45,.7),.42); swish(C+1.22,.55,.26,900,5200); steel(C+1.42,.95,760,1.8,-.1); hit('boom',C+1.42,1.); steel(C+1.47,.5,1180,1.2,-.2); [note('reed',C+1.5+i*.13,86-i*2,.2,.16*(1-i*.12),-.4) for i in range(6)]
+bed(C+1.6,(38,50,57,62),3.6,.24); bow(C+2.1,(62,65,67,69,74),(.35,.35,.35,.45,1.5),.52)
+# ---- e4: three blows, the door, the banner, the herd
+o=O['e4']; A,B=o+e4.C1,o+e4.C2; drum(o+.05,'o.o.o.oox.ooxooxoo',.50,.3); bed(o,(38,45,50),5.4,.17,'low'); rumble(o,A,.35)
+for h,f in((1.35,1050),(2.55,820),(4.05,560)): swish(o+h-.2,.5,.26,800,4600); steel(o+h,.80,f,1.4,.1); hit('boom',o+h+.01,.85); fallen(o+h+.85,.30,.3)
+hit('boom',o+4.12,1.); hit('frame',o+4.16,.9); bow(o+4.5,(57,62,65),(.3,.3,.9),.46); [step(o+q,.3) for q in(1.95,3.05,3.65,4.65,5.25)]
+gallop_(A,B,.42,0); drum(A,'x.ox.ox.ox.ox.',.5,.25); bed(A,(43,50,55,58),1.8,.19); rip(A+1.70,.62); bed(A+1.8,(46,53,58,62),1.6,.26); bow(A+1.85,(62,65,69),(.3,.3,1.1),.52); [note('stac',A+i*.25,(50,50,53,55)[i%4]+12,.2,.30) for i in range(7)]
+rumble(B-.2,o+DU['e4'],1.25,34,220); [gallop_(B,o+DU['e4'],.26,p,ph) for p,ph in((-.4,0),(.0,.13),(.4,.27),(.6,.38))]
+for i,(m,d) in enumerate((((38,50,57,62),1.9),((46,53,58,62),1.9),((43,55,58,62),1.8))): bed(B+i*1.85,m,d,.26); add(tov(m[0],0),B+i*1.85,.6,-.3); hit('boom',B+i*1.85,.6)
+bow(B+.15,(69,74,72,69,67,69,74),(.55,.8,.35,.35,.45,.6,1.7),.60)
+# ---- e5: the spears
+o=O['e5']; S5=e5.Scene(); wind(o,o+DU['e5'],.09,180,1000,23); bed(o,(38,45,51),5.6,.18,'low'); drum(o+.05,'x..ox..ox..ox..o',.42,.36)
+for i,(w,bx,by,an,ti) in enumerate(S5.J): p=-.35 if w==0 else .35; swish(o+ti-.26,.17,.27,1400,5200,p); hit('frame',o+ti,.34,p,.2); hit('tap',o+ti+.005,.42,p,.2)
+for i in range(26): swish(o+.5+R.uniform(0,4.4),.06,.5,1600,5200,R.uniform(-.8,.8))
+add(khoomii(38,(6,7,6,8,7),1.0),o+.3,.20,0,.5); U5=o+e5.C1; bed(U5,(38,50,57),1.4,.22); bow(U5+.3,(50,57,62,65,69),(.35,.35,.4,.4,1.5),.60); hit('boom',U5+.35,.6); [hit('tap',U5+1.5+i*.095,.22,0,.2) for i in range(18)]
+for i,q in enumerate(S5.off):
+    l=o+q+(.55 if i!=15 else .42); hit('tap',l,.55 if i!=15 else .9,R.uniform(-.4,.4),.3); hit('tap',l+.10,.30 if i!=15 else .5,R.uniform(-.4,.4),.3); hit('frame',l,.16 if i!=15 else .4,0,.3)
+fallen(U5+3.92,.9); hit('boom',U5+3.92,.9); bed(U5+2.,(46,53,58),2.2,.18); bed(U5+4.1,(38,50,57),3.2,.13); bow(U5+5.6,(62,60,57,50),(.45,.4,.5,.9),.34)
+# ---- e7: he sees; they all want to go; the race
+o=O['e7']; A,B=o+e7.C1,o+e7.C2; [note('glass',o+.5+i*.16,m,1.,.20,-.4+i*.2,.7) for i,m in enumerate((74,77,81,86))]; bed(o,(50,53,57),3.4,.10); note('choir',o+.4,62,2.6,.14,0,.6); bow(o+2.3,(62,65,68),(.35,.35,.7),.34)
+for i in range(13): add(tov((50,50,57,53,50,55,57,53)[i%8],i%3),A+.05+i*.25,.62,-.2,.25); hit('tap' if i%2 else 'frame',A+.05+i*.25,.30,.2,.2)
+[note('reed',A+.55+i*.5,m,.28,.16,.2) for i,m in enumerate((74,75,74,77,75,79))]; [hit('frame',A+.6+i*.31,.34,R.uniform(-.3,.3),.2) for i in range(9)]
+P7=A+3.35; hit('boom',P7,.95); swish(P7-.05,.4,.4,300,2600); [fallen(P7+.35+i*.17,.55-.07*i,-.3+.2*i) for i in range(4)]; [step(P7+.25+i*.21,.55,.2+.08*i) for i in range(7)]; steel(P7+.75,.22,1400,.7,-.4)
+gallop_(B,o+DU['e7'],.42,.15); gallop_(B,B+2.4,.20,-.5,.2); rumble(B,o+DU['e7'],.45); drum(B,'x.oox.oox.oox.oo',.45,.25)
+for i,(m,d) in enumerate((((43,50,55,58),1.5),((46,53,58,62),1.5),((41,53,57,60),1.4))): bed(B+i*1.45,m,d,.21)
+bow(B+.1,(67,70,69,67,65,67,70,74),(.3,.3,.3,.3,.35,.4,.5,1.5),.56)
+# ---- e8: he can hardly go on; they hold each other; the others; home
+o=O['e8']; A,B,C,D=(o+q for q in e8.Scene.CUTS); wind(o,C,.07,200,1100,25); drum(o,'o..o..o..',.35,.33); bed(o,(38,45,50),2.2,.14,'low'); swish(o+.55,.3); steel(o+.62,.34,900,.8,.3); swish(o+1.45,.26); steel(o+1.52,.26,860,.8,.3)
+gallop_(o+1.5,o+4.4,.46,-.1); [(fallen(o+2.2+.2*i,.6,-.3),steel(o+2.2+.2*i,.22,700+200*i,.6,-.3)) for i in range(3)]; hit('boom',o+2.62,.8); fallen(o+3.52,.75,-.2); steel(o+5.42,.34,820,1.2,.2); hit('frame',o+5.45,.2,.2); steel(o+5.62,.22,540,1.,.25); hit('frame',o+5.6,.34,.25)
+bed(o+3.7,(43,50,55),2.8,.12)
+bed(A,(46,53,58,62),1.6,.20); bed(A+1.5,(41,53,57,60),1.4,.20); bow(A+.15,(62,65,67,69,67,65),(.55,.5,.55,.9,.4,.7),.52); [sob(A+q,.14) for q in(1.3,2.0,2.6)]        # the lament of e1, going up
+bed(B,(43,50,58,62),1.9,.18); bed(B+1.9,(46,53,58,65),2.0,.18); pl(B+.15,(50,0,57,0,62,58,0,57,50,0,55,0,58,0),.27,.28); note('felt',B+3.2,77,1.4,.26,.2,.6); bow(B+.3,(65,62,65,69),(.6,.5,.8,1.4),.30)
+rumble(C,D,.8); [gallop_(C,D,.32,p,ph) for p,ph in((-.4,0),(0,.14),(.3,.3))]; drum(C,'x.oox.oox.oox.oox.',.6,.25); [hit('tap',C+1.8+i*.07,.5,R.uniform(-.1,.6),.3) for i in range(12)]; swish(C+2.2,.3); steel(C+2.35,.4,900,.9)
+for i,(m,d) in enumerate((((38,50,57,62),1.5),((43,55,58,62),1.5),((45,52,57,64),1.4))): bed(C+i*1.47,m,d,.27); note('choir',C+i*1.47,m[2],1.3,.22,0,.5)
+bow(C+.1,(62,65,69,74,72,69,74),(.35,.35,.45,.9,.35,.4,1.3),.60)
+[walk_(D,o+DU['e8'],.10,p,ph) for p,ph in((-.3,0),(.2,.13),(.4,.2))]; bed(D,(38,50,57,62),2.0,.25); bed(D+1.95,(46,53,58,62),1.9,.24); bed(D+3.8,(38,50,57,62,66),2.2,.26)
+bow(D+.3,(69,72,74,72,69,67,69,74),(.5,.4,.8,.4,.4,.5,.7,1.9),.56); pl(D+.1,(50,57,62,57,46,53,58,53,50,57,62,66),.46,.32); [note('felt',D+4.1+i*.35,m,1.5,.26,.2,.6) for i,m in enumerate((74,78,81))]
+# ---- the hall of score.py; e6 as it is; the voice
+n=sec(3.2); tt=U(n); L=sec(DUR)
+def hall(c): ir=np.random.default_rng(50+c).normal(size=n)*np.exp(-tt*2.1)*(1-np.exp(-tt*60)); ir=flt(flt(ir,'low',4600),'high',170); ir/=np.sqrt((ir**2).sum()); return flt((dry[c]+fftconvolve(wet[c],ir)[:N]*.58)[:L],'high',34)
+M=np.stack([hall(0),hall(1)]); M/=np.percentile(np.abs(M),99.7)/.42
+p=np.sqrt(gf((M**2).mean(0)[::480],60))+1e-4; G=np.clip((.085/p)**.38,.6,1.7); M*=np.interp(np.arange(L),np.arange(len(G))*480,G)      # the quiet scenes a little nearer, the battles a little further off
+V=np.zeros(L+SR); VT=[]
+for S,m in(('e1',e1),('e2',e2),('e3',e3),('e4',e4),('e5',e5),('e7',e7),('e8',e8)):
+    for id_,t in m.VO:
+        w=wave.open(f'{sys.argv[1]}/{id_}.wav'); x=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,w.getnchannels())[:,0]/32768.; y=resample_poly(x,SR,w.getframerate()); f=sec(.012); y[:f]*=np.linspace(0,1,f); y[-3*f:]*=np.linspace(1,0,3*f); i=sec(O[S]+t); V[i:i+len(y)]+=y; VT.append((id_,round(O[S]+t,2),round(O[S]+t+len(y)/SR,2)))
+bad=[(a[0],b[0]) for a,b in zip(VT,VT[1:]) if a[2]>b[1]-.10]; print('phrases too close:',bad or 'none')
+V=V[:L]; V=V/np.sqrt((V[np.abs(V)>.02]**2).mean())*.13; e=np.sqrt(gf(V[::48]**2,6)); d=gf(maximum_filter1d((e>.012).astype(float),420),150); Dk=np.interp(np.arange(L),np.arange(len(d))*48,d)
+rm=[flt(np.random.default_rng(4+c).normal(size=sec(.9))*np.exp(-U(sec(.9))*7),'band',(250,5000)) for c in(0,1)]; rm=[q/np.sqrt((q**2).sum()) for q in rm]
+o6=sec(O['e6']); g=np.ones(L); k=sec(.25); n6=sec(DU['e6']); g[o6-k:o6]=np.linspace(1,0,k); g[o6:o6+n6]=0; g[o6+n6:o6+n6+k]=np.linspace(0,1,k)
+o_=np.stack([V+.075*fftconvolve(V,q)[:L] for q in rm])*1.2+M*g*10**(-9*Dk/20); o_=np.where(np.abs(o_)>.72,np.sign(o_)*(.72+.2*np.tanh((np.abs(o_)-.72)/.2)),o_)
+w=wave.open(sys.argv[2]); x=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,w.getnchannels()).T/32768.; assert w.getframerate()==SR; m=min(x.shape[1],n6); o_[:,o6:o6+m]+=x[:,:m]
+z=np.ones(L); z[-sec(1.):]=np.cos(np.linspace(0,np.pi/2,sec(1.))); z[:sec(.05)]=np.linspace(0,1,sec(.05)); o_*=z
+db=lambda z:round(float(20*np.log10(np.sqrt((z**2).mean())+1e-9)),1); on=Dk>.9; print('voice',db(o_[:,on]),'the rest under it',db((M*10**(-9*Dk/20))[:,on]),'the rest alone',db((M*g)[:,(Dk<.05)&(g>.9)]),'peak',round(float(np.abs(o_).max()),2))
+for S in DU: a,b=sec(O[S]),sec(O[S]+DU[S]); print(S,round(O[S],1),[db(o_[:,q:q+sec(2)]) for q in range(a,b-sec(1),sec(2))])
+with wave.open(sys.argv[3],'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(o_,-1,1).T*32767).astype('<i2').tobytes())

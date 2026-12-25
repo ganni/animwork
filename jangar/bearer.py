@@ -63,6 +63,8 @@ def ik(a,b,l1,l2,side):                 # the joint between a and b; side 1: it 
     dx,dy=b[0]-a[0],b[1]-a[1]; d=min(max(hypot(dx,dy),abs(l1-l2)+.5),(l1+l2)*.9995); u=atan2(dy,dx); c=(l1*l1+d*d-l2*l2)/(2*l1*d); g=np.arccos(np.clip(c,-1,1)); v=u-side*g; j=(a[0]+l1*cos(v),a[1]+l1*sin(v)); return j,(a[0]+d*cos(u),a[1]+d*sin(u))
 def turn(a,b): return -atan2(b[0]-a[0],b[1]-a[1])
 class Figs:
+    gear=()                              # (sprite, x, y, turn, 'man' or 'horse', 'back' or 'front', turned further when the sprite is on the back): his friends' weapons
+    def hang(s,f,T,k,who,part): [f.b(sp,*T.at(x,y),k,T.r*r_+r,sh=.3) for sp,x,y,r,w,p,r_ in s.gear if w==who and p==part]
     def __init__(s):
         s.p=dict(boot=pc('boot',130,90,45,50,boot),shin=pc('shin',80,130,40,30,shin),th=pc('th',110,170,55,40,thigh(COATC)),thf=pc('thf',110,170,55,40,thigh(mixc(COATC,'#000000',.32))),sk=pc('sk',170,170,85,45,skirt),body=pc('body',330,260,165,200,body),ua=pc('ua',90,120,45,35,uarm),fa=pc('fa',90,120,45,30,farm),hand=pc('hand',60,60,30,30,hand))
         for n,a in FACES.items(): s.p['h_'+n]=pc('h_'+n,200,300,100,190,hd(*a))
@@ -98,7 +100,7 @@ class Figs:
         B=T_(x,y,lean,k); n=B.at(0,-124); hk=k*HS; o=(n[0]+(hx+lag)*k,n[1]+hy*k); lx,gy,w,wf,wh=lie or (0,0,1.,1.,1.); o=(lerp(lx,o[0],w),lerp(gy-60*hk,o[1],w)); O=T_(*o,hrot,hk)
         s.put(f,'tail',*O.at(-122,-34),hk,hrot*.3+tail,sh=.3)
         if not lie: s.leg(f,B.at(12,-2),feet[1],k,1,frot[1],knee[1])
-        s.put(f,'hb',*O.at(0,-40*breath),hk,hrot,sh=.45,lift=1.4,sy=1+breath)
+        s.put(f,'hb',*O.at(0,-40*breath),hk,hrot,sh=.45,lift=1.4,sy=1+breath); s.hang(f,O,k,'horse','front')
         s.put(f,f'hh1{eye}',*O.at(94,-30),hk,hrot+neck,sh=.35)
         H4=[B.at(*q) for q in((8,12),(24,6),(-14,10),(-30,2))]                 # where the hooves hang: over his shoulders and down his chest
         if lie: H4=[(lerp(lx+a*hk,p[0],q),lerp(gy-b*hk,p[1],q)-hk*46*sin(pi*q)) for (a,b),p,q in zip(((84,9),(106,11),(-20,8),(10,9)),H4,(wf,wf,wh,wh))]
@@ -106,7 +108,7 @@ class Figs:
         def legs(p,q): s.fleg(f,O.at(104,8),h2,hk,1,a=p); s.rleg(f,O.at(-104,-4),h4,hk,lerp(1.18,1.08-hrot*.4,wh),1,a=q); return s.fleg(f,O.at(86,14),h1,hk,0,a=p)+s.rleg(f,O.at(-90,-2),h3,hk,lerp(1.18,.98-hrot*.4,wh),0,a=q)
         if lie: legs(float(af<1),float(ah<1)); s.leg(f,B.at(12,-2),feet[1],k,1,frot[1],knee[1])
         s.leg(f,B.at(-10,0),feet[0],k,0,frot[0],knee[0])
-        s.put(f,'sk',*B.at(0,0),k,lean*.35+skew,sh=.35,sy=sq,sx=1+(1-sq)*.35); s.put(f,'body',*B.at(0,0),k,lean,sh=.4)
+        s.hang(f,B,k,'man','back'); s.put(f,'sk',*B.at(0,0),k,lean*.35+skew,sh=.35,sy=sq,sx=1+(1-sq)*.35); s.put(f,'body',*B.at(0,0),k,lean,sh=.4); s.hang(f,B,k,'man','front')
         a,b,c,d=legs(af,ah)
         r1,r2=O.to(94,-30,neck).at(30+pat,-30-pat),O.at(-6,-58); g1,g2=((lerp(r[0],lerp(p[0],q[0],u),v),lerp(r[1],lerp(p[1],q[1],u),v)) for r,p,q,u,v in((r1,a,b,.42,grab[0]),(r2,c,d,.40,grab[1])))
         s.armto(f,B.at(34,-98),g1,k,1); s.armto(f,B.at(-34,-98),g2,k,-1)
@@ -116,13 +118,13 @@ class Figs:
         """The horse on its own legs. hooves: near front, near hind, far front, far hind (where the leg ends)."""
         O=T_(x,y,rot,k)
         s.put(f,'tail',*O.at(-122,-34),k,rot*.4+tail,sh=.3); s.fleg(f,O.at(104,8),hooves[2],k,1); s.rleg(f,O.at(-78,-4),hooves[3],k,up,1)
-        s.put(f,'hb',*O.at(0,0),k,rot,sh=.45); s.rleg(f,O.at(-90,-2),hooves[1],k,up,0); s.fleg(f,O.at(86,14),hooves[0],k,0)
+        s.put(f,'hb',*O.at(0,0),k,rot,sh=.45); s.hang(f,O,k/HS,'horse','front'); s.rleg(f,O.at(-90,-2),hooves[1],k,up,0); s.fleg(f,O.at(86,14),hooves[0],k,0)
         s.put(f,f'hh1{eye}',*O.at(94,-30),k,rot+neck,sh=.4); return O,O.to(94,-30,neck)
     def upper(s,f,x,y,k,lean,nod,face,part,hands=None,sides=(1,-1),feet=None,sq=1.):       # the man from the hips up; the hands come later, over what they touch
         B=T_(x,y,lean,k)
         if part=='body':
             if feet: s.leg(f,B.at(12,-2),feet[1],k,1); s.leg(f,B.at(-10,0),feet[0],k,0)
-            s.put(f,'sk',*B.at(0,0),k,lean*.3,sy=sq); s.put(f,'body',*B.at(0,0),k,lean,sh=.4); s.put(f,'h_'+face,*B.at(4,-118),k,lean*.7+nod,sh=.4)
+            s.hang(f,B,k,'man','back'); s.put(f,'sk',*B.at(0,0),k,lean*.3,sy=sq); s.put(f,'body',*B.at(0,0),k,lean,sh=.4); s.hang(f,B,k,'man','front'); s.put(f,'h_'+face,*B.at(4,-118),k,lean*.7+nod,sh=.4)
         else: s.armto(f,B.at(34,-98),hands[0],k,sides[0]); s.armto(f,B.at(-34,-98),hands[1],k,sides[1])
         return B
 if __name__=='__main__':

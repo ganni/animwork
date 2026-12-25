@@ -1,0 +1,62 @@
+// The voice lines of Sanal's chapter (LINES, below), in the first film's voice: one wav for each piece, e1a.wav, e1b.wav and so on.
+//   node ch5_voice.mjs outdir [scene ...]      (e6 has its own recording)
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const JANGAR = "/Users/suren/codes/animwork/jangar", WBTTS = "/Users/suren/codes/wbtts", RATE = 24000, VOICE = "bm_george";
+const [out, ...rest] = process.argv.slice(2);
+const req = createRequire(path.join(WBTTS, "package.json"));
+const kokoroPath = req.resolve("kokoro-js"), kreq = createRequire(kokoroPath);
+const { KokoroTTS } = await import(pathToFileURL(kokoroPath).href);
+const hf = await import(pathToFileURL(req.resolve("@huggingface/transformers")).href), Tensor = hf.Tensor ?? hf.default.Tensor;
+const { phonemize } = await import(pathToFileURL(kreq.resolve("phonemizer")).href);
+const { wav, loudTo } = await import("/Users/suren/codes/animwork/iliad/test/kokoro.mjs");
+const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX-timestamped", { dtype: "q8" });
+const b = readFileSync(path.join(path.dirname(kokoroPath), "..", "voices", `${VOICE}.bin`));
+const table = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+
+// The names as the first film said them (narr.py, NAMES).
+const NAMES = {};
+for (const m of readFileSync(`${JANGAR}/narr.py`, "utf8").split("\n")[1].matchAll(/(['"])((?:(?!\1).)+)\1:'([^']+)'/g)) NAMES[m[2]] = m[3];
+NAMES.Oirats = NAMES.Oirat + "s"; NAMES["Tseej's"] = NAMES["Altan Tseej"] + "ɪz";
+for (const n of ["Savar", "Sanal", "Gerenzel", "Altan Tseej"]) NAMES[`${n}'s`] ??= NAMES[n] + (n.endsWith("j") ? "ɪz" : "z");
+const keys = Object.keys(NAMES).sort((x, y) => y.length - x.length);
+const split = new RegExp(`\\b(${keys.join("|")})(?![\\w'])|([,.;:!?]+)`, "g");
+const clean = (p) => p.replace(/ʲ/g, "j").replace(/r/g, "ɹ").replace(/x/g, "k").replace(/ɬ/g, "l").replace(/\u0361/g, "");
+async function sounds(text) {
+  let o = "", at = 0;
+  const plain = async (s) => { if (!s.trim()) return s ? " " : ""; const p = clean((await phonemize(s.trim(), "en")).join(" ")).trim(); return (/^\s/.test(s) ? " " : "") + p + (/\s$/.test(s) ? " " : ""); };
+  for (const m of text.matchAll(split)) { o += await plain(text.slice(at, m.index)); o += m[1] ? NAMES[m[1]] : m[2]; at = m.index + m[0].length; }
+  return (o + await plain(text.slice(at))).replace(/ +/g, " ").trim();
+}
+async function say(text, speed = 0.95) {
+  const { input_ids } = tts.tokenizer(await sounds(text), { truncation: true }), n = Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), 509);
+  const { waveform } = await tts.model({ input_ids, style: new Tensor("float32", table.slice(256 * n, 256 * n + 256), [1, 256]), speed: new Tensor("float32", [speed], [1]) });
+  const x = waveform.data; let a = 0, z = x.length - 1;
+  while (a < z && Math.abs(x[a]) < 0.012) a++; while (z > a && Math.abs(x[z]) < 0.012) z--;
+  return x.slice(Math.max(0, a - 480), z + 2400);
+}
+
+// Each line is spoken in one breath and then cut at its pauses (|), so that the pictures can wait for the words.   node voice_ch.mjs outdir
+const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / I left everyone I had to follow you, says Sanal. / Who will think of me, out there?",
+ e2: "Then the others stand up, one after another. / Savar gives him his axe.| Khongor gives him his sword.| The big one gives him his dagger.",
+ e3: "On the road a lovely woman offers him food and drink.| Then he sees her beak of black steel. / She has almost caught his horse,| when Khongor's sword cuts off the beak.",
+ e4: "With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
+ e5: "Five thousand spears strike him in the back,| and five thousand strike his horse. / The horse rears up,| and shakes itself,| until the last one has fallen out.",
+ e7: "Far away, Altan Tseej sees it.| The heroes all try to get through the door at once. / Savar gets there first.",
+ e8: "Come here, my Sanal, he calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come. / They win the day,| and Sanal rides home among his friends." };
+for (const [n, l] of Object.entries(LINES)) {
+  if (rest.length && !rest.includes(n)) continue;
+  let k = 0; const o = [];
+  for (const part of l.split(" / ")) {
+    const seg = part.split("|"), x = await say(seg.join(""), 0.93), total = seg.join("").length, quiet = []; let from = -1;
+    for (let i = 0; i < x.length; i++) { let q = Math.abs(x[i]) < 0.010; if (q) { if (from < 0) from = i; } else { if (from >= 0 && i - from > 0.05 * RATE) quiet.push([from, i]); from = -1; } }
+    const cuts = [0]; let c = 0;
+    for (const s of seg.slice(0, -1)) { c += s.length; const at = c / total * x.length; let best = null, bs = -1; for (const [a, b2] of quiet) { const m = (a + b2) / 2, sc = (b2 - a) / RATE - Math.abs(m - at) / RATE * 0.35; if (m > cuts.at(-1) + 0.2 * RATE && sc > bs) { bs = sc; best = [a, b2]; } } cuts.push(best ? Math.round((best[0] + best[1]) / 2) : Math.round(at)); }
+    cuts.push(x.length);
+    seg.forEach((s, i) => { const y = x.slice(cuts[i], cuts[i + 1]); let a = 0, z = y.length - 1; while (a < z && Math.abs(y[a]) < 0.012) a++; while (z > a && Math.abs(y[z]) < 0.012) z--; const w = y.slice(Math.max(0, a - 400), Math.min(y.length, z + 1800)); const id = n + "abcdefgh"[k++]; writeFileSync(`${out}/${id}.wav`, wav(w)); o.push(`${id} ${(w.length / RATE).toFixed(2)}`); });
+  }
+  console.log(o.join("  "));
+}
