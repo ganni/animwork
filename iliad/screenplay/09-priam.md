@@ -255,8 +255,8 @@ Water, a cloth, a still arm. The women stand back. Achilles bends down, puts his
 
 The hut. Two chairs, and a table between them.
 
-**AS ACHILLES**
-> Your son is free, sir, as you wanted. You'll see him when it gets light. Now let's think about supper. Even Niobe had her supper, and she had twelve children dead in the house.
+**AS ACHILLES** (slow and quiet)
+> Your son is free, sir, as you wanted. You'll see him when it gets light. Now let's think about supper. Even Niobe had her supper, and she had twelve children dead in the house. She has turned to stone since then, up in the mountains, and she is still crying.
 
 Hands: a knife, bread in a basket. An old hand takes a piece, and holds it. Then it goes up out of the frame.
 

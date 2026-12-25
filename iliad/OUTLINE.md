@@ -1,17 +1,17 @@
 # The Iliad: outline
 
-Nine episodes, 143:26 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 144:46 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D | Where it leaves the vase |
 |---|---|---|---|---|---|
 | 1 | The quarrel | 1-2 | 17:56 | 1:20 | The shore, and the mother |
-| 2 | The duel and the broken truce | 3-5 | 12:45 | 0:55 | Helen's loom, first and last |
-| 3 | Hector's farewell | 6-7 | 13:15 | 4:00 | The farewell |
-| 4 | The embassy | 8-10 | 15:15 | 0:45 | "There are two roads to my death" |
-| 5 | The wall falls | 11-15 | 12:25 | 0:30 | Patroclus in the doorway |
+| 2 | The duel and the broken truce | 3-5 | 12:50 | 0:55 | Helen's loom, first and last |
+| 3 | Hector's farewell | 6-7 | 13:20 | 4:00 | The farewell |
+| 4 | The embassy | 8-10 | 15:30 | 0:45 | "There are two roads to my death" |
+| 5 | The wall falls | 11-15 | 13:05 | 0:30 | Patroclus in the doorway |
 | 6 | Patroclus | 16-17 | 14:05 | 1:35 | He puts on the armour, and Achilles prays |
-| 7 | Grief and the shield | 18-19 | 15:40 | 2:45 | The news, and "Then let me die now" |
-| 8 | The death of Hector | 20-22 | 20:15 | 3:15 | "Nobody", and the bath |
+| 7 | Grief and the shield | 18-19 | 15:50 | 2:45 | The news, and "Then let me die now" |
+| 8 | The death of Hector | 20-22 | 20:20 | 3:15 | "Nobody", and the bath |
 | 9 | Priam | 23-24 | 21:50 | 8:00 | Priam in the hut |
 
 Episode 1 is as long as its cut (v20). The others are worked out from it: the narrator's real pace, the least time the pictures and silences need, and more for the moments in 3D. Length is no limit (the user, 2026-12-24): the aim is the best version, not the shortest. They need checking again against the Mongolian narration.
@@ -47,7 +47,7 @@ Episode 1 is as long as its cut (v20). The others are worked out from it: the na
 | # | Scene | World | Homer | Length |
 |---|---|---|---|---|
 | 1 | The loom. Helen weaves the battles fought over her | 3D | 3.125-128 | 0:35 |
-| 2 | One man for all. Paris steps out, sees Menelaus, steps back. Hector shames him into single combat | Vase | 3.1-120 | 1:25 |
+| 2 | One man for all. Paris steps out, sees Menelaus, steps back. Hector shames him into single combat | Vase | 3.1-120 | 1:30 |
 | 3 | The wall. Priam is gentle with her. She looks for her two brothers, who are dead | Vase | 3.121-244 | 1:40 |
 | 4 | The strap. Oaths, the duel, and Aphrodite lifts Paris away | Vase | 3.245-382, 3.448-454 | 1:30 |
 | 5 | The old woman. Aphrodite in disguise orders Helen to his bed. She refuses, is threatened, goes | Vase | 3.383-447 | 1:45 |
@@ -68,7 +68,7 @@ Left out: Sarpedon and Hector in Book 5 (5.454-710), and Diomedes wounding Ares 
 | 1 | Soft heart. Menelaus is about to spare a man, and Agamemnon won't have it | Vase | 6.37-118 | 1:10 |
 | 2 | The leaves. Diomedes and Glaucus, guest and host | Vase | 6.119-236 | 1:30 |
 | 3 | The women at the gate. No wine. Athena refuses the robe | Vase | 6.237-311 | 1:20 |
-| 4 | Paris at home, polishing his armour. Helen looks at us | Vase | 6.312-368 | 1:20 |
+| 4 | Paris at home, polishing his armour. Helen looks at us | Vase | 6.312-368 | 1:25 |
 | 5 | The farewell | 3D | 6.369-502 | 4:00 |
 | 6 | The horse let loose | Vase | 6.503-7.16 | 0:35 |
 | 7 | The challenge. Hector against Ajax | Vase | 7.17-282 | 1:55 |
@@ -85,7 +85,7 @@ Scene 5 follows the shots of the finished 65-second film (`out/hector_andromache
 | 1 | The scales. Zeus begins to do what Thetis asked | Vase | 8.1-79, 8.133-135, 8.370-372, with the wall from 7.433-441 | 1:40 |
 | 2 | A thousand fires | Vase | 8.485-565 | 1:10 |
 | 3 | The list. Agamemnon in tears, Nestor tells him what he did, then the gifts | Vase | 9.1-181 | 1:45 |
-| 4 | The lyre. The offer, and Achilles' answer | Vase | 9.182-409 | 4:10 |
+| 4 | The lyre. The offer, Achilles' answer, and the life he could have at home | Vase | 9.182-409 | 4:25 |
 | 5 | Two roads | 3D | 9.410-431 | 0:45 |
 | 6 | The man who came too late. Phoenix's story | Vase | 9.432-605 | 1:30 |
 | 7 | Ajax gets closest | Vase | 9.606-668 | 1:25 |
@@ -106,11 +106,11 @@ Left out: Diomedes going back for Nestor in the rout (8.80-171).
 | 3 | The old man's story. Nestor's idea | Vase | 11.618-803 | 1:50 |
 | 4 | The man with the arrow | Vase | 11.804-848 | 0:40 |
 | 5 | The eagle and the snake | Vase | 12.195-250 | 1:20 |
-| 6 | The gate. Sarpedon says what honour is for, Hector breaks in | Vase | 12.290-471 | 1:50 |
+| 6 | The gate. Sarpedon says what honour is for, a woman weighs her wool, Hector breaks in | Vase | 12.290-471 | 2:20 |
 | 7 | The trick. Poseidon helps, and Hera puts Zeus to sleep | Vase | 13.1-135, 14.153-353 | 1:40 |
 | 8 | What will happen. Zeus wakes, and says how Achilles will be honoured | Vase | 14.402-15.77, 15.220-366 | 1:40 |
 | 9 | The door. Patroclus sees the smoke | 3D | 15.390-404 | 0:30 |
-| 10 | Fire. Ajax on the ships | Vase | 15.592-746 | 1:10 |
+| 10 | Fire. Ajax on the ships | Vase | 15.592-746 | 1:20 |
 
 From Scene 5 on, the hut where Patroclus is nursing the wounded man is painted in the corner of every vase panel. In Scene 9 we step into it, and it is a real room.
 
@@ -144,8 +144,8 @@ From Scene 5 on, the hut where Patroclus is nursing the wounded man is painted i
 | 5 | The promise. Achilles' hands on his friend's chest | Vase | 18.314-355 | 1:00 |
 | 6 | The forge | Vase | 18.369-477 | 1:00 |
 | 7 | The shield | Vase | 18.478-608 | 3:15 |
-| 8 | The peace. His honour comes back, and he doesn't put out his hand | Vase | 19.1-275 | 1:20 |
-| 9 | Briseis speaks | Vase | 19.282-339 | 1:30 |
+| 8 | The peace. His honour comes back, and he doesn't put out his hand | Vase | 19.1-275 | 1:25 |
+| 9 | Briseis speaks | Vase | 19.282-339 | 1:35 |
 | 10 | The horse | Vase | 19.349-424 | 1:15 |
 
 Scene 2 is made as Scene 10 of Episode 1 was, on the same beach: he sees his mother on the vase. Scenes 8 and 9 answer Scenes 6 and 9 of Episode 1, picture for picture. Scene 7 is the showpiece of the vase world: the shield is a vase inside the vase.
@@ -164,7 +164,7 @@ Scene 2 is made as Scene 10 of Episode 1 was, on the same beach: he sees his mot
 | 6 | Three times round | Vase | 22.131-213 | 2:05 |
 | 7 | The brother. Deiphobus is beside him, so he stops | Vase | 22.214-293 | 1:30 |
 | 8 | Nobody | 3D | 22.294-305 | 0:45 |
-| 9 | The gap at the throat | Vase | 22.306-366 | 2:15 |
+| 9 | The gap at the throat | Vase | 22.306-366 | 2:20 |
 | 10 | The dust. They sing, and Achilles thinks of Patroclus | Vase | 22.367-436 | 2:05 |
 | 11 | The bath | 3D | 22.437-515 | 2:30 |
 

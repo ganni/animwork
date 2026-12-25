@@ -1,6 +1,6 @@
 # Episode 8: The death of Hector
 
-Books 20 to 22. Target 20:15, of which 3:15 in 3D.
+Books 20 to 22. Target 20:20, of which 3:15 in 3D.
 
 **On screen:** ЗЕВС Zeus · АХИЛЛЭС Achilles · ХЭКТОР Hector · АПОЛЛО Apollo · ЛИКАОН Lycaon · СКАМАНДР Scamander · ХЭФАЙСТОС Hephaestus · ПРИАМ Priam · ХЭКУБА Hecuba · АФИНА Athena · ДЭЙФОБ Deiphobus · АНДРОМАХЭ Andromache
 
@@ -254,7 +254,7 @@ His hand goes to his sword.
 
 ## 9. The gap
 
-VASE · Il. 22.306-366 · 2:15
+VASE · Il. 22.306-366 · 2:20
 
 **Return**, on that hand. He comes down like an eagle, sword out. Achilles stands behind the shield, and looks him over, from the top: first the helmet, with dust still on the plume. `[staging: the dust]`
 
@@ -280,7 +280,9 @@ Hector's hand moves across the ground, until it finds Achilles' knee. **The fram
 > Don't you beg me, dog, by my knees, or by my parents. I wish I had it in me to cut you up and eat you raw, for what you've done. Nobody is going to keep the dogs off you. Not for twenty times the ransom. Not if Priam gave me your weight in gold.
 
 **AS HECTOR**
-> Yes. I knew I wouldn't move you. Your heart is iron. But think of me, on the day when Paris and Apollo kill you, brave as you are, here, at this gate.
+> Yes. I knew I wouldn't move you. Your heart is iron. But take care, or I will bring the wrath of the gods down on you, on the day when Paris and Apollo kill you, brave as you are, here, at this gate.
+
+**Keep the word "wrath".** It is the first word of the song (Episode 1, scene 2), Homer has it here too (22.358), and we say it nowhere in between.
 
 **NARRATOR**
 > And his soul went out of him, down to Hades, crying for the youth and the strength it was leaving.

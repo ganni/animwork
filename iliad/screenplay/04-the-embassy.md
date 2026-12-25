@@ -1,6 +1,6 @@
 # Episode 4: The embassy
 
-Books 8 to 10. Target 15:15, of which 0:45 in 3D.
+Books 8 to 10. Target 15:30, of which 0:45 in 3D.
 
 **On screen:** ЗЕВС Zeus · ДИОМЭД Diomedes · НЭСТОР Nestor · ХЭРА Hera · АФИНА Athena · ХЭКТОР Hector · АГАМЭМНОН Agamemnon · ОДИССЭЙ Odysseus · ИХ АЯКС Ajax · ФЭНИКС Phoenix · АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · ДОЛОН Dolon
 
@@ -97,7 +97,7 @@ Each gift has been painted in as he names it, Briseis standing in the row betwee
 
 ## 4. The lyre
 
-VASE · Il. 9.182-409 · 4:10
+VASE · Il. 9.182-409 · 4:25
 
 Night. Three men walk along the border, small, with the sea beside them, the way Chryses walked in Episode 1.
 
@@ -127,7 +127,7 @@ The fingers stop. Achilles puts the lyre down.
 
 As he talks, his own pictures come up behind him, scratched over the gifts: a bird at her nest, cities burning, a long row of nights. They come faster, and crowd him.
 
-**AS ACHILLES** (faster)
+**AS ACHILLES** (faster, then very fast and loud)
 > The others got their prizes, and they still have them. Mine he took, only mine, and he keeps her. Well, let him lie beside her, and enjoy it.
 >
 > Why are we here? For Helen, isn't it, with her lovely hair? So are the sons of Atreus the only men on earth who love their wives? Any man who is worth anything loves his own. I loved mine, with all my heart, though I won her with my spear.
@@ -138,10 +138,15 @@ As he talks, his own pictures come up behind him, scratched over the gifts: a bi
 
 Odysseus' cup stops, halfway to his mouth. Nobody told him that part. `[staging: the cup. The answer to what was left out is Homer's, 9.160 and 9.392]`
 
-**AS ACHILLES**
-> I hate his presents. I wouldn't take them if he gave me as many as there are grains of sand. You can steal cattle, and fat sheep. Tripods you can win, and horses. But a man's life, once it has gone out past his teeth, you can't steal that back, or win it.
+**AS ACHILLES** (loud)
+> I hate his gifts. I wouldn't take them if he gave me as many as there are grains of sand.
 
-He stops dead. Everything that was scratched behind him is gone. There is only clay, and the fire.
+The pictures stop coming. Then there is one more, slower than the others and smaller: an old man in an open hall, and an empty chair beside him. `[staging: the chair]`
+
+**AS ACHILLES** (slow and quiet)
+> My father will find me a wife, if I get home. I've wanted that often enough: to marry, and sit there, and enjoy what the old man has put together. You can steal cattle, and fat sheep. Tripods you can win, and horses. But a man's life, once it has gone out past his teeth, you can't steal that back, or win it.
+
+He stops dead. Everything that was scratched behind him goes, the old man and the empty chair last of all. There is only clay, and the fire.
 
 ---
 
@@ -156,7 +161,7 @@ He stops dead. Everything that was scratched behind him is gone. There is only c
 
 (silence) The fire. The hand on the string.
 
-**AS ACHILLES**
+**AS ACHILLES** (still quiet)
 > Tomorrow I'm putting my ships in the water. I could be home in three days.
 
 (silence) Nobody answers.

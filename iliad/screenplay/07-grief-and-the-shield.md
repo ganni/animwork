@@ -1,6 +1,6 @@
 # Episode 7: Grief and the shield
 
-Books 18 and 19. Target 15:40, of which 2:45 in 3D.
+Books 18 and 19. Target 15:50, of which 2:45 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АНТИЛОХ Antilochus · ТЭТИС Thetis · АФИНА Athena · ПОЛИДАМАС Polydamas · ХЭКТОР Hector · ПАТРОКЛ Patroclus · ХЭФАЙСТОС Hephaestus · АГАМЭМНОН Agamemnon · БРИСЭИС Briseis · КСАНТУС Xanthus, the horse
 
@@ -226,9 +226,12 @@ The hammer stops. A strap is fixed to the back.
 
 ## 8. The peace
 
-VASE · Il. 19.1-275 · 1:20
+VASE · Il. 19.1-275 · 1:25
 
 Card: **ХАЙЛААН XIX**, *Ахиллэс зэвсэглэв*. Dawn. Armour drops at Achilles' feet with a crash. His men turn their faces away. He doesn't.
+
+**NARRATOR**
+> The longer he looks at it, the angrier he gets, and he is glad.
 
 The ring of the army, as in Episode 1. Some of them are leaning on spears now, with bandages.
 
@@ -257,7 +260,7 @@ Achilles' hand stays where it is. The spears come down again, without a sound.
 
 ## 9. Briseis speaks
 
-VASE · Il. 19.282-339 · 1:30
+VASE · Il. 19.282-339 · 1:35
 
 The man lets go of her hand, and she goes on by herself. **The picture of Episode 1, scene 9, the other way round:** then she was walking away from this hut, and looked back, and now she is walking into it. She stops.
 
@@ -266,7 +269,7 @@ A bed, a sheet, a man's bare feet, turned toward the door.
 **AS BRISEIS**
 > Patroclus. You were alive when I went away.
 >
-> That's how it is with me, one thing after another. I saw my husband killed in front of our town, the man my father gave me to. And I had three brothers, from the same mother, and I loved them, and they all died. And you wouldn't even let me cry. You said you would make me Achilles' proper wife, and he would take me home in his ships, and there would be a wedding feast.
+> That's how it is with me, one thing after another. I saw my husband killed in front of our own walls, the man my father gave me to. And I had three brothers, from the same mother, and I loved them, and they all died. When Achilles took our city, and killed my husband, you wouldn't even let me cry. You said you would make me Achilles' proper wife, and he would take me home in his ships, and there would be a wedding feast.
 >
 > You were always kind.
 

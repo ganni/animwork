@@ -1,6 +1,6 @@
 # Episode 5: The wall falls
 
-Books 11 to 15. Target 12:25, of which 0:30 in 3D.
+Books 11 to 15. Target 13:05, of which 0:30 in 3D.
 
 **On screen:** ПАТРОКЛ Patroclus · АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · ДИОМЭД Diomedes · ОДИССЭЙ Odysseus · НЭСТОР Nestor · ХЭКТОР Hector · ПОЛИДАМАС Polydamas · САРПЭДОН Sarpedon · ГЛАВК Glaucus · ЗЕВС Zeus · ПОСЭЙДОН Poseidon · ХЭРА Hera · АФРОДИТА Aphrodite · ХИПНОС Sleep · АПОЛЛО Apollo · ИХ АЯКС Ajax
 
@@ -117,16 +117,24 @@ The snake slides away under the border.
 
 ## 6. The gate
 
-VASE · Il. 12.290-471 · 1:50
+VASE · Il. 12.290-471 · 2:20
 
 Two Lycians under the wall, with arrows going over them. They might be sitting at a table.
 
 **AS SARPEDON**
 > Glaucus, why is it that at home they honour us, you and me, above everybody else? Why do we get the best seats, and the best cuts of meat, and a cup that is never empty? Why do people look at us as if we were gods? And that land we have, down by the river, with the orchards and the wheat? It's so that when a day like this comes, we will be standing in front. So that some man at home can say: they eat well, our kings, and they drink the best wine there is, but they earn it.
->
+
+The two of them have grown while he talked, until their helmets touch the border. This is how big they are at home. Then he looks along the foot of the wall, at the men lying there, and he and Glaucus are the size of everybody else. `[staging: the size, the look]`
+
+**AS SARPEDON** (quieter)
 > My friend, if you and I could get away from this war, and then never grow old, and never die, I wouldn't fight in the front line, and I wouldn't send you there. But death is standing round us in ten thousand shapes, whatever we do, and nobody gets away from it. So let's go. Either we will give some man his glory, or he will give us ours.
 
 Two hands close on the top of the wall, and pull, and a whole length of it comes away.
+
+**NARRATOR**
+> Even so, neither side can move the other. They hang level, like the scales of a woman who spins for her living, with the wool on one side and the weight on the other, so that she can earn a little something for her children.
+
+She is there, scratched in the clay above the wall, very small, and the beam of her scales hangs level. (silence) It tips. `[staging: the tipping. In Homer it is level until Zeus gives Hector the glory, 12.436-437]`
 
 **NARRATOR**
 > At the gate Hector picks up a stone, broad at the bottom and sharp at the top, that the two best men in any town today could hardly lever onto a cart. He carries it as a shepherd carries one fleece, in one hand. He sets his feet apart.
@@ -212,14 +220,14 @@ The wounded man, the bowl, the root. Then the doorway, and Patroclus in it, blac
 
 ## 10. Fire
 
-VASE · Il. 15.592-746 · 1:10
+VASE · Il. 15.592-746 · 1:20
 
 **Return**, on that step. Ships from end to end of the panel. Under them, along the border, he is one small man, running, and he runs through the whole scene.
 
 **NARRATOR**
 > Ajax is striding from ship to ship, from one deck to the next, with a pike as long as six men, like a rider who gallops four horses down the road to town, and jumps from back to back, and people come out to stare.
 >
-> Hector gets his hand on one. It belonged to the first man who jumped ashore at Troy, who was the first to die there, and it never took him home.
+> Zeus is giving Hector all the honour there is today, because he has such a short life left. Hector gets his hand on one of the ships. It belonged to the first man who jumped ashore at Troy, who was the first to die there, and it never took him home.
 
 A hand, flat and black, on the curve of the hull.
 

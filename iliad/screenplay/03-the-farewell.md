@@ -1,6 +1,6 @@
 # Episode 3: Hector's farewell
 
-Books 6 and 7. Target 13:15, of which 4:00 in 3D.
+Books 6 and 7. Target 13:20, of which 4:00 in 3D.
 
 **On screen:** МЭНЭЛАЙ Menelaus · АГАМЭМНОН Agamemnon · ДИОМЭД Diomedes · ГЛАВК Glaucus · ХЭКТОР Hector · ХЭКУБА Hecuba · ПАРИС Paris · ХЭЛЭН Helen · АНДРОМАХЭ Andromache · АСТИАНАКС Astyanax · НЭСТОР Nestor · ИХ АЯКС Ajax · ПРИАМ Priam
 
@@ -92,7 +92,7 @@ A robe is lifted from the bottom of a chest, and shines there like a star. Then 
 
 ## 4. Paris at home
 
-VASE · Il. 6.312-368 · 1:20
+VASE · Il. 6.312-368 · 1:25
 
 The finest hall in Troy. Paris is bent over a breastplate that is already clean, with a cloth going round and round on it. Hector stands between the columns with his spear, too big for the room: his crest goes over the border.
 
@@ -105,7 +105,7 @@ The finest hall in Troy. Paris is bent over a breastplate that is already clean,
 Hector says nothing. The cloth goes on, round and round. Helen is among her women, her hands in her lap.
 
 **AS HELEN**
-> Brother. I wish a storm had picked me up the day I was born, bitch that I am, and dropped me in the sea. Or at least that I had a better man, one who could feel it when people are disgusted with him. Come in, and sit down.
+> Brother. I wish a storm had picked me up the day I was born, bitch that I am, and dropped me in the sea. Or at least that I had a better man, one who could feel it when people are disgusted with him. Come in, and sit down. You carry more of this than anybody, because of me, and because of the madness in Paris.
 
 Her head turns, and goes on turning, until a painted face looks straight out of the clay, at us. `[staging: the look]`
 
@@ -137,7 +137,7 @@ Andromache takes his hand. We are behind her, and what we watch is him, listenin
 **AS ANDROMACHE**
 > It's your own courage that's going to kill you. They will all come at you at once, one day, and then what will I have?
 >
-> Achilles killed my father. He burned him in his armour, and heaped up the earth over him, and there are elm trees round it now. I had seven brothers, and he killed all seven in one day, out with the cattle and the white sheep. My mother he sold, and she came home, and died. So you're my father now, Hector, and my mother, and my brother, and you're my husband. Stay here, on the wall. Put the men by the fig tree, where it's easy to climb. Don't make him an orphan.
+> Achilles took our city, and killed my father. He burned him in his armour, and heaped up the earth over him, and there are elm trees round it now. I had seven brothers, and he killed all seven in one day, out with the cattle and the white sheep. My mother he sold, and she came home, and died. So you're my father now, Hector, and my mother, and my brother, and you're my husband. Stay here, on the wall. Put the men by the fig tree, where it's easy to climb. Don't make him an orphan.
 
 Past her, through the gate: the plain, the smoke, the fires of the camp. He is looking at it.
 
@@ -196,12 +196,12 @@ Card: **ХАЙЛААН VII**, *Хэктор, Их Аякс хоёрын тула
 >
 > You will make him a mound, beside the Hellespont. And some day a man will sail past it, over the dark sea, in some other time, and he will say: there's somebody buried there who died long ago, and it was Hector who killed him. And so my name will never die.
 
-The vase turns. A tiny ship, a tiny mound, and far too much sea. Then back, to rows of Achaeans looking at the ground.
+The vase turns. A tiny ship, a tiny mound, and far too much sea. Then back. Hector has grown, and stands a head taller than his own army. Opposite him the rows of Achaeans are looking at the ground, and getting smaller. `[staging: the size]`
 
 **NARRATOR**
 > Nobody says a word. They are ashamed to refuse, and afraid to accept.
 
-Old Nestor gets to his feet and shames them. Nine men stand up. Their marks go into a helmet, and it is shaken, and one jumps out: a tower.
+Old Nestor gets to his feet and shames them. Nine men stand up, and are their own size again. Their marks go into a helmet, and it is shaken, and one jumps out: a tower.
 
 **NARRATOR**
 > It's Ajax, and he comes out smiling, with that terrible face, taking great long steps, behind a shield like a city wall, seven hides thick, and Hector's heart is pounding, but he can't go back now, because he was the one who asked for it.

@@ -1,6 +1,6 @@
 # Episode 2: The duel and the broken truce
 
-Books 3 to 5. Target 12:45, of which 0:55 in 3D.
+Books 3 to 5. Target 12:50, of which 0:55 in 3D.
 
 **On screen:** ХЭЛЭН Helen · ПАРИС Paris · МЭНЭЛАЙ Menelaus · ХЭКТОР Hector · ИРИС Iris · ПРИАМ Priam · ОДИССЭЙ Odysseus · ИХ АЯКС Ajax · АГАМЭМНОН Agamemnon · АФРОДИТА Aphrodite · ЗЕВС Zeus · ХЭРА Hera · АФИНА Athena · ПАНДАР Pandarus · ДИОМЭД Diomedes · ЭНЭЙ Aeneas · АПОЛЛО Apollo
 
@@ -25,7 +25,7 @@ We see her from behind. Her hand stops at the edge of the work, where the thread
 
 ## 2. One man for all
 
-VASE · Il. 3.1-120 · 1:25
+VASE · Il. 3.1-120 · 1:30
 
 **Return.** The woven men turn black, and the purple turns to clay. Card: **ХАЙЛААН III**, *Мэнэлай, Парис хоёрын тулаан*. Two armies close in round the curve. One is all open mouths. The other is all closed ones.
 
@@ -36,6 +36,8 @@ VASE · Il. 3.1-120 · 1:25
 
 **AS HECTOR**
 > Beautiful Paris. I wish you had never been born. You were brave enough to sail across the sea and carry off a soldier's wife, and you can't wait here and find out what sort of man he is? If we weren't cowards ourselves, we would have put you under a heap of stones.
+
+Paris has got smaller, a little with every sentence, and has to look up at his brother now. He smiles. `[staging: the size]`
 
 **AS PARIS** (pleasantly)
 > Yes, that's fair. Only don't blame me for being handsome, nobody chooses that. Sit them all down, and I will fight him, and whoever wins can take Helen home. The rest of you swear to be friends.
