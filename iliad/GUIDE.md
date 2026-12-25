@@ -166,4 +166,4 @@ Timing follows Episode 1 as it was recorded: the narrator reads about twelve cha
 
 ## How we work
 
-In `CLAUDE.md`, beside this file: the order of work for an episode and for a scene, the questions and checks before anything is shown, 3D, and working in several sessions.
+In `CLAUDE.md`, beside this file: the order of work for an episode and for a scene, and 3D. In the project's own `../CLAUDE.md`, for every film: the questions and checks before anything is shown, the fresh viewer, rendering, and working in several sessions.
