@@ -185,10 +185,12 @@ He picks up the helmet. She goes, and turns, and goes, and turns.
 
 VASE · Il. 6.497-7.16 · 1:00
 
-**Return**, on Hector's house: two columns, women at their wool, and a bed that is made. Andromache comes in. They look up at her, and one after another they come and stand round the bed, and their hands go up to their heads, as the old vases show a funeral. Hers go up last. Nobody is lying on the bed. `[staging: the empty bed. The mourning is Homer's, 6.498-502]`
+**Return**, on Hector's house: two columns, women at their wool, and a high bed that is made, with two cushions. Andromache comes in, and behind her the nurse, with the boy on her arm. The women look up at her. They put down the wool, and one after another they come and stand at the foot of the bed, and their hands go up to their heads, as the old vases show a funeral. The youngest hides her face in hers. Nobody is lying on the bed. `[staging: the empty bed, and all that is done at it. The mourning is Homer's, 6.498-502, and so is the nurse who carries the boy, 6.400. The picture is drawn: test/bed]`
 
 **NARRATOR**
 > When she comes into the house, and the women see her, they all begin to cry, and they mourn for Hector, in his own home, while he is still alive.
+
+Andromache stands at the head of the bed. One hand goes up to her head. The other she lays on his cushion, where his head would be. Behind her the boy has got hold of her veil, and pulls at it. Then that hand goes up too, last of all.
 
 (silence)
 
