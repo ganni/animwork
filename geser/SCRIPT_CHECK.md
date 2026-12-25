@@ -107,7 +107,7 @@ This is where the viewer gave up on him: "Geser punishes Rogmo. What did she do?
 | **New** | Rogmo at the cave. Arlan coaxes the demon. Rogmo fights and is taken, before the heroes fall. She gives the soul to the hawk. The eyelash and the tears. The brother's plea. The three queens. Tsoton is spared |
 | **Longer** | 6.1, 6.8, 8.2, 8.8, 9.4 |
 | **Could be cut, only noted** | Chapter V from five scenes to two (the weeping city; the trials with his song, and "three years"), 6.3 with 6.4, 7.5, 12.2 (it repeats 0.1) |
-| **The same in the second version, only noted** (its numbers) | Chapter XIII first (m1 to m3: it explains what the story has already said). Then e6 to e9 (four small endings in a row), f11, g19, i4, j5 to j7 (the heads that grow back) |
+| **The same in the second version, only noted** (its numbers) | e6 to e9 first (four small endings in a row), then f11, f12, g19, i4, j5 to j7 (the heads that grow back), k13. Chapter XIII no longer: it explained the story, now it is Geser's sleepless night |
 
 **Aju** is the lightest of the three, and good company. Geser shoots at a deer and misses, she hits it: "I let you shoot first, because you are a man" (L1182). He kneels to thank her for his life: "Does a man bow to his wife?" (L1173). One of the two would do for her.
 
