@@ -65,6 +65,5 @@ node iliad/ep2/build.mjs --join                # renders/iliad/ep2/ep2_rough_v2.
 ```
 
 - The boards need only this repository, Playwright or Chrome, ffmpeg, and the narration's `renders/iliad/ep2/voice/s*.json` (not in git). `kit_here.js` stands in for the parts of the kit in `bookish` that they use. Letters need `FONTS`, a folder with `Forum.ttf` and `AlegreyaSans.ttf`.
-- `voice.mjs` learns `--ep=2` with the commits that are still on Suren's Mac.
 - Without the narration's `.wav`, `--join` burns the words into the picture and the film is silent.
 - Shared with Episode 1: `ep1/boardkit.js` (how a board is written). Episode 1's boards were compared before and after they were taken apart: 1, 6, 9, 10, 11, 13 and 15 draw the same picture; 2, 8, 12 and 14 need the real kit and have not been compared.
