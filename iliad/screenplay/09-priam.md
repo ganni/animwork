@@ -1,8 +1,8 @@
 # Episode 9: Priam
 
-Books 23 and 24. Target 21:50, of which 8:00 in 3D.
+Books 23 and 24. Target 22:05, of which 8:00 in 3D.
 
-**On screen:** АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · АНТИЛОХ Antilochus · МЭНЭЛАЙ Menelaus · НЭСТОР Nestor · АГАМЭМНОН Agamemnon · АПОЛЛО Apollo · ЗЕВС Zeus · ТЭТИС Thetis · ИРИС Iris · ПРИАМ Priam · ХЭКУБА Hecuba · ХЭРМЭС Hermes · АНДРОМАХЭ Andromache · ХЭЛЭН Helen · ХЭКТОР Hector
+**On screen:** АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · АНТИЛОХ Antilochus · МЭНЭЛАЙ Menelaus · НЭСТОР Nestor · АГАМЭМНОН Agamemnon · АПОЛЛО Apollo · ХЭРА Hera · АФИНА Athena · АФРОДИТА Aphrodite · ЗЕВС Zeus · ТЭТИС Thetis · ИРИС Iris · ПАРИС Paris · ПРИАМ Priam · ХЭКУБА Hecuba · ХЭРМЭС Hermes · АНДРОМАХЭ Andromache · ХЭЛЭН Helen · ХЭКТОР Hector
 
 ---
 
@@ -105,7 +105,7 @@ A herald carries it over. The two of them look at each other across the ring, an
 
 ## 4. The twelfth morning
 
-VASE · Il. 24.1-140 · 2:00
+VASE · Il. 24.1-140 · 2:15
 
 Card: **ХАЙЛААН XXIV**, *Эцгийн гуйлт*. Night. The ring is empty. One man lies awake, on his side, on his back, on his face.
 
@@ -119,6 +119,13 @@ The chariot, going round, and the sun, coming up, and the chariot. The body is w
 
 **AS APOLLO** (to the gods)
 > You are cruel, all of you. Did Hector never burn anything for you? Other men have lost somebody, somebody closer than this, a brother, or a son. And they cry, and then they stop, because the Fates gave mortal men a heart that can bear things. This man has killed pity. It is only earth now, what he is hurting. It can't feel it.
+
+Hera hasn't turned her head. Behind her, scratched in the clay and small, a young man stands among his sheep, with three goddesses in front of him: Hera, Athena, Aphrodite. He is looking at the last one. `[staging: the picture]`
+
+**NARRATOR**
+> Hera isn't sorry for anyone in Troy. Paris once had to choose between her, and Athena, and Aphrodite, and he chose Aphrodite, who gave him what he wanted. That's all they ever did to Hera.
+
+**This is the answer to Zeus' question in Episode 2, scene 6,** in his own words: "What did they ever do to you, Priam and his children?" Homer keeps it back until here, and tells it in one sentence (24.25-30). No golden apple: that is not in the poem.
 
 A woman in a dark veil takes the seat beside Zeus. It is where she knelt in Episode 1, and he turns to her this time before she has touched him.
 

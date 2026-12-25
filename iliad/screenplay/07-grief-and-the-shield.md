@@ -1,6 +1,6 @@
 # Episode 7: Grief and the shield
 
-Books 18 and 19. Target 15:50, of which 2:45 in 3D.
+Books 18 and 19. Target 16:00, of which 2:45 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АНТИЛОХ Antilochus · ТЭТИС Thetis · АФИНА Athena · ПОЛИДАМАС Polydamas · ХЭКТОР Hector · ПАТРОКЛ Patroclus · ХЭФАЙСТОС Hephaestus · АГАМЭМНОН Agamemnon · БРИСЭИС Briseis · КСАНТУС Xanthus, the horse
 
@@ -87,14 +87,17 @@ The mist goes out over the water. The wave it leaves runs up to his hand.
 
 ## 3. The voice
 
-VASE · Il. 18.148-242 · 1:30
+VASE · Il. 18.148-242, with 17.125-127 · 1:40
 
 **Return**, on his back. Card: **ХАЙЛААН XVIII**, *Ахиллэсийн бамбай*. The body, with hands on it from both sides. Hector has it by the feet.
+
+**NARRATOR**
+> They are still fighting over Patroclus. Hector wants his head, to set up on the wall of Troy, and the dogs can have the rest.
 
 Achilles walks to the trench, empty-handed, the only figure on the vase with no armour. Athena lays the aegis on his shoulders.
 
 **NARRATOR**
-> He has nothing to fight in. So he goes out to the trench as he is, and stands there, and Athena puts a golden cloud round his head, and lights it. You know how it is when there's a town on an island, far off, with enemies all round it, and they have been fighting from the walls the whole day, and then the sun goes down, and you see the fires, one after another, and the glow going up, so that somebody, somewhere, might see it, and come with ships. The light goes up from his head like that.
+> Achilles has nothing to fight in. So he goes out to the trench as he is, and stands there, and Athena puts a golden cloud round his head, and lights it. You know how it is when there's a town on an island, far off, with enemies all round it, and they have been fighting from the walls the whole day, and then the sun goes down, and you see the fires, one after another, and the glow going up, so that somebody, somewhere, might see it, and come with ships. The light goes up from his head like that.
 
 Flame in added white, as high as the panel. He opens his mouth.
 

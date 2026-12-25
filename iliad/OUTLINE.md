@@ -1,6 +1,6 @@
 # The Iliad: outline
 
-Nine episodes, 145:31 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 146:26 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D | Where it leaves the vase |
 |---|---|---|---|---|---|
@@ -10,9 +10,9 @@ Nine episodes, 145:31 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md
 | 4 | The embassy | 8-10 | 15:55 | 0:45 | "There are two roads to my death" |
 | 5 | The wall falls | 11-15 | 13:05 | 0:30 | Patroclus in the doorway |
 | 6 | Patroclus | 16-17 | 14:05 | 1:35 | He puts on the armour, and Achilles prays |
-| 7 | Grief and the shield | 18-19 | 15:50 | 2:45 | The news, and "Then let me die now" |
-| 8 | The death of Hector | 20-22 | 20:20 | 3:15 | "Nobody", and the bath |
-| 9 | Priam | 23-24 | 21:50 | 8:00 | Priam in the hut |
+| 7 | Grief and the shield | 18-19 | 16:00 | 2:45 | The news, and "Then let me die now" |
+| 8 | The death of Hector | 20-22 | 20:50 | 3:15 | "Nobody", and the bath |
+| 9 | Priam | 23-24 | 22:05 | 8:00 | Priam in the hut |
 
 Episode 1 is as long as its cut (v20). The others are worked out from it: the narrator's real pace, the least time the pictures and silences need, and more for the moments in 3D. Length is no limit (the user, 2026-12-24): the aim is the best version, not the shortest. They need checking again against the Mongolian narration.
 
@@ -139,7 +139,7 @@ From Scene 5 on, the hut where Patroclus is nursing the wounded man is painted i
 |---|---|---|---|---|
 | 1 | The news | 3D | 18.1-34 | 1:00 |
 | 2 | The choice. "Then let me die now" | 3D, vase, 3D | 18.35-147 | 2:30 |
-| 3 | The voice. Three shouts at the trench | Vase | 18.148-242 | 1:30 |
+| 3 | The voice. What Hector wants to do with the body, and three shouts at the trench | Vase | 18.148-242, with 17.125-127 | 1:40 |
 | 4 | The advice. Polydamas is right, and nobody listens | Vase | 18.243-313 | 1:20 |
 | 5 | The promise. Achilles' hands on his friend's chest | Vase | 18.314-355 | 1:00 |
 | 6 | The forge | Vase | 18.369-477 | 1:00 |
@@ -158,7 +158,7 @@ Scene 2 is made as Scene 10 of Episode 1 was, on the same beach: he sees his mot
 |---|---|---|---|---|
 | 1 | The gods come down. The youngest of Priam's sons | Vase | 20.1-75, 20.407-454 | 1:30 |
 | 2 | Lycaon. "So, friend, you die too" | Vase | 21.1-135 | 2:20 |
-| 3 | The river against him, then fire against water | Vase | 21.211-382 | 1:40 |
+| 3 | The river against him, then fire against water. Apollo won't fight over people, who are like leaves | Vase | 21.211-382, 21.385-390, 21.435-469, 21.515-517 | 2:10 |
 | 4 | One man stays out | Vase | 21.520-22.24 | 0:45 |
 | 5 | The wall. Father, mother, and Hector arguing with himself | Vase | 22.25-130 | 2:50 |
 | 6 | Three times round | Vase | 22.131-213 | 2:05 |
@@ -168,7 +168,7 @@ Scene 2 is made as Scene 10 of Episode 1 was, on the same beach: he sees his mot
 | 10 | The dust. They sing, and Achilles thinks of Patroclus | Vase | 22.367-436 | 2:05 |
 | 11 | The bath | 3D | 22.437-515 | 2:30 |
 
-Left out: Achilles against Aeneas (20.75-352).
+Left out: Achilles against Aeneas (20.75-352), and the gods' fight among themselves blow by blow (21.391-433, 21.470-513), which gets one sentence in Scene 3.
 
 ## Episode 9: Priam
 
@@ -179,7 +179,7 @@ Left out: Achilles against Aeneas (20.75-352).
 | 1 | Smoke. Patroclus in a dream | Vase | 23.54-107 | 1:45 |
 | 2 | The pyre, the hair, the twelve | Vase | 23.108-257 | 1:15 |
 | 3 | The games. Achilles gives the prizes, and smiles once | Vase | 23.257-897 | 1:45 |
-| 4 | The twelfth morning. The gods have had enough, and Zeus keeps his word to Thetis | Vase | 24.1-140 | 2:00 |
+| 4 | The twelfth morning. The gods have had enough, all but Hera, and we hear why. Zeus keeps his word to Thetis | Vase | 24.1-140 | 2:15 |
 | 5 | The road. Priam, Hecuba, Hermes | Vase | 24.141-467 | 2:55 |
 | 6 | The hut | 3D | 24.468-676 | 8:00 |
 | 7 | Before dawn. Cassandra sees him first | Vase | 24.677-718 | 0:55 |

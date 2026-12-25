@@ -143,6 +143,8 @@ Vase emblems are the ones already in the panels.
 - **Words that return.** "Wrath" is said in two places only, so that it is noticed: it is the first word of the song (1), and Hector's last threat to Achilles (8). Everywhere else we use other words. "A short life" is Achilles' (1) and Hector's (5), and both times honour is what Zeus gives for it. "Madness" is in Paris (3) and was in Agamemnon (4 and 7). In Mongolian too, each needs one word of its own.
 - **The scales.** Zeus weighs the two armies (4), and Hector and Achilles (8). Between them a woman weighs wool, to feed her children (5).
 - **The chest his mother packed.** Patroclus lays the cloaks in it for the journey home, and takes them out again (4). Achilles takes his cup out of it, and prays for Patroclus (6). In Homer it is only in 16.221.
+- **Leaves.** Painted ones come down past Glaucus (3), burnt ones past Apollo (8), and both say "People are like leaves", word for word. Translate it identically.
+- **A question left open.** "What did they ever do to you?", Zeus asks Hera (2), and she doesn't say. The narrator tells us in Episode 9, scene 4: "That's all they ever did to Hera." In Mongolian too, the answer uses the words of the question.
 - **The shore.** Chryses walks it, then Achilles. Every grief in the Achaean camp goes to the edge of the water.
 - **Fire.** Plague pyres (1), the Trojans' watch fires (4), the burning ship (6), the flame over Achilles' head (7), Patroclus' pyre and Hector's (9).
 - **The helmet.** Taken off for a child (3). Knocked off Patroclus into the dust (6). On Hector's head when Achilles looks for the gap (8).

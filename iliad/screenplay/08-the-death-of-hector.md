@@ -1,8 +1,8 @@
 # Episode 8: The death of Hector
 
-Books 20 to 22. Target 20:20, of which 3:15 in 3D.
+Books 20 to 22. Target 20:50, of which 3:15 in 3D.
 
-**On screen:** ЗЕВС Zeus · АХИЛЛЭС Achilles · ХЭКТОР Hector · АПОЛЛО Apollo · ЛИКАОН Lycaon · СКАМАНДР Scamander · ХЭФАЙСТОС Hephaestus · ПРИАМ Priam · ХЭКУБА Hecuba · АФИНА Athena · ДЭЙФОБ Deiphobus · АНДРОМАХЭ Andromache
+**On screen:** ЗЕВС Zeus · АХИЛЛЭС Achilles · ХЭКТОР Hector · АПОЛЛО Apollo · ЛИКАОН Lycaon · СКАМАНДР Scamander · ХЭФАЙСТОС Hephaestus · ПОСЭЙДОН Poseidon · ПРИАМ Priam · ХЭКУБА Hecuba · АФИНА Athena · ДЭЙФОБ Deiphobus · АНДРОМАХЭ Andromache
 
 ---
 
@@ -73,7 +73,7 @@ The sword. The river takes him, and turns him over once, and carries him away ro
 
 ## 3. The river
 
-VASE · Il. 21.211-382 · 1:40
+VASE · Il. 21.211-382, 21.385-390, 21.435-469, 21.515-517 · 2:10
 
 The water stands up. There is a face in it.
 
@@ -98,7 +98,20 @@ From the other side of the vase, fire. The elms catch, and the willows, and the 
 **NARRATOR**
 > Then Hera sends her son, with all his fire, and the eels and the fishes go leaping about in the pools, and the water boils like a pot with fat in it, and the river swears never to help Troy again, not even on the day when all of Troy is burning.
 
-Steam. Then an ordinary river, low, and brown.
+Steam. Then an ordinary river, low, and brown. The last burnt leaves of the elms are still coming down. `[staging: the leaves]` Above it, on the rim, gods are pulling at each other. Two of them stand apart, one on each side of the river: Poseidon, with his fists up, and Apollo, whose bow is still on his shoulder.
+
+**NARRATOR**
+> The gods are at it too, by now, throwing stones, and boxing ears, and Zeus sits up there and laughs. And Poseidon would like a fight with Apollo.
+
+**AS APOLLO**
+> Fight you, over people? People are like leaves. They come up green, and eat what the earth gives them, and then they wither. Let them do their own fighting.
+
+**Keep "People are like leaves" word for word.** Glaucus says it in Episode 3, scene 2, and the leaves come down here as they did there.
+
+A leaf settles on the water, and goes off with it. Apollo has turned away.
+
+**NARRATOR**
+> But he's worried about that wall, all the same, and he goes into Troy.
 
 ---
 
