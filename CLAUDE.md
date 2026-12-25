@@ -42,6 +42,7 @@ Whoever made a film can't see what is missing in it. So a helper agent that know
 
 - One session edits a file at a time. Ask before touching what another has changed and not committed.
 - Commit and push when the user says so, each session its own files. After a finished step, remind them of what isn't pushed.
+- A commit's subject starts with its film, and the episode if it is about just one: `iliad ep1: Draw a new herd for scene 6`, `jangar: Draw Sanal carrying his horse`. The 3D farewell is `farewell:`, what serves every film is `all:`. Up to 60 characters. Work on two films is two commits.
 - Videos, sound, `renders/` and the `.blend` files are not in git: they belong on an external drive. The disk is small, so frames are deleted once the film is made.
 
 ## This page
