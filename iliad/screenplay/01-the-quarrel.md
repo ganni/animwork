@@ -245,7 +245,7 @@ Nestor rises, white-haired, a hand out to each of them.
 > Yes, old man, quite right. But he wants to give orders to me!
 
 **AS ACHILLES** (to all of them, quietly)
-> I won't fight you for the girl. You gave her to me, all of you, and you have taken her back.
+> I won't fight you for Briseis. You gave her to me, all of you, and you have taken her back.
 
 The men look down. (silence)
 
