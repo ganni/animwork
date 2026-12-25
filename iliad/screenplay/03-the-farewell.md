@@ -102,7 +102,7 @@ A robe is lifted from the bottom of a chest, and shines there like a star. Then 
 
 VASE · Il. 6.312-368 · 1:35
 
-The finest hall in Troy. Paris is bent over a breastplate that is already clean, with a cloth going round and round on it. Hector stands between the columns with his spear, his hands still red, too big for the room: his crest goes over the border. Helen sits among her women, with her hands in her lap. She has seen his.
+The finest hall in Troy. Paris is bent over a breastplate that is already clean, with a cloth going round and round on it. Hector stands between the columns with his spear, his hands still red, too big for the room: his crest goes over the border. Helen sits among her women. They are at their wool, one of them spinning, and her own hands lie in her lap. She has seen his. `[staging: the spinning. In Homer Helen gives her women their work, 6.323-324]`
 
 **AS HECTOR**
 > What are you doing in here? They are dying out there, round the walls, and it's for you.
@@ -110,7 +110,7 @@ The finest hall in Troy. Paris is bent over a breastplate that is already clean,
 **AS PARIS**
 > Yes, Hector, that's fair. I just wanted to sit and be sad for a while. She has been saying the same thing, and I think she's right. You go on, and I'll catch you up.
 
-Hector says nothing. Helen lifts one finger, and a girl gets up and brings him a basin. He leans the spear on a column, and holds out his hands, and the girl pours. The water goes red. Beside him the cloth goes on, round and round, on the clean bronze. `[staging: the basin. In Homer his hands are too bloody to pray with, 6.266-268, and nobody says when he washes them. In scene 5 he prays to Zeus]`
+Hector says nothing. Helen lifts one finger, and a girl gets up and brings him a basin. He leans the spear on a column, and holds out his hands, and the girl pours. The water comes clear out of the jug, and falls red from his hands. Behind him the cloth goes on, round and round, on the clean bronze. `[staging: the basin. In Homer his hands are too bloody to pray with, 6.266-268, and nobody says when he washes them. In scene 5 he prays to Zeus. The picture is drawn: test/ep3]`
 
 **AS HELEN**
 > Brother. I wish a storm had picked me up the day I was born, bitch that I am, and dropped me in the sea. Or at least that I had a better man, one who could feel it when people are disgusted with him. Sit down, for a little while. You carry more of this than anybody, because of me, and because of the madness in Paris.
@@ -210,10 +210,10 @@ Hector looks at him. Then they go out together.
 
 VASE · Il. 7.17-282 · 2:20
 
-Card: **ХАЙЛААН VII**, *Хэктор, Их Аякс хоёрын тулаан*. An oak tree on the plain. Two vultures come down and settle in it, side by side, and beside them stand the names АПОЛЛО and АФИНА. (The vultures are Homer's, 7.58-61.) Below them the two armies are still killing each other. A man has his mouth close to Hector's ear, and his eyes are on the tree.
+Card: **ХАЙЛААН VII**, *Хэктор, Их Аякс хоёрын тулаан*. An oak tree on the plain. Two vultures come down and settle in it, side by side, and beside them stand the names АПОЛЛО and АФИНА. (The vultures are Homer's, 7.58-61.) Only their eyes and their claws shine, as the gods' metal does. Below them the two armies are still killing each other. Under the tree lie two dead men, one from each side, and the birds look down. A man has his mouth close to Hector's ear, and his eyes are on the tree. `[staging: the dead men. The picture is drawn: test/ep3]`
 
 **NARRATOR**
-> Even Athena has had enough killing for one day. She and Apollo sit down in an oak tree, like two vultures, to see what happens. And Hector's brother, the one who can hear the gods, tells him: stop the battle, and let one man fight you instead.
+> Even Athena has had enough killing for one day. She and Apollo sit down in an oak tree, like two vultures, and enjoy the sight of all those men. And Hector's brother, the one who can hear the gods, tells him: stop the battle, and let one man fight you instead.
 
 Hector walks out in front, holding his spear by the middle, and pushes his own men back with it. They sit down, and on the other side the Achaeans sit down too. `[staging: left out on purpose: in Homer the brother also promises him that he won't die today, 7.52. Then nobody would be afraid for him]`
 

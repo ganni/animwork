@@ -1,0 +1,22 @@
+// Episode 3, scene 4, "Paris at home": the basin. A SKETCH, one picture. The hands are the picture: Hector's, red, held out; Paris', on a breastplate that is already clean; Helen's, in her lap.
+// Il. 6.313-331: the finest house in Troy, Paris busy with his armour, Helen among her women; the spear of eleven cubits, 6.319. That his hands are too bloody to pray: 6.266-268. The basin is ours [staging].
+//   t 0: the whole room   1: the hands, from close by
+const W = 528, pillar = (x) => '<g transform="translate(' + x + ' 0)">' + fill('M-12 -10 L-9.4 -318 H9.4 L12 -10 Z', 'white', INK) + line('M-5.4 -12 L-4.4 -314 M0 -12 V-314 M5.4 -12 L4.4 -314', 1.1) + fill('M-17 -10 H17 V0 H-17 Z') + fill('M-10 -318 H10 L20 -332 H-20 Z', 'red', INK) + fill('M-22 -342 H22 V-332 H-22 Z') + '</g>';      // (the hall of test/bed/bed.js)
+const beam = () => { let s = line('M' + -(W + 40) + ' -345 H' + (W + 40), 5) + line('M' + -(W + 40) + ' -375 H' + (W + 40), 4); for (let i = 0, x; i <= 24; i++) x = (W + 20) * (i / 12 - 1), s += '<circle class="' + (i % 2 ? 'glaze' : 'red') + '" cx="' + n1(x) + '" cy="-360" r="10"/><circle cx="' + n1(x) + '" cy="-360" r="5" class="clay-line" stroke-width="1.3" style="fill:none"/>'; return s; };
+// a wide cone on three legs, with two rings to carry it; the water in it is red
+const basin = () => line('M-20 -66 L-30 0 M20 -66 L30 0 M0 -62 V0', 5.4) + line('M-26 -28 H26', 2.4) + [-31, 0, 31].map((x) => fill('M' + (x - 6) + ' 0 C' + (x - 6) + ' -7 ' + (x + 6) + ' -7 ' + (x + 6) + ' 0 Z')).join('') + [-1, 1].map((k) => '<circle cx="' + 47 * k + '" cy="-88" r="7.4" style="fill:none;stroke:var(--ground);stroke-width:3.4"/>').join('') +
+  fill('M-43 -98 H43 C36 -76 22 -62 12 -58 H-12 C-22 -62 -36 -76 -43 -98 Z', 'white', INK) + line('M-37 -86 H37 M-30 -76 H30', 1.3) + line(Array.from({ length: 9 }, (_, i) => 'M' + (-32 + i * 8) + ' -84 l4 5 l4 -5').join(''), 1.2, 'red-line') + '<ellipse cx="0" cy="-98" rx="43" ry="5.6" class="white" style="' + INK + '"/><ellipse cx="0" cy="-97.6" rx="38" ry="4" class="red"/>';
+// clean from the jug to his hands, red from his hands to the basin
+const water = () => { const d = 'M12 -194 C4 -195 -1 -184 -1 -156'; return line(d, 8.6) + line(d, 5.6, 'white-line') + line('M7 -191 C3 -188 0 -178 0.4 -162', 1.1) + line('M-8 -157 q-5 -2 -7 -7 M6 -156 q5 -3 6 -8', 2.6, 'white-line'); }, runs = () =>
+  [['M-20 -146 C-17 -132 -22 -110 -18 -91', 3], ['M-10 -146 C-7 -128 -12 -108 -8 -91', 4.4], ['M1 -144 C5 -126 0 -106 4 -91', 3.8], ['M12 -138 C15 -122 11 -106 14 -91', 3]].map(([d, w]) => line(d, w, 'red-line')).join('') + [[-30, -122], [-27, -104], [21, -121], [25, -105]].map(([x, y]) => fill('M' + x + ' ' + (y - 5) + ' q4 5 0 8 q-4 -3 0 -8 Z', 'red')).join('');
+const spear = () => '<g transform="rotate(-8.6)">' + line('M0 0 V-300', 9.4, 'clay-line') + line('M0 0 V-300', 6) + fill('M0 -344 C7.6 -330 7.6 -314 3.4 -299 H-3.4 C-7.6 -314 -7.6 -330 0 -344 Z', 'glaze', RIM) + line('M0 -338 V-302', 1.1, 'clay-line') + line('M-4 -294 h8 M-4 -289 h8', 2.4, 'white-line') + '</g>';
+const basket = () => fill('M-15 0 C-17 -22 -20 -40 -28 -56 H28 C20 -40 17 -22 15 0 Z', 'white', INK) + line('M-25 -48 H25 M-21.6 -37 H21.6 M-18 -14 H18', 1.4) + line('M-20 -36 l5 10 l5 -10 l5 10 l5 -10 l5 10 l5 -10 l5 10 l5 -10', 1.5, 'red-line') + [[-14, -60, 11], [2, -64, 13], [16, -59, 10]].map(([x, y, r]) => '<circle class="red" cx="' + x + '" cy="' + y + '" r="' + r + '" style="' + INK + '"/>' + line('M' + (x - r * 0.6) + ' ' + (y - 2) + ' q' + n1(r * 0.6) + ' -7 ' + n1(r * 1.2) + ' 0', 1.1)).join('');
+
+const HE = -84, BIG = 1.28, BA = 50, P = window.PEOPLE;
+sketch('basin', [[1.62, 0, 520], [3.3, 36, 556]], () => [
+  { k: 'hall', u: 0, s: 1, svg: beam() + pillar(-W) + pillar(W) }, { k: 'spr', u: -452, s: 1, svg: spear() },
+  { k: 'par', u: -346, s: 1.04, svg: P.polishing() },
+  { k: 'run', u: BA, s: 1, svg: runs() }, { k: 'hec', u: HE, s: BIG, svg: P.washing() }, { k: 'bas', u: BA - 6, s: 0.92, svg: basin() }, { k: 'gir', u: 168, s: 1.16, flip: true, svg: P.pourer() }, { k: 'wat', u: BA, s: 1, svg: water() },
+  { k: 'spi', u: 462, s: 0.98, flip: true, svg: P.spinner() }, { k: 'bsk', u: 505, s: 0.74, svg: basket() }, { k: 'hel', u: 326, s: 1.02, flip: true, svg: P.helenSits() },
+  { k: 'ip', u: -330, y: 391, s: 0.92, svg: V.inscrW('ПАРИС', true) }, { k: 'ih', u: 92, y: 391, s: 0.92, svg: V.inscrW('ХЭКТОР', true) }, { k: 'il', u: 330, y: 391, s: 0.92, svg: V.inscrW('ХЭЛЭН', true) },
+]);

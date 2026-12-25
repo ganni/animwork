@@ -29,15 +29,15 @@
     nurse: () => ['', AGE + wavy(GREY, 'glaze-line') + kerchief('red')],
   };
   const SHAPE = { first: [1, 'glaze', 17, 34, 12], cloth: [0.97, 'red', 18, 35, 6], girl: [0.83, 'white', 16, 30, 18], nurse: [0.95, 'glaze', 21, 37, 13] };       // [size, gown, waist, hem, how far she bows her head]
-  // o.arms: where her elbows are, as in onHead; o.far, o.near: other arms than those on her head
+  // o.arms: where her elbows are, as in onHead; o.far, o.near: other arms than those on her head; o.calm: she doesn't cry; o.tilt: how far she bows her head
   P.mourner = (name, o = {}) => {
     O = o; try {
-      const [k, c, wa, hem, tilt] = SHAPE[name], g = gown(c, wa, hem, 23), l = ln(c), dark = c !== 'white', [under, over] = maidOf[name](tilt), { near, far } = onHead([4, -214], tilt, 1.06, o.arms);
+      const [k, c, wa, hem, bows] = SHAPE[name], tilt = o.tilt ?? bows, g = gown(c, wa, hem, 23), l = ln(c), dark = c !== 'white', [under, over] = maidOf[name](tilt), { near, far } = onHead([4, -214], tilt, 1.06, o.arms);
       const inside = [[-6, -178], [8, -178], [-5, -160], [7, -160]].map(([x, y]) => rosette(x, y, 3.2, dark ? 'white' : 'red')).join('');
       const skirt = name === 'first' ? [-118, -98, -78, -58, -40].map((y) => '<path class="white" d="M' + f1(g.X(0.1, y)) + ' ' + (y - 6) + ' l4.6 6 l-4.6 6 l-4.6 -6 Z"/>').join('') : name === 'cloth' ? [-112, -84, -56].flatMap((y, r) => [-0.55, 0.05, 0.62].map((q) => rosette(g.X(q + (r % 2 ? 0.12 : 0), y), y, 3.2, 'white'))).join('') : '';
       return who(k, wfoot(14) + up(wneck(4, -214) + g.d + falls(g, name === 'first' ? [-0.74, -0.46, -0.2, 0.42, 0.72] : [-0.72, -0.4, -0.06, 0.3, 0.66], -128, l) + skirt + hemline(g.X(-1, -20) + 0.6, g.X(1, -20) - 0.6, -27, 12, c === 'red' ? 'glaze' : 'red', dark ? 'white-line' : 'glaze-line') + inside +
         L('M' + (1 - wa) + ' -147 Q1 -144 ' + (1 + wa) + ' -147', 6, 'glaze-line') + L('M' + (1 - wa) + ' -147 Q1 -144 ' + (1 + wa) + ' -147', 3.6, c === 'white' ? 'red-line' : 'white-line') +
-        head(4, -214, tilt, 1.06, under + crying({ low: 0.8, shut: name === 'cloth' }) + earring() + over) + (o.far ?? far) + (o.near ?? near)));
+        head(4, -214, tilt, 1.06, under + (o.calm ? wface({ nose: -2.2, eye: 1.36 }) : crying({ low: 0.8, shut: name === 'cloth' })) + earring() + over) + (o.far ?? far) + (o.near ?? near)));
     } finally { O = {}; }
   };
 
