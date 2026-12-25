@@ -17,13 +17,14 @@ const glide = (p, e) => (p <= 0 ? 0 : p >= 1 ? 1 : p < e ? p * p / (2 * e * (1 -
 const keys = (t, ...K) => { let v = K[0][1]; for (let i = 1; i < K.length; i++) if (t > K[i][0] - (K[i][2] ?? 0.8)) v = lerp(v, K[i][1], eio(seg(t, K[i][0] - (K[i][2] ?? 0.8), K[i][0]))); return v; };       // [when it is there, value, how long it takes]
 
 // ---------------------------------------------------------------- when things happen
-const B4 = CUES[4].start, B5 = CUES[5].start, B7 = CUES[7].start, B8 = CUES[8].start, B9 = CUES[9].start, END = CUES.at(-1).end;
+const B4 = CUES[4].start, B5 = CUES[5].start, B7 = CUES[7].start, B8 = CUES[8].start, B9 = CUES[9].start, END = NOW(CUES.at(-1).end);
 const T = {
   arm: 0.5, bow: 1.3, set: 2.5, near: say(1, 1) - 0.15, unwilling: say(1, 2) - 0.15, yard: say(1, 2) + 1.65, stand: say(1, 2) + 3.2,
   shame: say(1, 2) + 4.15, sees: say(1, 2) + 5.45, dumb: say(1, 2) + 7.2, come: say(3) - 0.2, quarrel: say(3, 1) - 0.12, sender: say(3, 1) + 0.95, innocent: say(3, 1) + 2.62,
   friend: say(3, 2) - 0.12, rise: say(3, 2) + 1.15, goes: say(3, 2) + 1.95, dark: B4 + 0.25, face: B4 + 1.55, lead: B4 + 2.75, wrist: B4 + 4.1, let: B4 + 4.65,
   off: B5, hands: B5 + 1.45, whole: B5 + 3.0, her: say(6) - 0.2, look: B7 + 0.25, edge: B7 + 0.85, alone: B8, sea: B9, wet: B9 + 1.5,
 };
+NOW.all(T, CUES);                                                      // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who stands where, and how they walk
 const S = 1.1, STEP = 82, DOOR = -618, ACH = -150, PAT = -290, STOP = 300, IN = STOP - 2 * STEP, KING = 1760, SET = STOP + 14 * STEP, SPEED = 84;

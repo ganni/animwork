@@ -1,7 +1,19 @@
-// What the build scripts of the vase scenes share: running a command, and drawing with the user's motion renderer.
+// What the build scripts of the vase scenes share: the voice they are timed by, running a command, and drawing with the user's motion renderer.
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
+const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..");
 const RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
+// Where the scenes are made. With ILIAD=.../renders/iliad/performed it is there, with the performed voice, and the film's own scenes are not touched (iliad/ep1/retime.py).
+export const ILIAD = process.env.ILIAD ?? path.join(ROOT, "renders", "iliad");
+// The words of scene n: { cues, seconds, when, js }; js is what a scene's shared.js gets of them. own: the recording in test/audio that its film was made to, if it has one.
+export function reading(n, own) {
+  const v = JSON.parse(readFileSync(own && !process.env.ILIAD ? path.join(ROOT, "iliad", "test", "audio", `${own}.json`) : path.join(ILIAD, "ep1", "voice", `s${n}.json`), "utf8"));
+  const cues = v.cues.map(({ phonemes, ...c }) => c), when = v.when ?? null;
+  return { cues, seconds: v.seconds, when, js: `\nwindow.CUES = ${JSON.stringify(cues)};\n${moved(when)}` };
+}
+export const moved = (when) => `window.WHEN = ${JSON.stringify(when)};\n${readFileSync(path.join(ROOT, "iliad", "ep1", "when.js"), "utf8")}`;
 
 export const run = (cmd, ...a) => new Promise((ok, fail) => spawn(cmd, a, { stdio: ["ignore", "ignore", "pipe"] })
   .on("exit", (c) => (c ? fail(new Error(`${cmd} ${a.join(" ")}: exit ${c}`)) : ok())).stderr.on("data", (d) => /rror/.test(d) && process.stderr.write(d)));

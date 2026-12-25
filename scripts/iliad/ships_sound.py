@@ -23,6 +23,8 @@ STEP, LEAVES, FLIES, CUT, SINGER, TONGUES, HEART, SUNG = 0.7, 5.3, 7.08, 10.95, 
 NAME, MANY, SAID = (23.14, 27.12, 30.72, 34.0, 38.05, 41.65), (24.0, 28.08, 31.3, 35.0, 38.85, 42.5), (25.14, 28.68, 31.94, 35.58, 39.38, 43.13)
 FLEET = (100, 60, 90, 80, 12, 12)
 RISE, LINE, TROY, GATE, HECTOR, KING, LIGHT, MET = 43.45, 44.95, 45.7, 46.1, 46.76, 48.6, 49.8, 51.5
+STEP, LEAVES, FLIES, CUT, SINGER, TONGUES, HEART, SUNG, *N = s.now(STEP, LEAVES, FLIES, CUT, SINGER, TONGUES, HEART, SUNG, *NAME, *MANY, *SAID, RISE, LINE, TROY, GATE, HECTOR, KING, LIGHT, MET, 18.5, 47.92)
+NAME, MANY, SAID, (RISE, LINE, TROY, GATE, HECTOR, KING, LIGHT, MET, SEA, STROKE) = N[:6], N[6:12], N[12:18], N[18:]
 SPEED, FOOT, HS, STRIDE = 128, 120, 104, 177                                                       # how fast they walk, and how far two steps go
 ease = lambda x: float(np.clip(x, 0, 1))
 
@@ -108,9 +110,10 @@ for k in range(3):                                                              
     s.add(ring(2.2, (174, 1, 0.55), (411, 0.55, 0.40), (742, 0.35, 0.26), (1180, 0.2, 0.15)), 0.014 * g, 0, at)
 
 # ---------------------------------------------------------------- the sea; a stroke to each name
-s.turn(18.5, 2.8, 1.5)
-s.sea((0, 0), (18.3, 0), (19.6, 1.5), (RISE, 1.5), (LINE, 0.6), (TROY + 0.4, 0.05), (MET, 0.05), (MET + 1, 0.35), (END, 0.35))
-for i, at in enumerate(np.arange(19.4, RISE + 0.5, 1.6)):                                          # the oars go in, and the wood answers
+s.turn(SEA, 2.8, 1.5)
+s.sea((0, 0), (SEA - 0.2, 0), (SEA + 1.1, 1.5),(RISE, 1.5), (LINE, 0.6), (TROY + 0.4, 0.05), (MET, 0.05), (MET + 1, 0.35), (END, 0.35))
+OARS = 19.4 + 1.6 * np.ceil((SEA + 0.9 - 19.4) / 1.6 - 0.35)                                       # (the rowers of BODY.ship keep time by the clock, whichever reading is heard)
+for i, at in enumerate(np.arange(OARS, RISE + 0.5, 1.6)):                                          # the oars go in, and the wood answers
     s.add(puff(250, 1700, 0.75, 0.28), 0.017, 0.1 if i % 2 else -0.15, float(at))
     s.add(puff(1400, 5200, 0.4, 0.2), 0.0045, 0.1 if i % 2 else -0.15, float(at) + 0.08)
     s.add(ring(0.22, (rng.uniform(190, 230), 1, 0.05), (rng.uniform(420, 500), 0.4, 0.03)), 0.011, -0.05, float(at) - 0.14)
@@ -129,9 +132,9 @@ for i in range(6):
 for k in range(10):
     s.add(puff(400, 2000, 0.4, 0.5), 0.009, 0.3 - 0.06 * k, RISE + 0.05 * k + 0.1)
     s.shield(RISE + 0.05 * k + 0.80, 0.85, 0.35 - 0.08 * k)
-coming = lambda t: float(np.interp(t, (RISE + 0.9, LINE, 45.6, 46.5, 51.2, 52.5, END), (0.12, 0.5, 0.5, 0.05, 0.05, 0.42, 0.62)))
+coming = lambda t: float(np.interp(t, (RISE + 0.9, LINE, TROY - 0.1, TROY + 0.8, MET - 0.3, MET + 1.0, END),(0.12, 0.5, 0.5, 0.05, 0.05, 0.42, 0.62)))
 walkers(14, RISE + 0.9, END, lambda t: FOOT * t, coming, 0.7)
-s.turn(45.35, 1.9, 1.6)
+s.turn(TROY - 0.35, 1.9, 1.6)
 
 # ---------------------------------------------------------------- Troy: the gate, and Hector
 n = int(1.35 * SR)
@@ -139,23 +142,24 @@ creak = band(np.sign(np.sin(2 * np.pi * np.cumsum(np.linspace(46, 70, n)) / SR))
 s.add(creak, 0.032, 0.1, GATE - 0.05)
 s.add(thud(54, 0.8), 0.10, 0.1, GATE - 0.06)                                                       # the bar
 s.add(thud(48, 0.9), 0.09, 0.1, GATE + 1.12)
-s.drum(47.92, 0.72)                                                                        # his name has a stroke too
+s.drum(STROKE, 0.72)                                                                       # his name has a stroke too
 t = np.arange(GATE + 0.3, END, 0.004)
 BORDER = 2760 + 1180 * 5 + 168 + 5 * 92 - 46 + 165 + FOOT * (END - LINE)                            # (B of ships.js; he is one man, so his steps are exactly those of the picture)
 half = np.floor(((30000 - (BORDER + 165 + HS * (END - t))) / 1.06 / STRIDE - 0.25) * 2)
 for i in np.nonzero(np.diff(half) > 0)[0]:
-    g = float(np.interp(t[i], (GATE + 0.3, HECTOR + 0.6, LIGHT, MET, 52.6, END), (0.4, 1.0, 1.3, 1.2, 0.8, 0.8)))
+    g = float(np.interp(t[i], (GATE + 0.3, HECTOR + 0.6, LIGHT, MET, MET + 1.1, END), (0.4, 1.0, 1.3, 1.2, 0.8, 0.8)))
     foot(float(t[i]), g, 0.05)
     s.add(thud(84, 0.16), 0.030 * g, 0.05, float(t[i]))
     s.add(ring(0.3, (640, 1, 0.05), (1490, 0.5, 0.03)), 0.0042 * g, 0.05, float(t[i]) + 0.03)       # his bronze
-walkers(12, HECTOR + 1.0, END, lambda t: HS * t, lambda t: float(np.interp(t, (HECTOR + 1, KING, MET, 52.6, END), (0.06, 0.24, 0.3, 0.42, 0.62))), 0.7)
+walkers(12, HECTOR + 1.0, END, lambda t: HS * t, lambda t: float(np.interp(t, (HECTOR + 1, KING, MET, MET + 1.1, END), (0.06, 0.24, 0.3, 0.42, 0.62))), 0.7)
 s.add(soft(ring(2.6, (1568, 1, 0.75), (2349, 0.6, 0.6), (3136, 0.4, 0.45), (4699, 0.2, 0.3)), 0.35), 0.0085, 0.05, LIGHT - 0.1)       # "with the light on his helmet"
 
 # ---------------------------------------------------------------- the two armies: the ground
-s.turn(51.2, 1.9, 1.2)
-s.bed(noise(28, 85), 0.028, (0, 0), (MET - 0.3, 0), (52.8, 0.6), (END, 1.25))
+s.turn(MET - 0.3, 1.9, 1.2)
+s.bed(noise(28, 85), 0.028, (0, 0), (MET - 0.3, 0), (MET + 1.3, 0.6), (END, 1.25))
 s.bed(noise(50, 160), 0.013, (0, 0), (MET, 0), (END, 1.2))                                         # (the part of it that small loudspeakers can give)
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "ships"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s14.wav"), os.path.join(ROOT, "renders", "iliad", "ships", "ships_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "ships")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s14.wav"), os.path.join(OUT, "ships_sound_mix.wav"))

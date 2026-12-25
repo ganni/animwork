@@ -13,7 +13,7 @@
 #   1.05-1.7  under the black the painted man appears, and the black goes
 set -e
 ROOT=${0:A:h:h:h}
-R=$ROOT/renders/iliad
+R=${ILIAD:-$ROOT/renders/iliad}
 OUT=$1 W=$2 SHORE=$3 MATTE=$4 H=$(( $2 * 9 / 16 ))
 END=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $R/arrows/arrows_3d.mp4)
 SRT=${OUT:r}.srt

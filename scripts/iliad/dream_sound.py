@@ -22,6 +22,10 @@ DREAM, LIKE, SAYS, ARM, TROY, LIE, WAKE, ROUND, BELIEVES = 4.82, 8.93, 10.0, 11.
 TEST, THERE, STANDS, HOPELESS, HOME, PEEK, CORN, RUN, GO, ENDED = 23.0, 26.0, 27.31, 28.38, 30.27, 31.15, 32.6, 34.1, 34.72, 36.92
 ATHENA, HAND, UP, AGAINST, TAKE, SIR, SIT, PEOPLE, MIND, BLOW, YOU, SITS1, BETTERS, ALL, ONE = 39.2, 40.55, 41.35, 41.9, 43.25, 43.85, 45.33, 46.0, 48.95, 53.0, 54.5, 56.45, 57.35, 59.2, 60.2
 WHAT, KING, BRONZE, WOMEN, GAVE, ROBBED, WORTH, TOOK, HOME2, CHEW, HIT, LAUGH, WELT, SITS, TEAR, SICK, LAST = 62.25, 63.47, 65.79, 67.82, 69.26, 71.86, 74.24, 76.95, 80.425, 81.765, 85.325, 85.725, 87.875, 90.365, 91.885, 93.415, 95.525
+(DREAM, LIKE, SAYS, ARM, TROY, LIE, WAKE, ROUND, BELIEVES, TEST, THERE, STANDS, HOPELESS, HOME, PEEK, CORN, RUN, GO, ENDED, ATHENA, HAND, UP, AGAINST, TAKE, SIR, SIT, PEOPLE, MIND, BLOW, YOU, SITS1, BETTERS, ALL, ONE,
+ WHAT, KING, BRONZE, WOMEN, GAVE, ROBBED, WORTH, TOOK, HOME2, CHEW, HIT, LAUGH, WELT, SITS, TEAR, SICK, LAST) = s.now(
+    DREAM, LIKE, SAYS, ARM, TROY, LIE, WAKE, ROUND, BELIEVES, TEST, THERE, STANDS, HOPELESS, HOME, PEEK, CORN, RUN, GO, ENDED, ATHENA, HAND, UP, AGAINST, TAKE, SIR, SIT, PEOPLE, MIND, BLOW, YOU, SITS1, BETTERS, ALL, ONE,
+    WHAT, KING, BRONZE, WOMEN, GAVE, ROBBED, WORTH, TOOK, HOME2, CHEW, HIT, LAUGH, WELT, SITS, TEAR, SICK, LAST)
 
 
 def cloth(t, dur=0.45, gain=1.0, pan=0.0):
@@ -194,5 +198,6 @@ s.add(ring(0.16, (1180, 1, 0.022), (1900, 0.4, 0.014)), 0.016, 0.03, TEAR + 0.35
 s.laugh(LAST - 0.02, END - LAST + 0.5, 1.7)
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "dream"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s13.wav"), os.path.join(ROOT, "renders", "iliad", "dream", "dream_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "dream")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s13.wav"), os.path.join(OUT, "dream_sound_mix.wav"))

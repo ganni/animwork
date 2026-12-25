@@ -4,16 +4,16 @@ The times are those of iliad/test/father/father.js. It ends in silence: the shor
 
     <Blender's python> scripts/iliad/father_sound.py        # renders/iliad/father/father_sound.wav, and _mix.wav with the voice over it
 """
-import json, math, os, wave
+import math, os, wave
 import numpy as np
+from reading import R, Reading
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "renders", "iliad", "father", "father_sound.wav")
-AUDIO = os.path.join(ROOT, "iliad", "test", "audio", "ep1-s3-4")
-cues = json.load(open(AUDIO + ".json"))["cues"]
+OUT = os.path.join(R, "father", "father_sound.wav")
+words = Reading(3, "ep1-s3-4")
+cues = words.cues
 at, say = lambda i: cues[i]["start"], lambda i, j: cues[i]["sentences"][j][0]
 SR, CR, FPS = 48000, 200, 24
-FRAMES = int(next(c["start"] for c in cues if c["scene"] == 4) * FPS)
+FRAMES = int((words.seconds or next(c["start"] for c in cues if c["scene"] == 4)) * FPS)
 LENGTH = FRAMES / FPS
 N = int(LENGTH * SR)
 T, TC = np.arange(N) / SR, np.arange(int(LENGTH * CR) + 1) / CR
@@ -21,9 +21,8 @@ rng = np.random.default_rng(5)
 mix = np.zeros((N, 2))
 slow = lambda e: np.interp(T, TC, e)
 curve = lambda *k: np.interp(TC, [q[0] for q in k], [q[1] for q in k])
-TURN, BACK, TAKE, AFRAID, SHOUT, NO, AGA, MINE, LOOM, HEARS, GO, BOW = (say(1, 1) - 0.6, at(2), say(3, 2) - 0.15, say(3, 3) - 0.15, at(5), say(5, 1) - 0.1,
-                                                                      at(7), say(7, 2) - 0.12, say(7, 3) - 0.17, 61.9, at(9) - 0.12, at(10))
-SHOUTS = (37.55, 38.4, 39.25)
+TURN, BACK, TAKE, AFRAID, SHOUT, NO, AGA, MINE, LOOM, HEARS, GO, BOW, WALKED, *SHOUTS = words.now(
+    say(1, 1) - 0.6, at(2), say(3, 2) - 0.15, say(3, 3) - 0.15, at(5), say(5, 1) - 0.1, at(7), say(7, 2) - 0.12, say(7, 3) - 0.17, 61.9, at(9) - 0.12, at(10), 10.6, 37.55, 38.4, 39.25)
 
 
 def band(x, lo, hi, slope=4):
@@ -70,7 +69,7 @@ def thud(f, dur):
 elsewhere = smooth(((TC > TURN + 0.6) & (TC < BACK) | (TC > MINE) & (TC < HEARS)).astype(float), 0.5)         # we are in another picture
 ends = curve((0, 0), (0.8, 1), (BOW, 1), (BOW + 2.0, 0), (99, 0))                                            # "The vase stops"
 swell = 0.6 + 0.4 * np.sin(2 * np.pi * TC / 7.3) * np.sin(2 * np.pi * TC / 11.9 + 1)
-crowd = curve((0, 0.6), (3, 1), (10, 0.8), (at(2), 0.55), (at(3), 0.32), (SHOUT, 0.4), (SHOUT + 0.3, 1.5), (NO, 1.0), (at(6), 0.35), (at(6) + 0.7, 0), (99, 0)) * (1 - 0.9 * elsewhere)
+crowd = curve((0, 0.6), (3, 1), (WALKED - 0.6, 0.8),(at(2), 0.55), (at(3), 0.32), (SHOUT, 0.4), (SHOUT + 0.3, 1.5), (NO, 1.0), (at(6), 0.35), (at(6) + 0.7, 0), (99, 0)) * (1 - 0.9 * elsewhere)
 for ch in (0, 1):
     mix[:, ch] += noise(60, 420) * slow(swell * (1 - 0.6 * elsewhere) * ends) * 0.0075
     mix[:, ch] += noise(700, 2600) * slow(np.maximum(swell - 0.5, 0) * (1 - 0.7 * elsewhere) * ends) * 0.0016
@@ -86,13 +85,13 @@ for k in range(26):
 
 # ---------------------------------------------------------------- what is seen
 def walk(t):
-    p = np.clip(t / 10.6, 0, 1)
+    p = np.clip(t / WALKED, 0, 1)
     return -1190 + 1000 * np.where(p <= 0.8, p / 0.9, 1 - (1 - p) ** 2 / 0.36)
 
 
 def when(us):
     """The times at which he passes these places."""
-    t = np.arange(0, 10.6, 0.005)
+    t = np.arange(0, WALKED, 0.005)
     return np.interp(us, walk(t), t)
 
 
@@ -181,17 +180,17 @@ peak = float(np.abs(mix).max())
 mix = np.tanh(mix * 4.2) / 1.05 * 0.95
 
 # ---------------------------------------------------------------- the voice, as in shore_sound.py
-with wave.open(AUDIO + ".wav") as w:
+with wave.open(words.wav) as w:
     assert SR % w.getframerate() == 0 and w.getsampwidth() == 2, w.getparams()
     said = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
     up = SR // w.getframerate()
     said = np.fft.irfft(np.fft.rfft(said), len(said) * up) * up
-voice = said[:N]
+voice = np.pad(said, (0, max(0, N - len(said))))[:N]
 loud = np.sqrt(np.array([np.mean(voice[int(t * SR):int(t * SR) + 2400] ** 2) if t < LENGTH - 0.05 else 0 for t in TC]))
 talk, k = (loud > 0.012).astype(float), int(0.30 * CR)
 talk = np.array([talk[max(i - k, 0):i + k + 1].max() for i in range(len(talk))])
 duck = 10 ** (-5.0 * smooth(talk, 0.5) / 20)
-full = mix * slow(duck)[:, None] + voice[:, None]
+full = (mix * slow(duck)[:, None] + voice[:, None]) * words.level
 over = float(np.abs(full).max())
 big = np.abs(full)                                                                    # (only the tops are held in, so that he is as loud here as in the next scene)
 full = np.where(big > 0.8, np.sign(full) * (0.8 + 0.17 * np.tanh((big - 0.8) / 0.17)), full)

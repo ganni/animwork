@@ -11,7 +11,7 @@
 //   u 0 the ring    -1780, -1190 Ajax, Odysseus    1160 Menelaus   1750 the plague    3500 what a prize is    5200-7900 cattle, mountains, sea
 //   u 9000 his hands    10500 the sharing    12000 the way back to the ships    14000 the hut
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = CUES.at(-1).end;
+const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = NOW(CUES.at(-1).end);
 const L = (k, j = 0) => LINES[k].sentences[j][0], E = (k) => LINES[k].end;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
@@ -38,6 +38,7 @@ const T = {
   run: L(11) - 0.35, knees: L(11, 1) - 0.05, others: L(11, 2) - 0.05, zeus: L(11, 2) + 2.19, ships: L(11, 3) - 0.1, king2: L(11, 3) + 1.78,
   but: L(12) - 0.4, hut: L(12, 1) - 0.15, take: L(12, 1) + 2.56, your: L(12, 1) + 4.26, greater: L(12, 1) + 5.56, end: E(12) + 0.05,
 };
+NOW.all(T, LINES);                                                     // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who stands where
 const S = 1.1, STEP = 84, ACH = -110, ACH0 = ACH + STEP, AGA = 235, CAL = -330;
@@ -341,7 +342,7 @@ function anim(t, F, w) {
 // ---------------------------------------------------------------- the shots: from, how the vase is turned, [scale, u, y] at the start and at the end; and, for a turn, to where and how long
 const WIDE = [1.75, 0, 540], both = (a, b = a + 0.12, u = 80) => [[a, u, 520], [b, u, 514]];
 const SHOTS = [
-  [0, 0, [1.42, 0, 520], [1.72, 0, 536]], [T.call + 0.5, 0, [1.72, 0, 536], [1.95, -20, 526]], [9.15, 0, [3.3, 0, 446], [3.7, 4, 430]], [T.seer, 0, [2.5, -330, 520], [2.9, -300, 500]],
+  [0, 0, [1.42, 0, 520], [1.72, 0, 536]], [T.call + 0.5, 0, [1.72, 0, 536], [1.95, -20, 526]], [NOW(9.15), 0, [3.3, 0, 446], [3.7, 4, 430]], [T.seer, 0, [2.5, -330, 520], [2.9, -300, 500]],
   [T.swear, 0, [2.55, -190, 500], [2.7, -190, 494]], [T.king, 0, [3.5, 232, 494], [4.0, 226, 496]], [T.back, 0, [3.6, -300, 480], [3.75, -296, 474]],
   [T.sayit, 0, [2.5, -190, 510], [2.62, -190, 506]], [T.alive, 0, [3.6, -130, 470], [3.8, -128, 466]], [T.mean, 0, [2.1, 60, 520], [2.35, 120, 510], 0, 1.6],
   [T.he, 0, [2.0, -60, 516], [2.1, -40, 512]], [T.plague, 700, [1.8, 700, 530], [2.1, PL + 20, 528], PL + 20, 1.5],

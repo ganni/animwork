@@ -8,13 +8,13 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync, copyFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { render, run } from "../draw.mjs";
+import { ILIAD, reading, render, run } from "../draw.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", BEFORE = path.join(ROOT, "renders", "iliad", "mother", "mother_dev.mp4");
-const OUT = path.join(ROOT, "renders", "iliad", "daughter"), FPS = 24;
+const OUT = path.join(ILIAD, "daughter"), FPS = 24;
 const read = (f) => readFileSync(f, "utf8");
-const { cues, seconds } = JSON.parse(read(path.join(ROOT, "renders", "iliad", "ep1", "voice", "s11.json")));
+const { seconds, js } = reading(11);
 const FRAMES = Math.round(seconds * FPS);
 
 function assemble(dir) {
@@ -22,7 +22,7 @@ function assemble(dir) {
   const last = spawnSync("ffmpeg", ["-v", "error", "-sseof", "-0.3", "-i", BEFORE, "-an", "-vf", "reverse,scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int", "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 26 }).stdout;
   if (!last?.length) throw new Error(`no last picture in ${BEFORE}`);
   writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, ...["people.js", "people_fine.js", "cast.js", "intro_figs.js", "bodies.js"].map((f) => path.join(ROOT, "iliad", "ep1", f))].map(read).join("\n") +
-    `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\nwindow.LAST = "data:image/png;base64,${last.toString("base64")}";\n`);
+    `${js}\nwindow.LAST = "data:image/png;base64,${last.toString("base64")}";\n`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
   copyFileSync(path.join(HERE, "daughter.js"), path.join(dir, "daughter.js"));
   const spec = JSON.parse(read(`${KIT}/books.json`));

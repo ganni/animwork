@@ -78,6 +78,11 @@ def pause(loud, t, a, b):
 
 subs = []                                               # [start, end, text] in the film
 pieces = [(*first, film)] + ([(*load("ep1-s5"), lambda t: BACK + t)] if "--arrows" in sys.argv else [])
+if "ILIAD" in os.environ and "--arrows" in sys.argv:    # the performed reading: three recordings, each with its own times (iliad/ep1/voice.mjs, retime.py)
+    said, here = os.path.join(HERE, "..", "..", "renders", "iliad", "ep1", "voice", "performed"), os.path.join(os.environ["ILIAD"], "ep1", "voice")
+    JOIN = int(json.load(open(os.path.join(here, "s3.json")))["seconds"] * cut.FPS) / cut.FPS
+    BACK = JOIN + cut.BACK / cut.FPS
+    pieces = [(*load(os.path.join(said, f"s{n}")), lambda t, at=at: at + t) for n, at in ((3, 0), (4, JOIN), (5, BACK))]
 if "--only" in sys.argv:
     pieces = [(*load(sys.argv[sys.argv.index("--only") + 1]), lambda t: t)]
 for c, loud, at in ((c, loud, at) for cues, loud, at in pieces for c in cues if c.get("say")):
@@ -87,9 +92,9 @@ for c, loud, at in ((c, loud, at) for cues, loud, at in pieces for c in cues if 
     if c["who"] != "NARRATOR":
         text[0] = "“" + text[0]
         text[-1] += "”"
-    joined = []                                         # a very short sentence goes with the one after it
+    joined = []                                         # a very short sentence goes with the one after it, unless the speaker lets it sink in
     for s, (a, b) in zip(text, times):
-        if joined and joined[-1][2] - joined[-1][1] < 1.3 and rows(joined[-1][0] + " " + s):
+        if joined and joined[-1][2] - joined[-1][1] < 1.3 and a - joined[-1][2] < 0.8 and rows(joined[-1][0] + " " + s):
             joined[-1] = [joined[-1][0] + " " + s, joined[-1][1], b]
         else:
             joined.append([s, a, b])

@@ -13,10 +13,12 @@ const n1 = (x) => x.toFixed(2), RAD = Math.PI / 180;
 const go = (t, a, b) => eio(seg(t, a, b)), between = (t, a, b, f = 0.3) => go(t, a, a + f) * (1 - go(t, b - f, b));
 
 // ---------------------------------------------------------------- when things happen
-const T = { snort: 6.15, first: 10.95, second: 14.15, fly: 1.05, myrmidons: 12.55, said: 15.9, stop: 18.2, achilles: 18.62 };
+const T = { snort: 6.15, first: 10.95, second: 14.15, myrmidons: 12.55, said: 15.9, stop: 18.2, achilles: 18.62 };
+NOW.all(T, []);                                                        // (in the reading that is heard: iliad/ep1/when.js. What is typed before 7.6 s comes before the first word, and no reading moves it; the waves go their own way)
+T.fly = 1.05;                                                          // (how long the discus is in the air)
 
 // ---------------------------------------------------------------- as scene 14 left them (ships.js: LINE, FOOT, APART, HS and B)
-const T14 = 54.45, LINE = 92, FOOT = 120, APART = 165, HS = 104, B = 2760 + 1180 * 5 + 168 + 5 * LINE - 46 + APART + FOOT * (T14 - 44.95);
+const T14 = window.T14 ?? 54.45, LINE = 92, FOOT = 120, APART = 165, HS = 104, B = 2760 + 1180 * 5 + 168 + 5 * LINE - 46 + APART + FOOT * 9.5;       // (T14: when it ends, and 9.5 s before that its line had formed)
 const greek = (k, t) => B - APART + FOOT * t - LINE * k, hecU = (t) => B + APART - HS * t;
 const HO = B - 3050, SH = B - 4860, DI = B - 6400, AC = B - 8400;       // (the 3D vase shows about a tenth more at the sides than the flat picture)
 
@@ -26,8 +28,8 @@ const put = (u, y, sx, sy, rot, svg, r = 0, op = 1) => '<g transform="translate(
 // ---------------------------------------------------------------- the camera: [when, turn of the vase, how fast it turns there, scale, y in the middle]; it never jumps
 const K = [
   [0, B, 0, 1.6, 536], [1.0, B - 760, -1050, 1.6, 536], [2.1, B - 1470, -210, 1.78, 532], [3.1, B - 1690, -240, 1.86, 530],
-  [4.9, HO + 40, -70, 1.92, 552], [7.2, HO - 110, -60, 1.98, 556], [8.6, SH + 30, -34, 1.86, 536], [10.85, SH - 40, -34, 1.92, 536],
-  [12.3, DI + 20, -16, 1.84, 528], [15.75, DI - 30, -16, 1.9, 526], [T.stop, AC - 66, 0, 2.18, 566], [28.5, AC - 66, 0, 2.46, 584], [99, AC - 66, 0, 2.46, 584],
+  [4.9, HO + 40, -70, 1.92, 552], [7.2, HO - 110, -60, 1.98, 556], [NOW(8.6), SH + 30, -34, 1.86, 536], [NOW(10.85), SH - 40, -34, 1.92, 536],
+  [NOW(12.3), DI + 20, -16, 1.84, 528], [NOW(15.75), DI - 30, -16, 1.9, 526], [T.stop, AC - 66, 0, 2.18, 566], [NOW(28.5), AC - 66, 0, 2.46, 584], [NOW(99), AC - 66, 0, 2.46, 584],
 ];
 function camera(t) {
   const i = Math.max(0, K.findLastIndex((k) => t >= k[0])), a = K[i], b = K[i + 1], d = b[0] - a[0], p = clamp((t - a[0]) / d), q = p * p * (3 - 2 * p);
@@ -122,7 +124,7 @@ kit.scene('s15', {
       one(DI - 505, 1, 7, still(t, 7, { head: look(DI - 505), armF: [30, 118], armN: [18, 60] }), '', 0.97);
       one(DI - 424, 1, 6, still(t, 3, { head: look(DI - 424), armN: [12, 22], armF: [18, 34] }), '', 0.95, 701);
       one(DI + 440, -1, 4, still(t, 4, { head: look(DI + 440), armN: [22, 96], armF: [32 + 40 * between(t, land[1], 99, 0.4), 95 - 70 * between(t, land[1], 99, 0.4)], spear: null }), '', 1);
-      if (t < 11.8) one(WHERE, 1, 2, throwing(t - T.first), t < T.first ? BODY.DISCUS : ''); else one(WHERE, 1, 2, throwing(t - T.second), t < T.second ? BODY.DISCUS : '');
+      if (t < NOW(11.8)) one(WHERE, 1, 2, throwing(t - T.first), t < T.first ? BODY.DISCUS : ''); else one(WHERE, 1, 2, throwing(t - T.second), t < T.second ? BODY.DISCUS : '');
       Q.forEach((x, m) => { const p = t - x; if (p <= 0) return; const [u, y, r, f] = flight(p, m); q += put(u, y, 1.05, 1.05, rot, '<g transform="rotate(' + n1(r) + ') scale(1 ' + f.toFixed(3) + ')">' + BODY.DISCUS + '</g>'); if (p > T.fly && p < T.fly + 0.7) for (let j = 0; j < 12; j++) { const e = p - T.fly, v = 60 + 90 * hash(j, m), an = (-160 + 140 * hash(j, m + 5)) * RAD, y1 = 702 + v * Math.sin(an) * e + 260 * e * e; if (y1 < 705) q += put(u + v * Math.cos(an) * e * 1.2 + 6, y1, 1, 1, rot, '<circle class="glaze" r="' + n1(1.5 + 1.3 * hash(j, 8)) + '"/>'); } });
     }
     set('play', q); q = '';
@@ -140,13 +142,13 @@ kit.scene('s15', {
         if (d) q += line(d, wd + 4, 'clay-line') + line(d, wd, 'glaze-line', op) + (foam.length > 2 ? line('M' + foam.join('L'), 1.4 + 0.5 * i, 'white-line') : '');
       });
       set('sea', q); q = '';
-      const deep = lerp(1.25, 0.8, seg(t, 21, 26)), b = deep * Math.sin((t - 18.62) * 2 * Math.PI / 4.4 - 0.5);
+      const deep = lerp(1.25, 0.8, seg(t, NOW(21), NOW(26))), b = deep * Math.sin((t - T.achilles) * 2 * Math.PI / 4.4 - 0.5);
       if (near(AC, 300)) q += put(AC + 22, 703, 1.32, 1.32, rot, BODY.achilles({ b, t }));
     } else set('sea', '');
     set('ach', q);
 
     w.figs.forEach((f) => { if (f.raw) return; const z = f.s ?? 1; V.place(w.el[f.k], f.u - rot, f.y ?? 704, z, z, Math.abs(f.u - rot) > 1370 ? 0 : 1); });
-    name(w.el.im, between(t, T.myrmidons - 0.1, 14.6)); name(w.el.ia, between(t, T.achilles, 21.9, 0.4));
+    name(w.el.im, between(t, T.myrmidons - 0.1, NOW(14.6))); name(w.el.ia, between(t, T.achilles, NOW(21.9), 0.4));
     w.orn.forEach((el) => V.place(el, 0, 704, 1, 1, 0));
     V.turn(w, rot); this.places(rot);
     const hum = 0.9 * (1 - go(t, 0, 0.9)), sh = hum / s ** 0.5, st = w.band.style, u = rot + sh * Math.sin((T14 + t) * 61), y = y0 + sh * Math.sin((T14 + t) * 73 + 1);       // (the ground still hums, and then no more)

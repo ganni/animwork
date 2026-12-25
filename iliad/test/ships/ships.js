@@ -7,7 +7,7 @@
 //   The shields on the rail of the last ship become the shields of the marching line.
 //   u 0 the army   PAIL the milk pail   SG the singer   FL(i) the ships   LINE the marching line   B the border   GATE the gate of Troy
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, END = CUES.at(-1).end;
+const V = window.VASE, CUES = window.CUES, END = NOW(CUES.at(-1).end);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
 const n1 = (x) => x.toFixed(2), RAD = Math.PI / 180;
@@ -18,8 +18,9 @@ const mod = (x, n) => ((x % n) + n) % n;
 const T = {
   step: 0.7, march: 3.92, leaves: 5.3, flies: 7.08, singer: 11.69, tongues: 14.54, heart: 17.0, sung: 18.32,
   from: [21.94, 26.43, 30.03, 33.28, 36.96, 40.67], name: [23.14, 27.12, 30.72, 34.0, 38.05, 41.65], many: [24.0, 28.08, 31.3, 35.0, 38.85, 42.5], said: [25.14, 28.68, 31.94, 35.58, 39.38, 43.13],
-  rise: 43.45, line: 44.95, hector: 46.76, king: 48.6, light: 49.8, met: 51.5, end: END,
+  rise: 43.45, line: 44.95, hector: 46.76, king: 48.6, light: 49.8, met: 51.5, end: CUES.at(-1).end,
 };
+NOW.all(T, []);                                                        // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who is where
 const SPEED = 128, PAIL = 960, SG = 1660, FL = (i) => 2760 + 1180 * i, SHIP = 168, DRIFT = 20;
@@ -85,30 +86,30 @@ const put = (u, y, sx, sy, rot, svg, r = 0, op = 1) => '<g transform="translate(
 // ---------------------------------------------------------------- the camera: [from, to, what it does (p: how far between them, already eased unless flat)] gives [turn of the vase, scale, u in the middle, y in the middle]
 const at = FL, mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
 const track = (t) => 90 + 0.86 * walked(t);                             // with the army, a little slower than the men
-const K = [], CUT = 10.95;
-K.push([0, 3.9, (p, t) => { const r = track(t) - 1500 * (1 - eo(clamp(t / 3.9))); const [s, y] = mix([Math.log(0.4), 420], [Math.log(1.78), 540], eio(clamp((t - 0.5) / 3.3))); return [r, Math.exp(s), r, y]; }]);
-K.push([3.9, 6.75, (p, t) => [track(t), lerp(1.78, 1.9, p), track(t), lerp(540, 536, p)]]);
-K.push([6.75, 8.0, (p, t) => { const r = lerp(track(6.75) + 0.86 * SPEED * (t - 6.75), PAIL, p); return [r, lerp(1.9, 3.0, p), r + 10 * p, lerp(536, 618, p)]; }]);
-K.push([8.0, CUT, (p, t) => [PAIL, lerp(3.0, 3.24, seg(t, 8, CUT)), PAIL + 10, lerp(618, 623, seg(t, 8, CUT))]]);
-K.push([CUT, 13.9, (p, t) => { const r = SG - 30 - 260 * (1 - eo(seg(t, CUT, 12.9))); return [r, lerp(2.34, 2.46, seg(t, CUT, 13.9)), r + 14, 556]; }]);       // (a cut: the vase turns on to the singer, who stands alone)
-K.push([13.9, 15.3, (p) => [SG - 30, lerp(2.46, 3.0, p), lerp(SG - 16, SG + 14, p), lerp(556, 448, p)]]);
-K.push([15.3, 16.75, (p, t) => [SG - 30, lerp(3.0, 3.1, seg(t, 15.3, 16.75)), SG + 14, 448]]);
-K.push([16.75, 17.5, (p) => [SG - 30, lerp(3.1, 4.6, p), lerp(SG + 14, SG + 6, p), lerp(448, 492, p)]]);
-K.push([17.5, 18.5, (p, t) => [SG - 30, lerp(4.6, 4.8, seg(t, 17.5, 18.5)), SG + 6, 492]]);
-K.push([18.5, 21.2, (p) => { const r = lerp(SG - 30, at(0), p); return [r, lerp(4.8, 1.96, eo(p)), r + 36 * (1 - p), lerp(492, 528, eo(p))]; }]);
+const K = [], CUT = NOW(10.95), shot = (a, b, f) => K.push([NOW(a), NOW(b), f]);       // (shot: its times are typed, and go through the reading that is heard)
+shot(0, 3.9, (p, t) => { const r = track(t) - 1500 * (1 - eo(clamp(t / 3.9))); const [s, y] = mix([Math.log(0.4), 420], [Math.log(1.78), 540], eio(clamp((t - 0.5) / 3.3))); return [r, Math.exp(s), r, y]; });
+shot(3.9, 6.75, (p, t) => [track(t), lerp(1.78, 1.9, p), track(t), lerp(540, 536, p)]);
+shot(6.75, 8.0, (p, t, a) => { const r = lerp(track(a) + 0.86 * SPEED * (t - a), PAIL, p); return [r, lerp(1.9, 3.0, p), r + 10 * p, lerp(536, 618, p)]; });
+shot(8.0, 10.95, (p, t, a, b) => [PAIL, lerp(3.0, 3.24, seg(t, a, b)), PAIL + 10, lerp(618, 623, seg(t, a, b))]);
+shot(10.95, 13.9, (p, t, a, b) => { const r = SG - 30 - 260 * (1 - eo(seg(t, a, a + 1.95))); return [r, lerp(2.34, 2.46, seg(t, a, b)), r + 14, 556]; });       // (a cut: the vase turns on to the singer, who stands alone)
+shot(13.9, 15.3, (p) => [SG - 30, lerp(2.46, 3.0, p), lerp(SG - 16, SG + 14, p), lerp(556, 448, p)]);
+shot(15.3, 16.75, (p, t, a, b) => [SG - 30, lerp(3.0, 3.1, seg(t, a, b)), SG + 14, 448]);
+shot(16.75, 17.5, (p) => [SG - 30, lerp(3.1, 4.6, p), lerp(SG + 14, SG + 6, p), lerp(448, 492, p)]);
+shot(17.5, 18.5, (p, t, a, b) => [SG - 30, lerp(4.6, 4.8, seg(t, a, b)), SG + 6, 492]);
+shot(18.5, 21.2, (p) => { const r = lerp(SG - 30, at(0), p); return [r, lerp(4.8, 1.96, eo(p)), r + 36 * (1 - p), lerp(492, 528, eo(p))]; });
 FLEET.forEach((_, i) => {
-  const a = i ? T.said[i - 1] + 1.18 : 21.2, b = i < 5 ? T.said[i] + 0.06 : T.rise;
+  const a = i ? T.said[i - 1] + 1.18 : NOW(21.2), b = i < 5 ? T.said[i] + 0.06 : T.rise;
   K.push([a, b, (p, t) => [at(i), lerp(1.96, 2.04, seg(t, a, b)), at(i), lerp(528, 526, seg(t, a, b))]]);
   if (i < 5) K.push([b, T.said[i] + 1.18, (p) => { const r = lerp(at(i), at(i + 1), p); return [r, 2.04 - 0.3 * Math.sin(Math.PI * p) - 0.08 * p, r, lerp(526, 528, p)]; }]);
 });
-K.push([T.rise, 45.35, (p) => [at(5) + 150 * p, lerp(2.04, 1.72, p), lerp(at(5), at(5) + 150, p), lerp(526, 536, p)]]);
-K.push([45.35, 46.8, (p) => { const r = lerp(at(5) + 150, GATE - 40, p); return [r, lerp(1.72, 1.86, p), r, lerp(536, 530, p)]; }]);
-K.push([46.8, 48.5, (p, t) => [GATE - 40, lerp(1.86, 1.92, seg(t, 46.8, 48.5)), GATE - 40, 530]]);
-K.push([48.5, 49.75, (p, t) => { const h = hecU(t) + 4; return [lerp(GATE - 40, h, p), lerp(1.92, 3.7, p), lerp(GATE - 40, h, p), lerp(530, 446, p)]; }]);
-K.push([49.75, 51.2, (p, t) => { const h = hecU(t) + 4; return [h, lerp(3.7, 3.95, seg(t, 49.75, 51.2)), h, 446]; }]);
-K.push([51.2, 52.7, (p, t) => { const h = hecU(t) + 4; return [lerp(h, B, p), lerp(3.95, 1.52, eo(p)), lerp(h, B, p), lerp(446, 536, eo(p))]; }]);
-K.push([52.7, 99, (p, t) => [B, lerp(1.52, 1.6, seg(t, 52.7, END)), B, 536]]);
-function camera(t) { const [a, b, f] = K.findLast((k) => t >= k[0]); return f(eio(clamp((t - a) / (b - a))), t); }
+K.push([T.rise, NOW(45.35), (p) => [at(5) + 150 * p, lerp(2.04, 1.72, p), lerp(at(5), at(5) + 150, p), lerp(526, 536, p)]]);
+shot(45.35, 46.8, (p) => { const r = lerp(at(5) + 150, GATE - 40, p); return [r, lerp(1.72, 1.86, p), r, lerp(536, 530, p)]; });
+shot(46.8, 48.5, (p, t, a, b) => [GATE - 40, lerp(1.86, 1.92, seg(t, a, b)), GATE - 40, 530]);
+shot(48.5, 49.75, (p, t) => { const h = hecU(t) + 4; return [lerp(GATE - 40, h, p), lerp(1.92, 3.7, p), lerp(GATE - 40, h, p), lerp(530, 446, p)]; });
+shot(49.75, 51.2, (p, t, a, b) => { const h = hecU(t) + 4; return [h, lerp(3.7, 3.95, seg(t, a, b)), h, 446]; });
+shot(51.2, 52.7, (p, t) => { const h = hecU(t) + 4; return [lerp(h, B, p), lerp(3.95, 1.52, eo(p)), lerp(h, B, p), lerp(446, 536, eo(p))]; });
+shot(52.7, 99, (p, t, a) => [B, lerp(1.52, 1.6, seg(t, a, END)), B, 536]);
+function camera(t) { const [a, b, f] = K.findLast((k) => t >= k[0]); return f(eio(clamp((t - a) / (b - a))), t, a, b); }
 
 const hecU = (t) => B + APART + HS * (END - t);
 const greek = (k, t) => B - APART - FOOT * (END - t) - LINE * k;           // the k-th man of the line, k 0 is its first
@@ -147,28 +148,28 @@ kit.scene('s14', {
     // ---- the army on the march, and what it is as many as
     const [back, front] = t < CUT ? army(rot, half, t) : ['', '']; set('back', back); set('front', front);
     let q = '';
-    if (t > T.leaves - 0.5 && t < 8.2) for (let i = 0; i < 120; i++) {
-      const a = T.leaves - 0.4 + 0.9 * hash(i, 1), o = between(t, a, 7.3 + 0.8 * hash(i, 2), 0.4); if (o <= 0) continue;
+    if (t > T.leaves - 0.5 && t < NOW(8.2)) for (let i = 0; i < 120; i++) {
+      const a = T.leaves - 0.4 + 0.9 * hash(i, 1), o = between(t, a, NOW(7.3) + 0.8 * hash(i, 2), 0.4); if (o <= 0) continue;
       const z = 0.75 + 0.6 * hash(i, 3), u = rot + mod(hash(i, 4) * 1500 + (190 + 90 * hash(i, 5)) * (t - a), 1500) - 750, y = 316 + 300 * hash(i, 6) ** 1.5 + 16 * Math.sin(t * 2.4 + i) + 14 * (t - a);
       q += put(u, y, z, z * (0.45 + 0.55 * Math.abs(Math.cos(t * 2.1 + i))), rot, line(LEAF, 1.8), 40 * Math.sin(t * 1.7 + i * 2) + 25, o);
     }
     set('leaves', q); q = '';
-    if (t > 6.3 && t < CUT) {
-      [[0, 1.08], [-118, 0.86], [112, 0.92]].forEach(([x, z], i) => { q += put(PAIL + x, 712, z, z, rot, PAILS, 0, go(t, 6.35 + 0.18 * i, 6.75 + 0.18 * i)); });
+    if (t > NOW(6.3) && t < CUT) {
+      [[0, 1.08], [-118, 0.86], [112, 0.92]].forEach(([x, z], i) => { q += put(PAIL + x, 712, z, z, rot, PAILS, 0, go(t, NOW(6.35) + 0.18 * i, NOW(6.75) + 0.18 * i)); });
       for (let i = 0; i < 46; i++) { const a = T.flies - 0.5 + 1.1 * hash(i, 1), v = 1.9 + 2.2 * hash(i, 2), r = 26 + 150 * hash(i, 3), k = t * v + i * 2.4, x = r * Math.cos(k) + 9 * Math.sin(t * 9 + i), y = 604 - 40 * hash(i, 4) + 0.24 * r * Math.sin(k * 1.27) + 5 * Math.sin(t * 13 + i * 3); q += put(PAIL + x, y, 1.3 * (Math.sin(k) > 0 ? -1 : 1), 1.3, rot, FLY, 20 * Math.sin(k * 1.3), go(t, a, a + 0.25)); }
     }
     set('pail', q); q = '';
 
     // ---- the singer: ten mouths, ten tongues, a heart of bronze
-    if (t >= CUT && t < 21) {
-      const mouth = (k) => clamp(0.6 + 0.6 * Math.sin(t * 9 + k * 1.9)), talk = t > T.singer - 0.1 && t < T.sung, heart = between(t, T.heart - 0.1, 19.4, 0.35), beat = 1 + 0.12 * Math.max(0, Math.sin((t - T.heart) * 7.2)) ** 3;
+    if (t >= CUT && t < NOW(21)) {
+      const mouth = (k) => clamp(0.6 + 0.6 * Math.sin(t * 9 + k * 1.9)), talk = t > T.singer - 0.1 && t < T.sung, heart = between(t, T.heart - 0.1, NOW(19.4), 0.35), beat = 1 + 0.12 * Math.max(0, Math.sin((t - T.heart) * 7.2)) ** 3;
       const says = (k) => (mouth(k) > 0.12 ? '<g transform="translate(0 -15) scale(1 ' + mouth(k).toFixed(2) + ') translate(0 15)">' + MOUTH + '</g>' : ''), own = talk ? says(0) : '';
-      if (t > T.tongues - 0.2 && t < 17.7) for (let i = 0; i < 10; i++) {
-        const o = go(t, T.tongues - 0.05 + 0.17 * i, T.tongues + 0.2 + 0.17 * i) * (1 - go(t, 16.75, 17.4)), [x, y] = CROWN[i], r = lerp(0.6, 1, o); if (o <= 0) continue;
+      if (t > T.tongues - 0.2 && t < NOW(17.7)) for (let i = 0; i < 10; i++) {
+        const o = go(t, T.tongues - 0.05 + 0.17 * i, T.tongues + 0.2 + 0.17 * i) * (1 - go(t, NOW(16.75), NOW(17.4))), [x, y] = CROWN[i], r = lerp(0.6, 1, o); if (o <= 0) continue;
         q += put(SG + 2 + x * r, 474 + y * r, 0.5, 0.5, rot, BODY.scratched(7) + says(i + 1), 0, o);
       }
-      if (t < 15.4) {                                                 // the army of his song walks past behind him, as small as it is in a song
-        const z = 0.3, M = 40 * (t - CUT), gone = 1 - go(t, 14.5, 15.3); let few = '';
+      if (t < NOW(15.4)) {                                                // the army of his song walks past behind him, as small as it is in a song
+        const z = 0.3, M = 40 * (t - CUT), gone = 1 - go(t, NOW(14.5), NOW(15.3)); let few = '';
         for (let k = Math.floor((-470 - M) / 31); k <= Math.ceil((470 - M) / 31); k++) few += put(SG - 30 + 31 * k + M, 704, z, z, rot, BODY.soldier(mod(k * 5, 24), { d: (M + 31 * k) / z + 20 * hash(k, 8), t: t + k }));
         q = '<g opacity="' + n1(gone) + '">' + few + '</g>' + q;
       }
@@ -178,7 +179,7 @@ kit.scene('s14', {
     set('singer', q); q = '';
 
     // ---- the ships
-    const ends = 1 - go(t, T.rise + 0.45, T.rise + 1.05), water = t > 18.4 && ends > 0; let fleet = '', far = '';
+    const ends = 1 - go(t, T.rise + 0.45, T.rise + 1.05), water = t > NOW(18.4) && ends > 0; let fleet = '', far = '';
     if (water) {
       FLEET.forEach(([, n], i) => {
         const u = FL(i) + DRIFT * (t - T.name[i]); if (Math.abs(u - rot) > half + 520) return;
@@ -214,11 +215,11 @@ kit.scene('s14', {
     set('line', q); q = '';
 
     // ---- out of Troy
-    const open = go(t, 46.1, 47.2); [['.lf-a', -DOOR.w], ['.lf-b', DOOR.w]].forEach(([c, x]) => w.el.arch.querySelector(c).setAttribute('transform', 'translate(' + x + ' 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(' + -x + ' 0)'));
-    if (t > 46.4) {
+    const open = go(t, NOW(46.1), NOW(47.2)); [['.lf-a', -DOOR.w], ['.lf-b', DOOR.w]].forEach(([c, x]) => w.el.arch.querySelector(c).setAttribute('transform', 'translate(' + x + ' 0) scale(' + lerp(1, 0.2, open).toFixed(3) + ' 1) translate(' + -x + ' 0)'));
+    if (t > NOW(46.4)) {
       // the right side of the gate is before them and hides them, the left side is behind them: so they come out of the wall. They pass under the stone
       // with their spears lowered and their heads bent, and raise both when they are outside (up: how far each has). Until the leaves are open, only what stands between them is seen
-      const gap = DOOR.w * lerp(0, 0.8, open), left = lerp(gap, 1300, seg(t, 47.15, 47.9) ** 3), under = left < 2 * DOOR.w ? 704 - DOOR.h : 0, right = [Math.min(DOOR.t, open < 1 ? gap : DOOR.w), Math.min(DOOR.w, open < 1 ? gap : DOOR.w)];
+      const gap = DOOR.w * lerp(0, 0.8, open), left = lerp(gap, 1300, seg(t, NOW(47.15), NOW(47.9)) ** 3), under = left < 2 * DOOR.w ? 704 - DOOR.h : 0, right = [Math.min(DOOR.t, open < 1 ? gap : DOOR.w), Math.min(DOOR.w, open < 1 ? gap : DOOR.w)];
       this.door.setAttribute('d', 'M' + n1(X(GATE - left, rot)) + ' 1200 V' + under + ' H' + n1(X(GATE, rot)) + ' V' + (704 - DOOR.h) + ' H' + n1(X(GATE + right[0], rot)) + ' L' + n1(X(GATE + right[1], rot)) + ' 704 V1200 Z');
       const up = (u) => go(GATE - u, 14, 142);
       for (let k = 7; k >= 0; k--) {
@@ -233,8 +234,8 @@ kit.scene('s14', {
       q = '<g clip-path="url(#s14-door)">' + q + '</g>';
     }
     if (this.last !== q) { this.troj.innerHTML = q; this.last = q; }
-    F.ih.u = hecU(48.45 + 0.12 * Math.log(1 + Math.exp((t - 48.45) / 0.12))) - 264;       // (his name stands beside the tower until he is past it, and then goes with him)
-    F.ih.op = go(t, 47.6, 48.1) * (1 - go(t, 49.0, 49.4)); name(w.el.ih, between(t, 47.6, 49.4));
+    const past = NOW(48.45); F.ih.u = hecU(past + 0.12 * Math.log(1 + Math.exp((t - past) / 0.12))) - 264;      // (his name stands beside the tower until he is past it, and then goes with him)
+    F.ih.op = go(t, NOW(47.6), NOW(48.1)) * (1 - go(t, NOW(49.0), NOW(49.4))); name(w.el.ih, between(t, NOW(47.6), NOW(49.4)));
 
     FLEET.forEach((_, i) => { F['nm' + i].u += DRIFT * (t - T.name[i]); F['nm' + i].op = i === 5 ? ends : 1; name(w.el['nm' + i], go(t, T.name[i] - 0.1, T.name[i] + 0.12) * (1 - go(t, T.said[i], T.said[i] + 0.4))); });
     w.figs.forEach((f) => { if (f.raw) return; const g = F[f.k]; V.place(w.el[f.k], g.u - rot, g.y, g.sx, g.sy, Math.abs(g.u - rot) > 1370 ? 0 : g.op); });

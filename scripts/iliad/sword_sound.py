@@ -19,6 +19,7 @@ A, B, C, HAND, END = s.L(0), s.L(0, 1), s.L(1), s.E(0), s.end
 # as in sword.js
 LIGHT, WIDE, BLADE, BREATH, NOBODY, STORY = 2.2, 6.3, B + 0.22, B + 2.5, B + 6.35, B + 7.55
 BRUSH, WHITE, GRAB, TURN = HAND + 0.75, HAND + 1.2, HAND + 2.75, HAND + 5.75
+(A, B, LIGHT, WIDE, BLADE, BREATH, NOBODY, STORY, BRUSH, WHITE, GRAB, TURN) = s.now(A, B, LIGHT, WIDE, BLADE, BREATH, NOBODY, STORY, BRUSH, WHITE, GRAB, TURN)
 
 s.sea((0, 0), (0.7, 1.7), (LIGHT, 1.7), (WIDE, 1.0), (A, 0.7), (STORY, 0.7), (STORY + 1.0, 0), (99, 0))
 s.crowd((0, 0), (WIDE - 0.8, 0), (WIDE + 0.6, 0.55), (NOBODY, 0.5), (NOBODY + 0.8, 0.28), (STORY, 0.28), (STORY + 1.0, 0), (99, 0))
@@ -67,5 +68,6 @@ for t in (fire[0] + 0.25, fire[1] - 0.35):                                      
     s.add(puff(200, 1400, 0.35, 0.5), 0.016, 0, t)
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "sword"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s1.wav"), os.path.join(ROOT, "renders", "iliad", "sword", "sword_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "sword")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s1.wav"), os.path.join(OUT, "sword_sound_mix.wav"))

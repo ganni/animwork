@@ -15,22 +15,23 @@ import path from "node:path";
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
 const OUT = path.join(ROOT, "renders", "iliad", "ep1"), FPS = 24, DRAWN = 12;      // boards are drawn at half the rate
-const NAME = "ep1_rough_v20";
+const NAME = "ep1_rough_v21";
 const BOARDS = [1, 2, 6, 8, 9, 10, 11, 12, 13, 14, 15];
+const film = (name) => path.join(ROOT, "renders", "iliad", `ep1_${name}_performed_dev.mp4`);      // with the performed voice; as in v20: ep1_NAME_dev.mp4 (and mother_vase; 3 to 5 begin at 0, 71.29 and 116.833 there)
 const FILMS = {                                                        // finished scenes: each stands in ORDER in place of its boards, with its .srt beside it
-  sword: { file: path.join(ROOT, "renders", "iliad", "ep1_sword_dev.mp4"), scenes: [[1, 0, "The sword"]] },
-  wrath: { file: path.join(ROOT, "renders", "iliad", "ep1_wrath_dev.mp4"), scenes: [[2, 0, "The wrath"]] },
-  arrows: { file: path.join(ROOT, "renders", "iliad", "ep1_father_shore_arrows_dev.mp4"), scenes: [[3, 0, "The father"], [4, 71.29, "The shore"], [5, 116.833, "The arrows"]] },
-  assembly: { file: path.join(ROOT, "renders", "iliad", "ep1_assembly_dev.mp4"), scenes: [[6, 0, "The assembly"]] },
-  hand: { file: path.join(ROOT, "renders", "iliad", "ep1_hand_dev.mp4"), scenes: [[7, 0, "The hand"]] },
-  staff: { file: path.join(ROOT, "renders", "iliad", "ep1_staff_dev.mp4"), scenes: [[8, 0, "The staff"]] },
-  briseis: { file: path.join(ROOT, "renders", "iliad", "ep1_briseis_dev.mp4"), scenes: [[9, 0, "Briseis"]] },
-  mother: { file: path.join(ROOT, "renders", "iliad", "ep1_mother_vase_dev.mp4"), scenes: [[10, 0, "The mother"]] },      // (scene 9 ends by turning into its first picture)
-  daughter: { file: path.join(ROOT, "renders", "iliad", "ep1_daughter_dev.mp4"), scenes: [[11, 0, "The daughter"]] },              // (and it begins with its last one)
-  nod: { file: path.join(ROOT, "renders", "iliad", "ep1_nod_dev.mp4"), scenes: [[12, 0, "The nod"]] },
-  dream: { file: path.join(ROOT, "renders", "iliad", "ep1_dream_dev.mp4"), scenes: [[13, 0, "The dream"]] },
-  ships: { file: path.join(ROOT, "renders", "iliad", "ep1_ships_dev.mp4"), scenes: [[14, 0, "The ships"]] },
-  stayed: { file: path.join(ROOT, "renders", "iliad", "ep1_stayed_dev.mp4"), scenes: [[15, 0, "The one who stayed"]] },
+  sword: { file: film("sword"), scenes: [[1, 0, "The sword"]] },
+  wrath: { file: film("wrath"), scenes: [[2, 0, "The wrath"]] },
+  arrows: { file: film("father_shore_arrows"), scenes: [[3, 0, "The father"], [4, 68.458, "The shore"], [5, 114, "The arrows"]] },
+  assembly: { file: film("assembly"), scenes: [[6, 0, "The assembly"]] },
+  hand: { file: film("hand"), scenes: [[7, 0, "The hand"]] },
+  staff: { file: film("staff"), scenes: [[8, 0, "The staff"]] },
+  briseis: { file: film("briseis"), scenes: [[9, 0, "Briseis"]] },
+  mother: { file: film("mother"), scenes: [[10, 0, "The mother"]] },       // (scene 9 ends by turning into its first picture)
+  daughter: { file: film("daughter"), scenes: [[11, 0, "The daughter"]] }, // (and it begins with its last one)
+  nod: { file: film("nod"), scenes: [[12, 0, "The nod"]] },
+  dream: { file: film("dream"), scenes: [[13, 0, "The dream"]] },
+  ships: { file: film("ships"), scenes: [[14, 0, "The ships"]] },
+  stayed: { file: film("stayed"), scenes: [[15, 0, "The one who stayed"]] },
 };
 const ORDER = ["sword", "wrath", "arrows", "assembly", "hand", "staff", "briseis", "mother", "daughter", "nod", "dream", "ships", "stayed"];
 const read = (f) => readFileSync(f, "utf8"), voice = (n) => JSON.parse(read(path.join(OUT, "voice", `s${n}.json`)));
@@ -142,7 +143,9 @@ if (what === "--stills") {
   writeFileSync(srt, subs.map(([x, y, s], i) => `${i + 1}\n${stamp(x)} --> ${stamp(y)}\n${s}\n`).join("\n"));
   const box = `fontfile=${font}:fontsize=17:fontcolor=white@0.9:box=1:boxcolor=black@0.45:boxborderw=6`;
   const tags = marks.map(([s, name], i) => `drawtext=${box}:x=16:y=14:text='${name}':enable='between(t,${s.toFixed(3)},${((marks[i + 1]?.[0] ?? at) - 0.02).toFixed(3)})'`).join(",");
-  const graph = [...v, ...a, `${order.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${order.length}:v=1:a=1[cv][s]`, `[cv]${tags},drawtext=${box}:x=w-tw-16:y=14:text='%{pts\\:hms}'[v]`].join(";\n");
+  // The scenes keep their balance; only the whole is lifted, to -16 LUFS, and its few highest peaks are held at -1 dB (true peak). Without the performed voice: no lift.
+  const lift = "volume=1.4dB,aresample=192000,alimiter=limit=0.84:attack=5:release=80:level=false:latency=true,aresample=48000";
+  const graph = [...v, ...a, `${order.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${order.length}:v=1:a=1[cv][cs]`, `[cs]${lift}[s]`, `[cv]${tags},drawtext=${box}:x=w-tw-16:y=14:text='%{pts\\:hms}'[v]`].join(";\n");
   writeFileSync(txt, graph);
   await run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", ...ins, "-i", srt, "-filter_complex_script", txt, "-map", "[v]", "-map", "[s]", "-map", `${ins.length / 2}:s`, "-c:s", "mov_text", "-metadata:s:s:0", "language=eng", "-disposition:s:0", "0",
     "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", path.join(OUT, `${NAME}.mp4`));

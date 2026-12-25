@@ -16,7 +16,10 @@ import cut, sea, shore
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = argv[0] if argv else os.path.join(shore.ROOT, "renders", "iliad", "shore", "shore_sound.wav")
 CACHE = os.path.join(shore.ROOT, "renders", "cache")
-VOICE = os.path.join(shore.ROOT, "iliad", "test", "audio", "ep1-s3-4.wav")
+VOICE, SINCE, LOUD = os.path.join(shore.ROOT, "iliad", "test", "audio", "ep1-s3-4.wav"), cut.VOICE, 1.0      # the recording, where the scene begins in it, how loud all is
+if "ILIAD" in os.environ:                               # the performed reading: a piece by itself, whose pauses are those of the picture
+    VOICE, SINCE, LOUD = os.path.join(shore.ROOT, "renders", "iliad", "ep1", "voice", "performed", "s4.wav"), 0, 0.82                 # (as in iliad/ep1/sound.py)
+    OUT = argv[0] if argv else os.path.join(os.environ["ILIAD"], "shore", "shore_sound.wav")
 SR, CR = 48000, 200                                     # samples a second; and for what changes slowly
 N = int(cut.LENGTH * SR)
 T, TC = np.arange(N) / SR, np.arange(int(cut.LENGTH * CR) + 1) / CR
@@ -183,15 +186,17 @@ with wave.open(VOICE) as w:
     up = SR // w.getframerate()
     said = np.fft.irfft(np.fft.rfft(said), len(said) * up) * up
 voice = np.zeros(N)
-i = int(cut.VOICE * SR)
+i = int(SINCE * SR)
 n = min(len(said) - i, N)
 voice[:n] = said[i:i + n]
+if "ILIAD" in os.environ:
+    voice *= slow(curve((0, 1), (20.5, 1), (21.2, 1.41), (99, 1.41)))      # there he prays softly, and by the loud sea it was lost: 3 dB
 loud = np.sqrt(np.convolve(np.pad(voice ** 2, (0, SR // CR * len(TC) - N if SR // CR * len(TC) > N else 0))[:SR // CR * len(TC)].reshape(len(TC), -1).mean(1), np.ones(9) / 9, "same"))
 talk = (loud > 0.012).astype(float)
 k = int(0.35 * CR)
 talk = np.array([talk[max(i - k, 0):i + k + 1].max() for i in range(len(talk))])              # it makes room just before he speaks, and stays down between words
 duck = 10 ** (-7.5 * smooth(talk, 0.6) / 20)
-full = mix * slow(duck)[:, None] + voice[:, None]
+full = (mix * slow(duck)[:, None] + voice[:, None]) * LOUD
 over = float(np.abs(full).max())
 if over > 0.97:
     full *= 0.97 / over

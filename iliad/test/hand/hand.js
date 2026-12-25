@@ -23,6 +23,9 @@ const T = {
   came: CUES[8].start - 0.2, leave: say(8, 1) - 0.45, call: say(8, 2) - 0.4, gifts: say(8, 3) - 0.35,
   god: CUES[10].start - 0.2, angry: CUES[10].end - 1.7, home: CUES[11].start + 0.1, click: CUES[11].start + 0.95, after: CUES[11].start + 1.6, end: CUES.at(-1).end,
 };
+const STOP = T.stop;
+NOW.all(T, CUES);                                                      // (in the reading that is heard: iliad/ep1/when.js)
+const BEATS = 2.3 * (T.stop - 0.17) / (STOP - 0.17);                   // the king's staff: he is in the middle of a beat when the scene opens (scene 6 ends there), and in the middle of another when everything stops
 const still = (t) => (t < T.stop ? t : t < T.click ? T.stop : t - T.click + T.stop);
 const pale = (t) => eio(seg(t, T.stop + 0.1, T.stop + 0.7)) * (1 - seg(t, T.click, T.click + 0.12));
 
@@ -175,7 +178,7 @@ function anim(t, F, w) {
   const E = w.el, ft = still(t), gone = t >= T.click, here = t >= T.brush && !gone, p = pale(t);
   // those for whom it has stopped
   MEN.forEach((_, i) => { F['m' + i].r = 0.8 * Math.sin(ft * 1.3 + i * 1.9); });
-  const beat = (T.stop - 0.17 - ft) / 2.3, q = 1 - (((beat % 1) + 1) % 1), up = q < 0.18 ? eo(q / 0.18) : q < 0.28 ? 1 - ((q - 0.18) / 0.10) ** 2 : 0;      // he beats the ground with his staff; it stops in the air
+  const beat = (T.stop - 0.17 - ft) / BEATS, q = 1 - (((beat % 1) + 1) % 1), up = q < 0.18 ? eo(q / 0.18) : q < 0.28 ? 1 - ((q - 0.18) / 0.10) ** 2 : 0;      // he beats the ground with his staff; it stops in the air
   setT(E.aga.querySelector('.kst'), 'translate(0 ' + n1(-13 * up) + ') rotate(' + n1(-3 * up) + ' 84 -176)');
   CAST.reach(E.aga, 'na', [80, -176 - 13 * up]);
   F.aga.r = -1.6 * up + 0.7 * Math.sin(ft * 1.7);

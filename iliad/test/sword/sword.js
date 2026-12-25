@@ -15,6 +15,7 @@
     light: 2.2, wide: 6.3, card: 5.7, cardOff: A - 0.45, he: A + 0.12, king: A + 1.72, blade: B + 0.22, breath: B + 2.5, army: B + 4.05, alone: B + 5.95, nobody: B + 6.35, story: B + 7.55, gone: B + 7.8,
     clay: HAND - 0.02, brush: HAND + 0.75, white: HAND + 1.2, grab: HAND + 2.75, back: HAND + 5.15, turn: HAND + 5.75, end: END,
   };
+  NOW.all(M, LINES);                                                   // (in the reading that is heard: iliad/ep1/when.js)
   const NIGHT = [-2560, -1240], PYRE = -1900, OLD = -3340, HOME = -4150;            // (HOME and scene 2's first picture stand at the same place of the meander and of the grain of the clay)
 
   // ---------------------------------------------------------------- the clocks

@@ -6,19 +6,19 @@
 //   node iliad/test/sword/build.mjs --render [--parts 4]      sword.mp4, silent, 24 fps
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { render, run } from "../draw.mjs";
+import { ILIAD, moved, reading, render, run } from "../draw.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..", "..");
-const KIT = "/Users/suren/codes/bookish/the-iliad/motion", OUT = path.join(ROOT, "renders", "iliad", "sword"), FPS = 24;
+const KIT = "/Users/suren/codes/bookish/the-iliad/motion", OUT = path.join(ILIAD, "sword"), FPS = 24;
 const read = (f) => readFileSync(f, "utf8"), cues = (f) => JSON.parse(read(f)).cues.map(({ phonemes, ...c }) => c);
-const mine = cues(path.join(ROOT, "renders", "iliad", "ep1", "voice", "s1.json")), END = mine.at(-1).end, FRAMES = Math.floor(END * FPS);
+const { cues: mine, seconds, when } = reading(1), END = when ? seconds : mine.at(-1).end, FRAMES = Math.floor(END * FPS);
 
 const dir = path.join(OUT, "export");
 mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, path.join(ROOT, "iliad", "ep1", "people.js"), path.join(ROOT, "iliad", "ep1", "people_fine.js"), path.join(ROOT, "iliad", "ep1", "cast.js")].map(read).join("\n") +
-  `\nwindow.CUES = ${JSON.stringify(cues(path.join(HERE, "..", "audio", "ep1-s7.json")))};\nwindow.SWORD = ${JSON.stringify(mine)};\n`);
+  `\nwindow.CUES = ${JSON.stringify(cues(path.join(HERE, "..", "audio", "ep1-s7.json")))};\nwindow.SWORD = ${JSON.stringify(mine)};\n${moved(null)}`);
 writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
-writeFileSync(path.join(dir, "sword.js"), read(path.join(HERE, "..", "hand", "hand.js")) + "\n" + read(path.join(HERE, "sword.js")));
+writeFileSync(path.join(dir, "sword.js"), read(path.join(HERE, "..", "hand", "hand.js")) + `\n${moved(when)}\n` + read(path.join(HERE, "sword.js")));       // (scene 7's own clock is not moved: here it stands still)
 const spec = JSON.parse(read(`${KIT}/books.json`));
 delete spec.about;
 spec.fps = FPS;

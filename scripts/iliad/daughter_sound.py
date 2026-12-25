@@ -19,6 +19,7 @@ s.music = []
 END = s.end
 # as in daughter.js
 TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS = 0.95, 5.1, 5.78, 6.3, 7.45, 10.55, 11.84, 12.34, 14.02, 14.89, 16.24, 18.93, 20.0, 23.05, 25.16, 26.8
+(TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS) = s.now(TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS)
 GONE = END - 0.66                                                                                  # the battle is not there any more
 
 
@@ -139,5 +140,6 @@ for t in np.sort(rng.uniform(LONGS + 0.3, GONE - 0.1, 26)):                     
 s.add(puff(300, 1500, 0.55, 0.25, 1.5), 0.011, 0.0, GONE + 0.12)                                   # he sinks down again
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "daughter"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s11.wav"), os.path.join(ROOT, "renders", "iliad", "daughter", "daughter_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "daughter")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s11.wav"), os.path.join(OUT, "daughter_sound_mix.wav"))

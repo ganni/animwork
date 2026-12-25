@@ -8,7 +8,7 @@
 //   or it is far round the vase. Hera is behind the cloud before anyone speaks of her.
 //   u 0 the ridge    3300 the edge of the world    6000 Achilles    8000 the ships   -3200 the hall of Zeus    -4750 the dark beach
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = CUES.at(-1).end;
+const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = NOW(CUES.at(-1).end);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
 const n1 = (x) => x.toFixed(2), RAD = Math.PI / 180;
@@ -22,8 +22,9 @@ const T = {
   beg: 15.67, hand1: 18.2, hand2: 19.88, both: 21.35, again: 22.6,
   father: 25.45, ever: 26.75, honour: 28.62, short: 31.05, snap: 32.75, shame: 34.15, took: 37.75, keeps: 39.0, win: 40.97, until: 42.83, owed: 44.3, still: 45.85, grip: 49.5,
   promise: 51.6, no: 54.35, gods: 55.8, least: 58.15, bad: 60.3, wife: 64.4, allday: 67.1, look: 69.6, hera: 71.5, nod: 73.95, never: 76.55, take: 78.3,
-  down: 80.0, low: 81.7, seen: 83.75, quarrel: 86.0, heph: 88.5, cup: 90.55, puff: 92.0, laugh: 93.3, dark: 96.3, end: END,
+  down: 80.0, low: 81.7, seen: 83.75, quarrel: 86.0, heph: 88.5, cup: 90.55, puff: 92.0, laugh: 93.3, dark: 96.3, end: CUES.at(-1).end,
 };
+NOW.all(T, LINES);                                                     // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who is where
 const S = 1, TOP = 654, STEP = 641, ZU = -48, ZK = 1.22, TK = 1.04, TU = 125;      // the ridge, and the rock on which she kneels; how large the two are drawn
@@ -350,7 +351,7 @@ kit.scene('s12', {
     // the nod: it gets darker round him, and then the whole vase shakes, and dust comes down from the rim
     const quake = t > T.low ? Math.exp(-(t - T.low) * 1.9) : 0, sh = quake * 7 / s ** 0.5;
     u += sh * Math.sin(t * 71); y += sh * 0.7 * Math.sin(t * 83 + 1);
-    this.dark.style.opacity = (0.62 * go(t, T.nod, T.down) * (t < T.low ? 1 : 0) + 0.24 * go(t, T.down, T.low) * (t < T.low ? 1 : 0)).toFixed(3); this.night.style.opacity = (0.5 * go(t, T.dark + 0.1, T.end - 0.2)).toFixed(3);
+    this.dark.style.opacity = (t < T.low + 0.02 ? 0.62 * go(t, T.nod, T.down) + 0.24 * go(t, T.down, T.low) : 0).toFixed(3); this.night.style.opacity = (0.5 * go(t, T.dark + 0.1, T.end - 0.2)).toFixed(3);
     const dusty = on(t, T.low, T.seen); this.dust.style.display = dusty ? '' : 'none';
     if (dusty) this.motes.forEach((e, i) => { const t0 = T.low + 0.05 + 0.9 * hash(i, 1) ** 2, d = Math.max(0, t - t0), x = 960 + 640 * (2 * hash(i, 2) - 1) ** 3 + 260 * (2 * hash(i, 6) - 1), v = 60 + 210 * hash(i, 4); e.setAttribute('cx', n1(x + 10 * Math.sin(d * 3 + i) + (x - 960) * 0.12 * d)); e.setAttribute('cy', n1(-20 + v * d + 190 * d * d * hash(i, 5))); e.style.opacity = d > 0 ? (0.85 * (1 - seg(d, 0.9, 1.9))).toFixed(3) : 0; });
     const st = w.band.style; st.transformOrigin = '0 0';

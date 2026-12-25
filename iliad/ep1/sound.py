@@ -12,7 +12,7 @@ import json, math, os, subprocess, sys, wave
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-R = os.path.join(ROOT, "renders", "iliad", "ep1")
+R = os.path.join(os.environ.get("ILIAD", os.path.join(ROOT, "renders", "iliad")), "ep1")
 DUDUK = "/Users/suren/codes/bookish/gilgamesh/assets/_music/ashot_danielyan-sad-duduk-middle-eastern-ambient-soundtrack-231102.mp3"
 SR, CR, LOOP = 48000, 200, 24
 rng = np.random.default_rng(11)
@@ -74,7 +74,7 @@ def hum():
 class Scene:
     def __init__(self, n):
         self.n, v = n, json.load(open(os.path.join(R, "voice", f"s{n}.json")))
-        self.cues, self.end = v["cues"], v["seconds"]
+        self.cues, self.end, self.when = v["cues"], v["seconds"], v.get("when")
         self.lines = [c for c in self.cues if "say" in c]
         self.N = int(self.end * SR)
         self.T, self.TC = np.arange(self.N) / SR, np.arange(int(self.end * CR) + 2) / CR
@@ -92,6 +92,23 @@ class Scene:
         to = c.index(self.lines[k]) if k < len(self.lines) else len(c)
         b = c[(c.index(self.lines[k - 1]) + 1 if k else 0):to]
         return b[min(i, len(b) - 1)]["start"] if b else self.L(k)
+
+    def now(self, *ts):
+        """When another reading is heard (retime.py): where moments of the one the scene was made to are in it. Asked once, and from then on L, E and B are the new ones."""
+        if not self.when:
+            return ts
+        for c in self.cues:
+            c["start"], c["end"] = self.moment(c["start"]), self.moment(c["end"])
+            if "say" in c:
+                c["sentences"] = [[self.moment(t) for t in s] for s in c["sentences"]]
+        return tuple(map(self.moment, ts))
+
+    def moment(self, t):
+        """now() for one time, which leaves L, E and B as they are."""
+        if not self.when:
+            return t
+        a, b = zip(*self.when)
+        return float(np.interp(t, a, b)) + max(0, t - a[-1])
 
     def add(self, x, gain, pan=0.0, t=0.0):
         i = int(t * SR)
@@ -195,6 +212,7 @@ class Scene:
         self.music.append((int(t * SR), x * np.clip(np.minimum(u / 0.05, (dur - u) / fade), 0, 1)[:, None]))
 
     music = None
+    loud = None                                                                       # how loud all of it is, where a scene needs another number than the others
 
     def write(self):
         soft = np.minimum(1, np.minimum(self.T / 0.25, (self.end - self.T) / 0.35))[:, None]
@@ -214,7 +232,7 @@ class Scene:
         for i, x in self.music:
             x = x[:self.N - i]
             mix[i:i + len(x)] += x
-        full = mix * duck[:, None] + voice[:, None]
+        full = (mix * duck[:, None] + voice[:, None]) * (self.loud or (0.82 if self.when else 1))        # (the performed voice shouts, too: room for that, in every scene the same)
         big = np.abs(full)
         full = np.where(big > 0.8, np.sign(full) * (0.8 + 0.17 * np.tanh((big - 0.8) / 0.17)), full)
         os.makedirs(os.path.join(R, "sound"), exist_ok=True)

@@ -4,17 +4,17 @@ and the sea comes, and grows until it is the sea of scene 10. The times and the 
 
     <Blender's python> scripts/iliad/briseis_sound.py     # renders/iliad/briseis/vase/briseis_sound.wav, and _mix.wav with the voice over it
 """
-import json, math, os, wave
+import math, os, wave
 import numpy as np
+from reading import R, Reading
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "renders", "iliad", "briseis", "vase", "briseis_sound.wav")
-VOICE = os.path.join(ROOT, "renders", "iliad", "ep1", "voice", "s9")
-cues = json.load(open(VOICE + ".json"))["cues"]
+OUT = os.path.join(R, "briseis", "vase", "briseis_sound.wav")
+words = Reading(9)
+cues = words.cues
 say = lambda i, j=0: cues[i]["sentences"][j][0] + 0.42
 at = lambda i: cues[i]["start"]
 SR, CR, FPS = 48000, 200, 24
-LENGTH = int(cues[-1]["end"] * FPS) / FPS
+LENGTH = int((words.seconds or cues[-1]["end"]) * FPS) / FPS
 N = int(LENGTH * SR)
 T, TC = np.arange(N) / SR, np.arange(int(LENGTH * CR) + 1) / CR
 rng = np.random.default_rng(9)
@@ -26,6 +26,8 @@ ARM, BOW, SET, NEAR, UNWILLING = 0.5, 1.3, 2.5, say(1, 1) - 0.15, say(1, 2) - 0.
 YARD, STAND, SHAME, SEES, COME = say(1, 2) + 1.65, say(1, 2) + 3.2, say(1, 2) + 4.15, say(1, 2) + 5.45, say(3) - 0.2
 RISE, GOES, DARK, LEAD, LET = say(3, 2) + 1.15, say(3, 2) + 1.95, at(4) + 0.25, at(4) + 2.75, at(4) + 4.65
 OFF, HANDS, WHOLE, HER, LOOK, EDGE, ALONE, SEA, WET = at(5), at(5) + 1.45, at(5) + 3.0, say(6) - 0.2, at(7) + 0.25, at(7) + 0.85, at(8), at(9), at(9) + 1.5
+(ARM, BOW, SET, NEAR, UNWILLING, YARD, STAND, SHAME, SEES, COME, RISE, GOES, DARK, LEAD, LET, OFF, HANDS, WHOLE, HER, LOOK, EDGE, ALONE, SEA, WET) = words.now(
+    ARM, BOW, SET, NEAR, UNWILLING, YARD, STAND, SHAME, SEES, COME, RISE, GOES, DARK, LEAD, LET, OFF, HANDS, WHOLE, HER, LOOK, EDGE, ALONE, SEA, WET)
 STEP, SPEED, WAY = 82, 84, 14 * 82
 
 
@@ -159,7 +161,7 @@ peak = float(np.abs(mix).max())
 mix = np.tanh(mix * 2.3) / 1.02 * 0.95
 
 # ---------------------------------------------------------------- the voice, as in hand_sound.py
-with wave.open(VOICE + ".wav") as w:
+with wave.open(words.wav) as w:
     assert SR % w.getframerate() == 0 and w.getsampwidth() == 2, w.getparams()
     said = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
     up = SR // w.getframerate()
@@ -169,7 +171,7 @@ level = np.sqrt(np.array([np.mean(voice[int(t * SR):int(t * SR) + 2400] ** 2) if
 talk, k = (level > 0.012).astype(float), int(0.22 * CR)
 talk = np.array([talk[max(i - k, 0):i + k + 1].max() for i in range(len(talk))])
 duck = 10 ** (-3.0 * smooth(talk, 0.35) / 20)
-full = mix * slow(duck)[:, None] + voice[:, None]
+full = (mix * slow(duck)[:, None] + voice[:, None]) * words.level
 over = float(np.abs(full).max())
 big = np.abs(full)
 full = np.where(big > 0.8, np.sign(full) * (0.8 + 0.17 * np.tanh((big - 0.8) / 0.17)), full)

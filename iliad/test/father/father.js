@@ -19,7 +19,8 @@ const T = {
   shout: at(5), no: say(5, 1) - 0.1, aga: at(7), staff: say(7, 1) - 0.12, mine: say(7, 2) - 0.12, loom: say(7, 3) - 0.17,
   hears: 61.9, go: at(9) - 0.12, bow: at(10), end: at(11),
 };
-const SHOUTS = [37.55, 38.4, 39.25];
+NOW.all(T, CUES);                                                      // (in the reading that is heard: iliad/ep1/when.js)
+const SHOUTS = [37.55, 38.4, 39.25].map(NOW), NAMED = NOW.go(5.3, 6.2);
 
 // ---------------------------------------------------------------- the figures
 const HALO = '<defs><filter id="halo" filterUnits="userSpaceOnUse" x="-460" y="-430" width="920" height="433" color-interpolation-filters="sRGB">' +
@@ -144,7 +145,7 @@ const PANEL = {
 const PLAIN = new Set(['defs', 'ic', 'ia', 'ig', 'ia2', 'io', 'loom', 'cl', 'cr', 'wall', 'thr']);     // drawn without the thin clay edge that parts one black figure from the next
 
 // ---------------------------------------------------------------- how they move
-const WALK_END = 10.6;
+const WALK_END = NOW(10.6);
 function chrU(t) {                                                    // he walks in, and comes to a stop
   const p = clamp(t / WALK_END);
   return -1190 + 1000 * (p <= 0.8 ? p / 0.9 : 1 - (1 - p) ** 2 / 0.36);
@@ -226,7 +227,7 @@ function anim(t, F, w) {
   F.mule.y = 704 - 2.5 * amp * Math.abs(Math.sin(f)); F.mule.r = 0.5 * Math.sin(t * 0.9) * (1 - amp) * alive;
   setT(E.cart.querySelector('.wheel'), 'translate(-8 -47) rotate(' + (u / 47 * 57.3).toFixed(1) + ')');
   F.cart.y = 704 - 1.2 * amp * Math.abs(Math.sin(u * 0.11));
-  F.ic.u = u - 104; F.ic.op = seg(t, 5.3, 6.2); name(E.ic, speaks(t, 3));
+  F.ic.u = u - 104; F.ic.op = seg(t, ...NAMED); name(E.ic, speaks(t, 3));
 
   // Agamemnon: seated; he stands, comes down one step, and is the only thing that moves
   const up = eio(seg(t, T.no + 1.0, T.no + 1.5)), step = eio(seg(t, T.no + 1.7, T.no + 3.1));

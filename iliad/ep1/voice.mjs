@@ -7,7 +7,8 @@
 //   node iliad/ep1/voice.mjs --time     only how long it comes to, against what it is now; writes nothing
 //   node iliad/ep1/voice.mjs --ep=2     the same for another episode, into renders/iliad/ep2/voice/ (with any of the above)
 //   node iliad/ep1/voice.mjs --perform  each person at their own pace, and the notes in the script followed (PART, NOTE);
-//                                       into voice/performed/, beside the plain reading (with any of the above)
+//                                       into voice/performed/, beside the plain reading (with any of the above).
+//                                       In Episode 1 it reads all fifteen scenes, and fits them to the finished film (fit)
 //
 // A cue is a line (who, say, sentences: when each begins and ends) or a pause (picture: what we see meanwhile).
 // A pause is as long as the script leaves room for: the scene's length less the speech, shared out by weight, and never
@@ -22,7 +23,7 @@ const EP = MAIN ? Number(process.argv.find((a) => a.startsWith("--ep="))?.slice(
 const PLAYS = path.join(ROOT, "iliad", "screenplay"), SCRIPT = path.join(PLAYS, readdirSync(PLAYS).find((f) => f.startsWith(`0${EP}-`)));
 const PERFORM = MAIN && process.argv.includes("--perform");
 const VOICES = path.join(ROOT, "renders", "iliad", `ep${EP}`, "voice"), CACHE = path.join(VOICES, "lines"), OUT = PERFORM ? path.join(VOICES, "performed") : VOICES;
-const DONE = EP === 1 ? [3, 4, 5] : [];  // these have their own narration, in iliad/test/audio
+const DONE = EP === 1 && !PERFORM ? [3, 4, 5] : [];  // these have their own narration, in iliad/test/audio
 const VOICE = "af_heart:0.3+am_michael:0.7", SPEED = 0.85, SENTENCE_GAP = 0.3, LUFS = -18.3;   // as in iliad/test/make-scene.mjs
 const QUIET_DB = -5;
 // Spoken spellings for names the voice gets wrong; the script stays as written.
@@ -31,7 +32,7 @@ const SAY = {
   Briseis: "Bry seeiss", Chryseis: "Cry seeiss", Thetis: "Theetiss", Hephaestus: "Hef eestus", Salamis: "Sallamiss", Menelaus: "Mennuh layuss", Argos: "Argoss", Pylos: "Pyloss",
   Myrmidons: "Murmidons", Pandarus: "Panderus", Aeneas: "a neeus", Simoisius: "Simmo eezius", Simois: "Simmowiss", Achaean: "a keean",   // (a longer name goes before the shorter one inside it)
   Andromache: "An drommakee", Atreus: "Atrius", Peleus: "Peelius", Niobe: "Nyobee",
-  ...(EP === 1 ? {} : { Priam: "Pryum" }),   // (Episode 1 was made with "Pree-um", in three lines)
+  ...(EP === 1 && !PERFORM ? {} : { Priam: "Pryum" }),   // (Episode 1 was made with "Pree-um", in three lines)
   "see it again": "see it, again",       // (without the comma it swallows the "it")
 };
 // A sentence whose spelling was changed after its scene had been made: it stays as long as it was (seconds), with silence at its end, so that picture and sound still fit.
@@ -52,6 +53,7 @@ const PART = {
   HECTOR: [1.02, 1, 0.55, -0.2], ANDROMACHE: [1, -1, 0.6, 0.8], PRIAM: [0.9, -2, 0.9, -0.5], HECUBA: [1.03, 0, 0.5, 0.5],
   HELEN: [0.97, -1, 0.7, 0.7], PARIS: [1, -1, 0.6, 0.4], ZEUS: [0.92, 1, 0.85, -0.8], HERA: [1.06, 0, 0.45, 0.7], ATHENA: [1, 0, 0.6, 0.5],
   APOLLO: [0.95, 1, 0.75, 0], THETIS: [0.93, -2, 0.85, 0.8], BRISEIS: [0.95, -2, 0.8, 0.8], PHOENIX: [0.92, -1.5, 0.8, -0.4],
+  CHRYSES: [0.92, -1, 0.8, -0.4], CALCHAS: [0.98, -1, 0.65, 0.2], THERSITES: [1.08, 0, 0.42, 0.5],
 };
 // What a note in the script does to that: [word, pace times, dB, rest times, semitones]. All that match count.
 // "(loud, then slow and quiet)" goes from the one to the other through the whole speech; "(friendly, at first)" wears off.
@@ -128,7 +130,8 @@ if (args.includes("--list")) {
   }
 } else if (MAIN) {
   const { RATE, speak, concat, silence, wav, measure, loudTo } = await import("../test/kokoro.mjs");
-  const { trim, pitched, effort } = await import("./delivery.mjs");
+  const { trim, pitched, effort, BEFORE, AFTER } = await import("./delivery.mjs");
+  const { filmVoice } = await import("./film_voice.mjs");
   mkdirSync(CACHE, { recursive: true });
   mkdirSync(OUT, { recursive: true });
   const read = async (text, speed = SPEED) => {                               // a line is only ever spoken once
@@ -145,14 +148,19 @@ if (args.includes("--list")) {
   };
   // A whole scene performed. The voice leaves about 0.4 s of silence before each sentence and 0.6 s after it: that goes,
   // so that the rests are the speaker's own. A very short sentence after a long one is a blow, and gets a longer rest.
-  const perform = async (cues) => {
+  // most: how long each sentence may be, where the pictures don't wait for it (LOCK); one that is longer is spoken quicker.
+  const perform = async (cues, most = []) => {
+    let nth = 0;
     for (const id of new Set(cues.filter((c) => c.say).map((c) => c.speech))) {
       const lines = cues.filter((c) => c.speech === id), all = lines.flatMap((c) => c.say.split(/(?<=[.!?])\s+/).map((text) => ({ c, text })));
       const at = arc(lines[0].who, lines[0].note), words = (x) => x.split(" ").length;
       for (const c of lines) { c.parts = []; c.plain = []; c.rests = []; }
       for (const [i, { c, text }] of all.entries()) {
         const [pace, db, rest, pitch] = at(all.length > 1 ? i / (all.length - 1) : 0), up = 2 ** (pitch / 12);
-        const raw = concat((await read(text, +(SPEED * pace / up).toFixed(3))).map((p) => trim(p, RATE)));
+        const spoken = async (quicker) => concat((await read(text, +(SPEED * pace * quicker / up).toFixed(3))).map((p) => trim(p, RATE)));
+        const long = most[nth++] ?? Infinity;
+        let raw = await spoken(1);
+        for (let k = 1; raw.length / up / RATE > long && k < 1.3;) raw = await spoken(k = Math.max(k + 0.02, k * raw.length / up / RATE / long));
         const blow = i && words(text) <= 4 && words(all[i - 1].text) >= 10 ? 1.5 : 1;
         c.plain.push(pitched(raw, up));
         c.parts.push(effort(c.plain.at(-1), db, RATE));
@@ -161,10 +169,47 @@ if (args.includes("--list")) {
     }
     cues.forEach((c, i) => { if (c.kind === "breath") c.pause = 1.7 * cues[i + 1].rests[0]; });
   };
+  // Episode 1 performed: its pictures are there already. Whatever is silent in the film for the sake of a picture stays as long
+  // as it is, from the last sound to the next; the rests inside the talk become the speakers' own.
+  // LOCK: in the 3D scenes every sentence begins when it begins in the film, so that they needn't be rendered again.
+  // BEAT: the rest after a sentence that has to sink in, and whose picture needs a moment to be seen.
+  const BEAT = { "There are mountains between us, all those shadowy mountains, and a whole sea, roaring.": 0.8, "We came for you, dog-face, for you and your brother.": 0.85,
+    "I fought for her, and the army gave her to me.": 0.8, "I'm going home.": 1.1 };
+  const LOCK = [4, 10], REST = 0.6;                                          // (and at least so much rest between two sentences there)
+  const places = (n) => { const { said } = filmVoice(n); return said.map((x, i) => (said[i + 1] ? said[i + 1].from - x.from - REST : Infinity)); };
+  const fit = (s) => {
+    const { seconds, said } = filmVoice(s.n), locked = LOCK.includes(s.n), share = (waits, all) => {
+      const w = waits.map((c) => (({ silence: SILENCE, turn: TURN, breath: BREATH })[c.kind] ?? picture(c.picture))[0]), sum = w.reduce((x, y) => x + y, 0);
+      waits.forEach((c, i) => { c.pause = Math.max(0.01, all * w[i] / sum); });
+    };
+    let k = 0, t = 0, waits = [];
+    for (const c of s.cues) {
+      if (!c.say) { waits.push(c); continue; }
+      c.say.split(/(?<=[.!?])\s+/).forEach((text, i) => {
+        const now = said[k], last = said[k - 1];
+        if (now?.text !== text) throw new Error(`scene ${s.n}: the script says "${text}", the film "${now?.text}"`);
+        const film = last ? now.from - last.to - BEFORE - AFTER : now.from - BEFORE, own = Math.max(c.rests[i], (i && BEAT[last.text]) || 0);
+        const seen = i ? now.rest > SENTENCE_GAP + 0.15 : !last || waits.some((x) => x.kind === "picture" || x.kind === "silence");
+        let rest = seen ? Math.max(film, i ? own : 0) : i ? own : waits[0].kind === "breath" ? 1.7 * own : Math.max(TURN[1], 1.4 * own);
+        if (locked) {
+          rest = now.from - BEFORE - t;
+          if (rest < 0.15) console.log(`    scene ${s.n}: ${(0.15 - rest).toFixed(2)} s too late for "${text}"`);
+          rest = Math.max(0.15, rest);
+        }
+        if (i) c.rests[i] = rest; else share(waits, rest);
+        t += rest + c.parts[i].length / RATE;
+        k++;
+      });
+      waits = [];
+    }
+    if (!waits.length) s.cues.push(waits[0] = { kind: "silence", picture: "(the film goes on)" });
+    share(waits, locked ? seconds - t : seconds - said.at(-1).to - AFTER);
+    s.film = seconds;
+  };
   let sum = 0, planned = 0;
   for (const s of scenes()) {
     if (DONE.includes(s.n) || (only.length && !only.includes(s.n))) continue;
-    if (PERFORM) await perform(s.cues);
+    if (PERFORM) { await perform(s.cues, EP === 1 && LOCK.includes(s.n) ? places(s.n) : []); if (EP === 1) fit(s); }
     else for (const c of s.cues) if (c.say) {
       c.parts = await read(c.say);
       c.say.split(/(?<=[.!?])\s+/).forEach((x, i) => { if (LONG[x]) c.parts[i] = concat([c.parts[i], silence(Math.max(0, LONG[x] - c.parts[i].length / RATE))]); });
@@ -206,7 +251,7 @@ if (args.includes("--list")) {
     loudTo(all, f, LUFS);
     writeFileSync(f, wav(all));
     writeFileSync(path.join(OUT, `s${s.n}.json`), JSON.stringify({ n: s.n, title: s.title, world: s.world, target: s.target, seconds: +t.toFixed(3), cues }, null, 1) + "\n");
-    console.log(`${String(s.n).padStart(2)}. ${s.title.padEnd(22)} ${mmss(t)}  (script ${mmss(s.target)}, speech ${mmss(speech)})  ${measure(f)} LUFS`);
+    console.log(`${String(s.n).padStart(2)}. ${s.title.padEnd(22)} ${mmss(t)}  (${s.film ? `film ${mmss(s.film)}, ` : ""}script ${mmss(s.target)}, speech ${mmss(speech)})  ${measure(f)} LUFS`);
     sum += t; planned += s.target;
   }
   console.log(`    ${"in all".padEnd(22)} ${mmss(sum)}  (script ${mmss(planned)})`);

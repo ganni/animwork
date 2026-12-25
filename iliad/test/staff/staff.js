@@ -9,7 +9,7 @@
 //   It begins in the arrangement with which scene 7 ends.
 //   u 0 the ring    3200 the mountain where it grew    5600 Hector    7200 the king alone    9400 Priam's wall    11800 the centaurs
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = CUES.at(-1).end;
+const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = NOW(CUES.at(-1).end);
 const L = (k, j = 0) => LINES[k].sentences[j][0], E = (k) => LINES[k].end;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
@@ -24,8 +24,9 @@ const T = {
   stump: 9.62, cut: 11.35, bronze: 12.8, leaves: 13.05, bark: 14.55, never: 16.45, swear: 19.0, day: 21.0, fall: 24.35, you: 30.4, tear: 31.95, honour: 34.05, best: 36.0,
   raise: 38.02, throw: 38.5, hit: 38.78, sit: 40.25,
   nestor: 41.55, oldest: 45.1, priam: 47.45, hear: 50.3, better: 52.3, fought: 54.75, listened: 58.3, so: 60.35, call: 63.6, girl: 65.5, army: 68.0, gave: 68.95, king: 70.62,
-  yes: 75.625, orders: 79.025, rise: 82.1, all: 82.65, back: 85.55, down: 89.9, up: 93.575, off: 94.175, end: END,
+  yes: 75.625, orders: 79.025, rise: 82.1, all: 82.65, back: 85.55, down: 89.9, up: 93.575, off: 94.175, end: CUES.at(-1).end,
 };
+NOW.all(T, LINES);                                                     // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who stands where
 const S = 1.1, SA = S * CAST.size('achilles'), ACH = -110, AGA = 235, NES = 31, HAND = ACH + SA * 76, HIT = 44;

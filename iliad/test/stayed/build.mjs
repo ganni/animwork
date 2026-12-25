@@ -8,18 +8,18 @@
 //   node iliad/test/stayed/build.mjs --render [--parts 3]     stayed.mp4, silent, 24 fps
 import { mkdirSync, readFileSync, renameSync, writeFileSync, copyFileSync } from "node:fs";
 import path from "node:path";
-import { render, run } from "../draw.mjs";
+import { ILIAD, reading, render, run } from "../draw.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion";
-const OUT = path.join(ROOT, "renders", "iliad", "stayed"), FPS = 24;
+const OUT = path.join(ILIAD, "stayed"), FPS = 24;
 const read = (f) => readFileSync(f, "utf8");
-const { cues, seconds } = JSON.parse(read(path.join(ROOT, "renders", "iliad", "ep1", "voice", "s15.json")));
+const { seconds, when, js } = reading(15), before = when ? `window.T14 = ${reading(14).seconds};\n` : "";       // (it begins on the last picture of scene 14)
 const FRAMES = Math.round(seconds * FPS);
 
 function assemble(dir) {
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, ...["people.js", "people_fine.js", "cast.js", "intro_figs.js", "bodies.js"].map((f) => path.join(ROOT, "iliad", "ep1", f))].map(read).join("\n") + `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\n`);
+  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, ...["people.js", "people_fine.js", "cast.js", "intro_figs.js", "bodies.js"].map((f) => path.join(ROOT, "iliad", "ep1", f))].map(read).join("\n") + js + before);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
   copyFileSync(path.join(HERE, "stayed.js"), path.join(dir, "stayed.js"));
   const spec = JSON.parse(read(`${KIT}/books.json`));

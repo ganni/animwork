@@ -5,16 +5,16 @@ The times are those of iliad/test/arrows/arrows.js.
 
     <Blender's python> scripts/iliad/arrows_sound.py        # renders/iliad/arrows/arrows_sound.wav, and _mix.wav with the voice over it
 """
-import json, math, os, wave
+import math, os, wave
 import numpy as np
+from reading import R, Reading
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "renders", "iliad", "arrows", "arrows_sound.wav")
-AUDIO = os.path.join(ROOT, "iliad", "test", "audio", "ep1-s5")
-cues = json.load(open(AUDIO + ".json"))["cues"]
+OUT = os.path.join(R, "arrows", "arrows_sound.wav")
+words = Reading(5, "ep1-s5")
+cues = words.cues
 say = lambda i: cues[i]["sentences"][0][0] + 0.4
 SR, CR, FPS = 48000, 200, 24
-LENGTH = int(cues[-1]["end"] * FPS) / FPS
+LENGTH = int((words.seconds or cues[-1]["end"]) * FPS) / FPS
 N = int(LENGTH * SR)
 T, TC = np.arange(N) / SR, np.arange(int(LENGTH * CR) + 1) / CR
 rng = np.random.default_rng(8)
@@ -22,9 +22,10 @@ mix = np.zeros((N, 2))
 slow = lambda e: np.interp(T, TC, e)
 curve = lambda *k: np.interp(TC, [q[0] for q in k], [q[1] for q in k])
 # as in arrows.js
-COMES, STEP, DOWN = 4.9, 0.66, 11
-LIKE, TURN, SITS, REACH, DRAW, NOTE = say(3) - 0.42, say(3) + 1.62, say(3) + 3.0, say(3) + 3.25, say(3) + 4.55, say(3) + 6.45
-CAMP, DOGS, MEN, FIRE, LIT, SUNS = say(5) - 0.5, say(7) - 0.45, say(9) - 0.45, say(9) + 2.75, say(9) + 4.05, say(9) + 5.85
+STEP, DOWN = 0.66, 11
+COMES, LIKE, TURN, SITS, REACH, DRAW, NOTE, CAMP, DOGS, MEN, FIRE, LIT, SUNS = words.now(
+    4.9, say(3) - 0.42, say(3) + 1.62, say(3) + 3.0, say(3) + 3.25, say(3) + 4.55, say(3) + 6.45,
+    say(5) - 0.5, say(7) - 0.45, say(9) - 0.45, say(9) + 2.75, say(9) + 4.05, say(9) + 5.85)
 MULES = CAMP + 0.98, CAMP + 1.34
 HOUNDS = DOGS + 0.98, DOGS + 1.28
 FALLEN = [MEN + 1.0 + d for d in (0, 0.26, 0.48, 0.68, 0.90, 1.10)]
@@ -190,7 +191,7 @@ peak = float(np.abs(mix).max())
 mix = np.tanh(mix * 2.3) / 1.02 * 0.95
 
 # ---------------------------------------------------------------- the voice, as in father_sound.py
-with wave.open(AUDIO + ".wav") as w:
+with wave.open(words.wav) as w:
     assert SR % w.getframerate() == 0 and w.getsampwidth() == 2, w.getparams()
     said = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
     up = SR // w.getframerate()
@@ -200,7 +201,7 @@ loud = np.sqrt(np.array([np.mean(voice[int(t * SR):int(t * SR) + 2400] ** 2) if 
 talk, k = (loud > 0.012).astype(float), int(0.22 * CR)
 talk = np.array([talk[max(i - k, 0):i + k + 1].max() for i in range(len(talk))])
 duck = 10 ** (-5.0 * smooth(talk, 0.35) / 20)
-full = mix * slow(duck)[:, None] + voice[:, None]
+full = (mix * slow(duck)[:, None] + voice[:, None]) * words.level
 over = float(np.abs(full).max())
 big = np.abs(full)
 full = np.where(big > 0.8, np.sign(full) * (0.8 + 0.17 * np.tanh((big - 0.8) / 0.17)), full)

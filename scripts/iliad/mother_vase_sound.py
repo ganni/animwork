@@ -13,9 +13,11 @@ sys.path.insert(0, os.path.join(ROOT, "iliad", "ep1"))
 import sound as S
 from sound import LOOP, SR, noise, puff, ring, rng, thud
 
-OUT = os.path.join(ROOT, "renders", "iliad", "mother", "vase")
+OUT = os.path.join(os.environ.get("ILIAD", os.path.join(ROOT, "renders", "iliad")), "mother", "vase")
 s = S.Scene(10)
 s.music = []
+if "ILIAD" in os.environ:                                                                          # the performed reading: every sentence begins where it did, so no time here changes; but both speak low, and beside the other scenes it was too soft
+    s.loud = 1.17
 # as in mother.js
 DRAIN, MIST, RISES, TURNS, KNEELS, WHY, HIDE, TALKS, DEBT, KNEES, TROY, DIE, KING, STILL, CHILD, RAISED, TEARS, PAIN, LITTLE, GOES, KEEP, FIGHT, AWAY, LIGHT = \
     25.33, 25.5, 26.0, 26.25, 27.05, 28.18, 31.14, 38.95, 48.51, 51.32, 54.67, 57.8, 61.09, 63.13, 65.36, 67.68, 70.99, 73.02, 74.34, 78.59, 81.14, 82.36, 83.13, 83.85

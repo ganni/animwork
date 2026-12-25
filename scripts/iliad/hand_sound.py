@@ -4,17 +4,17 @@ With the click of the sword the camp is back in the same instant. The times are 
 
     <Blender's python> scripts/iliad/hand_sound.py        # renders/iliad/hand/hand_sound.wav, and _mix.wav with the voice over it
 """
-import json, math, os, wave
+import math, os, wave
 import numpy as np
+from reading import R, Reading
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "renders", "iliad", "hand", "hand_sound.wav")
-AUDIO = os.path.join(ROOT, "iliad", "test", "audio", "ep1-s7")
-cues = json.load(open(AUDIO + ".json"))["cues"]
+OUT = os.path.join(R, "hand", "hand_sound.wav")
+words = Reading(7, "ep1-s7")
+cues = words.cues
 say = lambda i, j=0: cues[i]["sentences"][j][0] + 0.4
 at = lambda i: cues[i]["start"]
 SR, CR, FPS = 48000, 200, 24
-LENGTH = int(cues[-1]["end"] * FPS) / FPS
+LENGTH = int((words.seconds or cues[-1]["end"]) * FPS) / FPS
 N = int(LENGTH * SR)
 T, TC = np.arange(N) / SR, np.arange(int(LENGTH * CR) + 1) / CR
 rng = np.random.default_rng(12)
@@ -26,6 +26,9 @@ CHEST, HILT, SLIDE = at(1) - 0.1, say(1, 1) - 0.5, say(1, 1) + 1.7
 STOP, BRUSH, REACH, GRAB = at(2) + 0.15, at(2) + 0.6, at(2) + 1.75, at(2) + 2.4
 TURN, EYES, NAMED = at(3) + 0.1, at(3) + 0.75, say(4) - 0.05                          # NAMED: the narrator says who she is
 LEAVE, GIFTS, HOME, CLICK = say(8, 1) - 0.45, say(8, 3) - 0.35, at(11) + 0.1, at(11) + 0.95
+was = STOP
+(CHEST, HILT, SLIDE, STOP, BRUSH, REACH, GRAB, TURN, EYES, NAMED, LEAVE, GIFTS, HOME, CLICK) = words.now(CHEST, HILT, SLIDE, STOP, BRUSH, REACH, GRAB, TURN, EYES, NAMED, LEAVE, GIFTS, HOME, CLICK)
+BEATS = 2.3 * (STOP - 0.17) / (was - 0.17)                                            # the king's staff
 
 
 def band(x, lo, hi, slope=4):
@@ -77,7 +80,7 @@ for ch in (0, 1):
     hum = noise(150, 420) * (1 + 0.5 * np.sin(2 * np.pi * (0.9 + 0.2 * ch) * T + 1.7 * np.sin(0.7 * T))) + 0.5 * noise(420, 900) * np.maximum(0, np.sin(2 * np.pi * (1.7 + 0.3 * ch) * T + 2 * np.sin(1.1 * T)))
     mix[:, ch] += hum * gate * 0.0070                                                # the men
 for k in range(-2, 12):                                                              # the staff of the king
-    ft = STOP - 0.17 - 2.3 * (k + 0.72)
+    ft = STOP - 0.17 - BEATS * (k + 0.72)
     t = ft if ft < STOP else ft - STOP + CLICK
     if 0.05 < t < LENGTH - 0.4:
         g = 1.0 if t < CHEST or t > CLICK else 0.55
@@ -171,7 +174,7 @@ peak = float(np.abs(mix).max())
 mix = np.tanh(mix * 2.3) / 1.02 * 0.95
 
 # ---------------------------------------------------------------- the voice, as in father_sound.py
-with wave.open(AUDIO + ".wav") as w:
+with wave.open(words.wav) as w:
     assert SR % w.getframerate() == 0 and w.getsampwidth() == 2, w.getparams()
     said = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
     up = SR // w.getframerate()
@@ -181,7 +184,7 @@ loud = np.sqrt(np.array([np.mean(voice[int(t * SR):int(t * SR) + 2400] ** 2) if 
 talk, k = (loud > 0.012).astype(float), int(0.22 * CR)
 talk = np.array([talk[max(i - k, 0):i + k + 1].max() for i in range(len(talk))])
 duck = 10 ** (-4.0 * smooth(talk, 0.35) / 20)
-full = mix * slow(duck)[:, None] + voice[:, None]
+full = (mix * slow(duck)[:, None] + voice[:, None]) * words.level
 over = float(np.abs(full).max())
 big = np.abs(full)
 full = np.where(big > 0.8, np.sign(full) * (0.8 + 0.17 * np.tanh((big - 0.8) / 0.17)), full)

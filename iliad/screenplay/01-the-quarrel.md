@@ -128,7 +128,7 @@ He sits, away from the ships. He draws. One clear note from the bow.
 
 With each word an arrow crosses the panel and something falls. Then one of the dead men, laid on a pile of wood, the arrow still in him. It is lit. Fires are painted in along the bottom, one, then three, then a row with no gaps. They burn for nine days: nine small suns go over.
 
-**NARRATOR** (over the fires)
+**NARRATOR** (quiet, over the fires)
 > In the camp they see no god, only a plague, and the fires for the dead.
 
 ---
@@ -142,7 +142,7 @@ The fires thin out. The army sits in a ring. Achilles stands alone in the middle
 **NARRATOR**
 > On the tenth day of the plague Achilles calls the whole army together, and asks why Apollo is so angry. And Calchas the prophet knows, and is afraid to say it.
 
-**AS CALCHAS**
+**AS CALCHAS** (low, afraid)
 > Swear to protect me first. A king can swallow his temper for a day, and still have it ready for you later.
 
 **AS ACHILLES**
@@ -153,7 +153,7 @@ The fires thin out. The army sits in a ring. Achilles stands alone in the middle
 
 Agamemnon stands. His name brightens and stays bright. Red is added round his eyes.
 
-**AS AGAMEMNON**
+**AS AGAMEMNON** (loud)
 > Prophet of misery! I wanted that girl. I put her above my own wife.
 >
 > All right, I'll give her back. But you find me another prize, and find it now. I will not be the only man here who sits with nothing.
@@ -169,12 +169,12 @@ Agamemnon stands. His name brightens and stays bright. Red is added round his ey
 
 The painted crowd leans back. A space opens between the two men.
 
-**AS ACHILLES** (quiet at first)
+**AS ACHILLES** (quiet, then fast and loud)
 > What have the Trojans done to me? Did they drive off my cattle? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. And now you want my prize? I fought for her, and the army gave her to me. My hands do the work, and you take the great prize, and I go back to my ships with some small thing that I'm fond of.
 >
 > I'm going home. I won't stay here without honour, and make you rich.
 
-**AS AGAMEMNON** (enjoying the space he has)
+**AS AGAMEMNON** (slow, enjoying the space he has)
 > Run, then. I won't go down on my knees to you. I have others who will honour me, and I have Zeus. Go home with your ships, and be king of your Myrmidons.
 >
 > But Apollo is taking Chryseis from me. So I will come to your hut, myself, and take Briseis, your prize, so that you learn how much greater I am than you.
@@ -205,7 +205,7 @@ He turns. Her eyes are two points of bare white.
 **AS ATHENA** (level)
 > I came to stop you, if you will listen. Leave the sword. Call him anything you like. One day they will bring you gifts three times as great, because of this insult.
 
-**AS ACHILLES**
+**AS ACHILLES** (low)
 > When a god speaks, a man has to listen, however angry he is.
 
 The sword goes home. One click. She is gone, and the clay where she stood is empty.
@@ -218,7 +218,7 @@ VASE · Il. 1.223-305 · 1:25
 
 The crowd moves again. Achilles takes the speaker's staff, studded with gold.
 
-**AS ACHILLES**
+**AS ACHILLES** (loud, then slow)
 > You drunk, with your dog's eyes and your deer's heart!
 >
 > Do you see this staff? It left its stump up in the mountains, and the bronze stripped off its leaves and its bark, and it will never be green again. I swear on it: a day will come when every one of you wants Achilles, and your men will be falling in heaps under the hands of Hector, Priam's son. And you will sit there and tear at your own heart, because you gave no honour to the best of the Achaeans.
@@ -280,7 +280,7 @@ She turns her head once. Where he was, there is only the edge. `[staging: the lo
 
 Achilles, sitting on the wet sand at the water's edge, alone, a long way from the huts. The sea is grey to the horizon. He cries, and then holds out both his hands to the water.
 
-**AS ACHILLES**
+**AS ACHILLES** (crying)
 > Mother. You gave me a short life. Zeus owed me some honour, at least, to go with it. He has given me none, not even a little.
 
 Far out, the surface goes smooth. A mist lifts off it and comes in against the wind.
@@ -293,7 +293,7 @@ It reaches him and settles in front of him. A hollow appears in the sand, as if 
 **AS THETIS**
 > Child, why are you crying? Don't hide it. Tell me, so we both know.
 
-**AS ACHILLES**
+**AS ACHILLES** (low)
 > Agamemnon has shamed me. He took my prize, and he keeps it.
 
 **Keep the second sentence word for word.** Homer has the same line four times (1.356, 1.507, 2.240, 9.111), and so do we: Thetis says it to Zeus, Thersites to the king, and Nestor to the king in Episode 4.
@@ -387,10 +387,10 @@ The whole crowd bends, one way, like corn when the west wind gets into it, and t
 
 Against the stream comes one man, running the other way, with the king's staff in his hand.
 
-**AS ODYSSEUS** (to a captain, with a hand on his arm)
+**AS ODYSSEUS** (kindly, to a captain, with a hand on his arm)
 > My dear sir, do sit down, and get your people to sit. We don't yet know what the king really has in mind.
 
-The same staff comes down across a common soldier's shoulders. **AS ODYSSEUS**, without a pause:
+The same staff comes down across a common soldier's shoulders. **AS ODYSSEUS**, loud, without a pause:
 > You. Sit down, and listen to your betters.
 
 They sit. One man is left standing: bent, lame, thin-haired.
@@ -441,7 +441,7 @@ More ships, in good order. Men throwing a discus. Horses standing beside chariot
 
 Achilles, lying on the sand, his back to us. The vase stops.
 
-**NARRATOR**
+**NARRATOR** (slow)
 > Achilles lies there, in his anger. He will get up again, the singer says. Soon.
 
 The sea. The duduk, the same phrase as the title, left unfinished.

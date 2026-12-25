@@ -6,18 +6,18 @@
 //   node iliad/test/father/build.mjs --render [--parts 3]      father.mp4, silent, 24 fps, up to the frame before the shore
 import { mkdirSync, readFileSync, renameSync, writeFileSync, copyFileSync } from "node:fs";
 import path from "node:path";
-import { render, run } from "../draw.mjs";
+import { ILIAD, reading, render, run } from "../draw.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion";
-const OUT = path.join(ROOT, "renders", "iliad", "father"), FPS = 24;
+const OUT = path.join(ILIAD, "father"), FPS = 24;
 const read = (f) => readFileSync(f, "utf8");
-const { cues } = JSON.parse(read(path.join(HERE, "..", "audio", "ep1-s3-4.json")));
-const END = cues.find((c) => c.scene === 4).start, FRAMES = Math.floor(END * FPS);
+const { cues, seconds, when, js } = reading(3, "ep1-s3-4");
+const END = when ? seconds : cues.find((c) => c.scene === 4).start, FRAMES = Math.floor(END * FPS);
 
 function assemble(dir, extra = "") {
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, path.join(ROOT, "iliad", "ep1", "people.js"), path.join(ROOT, "iliad", "ep1", "people_fine.js"), path.join(ROOT, "iliad", "ep1", "cast.js")].map(read).join("\n") + `\nwindow.CUES = ${JSON.stringify(cues.map(({ phonemes, ...c }) => c))};\n${extra}`);
+  writeFileSync(path.join(dir, "shared.js"), [`${KIT}/shared.js`, `${KIT}/books.js`, path.join(ROOT, "iliad", "ep1", "people.js"), path.join(ROOT, "iliad", "ep1", "people_fine.js"), path.join(ROOT, "iliad", "ep1", "cast.js")].map(read).join("\n") + `${js}\n${extra}`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
   copyFileSync(path.join(HERE, "father.js"), path.join(dir, "father.js"));
   const spec = JSON.parse(read(`${KIT}/books.json`));

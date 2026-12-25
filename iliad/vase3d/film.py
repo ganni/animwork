@@ -24,6 +24,9 @@ PINS = {                                                              # where a 
     "father": [(68.6, [1, 0, 0, 0, 0]), (71.25, [.9868, -.334, -1.674, 0, 0])], "arrows": [(1.55, [1.0237, 4.574, -2.878, 1, 3]), (3.7, [1, 0, 0, 0, 0])],
     "daughter": [(.75, [1, 0, 0, 1, 0]), (2.6, [1, 0, 0, 0, 0])],
 }
+if "ILIAD" in os.environ:                                             # another reading is heard: the end of "The father" is where it is there (iliad/ep1/retime.py; the other pins are before anybody speaks)
+    f = os.path.join(R, "ep1", "voice", "s3.json")
+    if os.path.exists(f) and (when := json.load(open(f)).get("when")): PINS["father"] = [(float(np.interp(t, *zip(*when))), p) for t, p in PINS["father"]]
 
 
 def unroll(name, times, out, width=1280):

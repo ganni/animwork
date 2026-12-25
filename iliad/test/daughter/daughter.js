@@ -9,7 +9,7 @@
 //   Then past the king's empty throne to Achilles. The battle he longs for is only scratched, as all that isn't there.
 //   u 0 the shore   SH the ship   C father and daughter   ALT the altar   AP Apollo   AS the empty assembly   AC Achilles
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, END = CUES.at(-1).end;
+const V = window.VASE, CUES = window.CUES, END = NOW(CUES.at(-1).end);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
 const n1 = (x) => x.toFixed(2), RAD = Math.PI / 180, setT = (el, s) => el.setAttribute('transform', s);
@@ -17,7 +17,8 @@ const go = (t, a, b) => eio(seg(t, a, b)), between = (t, a, b, f = 0.3) => go(t,
 const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), on = (t, a, b) => t >= a && t < b;
 
 // ---------------------------------------------------------------- when things happen (the words inside a sentence: from the pauses in the voice)
-const T = { drain: 0.1, home: 3.03, comes: 5.1, puts: 5.78, goes: 6.3, arms: 7.45, lifts: 10.55, prays: 11.84, smoke: 12.34, hears: 14.02, back: 14.89, over: 16.24, still: 18.93, on: 20.0, sits: 23.05, eats: 25.16, longs: 26.8, end: END };
+const T = { drain: 0.1, home: 3.03, comes: 5.1, puts: 5.78, goes: 6.3, arms: 7.45, lifts: 10.55, prays: 11.84, smoke: 12.34, hears: 14.02, back: 14.89, over: 16.24, still: 18.93, on: 20.0, sits: 23.05, eats: 25.16, longs: 26.8, end: CUES.at(-1).end };
+NOW.all(T, []);                                                        // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who is where
 const SH = 1090, BEACH = 1450, C = 1985, ALT = 2200, OX = 2392, TREE = 2520, N0 = 2640, AP = 2850, PY = [3125, 3270], AS = 3860, AC = 5360, Z = 1.06;
@@ -62,7 +63,7 @@ function sea(t, rot, half) {
 // ================================================================ the ship of Odysseus (red cheeks, 2.637; the sail it has in scene 14), and who stands in its bow
 const YOUNG = (o) => CAST.chryseis(o).replace('<g class="open">', '<g class="low" style="opacity:0">' + line('M8.6 -28.9 C13.5 -24.6 21.7 -24.6 25.5 -29.2 M13.4 -26 l-1.2 3 M17.6 -25.2 v3.2 M21.8 -26.2 l1.2 2.8', 1.9) + '</g><g class="open">');      // (she can shut her eyes)
 const ABOARD = '<g transform="translate(-52 0)">' + CAST.odysseus() + '</g><g transform="translate(46 0) scale(1.05)">' + CAST.chryseis() + '</g>';
-const sails = (t) => { const r = Math.max(0, 5.2 - t); return SH - 66 * (r > 0.8 ? r - 0.4 : r * r / 1.6); };
+const sails = (t) => { const r = Math.max(0, NOW(5.2) - t); return SH - 66 * (r > 0.8 ? r - 0.4 : r * r / 1.6); };
 
 // ================================================================ the altar, the ox with its ribbons (1.447), Apollo's laurel
 const altar = () => fill('M-62 0 H62 V-13 H50 V-94 H60 C70 -94 70 -112 58 -112 H-58 C-70 -112 -70 -94 -60 -94 H-50 V-13 H-62 Z', 'glaze', RIM) + fill('M-50 -84 H50 V-74 H-50 Z M-50 -30 H50 V-20 H-50 Z', 'red', INK) + line('M-50 -13 H50 M-56 -94 H56 M-50 -84 H50 M-50 -74 H50 M-50 -30 H50 M-50 -20 H50', 1.4, 'clay-line') +
@@ -210,9 +211,9 @@ const PANEL = {
 // ---------------------------------------------------------------- the camera: [from, to, from what, to what] each [turn of the vase, scale, u in the middle, y in the middle]
 const cam = (r, s, y, u = r) => [r, s, u, y];
 const VIEWS = [[0, 0.95, cam(0, SC, YC), cam(0, 2.74, YC + 1)], [0.95, 2.7, 0, cam(1030, 1.62, 536)], [2.7, 3.85, 0, cam(1186, 2.5, 550)], [3.85, 4.1, 0, cam(1198, 2.55, 549)], [4.1, 5.25, 0, cam(1960, 1.9, 534)], [5.25, 6.4, 0, cam(1900, 2.05, 530)], [6.4, 7.55, 0, cam(1880, 2.1, 526)], [7.55, 8.6, 0, cam(1908, 2.85, 500)], [8.6, 10.2, 0, cam(1911, 3.05, 496)],
-  [10.2, 11.5, 0, cam(2070, 1.86, 528)], [11.5, 13.04, 0, cam(2100, 1.95, 522)], [13.04, 14.19, 0, cam(AP - 20, 2.05, 520)], [14.19, 15.79, 0, cam(AP - 10, 2.25, 512)], [15.79, 16.84, 0, cam(2465, 1.4, 536)], [16.84, 18.14, 0, cam(2450, 1.45, 536)], [18.14, 19.2, 0, cam(1948, 2.75, 502)], [19.2, T.on, 0, cam(1947, 2.85, 500)],
-  [T.on, 21.2, 0, cam(AS - 90, 1.62, 538)], [21.2, 22.5, 0, cam(AS - 40, 2.05, 566)], [22.5, 23.75, 0, cam(AC - 70, 1.6, 540)], [23.75, 25.0, 0, cam(AC - 30, 1.95, 560)], [25.0, 25.9, 0, cam(AC + 14, 3.0, 582)], [25.9, 26.4, 0, cam(AC + 16, 3.08, 580)], [26.4, 27.2, 0, cam(AC + 250, 1.5, 540)], [27.2, 99, 0, cam(AC + 225, 1.62, 545), END - 27.2]];
-VIEWS.forEach((v, i) => { if (!v[2]) v[2] = VIEWS[i - 1][3]; });
+  [10.2, 11.5, 0, cam(2070, 1.86, 528)], [11.5, 13.04, 0, cam(2100, 1.95, 522)], [13.04, 14.19, 0, cam(AP - 20, 2.05, 520)], [14.19, 15.79, 0, cam(AP - 10, 2.25, 512)], [15.79, 16.84, 0, cam(2465, 1.4, 536)], [16.84, 18.14, 0, cam(2450, 1.45, 536)], [18.14, 19.2, 0, cam(1948, 2.75, 502)], [19.2, 20.0, 0, cam(1947, 2.85, 500)],
+  [20.0, 21.2, 0, cam(AS - 90, 1.62, 538)], [21.2, 22.5, 0, cam(AS - 40, 2.05, 566)], [22.5, 23.75, 0, cam(AC - 70, 1.6, 540)], [23.75, 25.0, 0, cam(AC - 30, 1.95, 560)], [25.0, 25.9, 0, cam(AC + 14, 3.0, 582)], [25.9, 26.4, 0, cam(AC + 16, 3.08, 580)], [26.4, 27.2, 0, cam(AC + 250, 1.5, 540)], [27.2, 99, 0, cam(AC + 225, 1.62, 545), END - NOW(27.2)]];
+VIEWS.forEach((v, i) => { v[0] = NOW(v[0]); v[1] = NOW(v[1]); if (!v[2]) v[2] = VIEWS[i - 1][3]; });
 const camera = (t) => { const [a, b, P, Q, d] = VIEWS.findLast((v) => t >= v[0]), p = eio(seg(t, a, d ? a + d : b)), z = mix(P, Q, p); z[1] = Math.exp(lerp(Math.log(P[1]), Math.log(Q[1]), p)); return z; };
 
 // ---------------------------------------------------------------- how they move
@@ -230,12 +231,12 @@ function anim(t, F, w, rot, half, set) {
   const E = w.el, br = Math.sin(t * 2.1), show = (ks, v) => ks.forEach((k) => { F[k].op = v ? 1 : 0; });
 
   // ---- the shore, and the ship that comes over its sea
-  const wet = t < 8.6; set('shore', t < 3.2 ? onShore(368, SHIPS, rot) + onShore(1625, ISLES, rot) + onShore(1215, HIMSELF, rot) + onShore(1455, line('M1392 806 C1420 801 1466 802 1500 809 M1408 815 C1440 811 1478 812 1512 818', 2.4), rot) : '');
+  const wet = t < NOW(8.6); set('shore', t < NOW(3.2) ? onShore(368, SHIPS, rot) + onShore(1625, ISLES, rot) + onShore(1215, HIMSELF, rot) + onShore(1455, line('M1392 806 C1420 801 1466 802 1500 809 M1408 815 C1440 811 1478 812 1512 818', 2.4), rot) : '');
   set('sea', wet ? sea(t, rot, half) : '');
-  const su = sails(t); set('ship', on(t, 0.9, 8.6) ? put(su, 642 + 4 * Math.sin(t * 1.9), -1, 1, rot, BODY.ship({ t, i: 5, cheeks: true, sail: 'w', band: 'gn', emblem: BODY.emblem(4), captain: ABOARD, pull: 1 - go(t, 4.4, 5.2) }), 1.1 * Math.sin(t * 1.6)) : '');
+  const su = sails(t); set('ship', on(t, 0.9, NOW(8.6)) ? put(su, 642 + 4 * Math.sin(t * 1.9), -1, 1, rot, BODY.ship({ t, i: 5, cheeks: true, sail: 'w', band: 'gn', emblem: BODY.emblem(4), captain: ABOARD, pull: 1 - go(t, NOW(4.4), NOW(5.2)) }), 1.1 * Math.sin(t * 1.6)) : '');
 
   // ---- father and daughter
-  const land = on(t, 4.0, T.on + 1.6), yard = land; show(['alt', 'stf', 'ody', 'chr', 'gir', 'ch2'], yard); set('tree', land ? put(TREE, 704, 1.12, 1.12, rot, laurel(t)) : ''); set('ox', land ? put(OX, 704, -1, 1, rot, ox(t)) : '');
+  const land = on(t, NOW(4.0), T.on + 1.6), yard = land; show(['alt', 'stf', 'ody', 'chr', 'gir', 'ch2'], yard); set('tree', land ? put(TREE, 704, 1.12, 1.12, rot, laurel(t)) : ''); set('ox', land ? put(OX, 704, -1, 1, rot, ox(t)) : '');
   if (yard) {
     const flare = go(t, T.prays - 0.1, T.smoke + 0.3) * (1 - go(t, T.back, T.back + 1)); setT(E.alt.querySelector('.fl'), 'scale(' + n1(1.25 + 0.35 * flare) + ' ' + n1(1.3 + 0.24 * Math.sin(t * 9) + 0.12 * Math.sin(t * 21) + 0.9 * flare) + ') rotate(' + n1(4 * Math.sin(t * 6)) + ')');
     const G = F.gir, P = F.chr, A = F.ch2, O = F.ody, kG = CAST.size('chryseis'), kP = CAST.size('chryses'), kO = CAST.size('odysseus'), run = seg(t, T.goes, T.arms), hug = go(t, T.arms - 0.2, T.arms + 0.35), free = go(t, T.lifts - 0.2, T.lifts + 0.4), turn = go(t, T.lifts - 0.3, T.lifts + 0.4), hold = go(t, T.over + 0.1, T.over + 0.9), late = t > T.back + 0.9, since = Math.max(0, t - T.arms), rock = Math.sin((t - T.arms) * 2.1) * hug * (1 - free);
@@ -294,7 +295,7 @@ function anim(t, F, w, rot, half, set) {
   // ---- the names
   const lit = (k, a, b, from, to) => { F[k].op = on(t, from, to) ? go(t, from, from + 0.35) * (1 - go(t, to - 0.35, to)) : 0; name(E[k], between(t, a, b, 0.18)); };
   F.iody.u = su + 204; F.iody.y = 450; F.iody.sx = F.iody.sy = 0.74; F.igir.u = F.gir.u + 70; F.igir.y = 428; F.igir.sx = F.igir.sy = 1.05;
-  lit('iody', T.home, 3.95, 2.45, 4.35); lit('igir', 5.45, 6.2, 5.2, 6.6); lit('ichr', 6.1, 7.2, 5.1, 8.6); lit('iapo', T.hears, T.hears + 1.2, T.hears - 0.2, T.hears + 2.1); lit('iach', T.sits, T.sits + 1.3, T.sits + 0.1, T.sits + 2.4);
+  lit('iody', T.home, NOW(3.95), NOW(2.45), NOW(4.35)); lit('igir', NOW(5.45), NOW(6.2), NOW(5.2), NOW(6.6)); lit('ichr', NOW(6.1), NOW(7.2), T.comes, NOW(8.6)); lit('iapo', T.hears, T.hears + 1.2, T.hears - 0.2, T.hears + 2.1); lit('iach', T.sits, T.sits + 1.3, T.sits + 0.1, T.sits + 2.4);
 }
 
 kit.scene('s11', {

@@ -22,6 +22,7 @@ const T = {
   reach: say(3) + 3.25, draw: say(3) + 4.55, close: say(3) + 5.55, note: say(3) + 6.45, camp: say(5) - 0.5,
   dogs: say(7) - 0.45, men: say(9) - 0.45, fire: say(9) + 2.75, lit: say(9) + 4.05, suns: say(9) + 5.85, end: CUES.at(-1).end,
 };
+NOW.all(T, CUES);                                                      // (in the reading that is heard: iliad/ep1/when.js; the first 3.7 s lie under the shore and are typed below, no reading moves them)
 const STEP = 0.66, U0 = -720, Y0 = 130, DU = 66, DOWN = 11, DY = (704 - Y0) / DOWN, ON = 54;     // eleven steps down the mountain, and on along the ground
 const hold = (k) => (k <= DOWN ? [U0 + DU * k, Y0 + DY * k] : [U0 + DU * DOWN + ON * (k - DOWN), 704]);
 function apollo(t) {                                                   // where he is, in what step (k), and how far through it (f)

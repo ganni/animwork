@@ -22,7 +22,10 @@ STUMP, CUT, BRONZE, LEAVES, BARK, NEVER, SWEAR, DAY, FALL, YOU, TEAR, HONOUR, BE
 RAISE, THROW, HIT, SIT = 38.02, 38.5, 38.78, 40.25
 NESTOR, OLDEST, PRIAM, HEAR, BETTER, FOUGHT, LISTENED, SO, GIRL, ARMY, GAVE, KING = 41.55, 45.1, 47.45, 50.3, 52.3, 54.75, 58.3, 60.35, 65.5, 68.0, 68.95, 70.62
 YES, ORDERS, GETUP, BACK, DOWN, UP, OFF = 75.625, 79.025, 82.1, 85.55, 89.9, 93.575, 94.175
-away = [(STUMP, SWEAR), (FALL, HONOUR), (PRIAM, BETTER), (FOUGHT, SO)]                             # the vase is turned to somewhere else
+(GIVE, TAKE, DRUNK, DOG, DEER, SEE, STUMP, CUT, BRONZE, LEAVES, BARK, NEVER, SWEAR, DAY, FALL, YOU, TEAR, HONOUR, BEST, RAISE, THROW, HIT, SIT, NESTOR, OLDEST, PRIAM, HEAR, BETTER, FOUGHT, LISTENED, SO, GIRL, ARMY, GAVE, KING, YES, ORDERS,
+ GETUP, BACK, DOWN, UP, OFF) = s.now(GIVE, TAKE, DRUNK, DOG, DEER, SEE, STUMP, CUT, BRONZE, LEAVES, BARK, NEVER, SWEAR, DAY, FALL, YOU, TEAR, HONOUR, BEST, RAISE, THROW, HIT, SIT, NESTOR, OLDEST, PRIAM, HEAR, BETTER, FOUGHT, LISTENED, SO,
+                                     GIRL, ARMY, GAVE, KING, YES, ORDERS, GETUP, BACK, DOWN, UP, OFF)
+away = [(STUMP, SWEAR),(FALL, HONOUR), (PRIAM, BETTER), (FOUGHT, SO)]                             # the vase is turned to somewhere else
 
 
 def scratch(t, dur, gain=1.0, pan=0.0):
@@ -180,5 +183,6 @@ s.steps(OFF + 0.38, END - 0.4, 0.51, 1.35, -0.1, -0.1)
 s.turn(OFF + 0.2, 2.6, 0.8)
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "staff"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s8.wav"), os.path.join(ROOT, "renders", "iliad", "staff", "staff_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "staff")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s8.wav"), os.path.join(OUT, "staff_sound_mix.wav"))

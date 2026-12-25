@@ -18,8 +18,8 @@ s = S.Scene(15)
 s.music = []
 END = s.end
 # as in stayed.js
-SNORT, FIRST, SECOND, FLY = 6.15, 10.95, 14.15, 1.05
-FOOT, STRIDE = 120, 177
+SNORT, FLY, FOOT, STRIDE = 6.15, 1.05, 120, 177
+FIRST, SECOND, SHIPS, SHORE, TO_HIM, STOP, ACHILLES = s.now(10.95, 14.15, 7.1, 10.8, 15.65, 18.2, 18.62)
 
 
 def foot(t, gain, pan):                                                                            # (as in ships_sound.py)
@@ -39,12 +39,12 @@ for k in range(26):                                                             
             foot(t, 0.62 * (1 - t / gone) ** 0.7, float(np.clip(side + 0.45 * t, -0.8, 0.9)))
 s.bed(noise(28, 85), 0.028, (0, 1.25), (0.5, 0.8), (1.9, 0), (999, 0))                             # the ground, as it hummed at the end of scene 14
 s.bed(noise(50, 160), 0.013, (0, 1.2), (0.5, 0.7), (1.9, 0), (999, 0))
-for t, dur, gain in ((0.1, 2.3, 1.7), (3.0, 1.9, 0.9), (7.1, 1.6, 0.9), (10.8, 1.6, 0.9), (15.65, 2.7, 1.1)):
+for t, dur, gain in ((0.1, 2.3, 1.7), (3.0, 1.9, 0.9), (SHIPS, 1.6, 0.9), (SHORE, 1.6, 0.9), (TO_HIM, 2.7, 1.1)):
     s.turn(t, dur, gain)
 
 # ---------------------------------------------------------------- the sea, first far and then near
-s.sea((0, 0.35), (1.5, 0.5), (3.4, 1.2), (15.8, 1.25), (18.2, 1.0), (END, 1.0))
-for k, top in enumerate((14.35, 19.55, 24.75, 29.95)):                                             # the waves run up the sand when they do so in the picture
+s.sea((0, 0.35), (1.5, 0.5), (3.4, 1.2), (TO_HIM + 0.15, 1.25), (STOP, 1.0), (END, 1.0))
+for k, top in enumerate((14.35, 19.55, 24.75, 29.95)):                                             # (no reading moves them) the waves run up the sand when they do so in the picture
     g = (0.35, 1.0, 0.95, 1.15)[k]
     s.add(puff(90, 700, 3.2, 0.42, 1.8), 0.026 * g, -0.45, top - 1.5)
     s.add(puff(600, 3400, 2.8, 0.50, 1.8), 0.0085 * g, -0.35, top - 1.3)
@@ -74,11 +74,12 @@ for at, near, a, b in ((FIRST, 0.5, -0.7, 0.1), (SECOND, 1.0, -0.4, 0.5)):
 s.add(puff(80, 420, 0.13), 0.022, -0.35, SECOND + 0.72)                                            # his other foot comes down
 
 # ---------------------------------------------------------------- he breathes: out as his back sinks
-for k, at in enumerate((20.07, 24.47, 28.87)):
+for k, at in enumerate((ACHILLES + 1.45, ACHILLES + 5.85, ACHILLES + 10.25)):
     s.add(puff(320, 1900, 1.7, 0.22, 1.5), (0.0150, 0.0105, 0.0095)[k], 0.0, at)
     s.add(puff(900, 3600, 1.1, 0.55, 1.4), (0.0030, 0.0024, 0.0022)[k], 0.0, at - 1.35)
 
 s.duduk(s.E(1) + 0.15, END - s.E(1) - 0.2, 0.9, 0.36)                                              # the phrase of the title, left unfinished
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "stayed"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s15.wav"), os.path.join(ROOT, "renders", "iliad", "stayed", "stayed_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "stayed")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s15.wav"), os.path.join(OUT, "stayed_sound_mix.wav"))

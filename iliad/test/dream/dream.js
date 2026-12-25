@@ -8,7 +8,7 @@
 //   Thersites stands where Achilles stood in scenes 6 to 8, and says the same things. What he only speaks of is scratched, and the blow scatters it.
 //   u 0 the dark beach   1500 the real Nestor   -1400 the king's bed (black ground)   -2820 the ring   -4400 the captain   -4980 the soldier   -6200 the ships
 const { seg, eo, eio, lerp } = kit;
-const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = CUES.at(-1).end;
+const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = NOW(CUES.at(-1).end);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
 const n1 = (x) => x.toFixed(2), RAD = Math.PI / 180;
@@ -21,8 +21,9 @@ const T = {
   dream: 4.82, like: 8.93, says: 10.0, arm: 11.32, troy: 12.2, lie: 15.07, wake: 17.2, round: 19.39, believes: 21.43,
   test: 23.0, there: 26.0, stands: 27.31, hopeless: 28.38, home: 30.27, peek: 31.15, corn: 32.6, run: 34.1, go: 34.72, ended: 36.92, athena: 39.2, hand: 40.55, up: 41.35, against: 41.9, take: 43.25,
   sir: 43.85, sit: 45.33, people: 46.0, mind: 48.95, blow: 53.0, you: 54.5, down: 56.45, betters: 57.35, all: 59.2, one: 60.2,
-  what: 62.25, king: 63.47, bronze: 65.79, women: 67.82, gave: 69.26, robbed: 71.86, worth: 74.24, took: 76.95, home2: 80.425, chew: 81.765, hit: 85.325, laugh: 85.725, welt: 87.875, sits: 90.365, tear: 91.885, sick: 93.415, last: 95.525, end: END,
+  what: 62.25, king: 63.47, bronze: 65.79, women: 67.82, gave: 69.26, robbed: 71.86, worth: 74.24, took: 76.95, home2: 80.425, chew: 81.765, hit: 85.325, laugh: 85.725, welt: 87.875, sits: 90.365, tear: 91.885, sick: 93.415, last: 95.525, end: CUES.at(-1).end,
 };
+NOW.all(T, LINES);                                                     // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who is where
 const OLY = 650;                                                       // Olympus' white clay stands at the right edge, as in the last picture of scene 12; gone after the first turn
@@ -272,8 +273,8 @@ function anim(t, F, w) {
   if (t < T.against) { const l = go(t, T.hand - 0.05, T.hand + 0.25) * (1 - turned); o1.nod = 14 * (1 - l) * (1 - turned); o1.side = Math.cos(Math.PI * l); o1.turn = turned; const s = Math.max(0, t - T.up - 0.2); o1.u = OD + 330 * s * Math.min(1, s * 2.5); o1.walk = clamp(s * 5); if (s > 0) o1.q = runs(o1.u, { high: lerp(0.4, 1, clamp(s * 4)), ph: 0.24 + (o1.u - OD) / 580, lean: 15 * clamp(s * 5) }); }
   else if (t < T.against + 0.95) { o1.u = w.rot + 10; o1.flip = false; o1.q = runs(o1.u); }
   else if (t < T.sir) { const q = seg(t, T.against + 0.95, T.take), has = t >= T.take, s = Math.max(0, t - T.take - 0.12); o1 = { u: lerp(AGA - 560, AGA - 116, 1 - (1 - q) ** 1.4), na: [has ? 'staff' : 'open', has ? mix([92, -190], [66, -218], go(t, T.take, T.take + 0.3)) : mix([60, -170], [94, -188], go(t, T.take - 0.35, T.take))], fa: ['fist', [-40, -160]], r: 8 * (1 - q), nod: -3, side: 1, walk: 1 - go(t, T.take - 0.15, T.take + 0.05), tn: 0 }; if (t < T.take - 0.13) o1.q = runs(o1.u, { armN: [lerp(20, 78, q), lerp(80, 18, q)], lean: 15 - 9 * q }); if (s > 0) { o1.turn = go(t, T.take + 0.12, T.take + 0.36); const d = 700 * s * s; o1.u -= d; if (o1.turn > 0.5) o1.q = runs(d, { ph: 0.22 + d / 580, high: lerp(0.5, 1, clamp(s * 3)), armN: [30, 74], has: [-58, KST] }); } }
-  else if (t < T.blow - 0.6) { const bow = bump(t, T.sir + 0.15, T.sir + 1.5), sit = between(t, T.sit - 0.1, T.people + 0.2, 0.3), wide = between(t, T.people + 0.1, T.mind - 0.3, 0.35), think = between(t, T.mind + 0.1, T.blow - 0.7, 0.35); o1 = { u: CA + 112, flip: true, na: ['open', mix(mix(mix([82, -178], [78, -132 + 5 * beat], sit), [96, -196 + 6 * beat], wide), [84, -226 + 4 * beat], think)], fa: ['staff', [-46, -168]], r: -4 * bow, nod: 13 * bow + 3 * beat, side: 1, walk: 0, tn: 0 }; }
-  else if (t < T.one - 0.15) {
+  else if (t < T.blow - 0.55) { const bow = bump(t, T.sir + 0.15, T.sir + 1.5), sit = between(t, T.sit - 0.1, T.people + 0.2, 0.3), wide = between(t, T.people + 0.1, T.mind - 0.3, 0.35), think = between(t, T.mind + 0.1, T.blow - 0.7, 0.35); o1 = { u: CA + 112, flip: true, na: ['open', mix(mix(mix([82, -178], [78, -132 + 5 * beat], sit), [96, -196 + 6 * beat], wide), [84, -226 + 4 * beat], think)], fa: ['staff', [-46, -168]], r: -4 * bow, nod: 13 * bow + 3 * beat, side: 1, walk: 0, tn: 0 }; }
+  else if (t < T.one - 0.1) {                                           // (he and the others change places with the cut, not a picture before it)
     const raise = go(t, T.blow - 0.5, T.blow - 0.12), hit = seg(t, T.blow - 0.12, T.blow) ** 1.6, off = go(t, T.blow + 0.25, T.blow + 0.8), show = between(t, T.betters - 0.1, T.all, 0.3), jab = between(t, T.you - 0.1, T.down - 0.3, 0.2);
     const p = mix(mix(mix([60, -190], [22, -270], raise), [92, -204], hit), [70, -180], off), free = t > T.you - 0.1; o1 = { u: CO + 128, flip: true, na: free ? [show > 0.5 ? 'open' : 'point', mix(mix([66, -140], [98, -204 + 4 * beat], jab), [44, -150], show)] : ['staff', p], fa: free ? ['staff', [-46, -168]] : ['fist', [-44, -150]], r: -6 * hit * (1 - off), nod: 6 * hit + 2 * beat - 5 * show, side: 1, walk: 0, tn: lerp(lerp(lerp(0, -16, raise), 74, hit), 0, off) };        // (one shot for the blow, and for "You" the staff is in his other hand)
     if (t < T.you - 0.1) { o1.u = CO + 176; o1.q = BODY.athlete(0, strikes(t - T.blow, { who: 'odysseus' })); }
@@ -287,7 +288,7 @@ function anim(t, F, w) {
 
   // ---- the captain, and his people; the common soldier: the same words, and the staff
   BACK.forEach(({ k, u, m, at: when }, i) => {
-    const a = F['a' + k], z = F['z' + k], near = k.startsWith('ca') ? on(t, T.sir, T.one) : on(t, T.blow - 0.6, T.one), p = go(t, when - 0.2, when + 0.2), sits = p > 0.5; a.op = near && !sits ? 1 : 0; z.op = near && sits ? 1 : 0; if (!near) return; a.sy *= 1 - 0.16 * p; z.sy *= 1 + 0.2 * (1 - p);
+    const a = F['a' + k], z = F['z' + k], near = k.startsWith('ca') ? on(t, T.sir, T.one) : on(t, T.blow - 0.55, T.one), p = go(t, when - 0.2, when + 0.2), sits = p > 0.5; a.op = near && !sits ? 1 : 0; z.op = near && sits ? 1 : 0; if (!near) return; a.sy *= 1 - 0.16 * p; z.sy *= 1 + 0.2 * (1 - p);
     const e = E_[(sits ? 'z' : 'a') + k], hitA = k === 'co0' ? go(t, T.blow - 0.03, T.blow + 0.1) * (1 - 0.6 * go(t, T.blow + 0.3, T.blow + 1.0)) : 0, turnBack = k === 'ca0' ? go(t, T.sir + 0.2, T.sir + 0.5) : k === 'co0' ? go(t, T.blow + 0.35, T.blow + 0.7) : go(t, when - 0.7, when - 0.4);
     CAST.nod(e, (k === 'ca0' ? 6 * bump(t, T.sit, T.sit + 1.2) + 5 * bump(t, T.mind + 1.2, T.mind + 2.4) : k === 'co0' ? 16 * hitA + 12 * go(t, T.down, T.down + 0.5) : 5) , Math.cos(Math.PI * turnBack));
     if (sits) { z.r = 0.7 * Math.sin(t * 1.4 + i); return; }
@@ -333,7 +334,7 @@ function anim(t, F, w) {
 
   // ---- the names
   F.iaga.op = on(t, T.there + 0.5, T.corn) ? go(t, T.there + 0.6, T.there + 1.0) * (t < T.home ? 1 : 1) : on(t, T.one + 1.5, T.bronze - 0.3) ? go(t, T.one + 1.6, T.one + 2) : 0; if (t > T.one) { F.iaga.u = SEAT; F.iaga.y = 350; } else F.iaga.op = 0;
-  F.iath.op = on(t, T.athena, T.against) ? go(t, T.athena + 0.9, T.athena + 1.3) : 0; F.iody.op = on(t, T.athena + 0.2, T.up) ? go(t, T.athena + 0.3, T.athena + 0.7) : 0; F.iod2.op = on(t, T.sir, T.blow - 0.6) || on(t, T.blow + 0.6, T.all) ? go(t, T.sir + 0.4, T.sir + 0.8) : 0; if (t > T.blow - 0.6) F.iod2.u = CO + 140; F.ithi.op = between(t, T.what - 0.4, T.home2 - 0.3, 0.4);
+  F.iath.op = on(t, T.athena, T.against) ? go(t, T.athena + 0.9, T.athena + 1.3) : 0; F.iody.op = on(t, T.athena + 0.2, T.up) ? go(t, T.athena + 0.3, T.athena + 0.7) : 0; F.iod2.op = on(t, T.sir, T.blow - 0.55) || on(t, T.blow + 0.6, T.all) ? go(t, T.sir + 0.4, T.sir + 0.8) : 0; if (t >= T.blow - 0.55) F.iod2.u = CO + 140; F.ithi.op = between(t, T.what - 0.4, T.home2 - 0.3, 0.4);
   name(E_.iody, me); name(E_.iod2, me); name(E_.ithi, his); this.laughs.forEach((e) => { e.style.opacity = ha > 0.4 ? 1 : 0; }); ['iaga', 'iath', 'ines', 'idr'].forEach((x) => name(E_[x], 0.6));
 
   // ---- the real Nestor

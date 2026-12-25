@@ -21,6 +21,10 @@ FEAST, TWELVE, HOME, THERE, COMES, KNEEL, KNEE, CHIN = 3.3, 6.35, 7.75, 8.7, 10.
 AGAIN, FATHER, EVER, HONOUR, SHORT, SNAP, SHAME, TOOK, WIN, UNTIL, OWED, STILL, GRIP = 22.6, 25.45, 26.75, 28.62, 31.05, 32.75, 34.15, 37.75, 40.97, 42.83, 44.3, 45.85, 49.5
 PROMISE, GODS, BAD, WIFE, ALLDAY, LOOK, HERA, NOD, DOWN, LOW = 51.6, 55.8, 60.3, 64.4, 67.1, 69.6, 71.5, 73.95, 80.0, 81.7
 SEEN, QUARREL, HEPH, CUP, PUFF, LAUGH, DARK = 83.75, 86.0, 88.5, 90.55, 92.0, 93.3, 96.3
+HANDS = 18.65, 20.1
+(FEAST, TWELVE, HOME, THERE, COMES, KNEEL, KNEE, CHIN, AGAIN, FATHER, EVER, HONOUR, SHORT, SNAP, SHAME, TOOK, WIN, UNTIL, OWED, STILL, GRIP, PROMISE, GODS, BAD, WIFE, ALLDAY, LOOK, HERA, NOD, DOWN, LOW,
+ SEEN, QUARREL, HEPH, CUP, PUFF, LAUGH, DARK, *HANDS) = s.now(FEAST, TWELVE, HOME, THERE, COMES, KNEEL, KNEE, CHIN, AGAIN, FATHER, EVER, HONOUR, SHORT, SNAP, SHAME, TOOK, WIN, UNTIL, OWED, STILL, GRIP, PROMISE, GODS, BAD, WIFE, ALLDAY,
+                                                              LOOK, HERA, NOD, DOWN, LOW, SEEN, QUARREL, HEPH, CUP, PUFF, LAUGH, DARK, *HANDS)
 
 
 def cloth(t, dur=0.45, gain=1.0, pan=0.0):
@@ -77,7 +81,7 @@ cloth(THERE + 0.1, 1.1, 0.8, 0.25)
 cloth(COMES + 0.1, 0.8, 0.9, 0.2)
 cloth(KNEEL + 0.1, 0.8, 1.4, 0.1)
 s.add(thud(92, 0.25), 0.040, 0.1, KNEEL + 0.78)
-for a in (KNEE + 0.45, CHIN + 0.6, 18.65, 20.1):                                                  # a hand is laid on him
+for a in (KNEE + 0.45, CHIN + 0.6, *HANDS):                                                 # a hand is laid on him
     s.add(puff(200, 1100, 0.14, 0.15), 0.017, 0.05, a)
 s.turn(AGAIN, 1.8)
 for i, p in enumerate((-0.4, 0.4, -0.75, 0.75)):                                                  # the same picture again, and again
@@ -170,5 +174,6 @@ s.laugh(LAUGH + 0.9, 3.0, 0.8)
 s.turn(DARK, 2.0, 1.3)
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "nod"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s12.wav"), os.path.join(ROOT, "renders", "iliad", "nod", "nod_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "nod")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s12.wav"), os.path.join(OUT, "nod_sound_mix.wav"))

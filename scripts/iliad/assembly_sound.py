@@ -24,6 +24,10 @@ WHAT, CATTLE, HILLS, SEA, DOG, FACE = L(9) - 0.4, L(9, 1) - 0.2, L(9, 2) - 0.6, 
 FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY = L(9, 5) - 0.1, L(9, 5) + 1.74, L(9, 6) + 0.05, L(9, 6) + 2.06, L(9, 6) + 4.26, L(10) - 0.55, L(10) + 0.75
 RUN, OTHERS, ZEUS, SHIPS, BUT, HUT = L(11) - 0.35, L(11, 2) - 0.05, L(11, 2) + 2.19, L(11, 3) - 0.1, L(12) - 0.4, L(12, 1) - 0.15
 TAKE, YOUR, GREATER, STILL = L(12, 1) + 2.56, L(12, 1) + 4.26, L(12, 1) + 5.56, E(12) + 0.05
+(SEER, SWALLOW, BACK, MEAN, HE, PLAGUE, RISE, EYES, UP, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE, WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN, WHAT, CATTLE, HILLS, SEA, DOG, FACE,
+ FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY, RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL) = s.now(
+    SEER, SWALLOW, BACK, MEAN, HE, PLAGUE, RISE, EYES, UP, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE, WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN, WHAT, CATTLE, HILLS, SEA, DOG, FACE,
+    FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY, RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL)       # (in the reading that is heard)
 END = s.end
 
 
@@ -176,5 +180,6 @@ while t < END - 0.2:
 s.add(ring(1.2, (2790, 1, 0.4), (4110, 0.35, 0.25)), 0.0042, -0.1, STILL + 1.25)                  # his hand is on the bronze
 
 s.write()
-os.makedirs(os.path.join(ROOT, "renders", "iliad", "assembly"), exist_ok=True)
-shutil.copyfile(os.path.join(ROOT, "renders", "iliad", "ep1", "sound", "s6.wav"), os.path.join(ROOT, "renders", "iliad", "assembly", "assembly_sound_mix.wav"))
+OUT = os.path.join(S.R, "..", "assembly")
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(S.R, "sound", "s6.wav"), os.path.join(OUT, "assembly_sound_mix.wav"))
