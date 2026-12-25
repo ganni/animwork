@@ -20,6 +20,7 @@ Notes for when the film is published: what we took from which singer, what we ch
 | 2026-12-25 | The song of Khar Kinnis is left out | There Khongor is lost and saved a second time, right after the climax. The seal on the cheek and the oath, which it used to show, are in Savar's song too |
 | 2026-12-25 | Mingyan has one journey, for the winged horses. The one against Khurmen khan is left out | Two journeys were hard to follow |
 | 2026-12-25 | **The proverb (d1, g4).** The Mongolian caption has the form Mongolians know: «Ганц мод гал болдоггүй, ганц хүн айл болдоггүй» (one tree is not a fire, one person is not a household). A smaller line under it gives Eelyan Ovla's own words: «Һанц күн күн болдг уга, һанц цуцл һал болдг уга» (one person is not yet a person, one ember is not yet a fire). The English voice stays close to Ovla | Viewers know it at once, and still see what the singer sang. Айл also fits both scenes: Khongor wants to marry, and the girl asks Mingyan to stay |
+| 2026-12-25 | **The look of the second version**, on the sample e6: still sewn from felt, but the figures have joints, so they kneel, lift, walk and turn their heads | The first film's people stand stiffly with their arms out |
 
 ## Proposed with the script, waiting for the user's yes
 
@@ -42,6 +43,7 @@ Notes for when the film is published: what we took from which singer, what we ch
 **Ours, not in the epic**
 
 - a2 "But nobody stands beside him". b2 that whoever rides out of Bumba can die: it follows from the songs, but nobody says it. e8 "among his friends". i1 "Another night, another song". i8 that Khongor's wife is among the people in chains. i21 "Khongor is home with Gerenzel" and "Jangar is not silent any more". z1 the branch on the fire.
+- e6: the fall at sunset, Sanal's tears, the white mountain, the climb and the cave are in Ovla's song (there he then goes back and fights for seven days). Ours: that he fails the first time, that the enemy's spears and fires are in sight, that the horse opens its eye, and that he looks back.
 - f7 says that the song has no word of blame for Savar. That is true of Ovla's song.
 
 ## Before we publish
