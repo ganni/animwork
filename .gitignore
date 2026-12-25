@@ -15,6 +15,9 @@ iliad/test/animatic/base.css
 iliad/test/animatic/scenes.json
 iliad/test/crossing/crossing.ass
 
+# Source texts kept for reference, never committed (same convention as in bookish)
+*/_sources/
+
 # Claude Code: local settings, and the Blender skill pack (installed, not written here)
 .claude/settings.local.json
 .claude/skills/
