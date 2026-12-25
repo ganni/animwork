@@ -121,7 +121,7 @@ board(4, {
     line('men', -230, CAST.menelaus({ no: ['shd'] }), { who: 'MENELAUS' }), line('msh', -190, BODY.disc(5), { s: 1.1, y: 520 }), label('im', -330, 470, 'МЭНЭЛАЙ', 'MENELAUS'), line('par', 210, CAST.paris({ no: ['bow'] }), { flip: true }), line('psh', 170, WHO.trojanDisc(3), { s: 1.1, y: 520 }), label('ip', 320, 470, 'ПАРИС'),
     line('hlm', 210, helmet(gl('M-6 8 C-2 26 14 30 24 14', 4)), { s: 1.1, y: 440, flip: true }), line('sp1', 0, throwing(), { s: 1, y: 500, flip: true }), line('sp2', 0, throwing(), { s: 1, y: 500 }),
     line('swd', 0, fl('M-5 0 L-3 -92 L0 -104 L3 -92 L5 0 Z', 'white') + gl('M-14 0 H14 M0 0 V18', 6), { s: 1.1, y: 470 }), ...[0, 1, 2, 3].map((i) => line('bit' + i, 0, fl('M-5 0 L-4 -24 L4 -28 L5 -2 Z', 'white'), { s: 1.2 })),
-    line('wht', 0, CAST.arm('wa', [96, -96], [58, -60], [18, -16], 11, 'open', true), { s: 1.1 }), line('mis', 0, mist(), { s: 1 }),
+    line('wht', 0, CAST.arm('wa', [170, -290], [88, -140], [18, -16], 11, 'open', true), { s: 1.1 }), line('mis', 0, mist(), { s: 1 }),
   ],
   shots: (c) => [[0, 0, 2.9, 0, 610], [2.0, 60, 1.62, 0, 540, 1.6], [c.L(0, 1), 160, 1.62, 0, 540, 1.6], [c.L(1), 60, 1.62, 0, 540], [c.L(1) + 2.6, 60, 2.6, 90, 500], [c.L(1, 1), 60, 1.62, 0, 540], [c.L(1, 2), 60, 2.4, 70, 490], [c.L(2), 60, 2.8, 10, 450], [c.B(3), 60, 1.62, 0, 540],
     [c.L(3), 60, 3.4, 0, 560], [c.B(4) - 0.5, 60, 5.4, -4, 590], [c.B(5) - 0.4, 60, 1.62, 0, 540], [c.L(5, 1), 60, 1.62, 0, 540]],
@@ -208,7 +208,7 @@ board(6, {
     ...[0, 1, 2].map((i) => line('ct' + i, 60 + i * 90, scr(put(town(170, 120), 0, 0, 0.42) + put(CAST.gate(), 0, 0, 0.26)), { s: 0.9, y: 660 })),
     ...[2500, 2570, 2640, 2710, 2780, 2850, 2920, 2990, 3060].map((u, i) => rests('m' + i, u, { s: 0.32, flip: i % 3 === 0 })), ...[2535, 2675, 2745, 2885, 3025].map((u, i) => line('hp' + i, u, heapOf(i, i % 2), { s: 0.3 })),
   ],
-  shots: (c) => [[0, -1700, 1.75, 0, 540], [1.2, 0, 1.75, 0, 540, 2.2], [c.L(0, 1), 0, 2.4, 110, 480], [c.L(0, 2), 0, 3.4, 270, 430], [c.L(1), 0, 2.5, 60, 470], [c.L(1, 1), 0, 3.8, -20, 400], [c.L(1, 3), 0, 3.0, 40, 450], [c.L(1, 5), 0, 4.4, -30, 390], [c.L(2), 0, 2.3, 190, 540], [c.L(2, 1), 0, 2.8, 250, 500], [c.L(2, 2), 0, 3.8, 280, 420], [c.L(3), 0, 2.6, -10, 470], [c.L(3, 1), 0, 2.1, 330, 500], [c.L(3, 1) + 3.2, 0, 3.4, 500, 430], [c.B(4), 0, 5.0, 128, 520], [c.B(4) + 1.2, 2780, 1.6, 0, 500]],
+  shots: (c) => [[0, -1700, 1.75, 0, 606], [1.2, 0, 1.75, 0, 606, 2.2], [c.L(0, 1), 0, 2.4, 110, 480], [c.L(0, 2), 0, 3.4, 270, 430], [c.L(1), 0, 2.5, 60, 470], [c.L(1, 1), 0, 3.8, -20, 400], [c.L(1, 3), 0, 3.0, 40, 450], [c.L(1, 5), 0, 4.4, -30, 390], [c.L(2), 0, 2.3, 190, 540], [c.L(2, 1), 0, 2.8, 250, 500], [c.L(2, 2), 0, 3.8, 280, 420], [c.L(3), 0, 2.6, -10, 470], [c.L(3, 1), 0, 2.1, 330, 500], [c.L(3, 1) + 3.2, 0, 3.4, 500, 430], [c.B(4), 0, 5.0, 128, 520], [c.B(4) + 1.2, 2780, 1.6, 0, 500]],
   anim(t, F, w, c) {
     F.hom.op = fade(t, c.L(0, 1), c.L(0, 1) + 2.6); F.hom.u -= 16 * (t - c.L(0, 1)); F.try.op = fade(t, c.L(0, 1) + 2.4, c.L(0, 2)) + fade(t, c.L(1, 3), c.L(1, 4) + 1.5);
     const reachZ = t > c.L(1, 3) && t < c.L(1, 5) ? 1 : 0; CAST.reach(w.el.zeu, 'na', reachZ ? [112, -196] : [92, -150]);
@@ -227,7 +227,7 @@ board(7, {
   figs: () => [
     ...[1040, 1130, 1220, 600, 520, 420].map((u, i) => troySits('ts' + i, u)), ...[180, 100, -60, -180, -340, -460, -580].map((u, i) => rests('as' + i, u, { flip: i % 3 === 1 })), ...[1090, 560, 140, -120, -400, -520].map((u, i) => line('hp' + i, u, heapOf(i, u > 300), { s: 0.8, y: 706 })),
     ...[1000, 1180, 480, 60, -220, -300, -620, -700, -1130, -1210].map((u, i) => line('pl' + i, u, planted(), { s: 1 })),
-    line('pan', PAN, calm(CAST.pandarus({ bow: false }), 0), { flip: true }), line('pas', PAN, calm(CAST.pandarus({ sits: true, bow: false }), 0), { flip: true }), label('ip', PAN + 96, 480, 'ПАНДАР'), line('bow', PAN, '<g transform="translate(-70 190)">' + CAST.bow + '</g>', { s: 1.1, y: 520, flip: true }), line('arr', PAN, arrow(), { s: 1.1, y: 520, flip: true }),
+    line('pan', PAN, calm(CAST.pandarus({ bow: false }), 0), { flip: true }), line('pas', PAN, calm(CAST.pandarus({ sits: true, bow: false }), 0), { flip: true }), above('ip', PAN + 12, 338, 'ПАНДАР'), line('bow', PAN, '<g transform="translate(-70 190)">' + CAST.bow + '</g>', { s: 1.1, y: 520, flip: true }), line('arr', PAN, arrow(), { s: 1.1, y: 520, flip: true }),
     line('adg', PAN - 110, scr(CAST.athena()), { s: 1.18 }), line('ads', PAN - 110, calm(CAST.soldier(5, { trojan: true, bare: true }), 5), { who: 'ATHENA' }), label('iad', PAN - 210, 470, 'АФИНА', 'ATHENA'), line('str', PAN - 110, fallingStar(), { s: 1, y: 300 }),
     line('gft', PAN - 20, put(CAST.cup, -40, 0, 1.2) + put(CAST.cup, 6, 0, 1.2), { s: 1, y: 380 }),
     line('ath', HIT + 205, CAST.athena({ no: ['spear', 'na', 'fa'], add: CAST.arm('fa', [20, -190], [52, -178], [84, -176], 10, 'open', true) }), { s: 1.2, flip: true }), line('mth', HIT + 330, scr(put(CAST.sitter('aphrodite'), 0, 0, 0.9) + '<ellipse cx="52" cy="-104" rx="34" ry="13"/><circle cx="84" cy="-116" r="11"/>'), { s: 0.8, y: 640 }), line('fly', HIT + 330, scr('<path d="M-8 0 C-4 -6 6 -6 9 0 C6 5 -4 5 -8 0 Z M0 -4 L-8 -14 M3 -4 L8 -15"/>'), { s: 1.4, y: 520 }),
@@ -237,16 +237,17 @@ board(7, {
     ...[-120, -260, -420, 160, 420, 560].map((u, i) => (u > 300 ? troyMan : man)('up' + i, u)),
     ...parisHall(3300),
   ],
-  shots: (c) => [[0, PAN - 60, 1.75, 0, 480], [c.L(0), PAN - 60, 2.7, 0, 510], [c.L(0, 1), PAN - 60, 3.3, 0, 480], [c.L(1), PAN - 30, 2.4, 0, 510], [c.L(1, 1) + 1.0, PAN - 40, 3.4, 30, 480], [c.L(1, 1) + 5.8, PAN - 60, 4.6, 10, 500], [c.B(2) + 0.3, HIT + 190, 1.75, 0, 540, 2.3], [c.L(2), HIT + 190, 2.2, 0, 520], [c.L(2, 1), HIT + 40, 3.4, -30, 560], [c.L(2, 1) + 3.4, HIT, 3.6, 0, 650, 4],
+  shots: (c) => [[0, PAN - 60, 1.75, 0, 480], [c.L(0), PAN - 60, 2.7, 0, 510], [c.L(0, 1), PAN - 60, 3.3, 0, 480], [c.L(1), PAN - 30, 2.4, 0, 510], [c.L(1, 1) + 1.0, PAN - 40, 3.4, 30, 464], [c.L(1, 1) + 5.8, PAN - 60, 4.6, 10, 500], [c.B(2) + 0.3, HIT + 190, 1.75, 0, 540, 2.3], [c.L(2), HIT + 190, 2.2, 0, 520], [c.L(2, 1), HIT + 40, 3.4, -30, 560], [c.L(2, 1) + 3.4, HIT, 3.6, 0, 650, 4],
     [c.L(3), HIT - 90, 2.6, 0, 500], [c.L(4), HIT - 90, 3.6, -90, 440], [c.L(4) + 3.2, HIT, 2.0, 0, 520, 1.2], [c.L(4, 1), HIT - 90, 3.4, -80, 450], [c.L(4, 2), HIT, 2.1, 20, 510], [c.L(5), HIT - 60, 3.2, 40, 460], [c.B(6) - 0.4, 140, 1.75, 0, 540, 1.1], [c.B(6, 1), 3300, 1.75, 0, 540], [c.B(6, 1) + 2.0, 3300, 3.0, -90, 500, 2.4]],
   anim(t, F, w, c) {
     const fell = seg(t, 0.2, 1.5); F.str.op = t < 1.8 ? 1 - seg(t, 1.5, 1.8) : 0; F.str.y = lerp(220, 660, fell ** 1.6); F.str.u += 60 * (1 - fell); const here = seg(t, 1.6, 2.2); F.ads.op = here * (t < c.L(1, 1) ? 1 : 0); F.adg.op = 0.55 * here * (t < c.L(1) + 1 ? 1 : 0); F.iad.op = F.ads.op;
     F.ads.r += 5 * seg(t, 2.4, 3.2); F.gft.op = fade(t, c.L(0, 2) + 0.3, c.L(1));
     // he gets up, takes the bow, and the string comes to his chest
-    const stood = t > c.L(1, 1) + 0.4 ? 1 : 0, pull = eio(seg(t, c.L(1, 1) + 3.6, c.B(2) - 0.2)), shot = c.B(2) + 0.25; F.pan.op = stood; F.pas.op = 1 - stood; F.bow.op = F.arr.op = stood; F.bow.u = PAN - 74; F.bow.y = 500;
+    const stood = t > c.L(1, 1) + 0.4 ? 1 : 0, pull = eio(seg(t, c.L(1, 1) + 3.6, c.B(2) - 0.2)), shot = c.B(2) + 0.25; F.pan.op = stood; F.pas.op = 1 - stood; if (!stood) F.ip.y += 42; F.bow.op = F.arr.op = stood; F.bow.u = PAN - 74; F.bow.y = 500;
     const px = t > shot ? 0 : 58 * pull; w.el.bow.querySelector('.string path').setAttribute('d', 'M66 -268 L' + (66 - px).toFixed(1) + ' -190 L66 -110');
     CAST.reach(w.el.pan, 'fa', [70, -196]); CAST.reach(w.el.pan, 'na', t > shot ? [18, -196] : [lerp(56, 16, pull), -194]);
-    F.arr.u = PAN - 50 + px * 1.05; F.arr.y = 494; const f = seg(t, shot, shot + 2.3), land = c.L(2) + 3.4;
+    const small = lerp(0.6, 1, seg(t, shot, shot + 0.5)); F.arr.sx *= small; F.arr.sy *= small; F.arr.u = PAN - 116 + px * 1.1; F.arr.y = 500;      // on the string, and at full draw its iron is at the bow (4.123)
+     const f = seg(t, shot, shot + 2.3), land = c.L(2) + 3.4;
     if (t > shot) { F.arr.u = lerp(PAN - 90, HIT + 260, f); F.arr.y = 470 - 40 * Math.sin(Math.PI * f); const g = seg(t, land - 0.5, land); if (f >= 1) { F.arr.u = lerp(HIT + 260, HIT + 60, g) + 3 * Math.sin(t * 9) * (1 - g); F.arr.y = lerp(470, 556, g); F.arr.r = -24 * g; } if (t > c.L(3)) F.arr.op = 0; }
     F.ath.op = fade(t, c.B(2) + 1.6, c.L(2, 1), 0.7); CAST.reach(w.el.ath, 'fa', [84, lerp(-206, -150, eio(seg(t, land - 0.6, land)))]);
     F.mth.op = F.fly.op = fade(t, c.L(2) + 3.6, c.L(2, 1)); const b = seg(t, c.L(2) + 5.4, c.L(2) + 6.4); F.fly.u += 34 + 120 * b; F.fly.y += 40 - 110 * b + 3 * Math.sin(t * 30);
