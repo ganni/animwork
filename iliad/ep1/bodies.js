@@ -259,6 +259,41 @@ window.BODY = (() => {
     s += g(poly([...hair, ...top], 1), mane); let q = ''; for (let n = 1; n < 14; n++) q += poly([neck.at(0.1 + 0.88 * n / 14, 1.2), neck.at(0.1 + 0.88 * (n - 0.5) / 14, 0.72)]); s += inc(q, 1.2, ml);
     return kit(s + grp(P[0], P[1] + 3, lerp(43, 2, up) + 2.2 * jaw * (1 - 0.5 * up), HHEAD(c, li, 7 * Math.sin(t * 3.1 + i) * whisk), 1));
   }
+  // ---------------------------------------------------------------- cattle at pasture, as on the vases with Geryon's herd: heavy neck with its folds, dewlap, hip bones, cloven hooves
+  //   BODY.cow({ t, i, c: 'g' black, 'w' white, 'q' dark red, up: 0 grazes, 1 its head is raised, bull, calf })
+  const CHEAD = (c, li, ear, horn, H) => grp(-3, -9, 0, horn ? g('M4 -4 C-2 -16 -2 -32 10 -44 C16 -50 24 -52 32 -50 C22 -46 14 -38 13 -26 C12 -18 15 -10 16 -3 Z', H) : '') +
+    g('M-15 -4 C-14 -15 -4 -20 8 -19 C20 -18 30 -12 42 -8 C52 -6 61 -3 63 5 C65 14 59 21 50 21.4 C44 21.6 40 19 35 18.6 C28 21 20 25 10 25 C-4 25 -16 12 -15 -4 Z', c) +
+    grp(-7, -8, ear, g('M3 -4 C-8 -14 -22 -17 -33 -12 C-27 -2 -12 5 1 5 Z', c) + inc('M-4 -2 C-12 -6 -19 -9 -26 -9', 1.1, li)) + (horn ? grp(-6, -8, 0, g('M2 -6 C-9 -16 -13 -34 -4 -48 C1 -56 9 -60 18 -59 C9 -53 4 -43 5 -31 C6 -20 11 -13 14 -7 Z', H)) : '') +
+    inc('M61 13 C55 15.6 49 15 43 11.6 M41 -7 C36 0 36 10 41 18', 1.4, li) + inc('M17 24 C24 17 24 7 17 0 M-2 -17 q7 5 15 3 M56 1.4 q4 .6 4 4', 1.3, li) + FG.eyeM(16, -5.5, 0.95, li, c === 'w' ? 'gd' : 'ic') + inc('M8 -13 q8 -4.6 16 .6', 1.3, li);
+  const cleg = (H, a, fore, c) => {
+    const li = c === 'w' ? 'gl' : 'i', U = fore ? 44 : 50, D = fore ? 40 : 44, K = add(H, dir(a[0], U)), F = add(K, dir(a[1], D)), E = add(F, dir(a[2], 7));
+    const L = limb([[...H, fore ? 21 : 27, fore ? 18 : 27], [lerp(H[0], K[0], .5), lerp(H[1], K[1], .5), fore ? 13.4 : 19, fore ? 12 : 13], [...K, fore ? 8.4 : 9.6, fore ? 8.8 : 7.6], [lerp(K[0], F[0], .34), lerp(K[1], F[1], .34), 6.2, 5.8], [lerp(K[0], F[0], .84), lerp(K[1], F[1], .84), 5.8, 5.6], [...F, 7.6, 6.8], [...E, 6.4, 6.6]]);
+    return grp(E[0], E[1], 0, g('M-8 -3 L8 -4 C12 1 14 6 14 11 L2.6 11 L1.4 5 L0 11 L-9 11 Z', c === 'w' ? 'gd' : c) + inc('M-8.4 .6 L9.6 -.4', 1.2, c === 'w' ? 'gl' : 'i')) + g(L.d, c) + L.line([[.5, -.75], [.545, 0], [.51, .75]], 1.2, li) + L.line([[.62, -.15], [.74, -.2], [.86, -.05]], 1, li) + inc(poly([L.at(.93, -.8), L.at(.93, .8)]), 1.1, li);
+  };
+  function cow({ t = 0, i = 0, c = 'g', up = 0, bull = 0, calf = 0, step = 0 } = {}) {
+    const li = c === 'w' ? 'gl' : 'i', horn = c === 'w' ? 'g' : 'w', sw = Math.sin(t * 1.1 + i * 2.1), whisk = Math.max(0, Math.sin(t * 1.7 + i * 2.6)) ** 5, jaw = Math.sin(t * 5.6 + i * 1.7), br = 1.2 * Math.sin(t * 1.5 + i);
+    const O = [[-121, -132], [-120, -152], [-104, -165], [-84, -163], [-52, -156], [-14, -154], [22, -159 - 5 * bull], [52, -168 - 9 * bull], [78, -160 - 6 * bull], [98, -138], [101, -112], [90, -88], [62, -76], [22, -71 + br], [-28, -73 + br], [-60, -84], [-90, -90], [-119, -110]], BD = curve(O, 1);
+    // the neck: from the shoulder down to the grass, or up
+    const a = lerp(38 + 1.6 * Math.sin(t * .8 + i), -34 + 2 * Math.sin(t * .9 + i), up), B = [62, -121 - 5 * bull], len = lerp(91, 102, up), P = add(B, [Math.cos(a * R) * len, Math.sin(a * R) * len]), m = [lerp(B[0], P[0], .52) + lerp(9, 2, up), lerp(B[1], P[1], .52) - lerp(10, 2, up)];
+    const thick = bull ? 1.16 : 1, neck = limb([[...B, 36 * thick, 36], [...m, 28 * thick, 29], [...P, 18, 17]]);
+    // the dewlap hangs from the throat to the brisket and swings
+    const q = 3 * Math.sin(t * 1.9 + i), th = neck.at(.86, -1), mid = neck.at(.45, -1), lap = calf ? '' : curve([neck.at(.95, -.6), th, [mid[0] + lerp(-3, 4, up) + q * .5, mid[1] + 13 + 4 * bull], [lerp(72, 92, up) + q, -70], [lerp(56, 72, up), -74], [lerp(62, 66, up), lerp(-116, -90, up)]], 1);
+    const T0 = [-119, -150], sx = 8 * sw + (bull ? 14 : 30) * whisk, tail = limb([[...T0, 6, 5], [T0[0] - 9, T0[1] + 14, 4.4, 4.4], [T0[0] - 11 - sx * .25, T0[1] + 50, 3.4, 3.4], [T0[0] - 9 - sx * .8, T0[1] + 86 - 8 * whisk, 3, 3]]), Te = [T0[0] - 9 - sx * .8, T0[1] + 86 - 8 * whisk], ta = Math.atan2(sx * .55, 40) / R;
+    let s = cleg([-74, -108], [5 + 8 * step, -13 + 4 * step, 4], 0, c) + cleg([64, -102], [-9 - 6 * step, 5, 3], 1, c);
+    s += g(tail.d, c) + grp(Te[0], Te[1] - 3, ta, g('M-5 0 C-9 12 -8 24 -1 34 C6 24 8 12 5 0 Z', c === 'w' ? 'g' : c) + inc('M-1 5 C-2.6 14 -2 22 -.8 29', 1, 'i'));
+    if (!bull && !calf) s += g('M-62 -84 C-66 -68 -54 -58 -40 -60 C-28 -62 -24 -72 -26 -80 Z', c) + inc('M-52 -60 l-1.6 7 M-40 -59.6 l.4 7', 3, c === 'w' ? 'gl' : 'i');
+    s += g(BD, c) + cleg([-90, -110], [-6 - 8 * step, -10, 4], 0, c) + cleg([80, -102], [8 + 8 * step, -4 - 5 * step, 3], 1, c);
+    if (lap) s += g(lap, c);
+    s += g(neck.d, c) + g(BD, c + 'n') + (lap ? g(lap, c + 'n') : '') + g(neck.d, c + 'n');
+    // cut lines: shoulder, hip bone, thigh, ribs, folds of the neck and of the dewlap
+    s += inc(curve([[58, -164], [40, -140], [40, -112], [54, -88]]) + curve([[-104, -162], [-86, -150], [-88, -134], [-102, -128]]) + curve([[-58, -152], [-46, -128], [-56, -102], [-74, -92]]), 1.9, li);
+    s += inc([0, 1, 2, 3].map((k) => curve([[-30 + 15 * k, -136 + k], [-24 + 15 * k, -114], [-31 + 15 * k, -92]])).join(''), 1.25, li) + inc(curve([[70, -108], [80, -96], [80, -82]]) + curve([[54, -150], [66, -134], [66, -118]]), 1.3, li);
+    for (const k of [.34, .47, .6, .73]) s += neck.line([[k, .62], [k + .05, .1], [k + .015, -.62]], 1.25, li);
+    if (lap) s += (up > .5 ? inc(curve([[86 + q * .6, -80], [mid[0] - 2, mid[1] + 5], neck.at(.8, -.86)]) + curve([[78 + q * .4, -80], [mid[0] - 10, mid[1] + 1], neck.at(.72, -.8)]), 1.2, li) : inc(curve([[70 + q * .5, -80], [mid[0] - 1, mid[1] + 3], neck.at(.78, -.8)]), 1.2, li));
+    s += grp(P[0], P[1] + 2, lerp(58, 14, up) + 1.6 * jaw * (1 - .6 * up), CHEAD(c, li, 8 * whisk + 3 * sw, calf ? 0 : 1, horn), calf ? 1.1 : bull ? 1.12 : 1.04);
+    const svg = kit(s.replace(/class="(q)"/g, 'class="mantle" style="fill:#7A2416;' + INK + '"').replace(/class="(qn)"/g, 'class="mantle" style="fill:#7A2416"'));
+    return calf ? '<g transform="scale(.56)">' + svg + '</g>' : svg;
+  }
   // clover: n stems, from x 0 on; near ones are pulled when a horse eats (pull 0 to 1)
   function clover(n, seed = 0, t = 0, step = 13) {
     let s = ''; const h = (k, j) => { const x = Math.sin((k + seed * 17) * 91.7 + j * 47.3) * 43758.5453; return x - Math.floor(x); };
@@ -315,5 +350,5 @@ window.BODY = (() => {
     return kit(s);
   }
 
-  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, kneels, whole, grazer, clover, covered, beached, hulk };
+  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, kneels, whole, grazer, cow, clover, covered, beached, hulk };
 })();
