@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гэсэр</title>
+<meta name="claude:search" content="A sixteen-minute animated film of the Mongolian epic of Geser Khan, drawn in gold and mineral colours on black paper like an old sutra, with Mongolian captions, English narration and original music. Press play to watch, pick one of the twelve chapters below the picture, or switch the narrator off. Black cinema page with gold chapter pictures. Also: video player, epic retelling, Gesar, animated story.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0a10;--ink:#f3e3bd;--dim:#b9a477;--gold:#e2b04a;--red:#c8372b;--blue:#1d2f6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Forum,Georgia,serif;overflow-x:clip}
+#player{background:#000;border-bottom:3px double #7a5a22}
+#stage{position:relative;width:100%;max-width:calc((100vh - 176px)*16/9);margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:#000}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}video.on{opacity:1}
+#big{position:absolute;inset:0;width:100%;border:0;background:#000 url(poster.jpg) center/cover;color:var(--ink);cursor:pointer;display:grid;place-items:center;font:inherit}
+#big.off{background:none}#big.off svg{display:none}
+#big svg{width:clamp(68px,10vw,120px);filter:drop-shadow(0 4px 20px #000c)}
+#msg{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:19px;text-shadow:0 1px 8px #000,0 0 3px #000;pointer-events:none}
+#bar{display:flex;gap:10px;align-items:center;max-width:1240px;margin:0 auto;padding:12px 16px 4px}
+button{font:inherit;color:inherit}
+#bar button{height:44px;min-width:44px;padding:0 16px;border:1px solid #6d5222;border-radius:4px;background:#1a1510;cursor:pointer;white-space:nowrap}
+#bar #play{background:var(--red);border-color:#e88a5a;color:#fff3da;min-width:118px}
+#bar button:hover{border-color:var(--gold)}#bar button[aria-pressed=false]{color:var(--dim)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#seek{flex:1;height:44px;accent-color:var(--gold);background:none}
+#time{color:var(--dim);white-space:nowrap}
+#line{max-width:980px;min-height:3.4em;margin:0 auto;padding:4px 16px 10px;text-align:center;color:var(--ink);display:grid;place-items:center;text-wrap:balance}
+#player:fullscreen{display:grid;align-content:center;border:0}
+#player:fullscreen #stage{max-width:calc(100vh*16/9)}
+#player:fullscreen #line{display:none}
+#player:fullscreen #bar{position:fixed;left:0;right:0;bottom:0;max-width:none;padding:44px 24px 18px;background:linear-gradient(#0000,#000d);transition:opacity .3s}
+#player:fullscreen.idle{cursor:none}#player:fullscreen.idle #bar{opacity:0}
+main{max-width:1240px;margin:0 auto;padding:26px 16px 72px}
+header{display:grid;grid-template-columns:auto 1fr;gap:8px 34px;align-items:center}
+h1{font-weight:400;font-size:clamp(52px,8vw,92px);line-height:1;margin:0;color:var(--gold)}
+p{margin:0;color:var(--dim);max-width:64ch}p b{display:block;font-weight:400;font-size:22px;line-height:1.3;color:var(--ink)}
+ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:26px 18px}
+li button{all:unset;cursor:pointer;display:block;width:100%}li button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+li img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #6d5222;outline:1px solid #6d5222;outline-offset:3px}
+li button:hover img{filter:brightness(1.18)}
+li span{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;margin-top:12px;font-size:20px;line-height:1.2}li small{font-size:16px;color:var(--dim)}
+li.now span{color:var(--gold)}li.now img{outline:3px solid var(--red)}
+@media(max-width:640px){ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}li span{font-size:17px;grid-template-columns:1fr}#bar{flex-wrap:wrap}#bar button{flex:1 1 auto;padding:0 10px}#seek{order:-1;flex:1 0 70%;height:34px}#time{order:-1}header{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="player">
+<div id="stage"><video id="v0" muted playsinline></video><video id="v1" muted playsinline></video>
+<button id="big" aria-label="Тоглуулах"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#c8372bee" stroke="#f0c869" stroke-width="3"/><path d="M41 30 72 50 41 70z" fill="#fff3da"/></svg></button><div id="msg" role="status"></div></div>
+<div id="bar"><button id="play">Тоглуулах</button><input id="seek" type="range" min="0" value="0" step="0.1" aria-label="Цаг"><span id="time"></span><button id="voice" aria-pressed="true">Өгүүлэгчтэй</button><button id="mute">Дуугүй</button><button id="full">Бүтэн дэлгэц</button></div>
+<div id="line" lang="en"></div>
+</div>
+<main><header><h1>Гэсэр</h1><p><b>Арван зүгийн эзэн Гэсэр хааны тууж</b>Арван хоёр бүлэг. Зураг нь хар цаасан дээр есөн эрдэнээр бичсэн судраас санаа авсан. Монгол бичвэртэй, англи өгүүлэгчтэй. Хөгжим нь энэ кинонд зориулсан эх бүтээл.</p></header><ul id="list"></ul></main>
+<script src="film.js"></script>
+<script>{
+const $=i=>document.getElementById(i),{segs,chapters,total,lines}=FILM,V=[$('v0'),$('v1')],au=new Audio(),url={},busy={},TRACK={true:'voice.mp3',false:'music.mp3'};
+let cur=0,si=-1,on=false,wait=false,started=false,pos=0,tok=0,voice=true,drag=false,lastC=-1,lastL=-2,idle;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),say=t=>$('msg').textContent=t;
+$('seek').max=total;
+$('list').innerHTML=chapters.map((c,i)=>`<li id="c${i}"><button data-i="${i}"><img loading="lazy" src="${c.img}" alt=""><span>${c.n?c.n+'. ':''}${c.t}<small>${fmt(c.s)}</small></span></button></li>`).join('');
+// every file is fetched whole and kept as a blob, so that the next piece starts without a gap
+const load=(f,show)=>url[f]?Promise.resolve(url[f]):(busy[f]??=(async()=>{for(let k=0;;k++)try{
+  const r=await fetch(f);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),b=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;if(show||wait)say('Ачаалж байна… '+(n/1e6).toFixed(0)+' MB')}
+  return url[f]=URL.createObjectURL(new Blob(b,{type:f.endsWith('mp3')?'audio/mpeg':'video/mp4'}))
+ }catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,800*(k+1)))}})()).finally(()=>delete busy[f]);
+const at=t=>{let i=segs.length-1;while(i&&segs[i].s>t+.001)i--;return i};
+const tidy=i=>{for(const f in url){const k=segs.findIndex(s=>s.f==f);if(k>=0&&(k<i-1||k>i+1)&&!V.some(v=>v.dataset.f==f)){URL.revokeObjectURL(url[f]);delete url[f]}}};
+const put=async(v,i,t)=>{const f=segs[i].f,u=await load(f);
+ if(v.dataset.f!=f){v.dataset.f=f;v.src=u;await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=()=>j(Error('video'))})}
+ if(Math.abs(v.currentTime-t)>.04){v.currentTime=t;await new Promise(r=>{v.onseeked=r;setTimeout(r,1500)})}};
+const sound=async()=>{const u=await load(TRACK[voice],true);if(au.src!=u)au.src=u};
+const show=async(i,t)=>{const m=++tok;wait=true;au.pause();V.forEach(v=>v.pause());
+ try{await sound();const same=V[cur].dataset.f==segs[i].f;await put(same?V[cur]:V[1-cur],i,t-segs[i].s);if(m!=tok)return;
+  if(!same)cur=1-cur;V[cur].classList.add('on');V[1-cur].classList.remove('on');si=i;au.currentTime=pos=t;wait=false;say('');if(on)await go();next()
+ }catch(e){if(m==tok){wait=false;on=false;ui();say('Ачаалж чадсангүй. Дахин дарна уу.')}}};
+const next=()=>{const i=si+1;tidy(si);if(i<segs.length)put(V[1-cur],i,0).catch(()=>{})};
+const go=async()=>{try{await au.play();await V[cur].play()}catch(e){if(e.name!='AbortError'){on=false;ui()}}};
+const ui=()=>{$('play').textContent=on?'Зогсоох':'Тоглуулах';$('big').classList.toggle('off',started);$('big').setAttribute('aria-label',on?'Зогсоох':'Тоглуулах')};
+const jump=(t,play=true)=>{pos=t;on=play;started=true;ui();show(at(t),t)};
+const toggle=()=>{if(!started||si<0)return jump(pos);if(pos>=total-.2)return jump(0);on=!on;ui();if(wait)return;on?go():(au.pause(),V[cur].pause())};
+const tick=()=>{requestAnimationFrame(tick);
+ if(!wait&&si>=0){pos=drag?+$('seek').value:au.currentTime;const s=segs[si],e=s.s+s.d;
+  if(on&&!drag&&pos>=e-.008&&si<segs.length-1){const v=V[1-cur],n=segs[si+1];
+   if(v.dataset.f==n.f&&v.readyState>1){v.play();v.classList.add('on');V[cur].classList.remove('on');V[cur].pause();cur=1-cur;si++;next()}else show(si+1,n.s)}
+  else if(on&&!drag){const d=V[cur].currentTime-(pos-s.s);if(Math.abs(d)>.25&&!V[cur].seeking&&pos<e-.3)V[cur].currentTime=pos-s.s;else V[cur].playbackRate=d>.04?.95:d<-.04?1.05:1}
+  if(au.ended&&on){on=false;ui()}}
+ if(!drag)$('seek').value=pos;$('time').textContent=fmt(pos)+' / '+fmt(total);
+ let c=chapters.length-1;while(c&&chapters[c].s>pos+.05)c--;if(c!=lastC){$('c'+lastC)?.classList.remove('now');$('c'+c).classList.add('now');lastC=c}
+ const l=started&&voice?lines.findIndex(x=>pos>=x[0]-.05&&pos<x[1]+.5):-1;if(l!=lastL){$('line').textContent=l<0?'':lines[l][2];lastL=l}};
+$('seek').oninput=()=>{drag=true;pos=+$('seek').value};$('seek').onchange=()=>{drag=false;jump(+$('seek').value,on||!started)};
+$('big').onclick=$('play').onclick=toggle;
+$('mute').onclick=()=>{au.muted=!au.muted;$('mute').textContent=au.muted?'Дуутай':'Дуугүй'};
+$('voice').onclick=()=>{voice=!voice;$('voice').setAttribute('aria-pressed',voice);$('voice').textContent=voice?'Өгүүлэгчтэй':'Өгүүлэгчгүй';if(started&&si>=0)show(at(pos),pos)};
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('player').requestFullscreen?.();p?.catch?.(()=>{})};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){jump(chapters[b.dataset.i].s+.01);$('player').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+const wake=()=>{$('player').classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>on&&$('player').classList.add('idle'),2500)};
+$('player').addEventListener('pointermove',wake);$('player').addEventListener('pointerdown',wake);document.addEventListener('fullscreenchange',wake);
+addEventListener('keydown',e=>{if(e.target.matches('input,button')&&e.target!=$('big'))return;if(e.key==' '){e.preventDefault();toggle()}if(e.key=='ArrowRight'&&started)jump(Math.min(total-1,pos+10),on);if(e.key=='ArrowLeft'&&started)jump(Math.max(0,pos-10),on)});
+ui();tick();
+}</script></body></html>

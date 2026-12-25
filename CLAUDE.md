@@ -3,7 +3,7 @@
 ## What is here
 
 - `iliad/`: nine episodes. **Episode 1 is finished and published before anything else.** It has more rules of its own in `iliad/CLAUDE.md`: Homer, the vase, 3D, the steps of an episode.
-- `gilgamesh/`, `jangar/`, `dune/`: first versions made elsewhere, each with a README. Of the two Gilgamesh intros, `intro-painted` is the one to go on with.
+- `gilgamesh/`, `jangar/`, `dune/`, `geser/`: first versions made elsewhere, each with a README. Of the two Gilgamesh intros, `intro-painted` is the one to go on with.
 - `scripts/` and the `.blend` files: the 3D scenes, and the farewell of Hector and Andromache (paused).
 
 ## Making a film
