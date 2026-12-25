@@ -6,10 +6,13 @@
 //   the king's temper is a small painted flame: he swallows it, it waits in his chest, and when he stands up it climbs into his eyes;
 //   the army is one body: it looks at who speaks, it flinches, it leans back.
 // And its heart, on which the whole poem stands: a prize is honour. As large as the army says he is, so large is he drawn (PZ). One of the
-// ranks brings Briseis to Achilles, and he grows; the same man leads Chryseis away from the king, and the king is small.
+// ranks brings the priest's daughter to the king, and he grows; the same man leads her away, and the king is small.
+// Two women, never in one picture. Whoever is spoken of is there, at her full size, with her name beside her when she is first seen: the priest's
+// daughter in white, with a plait, always with the king; Briseis in red, her hair bound up, always at Achilles' door or before him.
 // It ends in the arrangement with which scene 7 begins.
-//   u 0 the ring    -1780, -1190 Ajax, Odysseus    1160 Menelaus   1750 the plague    3500 what a prize is    5200-7900 cattle, mountains, sea
-//   u 9000 his hands    10500 the sharing    12000 the way back to the ships    14000 the hut
+//   u 0 the ring    1160 Menelaus   1750 the plague    3500 (PZ) the king and the girl, what a prize is, Briseis given, Apollo between
+//   u 5200-7900 cattle, mountains, sea    9000 his hands    10500 the sharing    12000 the way back to the ships
+//   u 13330, 13920 Ajax, Odysseus, and from them the vase turns on to 14800, the hut
 const { seg, eo, eio, lerp } = kit;
 const V = window.VASE, CUES = window.CUES, LINES = CUES.filter((c) => c.say), END = NOW(CUES.at(-1).end);
 const L = (k, j = 0) => LINES[k].sentences[j][0], E = (k) => LINES[k].end;
@@ -31,9 +34,9 @@ const T = {
   give: L(5) - 0.25, another: L(5, 1) - 0.15, nothing: L(5, 2) - 0.2,
   prize: L(6) - 0.35, lose: L(6, 1) - 0.2,
   where: L(7) - 0.35, let: L(7, 1) - 0.1, three: L(7, 1) + 3, four: L(7, 1) + 4.75,
-  now: L(8) - 0.35, come: L(8, 1) - 0.1, ajax: L(8, 1) + 2.18, ody: L(8, 1) + 3.08, yours: L(8, 1) + 4.08, lean: E(8) + 0.1,
+  now: L(8) - 0.35, come: L(8, 1) - 0.1, ajax: L(8, 1) + 2.18, ody: L(8, 1) + 3.08, yours: L(8, 1) + 4.08, lean: E(8) + 0.55,
   what: L(9) - 0.4, cattle: L(9, 1) - 0.2, hills: L(9, 2) - 0.6, sea: L(9, 2) + 4.46, dog: L(9, 3) - 0.1, face: L(9, 3) + 0.76, brother: L(9, 3) + 2.16,
-  mine: L(9, 4) - 0.2, fought: L(9, 5) - 0.1, gave: L(9, 5) + 1.74, hands: L(9, 6) + 0.05, great: L(9, 6) + 2.06, small: L(9, 6) + 4.26,
+  mine: L(9, 4) - 0.2, her: L(9, 5) - 0.05, fought: L(9, 6) - 0.1, gave: L(9, 6) + 1.74, hands: L(9, 7) + 0.05, great: L(9, 7) + 2.06, small: L(9, 7) + 4.26,
   home: L(10) - 0.55, away: L(10) + 0.75, stay: L(10, 1) - 0.1, rich: L(10, 1) + 2.42,
   run: L(11) - 0.35, knees: L(11, 1) - 0.05, others: L(11, 2) - 0.05, zeus: L(11, 2) + 2.19, ships: L(11, 3) - 0.1, king2: L(11, 3) + 1.78,
   but: L(12) - 0.4, hut: L(12, 1) - 0.15, take: L(12, 1) + 2.56, your: L(12, 1) + 4.26, greater: L(12, 1) + 5.56, end: E(12) + 0.05,
@@ -43,7 +46,7 @@ NOW.all(T, LINES);                                                     // (in th
 // ---------------------------------------------------------------- who stands where
 const S = 1.1, STEP = 84, ACH = -110, ACH0 = ACH + STEP, AGA = 235, CAL = -330;
 const MEN = [...[-742, -662, -582, -502].map((u) => [u, false]), ...[470, 550, 630, 710].map((u) => [u, true])], NEAR = [-672, -592, -512, -432, 462, 542, 622, 702];      // as in scenes 1, 7, 8; and before they lean back
-const PL = 1750, PZ = 3500, OX = 5200, HILL = 5960, SEA = 7210, WORK = 9000, SHARE = 10500, WALK = 12000, HUT = 14000, AJ = -1780, OD = -1190, MEN2 = 1160;
+const PL = 1750, PZ = 3500, OX = 5200, HILL = 5960, SEA = 7210, WORK = 9000, SHARE = 10500, WALK = 12000, HUT = 14800, AJ = HUT - 1470, OD = HUT - 880, MEN2 = 1160;       // (the king's staff goes from Ajax to Odysseus to the door)
 const X = (u, rot = 0) => V.CX + V.R * Math.sin(clamp((u - rot) / V.R, -1.5, 1.5));
 
 const line = (d, w, c = 'glaze-line') => '<path class="' + c + '" stroke-width="' + w + '" style="stroke-linecap:round;stroke-linejoin:round" d="' + d + '"/>';
@@ -118,7 +121,7 @@ const arrow = () => line('M-46 0 H40', 3, 'glaze-line') + fill('M40 -7 L62 0 L40
 // The king's staff, stretched out: its knob is at 0, and it comes from the right
 const reaching = () => '<g transform="rotate(-90)">' + CAST.sceptre(0, 0, 1300) + '</g>';
 
-const FIRES = Array.from({ length: 15 }, (_, i) => -770 + i * 110), TINY = 9, RANGE = Array.from({ length: 13 }, (_, i) => i), WAVES = Array.from({ length: 12 }, (_, i) => i);
+const FIRES = Array.from({ length: 15 }, (_, i) => -770 + i * 110), RANKS = [8, 9, 12, 13], TINY = 9, RANGE = Array.from({ length: 13 }, (_, i) => i), WAVES = Array.from({ length: 12 }, (_, i) => i);
 const word = (k, u, y, w) => ({ k, u, y, s: 1, svg: V.inscr(w), name: true }), over = (k, u, y, w) => ({ k, u, y, s: 1, svg: V.inscrW(w, true), name: 'flat' });
 const PANEL = {
   cap: '',
@@ -131,7 +134,6 @@ const PANEL = {
     ...FIRES.map((u, i) => ({ k: 'f' + i, u, s: 1, svg: flame('fl') })),
     { k: 'thr', u: AGA + 30, flip: true, svg: throne() }, { k: 'eag', u: -56, y: 408, s: 0.8, svg: scratch(EAGLE, 3.4) },
     { k: 'ags', u: AGA + 30, flip: true, svg: sits() }, { k: 'agr', u: AGA, flip: true, svg: CAST.riser(COAL) }, { k: 'aga', u: AGA, flip: true, svg: king() }, { k: 'agg', u: AGA, flip: true, svg: speaker() },
-    { k: 'gir', u: AGA - 160, s: 0.34, svg: CAST.chryseis() },          // the girl, as large as he sees her
     ...[0, 1, 2, 3].map((i) => ({ k: 'g' + i, u: -262 + [-62, 0, 62, 0][i], y: [702, 702, 702, 606][i], s: 0.8, svg: scratch(THINGS.tripod, 3.2) })),
     { k: 'ach', u: ACH0, svg: achilles() }, { k: 'swd', u: ACH, s: S * CAST.size('achilles'), svg: CAST.swordsman() },
     ...Array.from({ length: TINY }, (_, i) => ({ k: 'y' + i, u: -60, s: 0.27, flip: true, svg: CAST.soldier(i, { stand: true }) })), { k: 'ys', u: -60, y: 684, s: 0.27, svg: ashore('s6-ys') },
@@ -139,12 +141,12 @@ const PANEL = {
     word('iach', 8, 470, 'АХИЛЛЭС'), word('iaga', 358, 424, 'АГАМЭМНОН'), over('ical', CAL, 352, 'КАЛХАС'),
     // others of the ring, farther round
     { k: 'pa', u: AJ + 150, s: 1, svg: tripod(0, 1.5) }, { k: 'aja', u: AJ, svg: CAST.ajax() }, word('iaja', AJ - 104, 440, 'АЯКС'), { k: 'po', u: OD + 120, s: 1, svg: cloths(0, 1.1) }, { k: 'odd', u: OD, svg: CAST.odysseus() }, over('iody', OD, 376, 'ОДИССЭЙ'),
-    { k: 'men', u: MEN2, flip: true, svg: CAST.menelaus() }, over('imen', MEN2, 366, 'МЭНЭЛАЙ'), { k: 'tip', u: 0, s: 1, svg: reaching() },
+    { k: 'men', u: MEN2, flip: true, svg: CAST.menelaus() }, over('imen', MEN2, 366, 'МЭНЭЛАЙ'),
     // the plague: her father across the water, and the arrows that pass over her
     { k: 'sea0', u: 0, svg: '<path class="sea" d="M0 0"/>', raw: true }, { k: 'fat', u: PL - 300, svg: CAST.chryses() }, ...[250, 330, 410].map((d, i) => ({ k: 'pf' + (90 + i), u: PL + d, s: 1, svg: flame('fl') })), { k: 'chs', u: PL + 150, flip: true, s: 1.2, svg: CAST.chryseis() }, over('ichs', PL + 150, 418, 'ХРИСЭИС'), ...[0, 1, 2, 3, 4, 5].map((i) => ({ k: 'a' + i, u: PL, y: 330, s: 1.2, svg: arrow() })),
-    // what a prize is
-    ...[-520, -445, -370, 500, 572, 644].map((d, i) => ({ k: 'c' + i, u: PZ + d, flip: d > 0, s: CAST.tall(i + 8), svg: CAST.soldier(i + 8, { stand: true }) })), { k: 'pmn', u: PZ, flip: true, svg: CAST.soldier(4, { stand: true, bare: true, hand: 'open' }) }, { k: 'pch', u: PZ + 168, svg: CAST.chryseis() }, { k: 'pag', u: PZ + 300, flip: true, svg: speaker() },
-    { k: 'pac', u: PZ - 200, svg: achilles() }, { k: 'pbr', u: PZ, flip: true, svg: woman() }, over('ipb', PZ, 412, 'БРИСЭИС'), over('ipc', PZ, 412, 'ХРИСЭИС'), word('ipg', PZ + 404, 490, 'АГАМЭМНОН'),
+    // the girl he wanted; what a prize is; who takes it from him. And close, for Achilles: her hand in his
+    ...[-478, -400, 352, 430].map((d, i) => ({ k: 'c' + i, u: PZ + d, flip: d > 0, s: CAST.tall(RANKS[i]), svg: CAST.soldier(RANKS[i], { stand: true }) })), { k: 'pmn', u: PZ, svg: CAST.soldier(4, { stand: true, bare: true, hand: 'open' }) }, { k: 'pch', u: PZ + 30, svg: BODY.maid.girl() }, { k: 'pap', u: PZ - 110, svg: CAST.apollo() }, { k: 'pag', u: PZ + 172, flip: true, svg: speaker() },
+    { k: 'pbr', u: PZ, flip: true, svg: woman() }, { k: 'pac', u: PZ - 200, svg: achilles() }, over('ipb', PZ, 412, 'БРИСЭИС'), over('ipc', PZ, 412, 'ХРИСЭИС'), word('ipa', PZ, 470, 'АПОЛЛО'),
     // cattle, mountains, sea
     ...RANGE.map((i) => ({ k: 'pf' + i, u: HILL + i * 118, s: 1, svg: peak(i, true) })), ...RANGE.map((i) => ({ k: 'pn' + i, u: HILL + 60 + i * 104, s: 1, svg: peak(i + 40, false) })),
     ...Array.from({ length: 30 }, (_, i) => ({ k: 'cn' + i, u: OX + 126 + i * 18, s: 1, svg: corn(i) })), ...HERD.map((h, i) => ({ k: 'ox' + i, u: OX + h.d, s: h.s, flip: h.flip, svg: '<g class="cow"></g>' })),
@@ -155,9 +157,10 @@ const PANEL = {
     ...[0, 1, 2].map((i) => ({ k: 'sh' + i, u: WALK - 260 + i * 370, y: 646, s: 0.8, svg: ashore('s6-b' + i) })), { k: 'wb', u: WALK, svg: CAST.briseis2 ? CAST.briseis2() : window.PEOPLE.briseis() }, { k: 'wa', u: WALK, svg: achilles() }, over('iwb', WALK, 402, 'БРИСЭИС'),
     // the hut
     { k: 'hal', u: HUT, svg: hall() }, { k: 'hth', u: HUT + 48, y: 700, s: 0.6, svg: flame('fl') }, { k: 'bri', u: HUT + 48, svg: window.PEOPLE.briseis() }, word('ibri', HUT - 236, 500, 'БРИСЭИС'), { k: 'shw', u: HUT + 500, flip: true, svg: '<g style="filter:brightness(0);opacity:.66">' + speaker() + '</g>' },
+    { k: 'tip', u: 0, s: 1, svg: reaching() },
   ],
 };
-const HALOED = /^(m\d|w\d|thr|aga|agr|ags|agg|ach|swd|cal|c\d|pmn|pch|pag|pac|pbr|wa|wb|wrk|ox\d|b0)$/;
+const HALOED = /^(m\d|w\d|thr|aga|agr|ags|agg|ach|swd|cal|c\d|pmn|pch|pap|pag|pac|pbr|wa|wb|wrk|ox\d|b0)$/;
 
 // ---------------------------------------------------------------- how they move
 const says = (who, t) => LINES.reduce((m, l) => (l.who === who ? Math.max(m, clamp(Math.min((t - l.start + 0.15) / 0.3, (l.end + 0.3 - t) / 0.4))) : m), 0);
@@ -264,10 +267,6 @@ function anim(t, F, w) {
     e.querySelector('.wrath').style.opacity = wrath * (0.86 + 0.14 * Math.sin(t * 6));
     etch(e.querySelector('.hound'), t, T.face, 0.10, 0.30); e.querySelector('.nose').style.opacity = go(t, T.face + 0.4, T.face + 0.6); e.querySelector('.hound').style.opacity = on(t, T.face, T.brother) ? 1 : 0;
   });
-  // the girl on his hand, and gone from it
-  const G = F.gir, held = on(t, T.wife + 0.35, T.another), again = on(t, T.but, T.hut), H = k[1];
-  G.op = held ? go(t, T.wife + 0.35, T.wife + 0.8) : again ? 1 - go(t, T.but + 1.7, T.but + 2.6) : 0; G.u = F.agg.u - (H[0] + 14) * KSIZE * S; G.y = 704 + (H[1] - 8) * KSIZE * S - 26 * (again ? go(t, T.but + 1.7, T.but + 2.6) : 0);
-  if (held) { const off = go(t, T.give + 0.9, T.another - 0.3); G.u -= 120 * off; G.y += 170 * off * off; G.op *= 1 - go(t, T.another - 0.8, T.another - 0.35); G.r = -8 * off; }
   // where are we going to find one? three times as much, four times
   [T.three - 0.5, T.three - 0.15, T.three + 0.2, T.four].forEach((a, i) => { F['g' + i].op = 0.9 * between(t, a, T.now + 0.3, 0.25); if (F['g' + i].op) etch(E_['g' + i], t, a, 0.06, 0.3); });
   F.eag.op = on(t, T.zeus - 0.1, T.ships) ? 0.95 : 0; F.eag.y -= 5 * Math.sin((t - T.zeus) * 1.6); if (F.eag.op) etch(E_.eag, t, T.zeus - 0.05, 0.1, 0.45);
@@ -277,43 +276,63 @@ function anim(t, F, w) {
   const bs = t - END; F.b0.u = -330 + 175 * bs; F.b0.op = t > T.end ? 1 : 0; F.b0.y += 7 * Math.sin(bs * 2.2 + 2.1); F.b0.r = -4;
   E_.b0.querySelectorAll('.wg').forEach((e, i) => { const f = 0.18 + 0.82 * Math.cos((bs - 15.75) * 9.5 + 2); setT(e, 'translate(0 -5) scale(1 ' + (i ? f * 0.95 : f).toFixed(3) + ') translate(0 5)'); });
 
-  // ---- Ajax, Odysseus, or he: the staff goes from one to the next
-  const q = t < T.ody ? lerp(AJ + 330, AJ + 175, eo(seg(t, T.ajax, T.ajax + 0.4))) : t < T.yours ? lerp(AJ + 175, OD + 150, go(t, T.ody - 0.05, T.ody + 0.4)) : lerp(OD + 150, ACH0 + 74, go(t, T.yours - 0.05, T.yours + 0.45));
-  F.tip.op = on(t, T.ajax, T.yours + 0.12) ? 1 : 0; F.tip.u = q; F.tip.y = lerp(lerp(560, 600, go(t, T.ody, T.ody + 0.4)), 478, go(t, T.yours, T.yours + 0.45)); F.tip.r = -4;
+  // ---- Ajax's, Odysseus', or yours: the staff goes from one to the next, and stops at the door of Achilles' hut, before Briseis
+  const q = t < T.ody ? lerp(AJ + 330, AJ + 175, eo(seg(t, T.ajax, T.ajax + 0.4))) : t < T.yours ? lerp(AJ + 175, OD + 150, go(t, T.ody - 0.05, T.ody + 0.4)) : t < T.yours + 0.28 ? lerp(OD + 150, HUT + 470, go(t, T.yours - 0.1, T.yours + 0.28)) : lerp(HUT + 470, HUT + 128, eo(seg(t, T.yours + 0.28, T.yours + 0.75)));       // (drawn back, and there it comes in at the door)
+  F.tip.op = on(t, T.ajax, T.lean) ? 1 : 0; F.tip.u = q; F.tip.y = lerp(lerp(560, 600, go(t, T.ody, T.ody + 0.4)), 548, go(t, T.yours, T.yours + 0.28)); F.tip.r = -4 + go(t, T.yours, T.yours + 0.28);
   F.aja.r = -2 * go(t, T.ajax + 0.25, T.ajax + 0.6); F.odd.r = -2.5 * go(t, T.ody + 0.3, T.ody + 0.7); CAST.nod(E_.odd, 6 * go(t, T.ody + 0.3, T.ody + 0.7)); CAST.nod(E_.aja, 7 * go(t, T.ajax + 0.3, T.ajax + 0.7));
   CAST.nod(E_.men, 12 * go(t, T.brother + 0.35, T.brother + 1.0));
 
   // ---- the plague
   w.el.sea0.firstChild.setAttribute('d', on(t, T.plague - 1.3, T.rise) ? V.sea(-30 * t, 694, w.rot, PL - 215, PL + 70) + ' ' + V.sea(-22 * t + 30, 676, w.rot, PL - 200, PL + 50) + ' ' + V.sea(-15 * t + 11, 659, w.rot, PL - 180, PL + 30) : 'M0 0');
   const shot = (i) => T.plague + 0.4 + i * 1.25; let hit = 0; for (let i = 0; i < 6; i++) { const p = seg(t, shot(i), shot(i) + 0.95), a = F['a' + i]; a.op = p > 0 && p < 1 ? 1 : 0; a.u = PL - 560 + 900 * p; a.y = 372 - 20 * Math.sin(Math.PI * p) + 290 * p ** 10; a.r = -8 + 14 * p + 56 * p ** 7; hit += eo(seg(t, shot(i) + 0.9, shot(i) + 1.4)); }
-  [0, 1, 2].forEach((i) => { const k = (0.5 + 0.42 * Math.max(0, hit - i * 0.4)) * [1, 1.35, 1.1][i], f = 'pf' + (90 + i); F[f].op = hit > i * 0.5 ? 1 : 0; if (F[f].op) burn(E_[f], t, i, k); });       // (each arrow feeds the fires)
+  [0, 1, 2].forEach((i) => { const k = (0.5 + 0.42 * Math.max(0, hit - i * 0.4)) * [1, 1.35, 1.1][i], f = 'pf' + (90 + i); F[f].op = hit > i * 0.5 && t < T.rise ? 1 : 0; if (F[f].op) burn(E_[f], t, i, k); });       // (each arrow feeds the fires)
   F.fat.op = on(t, T.plague, T.rise) ? 1 : 0; CAST.nod(E_.chs, -5 * Math.sin(t * 1.1) - 6); CAST.nod(E_.fat, -8); F.chs.u -= 26 * go(t, T.plague + 4.6, T.plague + 5.8);
-  // ---- what a prize is: each is as large as the army says. A man of the ranks brings Briseis to Achilles, and he grows; the same man leads Chryseis away from the king, and he becomes small
-  // (and close, when he says who gave her to him: her hand is laid in his. In scene 9 it is the empty hand that is seen)
-  const rule = on(t, T.prize - 0.1, T.where), gift = on(t, T.fought - 0.05, T.hands);
-  ['pmn', 'pch', 'pag', 'pac', 'pbr', 'ipb', 'ipc', 'ipg', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5'].forEach((k) => { F[k].op = rule || (gift && /^p(mn|ac|br)$/.test(k)) ? 1 : 0; });
-  if (rule || gift) {
-    const z = rule ? 0.86 : 1, at = rule ? T.prize + 1.95 : T.gave, come = go(t, at - 1.35, at + 0.35), laid = go(t, at - 0.35, at + 0.45), big = rule ? go(t, at + 0.7, at + 2.8) : 0, less = rule ? go(t, T.lose + 1.6, T.lose + 3.6) : 0;
-    ['pmn', 'pch', 'pbr'].forEach((k) => { F[k].sx *= z; F[k].sy *= z; }); const zA = z * (1 + 0.36 * big), zK = z * lerp(1, 0.5, less); F.pac.sx *= zA; F.pac.sy *= zA; F.pag.sx *= zK; F.pag.sy *= zK;
-    const far = (rule ? 130 : 74) * (1 - come), st = between(t, at - 1.35, at + 0.35, 0.25), B = E_.pbr, P = E_.pac, K = E_.pag, M = E_.pmn;
-    F.pbr.u = PZ - 200 + z * S * (rule ? 134 + 12 * big : 159) + far;
-    // her hand is laid in his
-    const H = mix([44, -140], rule ? [54 - 7 * big, -147 - 27 * big] : [50, -169], laid), hx = F.pbr.u - z * S * H[0], hy = z * S * H[1];
-    F.pbr.y -= z * S * leads(B, H, lerp(8, 17, laid), far, st); use(P, 'na', 'open', mix([44, -140], rule ? [(hx - F.pac.u) / F.pac.sx - 8, (hy - 4) / F.pac.sy] : [100, -152], laid), { turn: 2 }); use(P, 'fa', 'fist', [-36, -142], { side: 1 }); CAST.nod(P, 7 * laid + 3 * big + 0.8 * br);
-    // he who brings her, his hand on her back; he goes back to the king's side; and then he puts his hand on the other's back
-    const back = go(t, at + 1.5, at + 3.9), s = Math.max(0, t - T.lose - 0.45), way = rule ? 122 * (s < 0.6 ? s * s / 1.2 : s - 0.3) : 0, from = F.pbr.u + z * S * 66, to = PZ + 168 - z * S * 66, m = F.pmn, turn = go(t, at + 1.35, at + 1.75), g = clamp(way / 20);
-    m.u = lerp(from, to, rule ? back : 0) + way; F.pch.u += way; F.pch.y -= z * S * 3 * g * Math.abs(Math.cos(way / 62 * Math.PI)); CAST.nod(E_.pch, 14 * go(t, T.lose + 0.2, T.lose + 0.9));
-    m.y += z * S * 1.05 * CAST.gait(M, (rule ? (back > 0 ? (to - from) * back + way : -far) : -far) / z / S, 62); if (rule && turn) face(F, 'pmn', turn);
-    const hold = rule ? 1 - go(t, at + 0.6, at + 1.2) : 1 - go(t, at + 0.5, at + 1.1), push = go(t, T.lose - 0.2, T.lose + 0.4); CAST.reach(M, 'na', mix([30, -138], [50, -166], Math.max(hold, push))); CAST.nod(M, 6 * Math.max(hold, push));
-    // the king: he turns round after her, and his hand goes out for her
-    if (rule) { const after = go(t, T.lose + 1.0, T.lose + 1.45); face(F, 'pag', after); use(K, 'na', 'open', mix([64, -142], [100, -184], go(t, T.lose + 1.2, T.lose + 2.0))); setT(K.querySelector('.back'), 'translate(70 -4)'); CAST.reach(K, 'bk', [67, -176]); CAST.nod(K, 4 - 10 * after + 0.8 * br); }
-    // the army: his side strikes the ground with its spears (the six beats of assembly_sound.py); the king's side strikes too, and then it turns its back and goes
-    const loud = rule ? between(t, at + 0.45, at + 4.1, 0.3) : 0, up = (0.5 - 0.5 * Math.cos((t - at - 0.75) / 0.604 * 2 * Math.PI)) * loud;
-    if (rule) [0, 1, 2, 3, 4, 5].forEach((i) => {
-      const c = F['c' + i], a = i < 3 ? 1e9 : T.lose + 0.9 + 0.13 * (i - 3), went = 96 * Math.max(0, t - a - 0.3) ** 1.2, k = CAST.tall(i + 8) * z, m = clamp(went / 30); c.sx *= z; c.sy *= z; c.u += went; face(F, 'c' + i, go(t, a, a + 0.4));
-      whole(w, 'c' + i, BODY.soldier(i + 8, { d: went / k + 31 * i, m, t, ...(m ? {} : { ...BODY.stand(0, -132.5 - up, [14], [-16, 7 * up]), lean: 1 - 3 * up, head: -5 * up, arm: mix([32, 95], [104, 66], up), spear: [-83 - 3 * up, 168, 128] }) }));
+  // ---- the priest's daughter, three times. Only she and the king: whoever is talked about is there, as tall as she is, and Briseis has a picture of her own (below)
+  const had = on(t, T.girl - 0.05, T.another), rule = on(t, T.prize - 0.1, T.where), god = on(t, T.but - 0.05, T.hut), gift = on(t, T.her - 0.05, T.hands), there = had ? /^(pch|pag|pac|ipc|c2|c3)$/ : rule ? /^(pmn|pch|pag|ipc|c\d)$/ : god ? /^(pch|pap|pag|ipa)$/ : gift ? /^(pmn|pac|pbr|ipb)$/ : /^$/;
+  ['pmn', 'pch', 'pap', 'pag', 'pac', 'pbr', 'ipa', 'ipb', 'ipc', 'c0', 'c1', 'c2', 'c3'].forEach((k) => { F[k].op = there.test(k) ? 1 : 0; });
+  if (had || rule || god) {
+    const K = E_.pag, G = F.pch, girl = E_.pch, size = S * CAST.size('chryseis'), m = F.pmn, M = E_.pmn, lids = (p) => { girl.querySelector('.low').style.opacity = p ? 1 : 0; girl.querySelector('.open').style.opacity = p ? 0 : 1; };
+    setT(K.querySelector('.back'), 'translate(70 -4)'); CAST.reach(K, 'bk', [67, -176]); K.querySelector('.wrath').style.opacity = 0.86 + 0.14 * Math.sin(t * 6); lids(false);
+    let loud = 0, at = 0;
+    if (had) {                                                            // "I wanted that girl": she stands there, and hears herself talked about. When he gives her back she looks up
+      const claims = go(t, T.girl + 0.15, T.girl + 0.65), high = go(t, T.wife + 0.1, T.wife + 0.8), lets = go(t, T.give + 0.45, T.give + 1.15), hope = go(t, T.give + 0.9, T.give + 1.5);
+      const h = mix(mix(mix([56, -132], [72, -134], claims), [96, -230 + 4 * beat], high), [62, -124], lets); h[0] -= 34 * Math.sin(Math.PI * high) + 46 * Math.sin(Math.PI * lets);       // (never before her face)
+      use(K, 'na', 'open', h); CAST.nod(K, 4 * claims - 5 * high + 7 * lets + 1.6 * beat); G.u = PZ + 10;
+      BODY.maid.walks(girl, 0, 0, t); CAST.nod(girl, 4 + 8 * claims - 18 * hope + 0.8 * br); lids(high > 0.4 && hope < 0.3);
+      use(E_.pac, 'na', 'fist', [40, -96]); use(E_.pac, 'fa', 'fist', [-36, -142], { side: 1 }); CAST.nod(E_.pac, 0.8 * br); F.pac.u = PZ - 270; F.pac.op = t < T.wife ? 1 : 0; F.ipc.u = PZ - 78; F.ipc.op = between(t, T.girl + 0.25, T.wife, 0.3);
+    }
+    if (rule) {                                                           // what a prize is: a man is as large as the army says. One of the ranks brings her, and the king grows; the same man leads her away, all of them turn their backs on him, and he is small
+      at = T.prize + 1.95; loud = between(t, at + 0.45, at + 4.1, 0.3);
+      const far = 130 * (1 - go(t, at - 1.35, at + 0.35)), big = go(t, at + 0.7, at + 2.8), less = go(t, T.lose + 1.3, T.lose + 3.2), gone = (a) => { const s = Math.max(0, t - a); return 96 * (s < 0.6 ? s * s / 1.2 : s - 0.3); }, his = gone(T.lose + 0.5), hers = gone(T.lose + 0.72);
+      const z = lerp(lerp(0.86, 1.03, big), 0.5, less), out = go(t, T.lose + 0.8, T.lose + 1.6), hold = 1 - go(t, at + 0.6, at + 1.2);
+      F.pag.sx *= z; F.pag.sy *= z; F.pag.u += 18 * less; use(K, 'na', 'open', mix([58, -126], [100, -184], out)); CAST.nod(K, 4 - 10 * out + 0.8 * br);
+      G.u = PZ + 6 - far - hers; face(F, 'pch', go(t, T.lose + 0.35, T.lose + 0.75)); BODY.maid.walks(girl, (hers || -far) / size, hers ? go(t, T.lose + 0.72, T.lose + 1.1) : between(t, at - 1.35, at + 0.35, 0.35), t); CAST.nod(girl, 11 - 13 * go(t, T.lose + 0.5, T.lose + 1.2) + 0.8 * br);
+      m.u = PZ - 74 - far - his; m.y += S * 1.05 * CAST.gait(M, (his || -far) / S, 62); face(F, 'pmn', go(t, T.lose + 0.1, T.lose + 0.5)); CAST.reach(M, 'na', mix([30, -138], [54, -160], hold)); CAST.nod(M, 6 * hold);
+      F.ipc.op = 0;
+    }
+    if (god) {                                                            // "Apollo is taking my prize from me": the god stands between them [staging: in Homer he is not there]
+      const w = 50 * (t - T.but + 0.2), comes = go(t, T.but - 0.45, T.but + 0.45), sees = go(t, T.but + 0.85, T.but + 1.25), shuts = go(t, T.but + 2.6, T.but + 3.1);
+      G.u = PZ - 262 - w; G.sx *= -1; BODY.maid.walks(girl, w / size, 1, t); CAST.nod(girl, -2);
+      F.pap.u = PZ - 110 - 84 * (1 - comes); F.pap.y += S * 1.15 * CAST.gait(E_.pap, 84 * (comes - 1) / S / 1.15, 84); CAST.nod(E_.pap, 3 + 0.8 * br);
+      F.pag.u = PZ + 170; use(K, 'na', shuts > 0.5 ? 'fist' : 'open', mix(mix([62, -140], [84, -168], go(t, T.but + 0.05, T.but + 0.6)), [58, -156], shuts)); CAST.nod(K, 3 - 11 * sees + 12 * shuts + 1.2 * beat);
+      F.ipa.u = PZ - 252; F.ipa.y = 398; F.ipa.op = go(t, T.but + 0.7, T.but + 1.1);
+    }
+    // the army strikes the ground with its spears (the six beats of assembly_sound.py); and then it goes
+    const up = (0.5 - 0.5 * Math.cos((t - at - 0.75) / 0.604 * 2 * Math.PI)) * loud;
+    if (!god) RANKS.forEach((n, i) => {
+      if (had && i < 2) return;
+      const c = F['c' + i], a = rule ? T.lose + 0.75 + 0.13 * i : 1e9, went = 96 * Math.max(0, t - a - 0.3) ** 1.2, k = CAST.tall(n), m = clamp(went / 30); c.u += (i < 2 ? -1 : 1) * went; face(F, 'c' + i, go(t, a, a + 0.4));
+      whole(w, 'c' + i, BODY.soldier(n, { d: went / k + 31 * i, m, t, ...(m ? {} : { ...BODY.stand(0, -132.5 - up, [14], [-16, 7 * up]), lean: 1 - 3 * up, head: -5 * up, arm: mix([32, 95], [104, 66], up), spear: [-83 - 3 * up, 168, 128] }) }));
     });
-    F.ipb.u = F.pbr.u + 14; F.ipb.op *= go(t, at + 0.35, at + 0.85); F.ipc.u = F.pch.u - 42; F.ipc.op *= between(t, T.lose - 0.5, T.lose + 1.2, 0.35); F.ipg.op *= between(t, T.lose - 0.3, T.lose + 1.15, 0.35);
+  }
+  // ---- "Briseis?": her face and her name; and then who gave her to him, and her hand is laid in his. In scene 9 it is the empty hand that is seen
+  if (gift) {
+    const at = T.gave, laid = go(t, at - 0.35, at + 0.45), far = 74 * (1 - go(t, at - 1.35, at + 0.35)), B = E_.pbr, P = E_.pac, M = E_.pmn, m = F.pmn, hold = 1 - go(t, at + 0.5, at + 1.1), looks = t < T.fought + 0.25;
+    F.pbr.u = PZ - 200 + S * 159 + far; F.pbr.y -= S * leads(B, mix([44, -140], [50, -169], laid), lerp(looks ? 2 : 8, 17, laid), far, between(t, at - 1.35, at + 0.35, 0.25));
+    if (looks) { B.querySelector('.open').style.opacity = 1; B.querySelector('.low').style.opacity = 0; }
+    use(P, 'na', t < at + 0.12 ? 'open' : 'fist', mix([44, -140], [97, -151], laid), { turn: 2 }); use(P, 'fa', 'fist', [-36, -142], { side: 1 }); CAST.nod(P, 7 * laid + 0.8 * br);       // (his hand closes round her fingers)
+    m.u = F.pbr.u + S * 66; m.sx *= -1; m.y += S * 1.05 * CAST.gait(M, -far / S, 62); CAST.reach(M, 'na', mix([30, -138], [50, -166], hold)); CAST.nod(M, 6 * hold);       // (he who brings her, his hand on her back)
+    F.ipb.u = F.pbr.u - 78; F.ipb.op = between(t, T.her - 0.1, T.fought, 0.25);
   }
   // ---- cattle that nobody touched, all those mountains, and a whole sea
   HERD.forEach((h, i) => { const o = F['ox' + i], here = on(t, T.cattle - 0.1, T.sea); o.op = here ? 1 : 0; if (here) E_['ox' + i].querySelector('.cow').innerHTML = BODY.cow({ t, i, ...h }); });
@@ -333,35 +352,36 @@ function anim(t, F, w) {
   // ---- the hut, and the shadow that comes to it
   burn(E_.hth, t, 0); const come = go(t, T.hut + 0.5, T.take + 0.9); const grab = go(t, T.take + 0.1, T.take + 0.9); F.shw.u = HUT + lerp(620, 224, come); F.shw.sx *= 1.1; F.shw.sy *= 1.1; F.bri.u = HUT + 60 - 24 * come; CAST.nod(E_.bri, 9 * come);
   use(E_.shw, 'na', grab > 0.85 ? 'fist' : 'open', mix([70, -150], [118, -178], grab)); setT(E_.shw.querySelector('.back'), 'translate(58 -4)'); CAST.reach(E_.shw, 'bk', [55, -176]); F.ibri.op = go(t, T.take - 0.1, T.take + 0.3); name(E_.ibri, 0.8);
+  if (on(t, T.yours - 0.05, T.lean)) { F.shw.op = 0; F.bri.u = HUT + 48; F.ibri.op = go(t, T.yours + 0.5, T.yours + 0.8); CAST.nod(E_.bri, 2 + 7 * go(t, T.yours + 0.65, T.yours + 0.95)); }       // (and the first time it is only his staff that comes)
 
   // ---- the names
   F.iach.u = ach.u + (t > T.lean && left < 0.5 || toSeer > 0.5 ? 118 : -104) * (left > 0.5 ? -1 : 1);       // behind him; once there is room, before him, as in scene 7
   if (on(t, T.dog, T.hands)) F.iach.u = ach.u - 124;                      // (his hand is where it would stand)
   if (sword) F.iach.u = 8; if (on(t, T.let, T.now) || on(t, T.zeus, T.ships) || on(t, T.greater, T.end)) F.iach.op = 0; if (on(t, T.zeus - 0.12, T.ships)) F.iaga.op = 0; F.iaga.u = 358; name(E_.iach, me); name(E_.iaga, Math.max(him, 0.85 * go(t, T.rise + 0.8, T.rise + 1.6) * (1 - go(t, T.end + 0.7, END - 0.2)))); name(E_.ical, says('CALCHAS', t));
-  ['iaja', 'iody', 'imen', 'iwb', 'ichs', 'ipb', 'ipc', 'ipg'].forEach((x) => name(E_[x], 0.6));
+  ['iaja', 'iody', 'imen', 'iwb', 'ichs', 'ipa', 'ipb', 'ipc'].forEach((x) => name(E_[x], 0.6));
 }
 
 // ---------------------------------------------------------------- the shots: from, how the vase is turned, [scale, u, y] at the start and at the end; and, for a turn, to where and how long
 const WIDE = [1.75, 0, 540], both = (a, b = a + 0.12, u = 80) => [[a, u, 520], [b, u, 514]];
 const SHOTS = [
-  [0, 0, [1.42, 0, 520], [1.72, 0, 536]], [T.call + 0.5, 0, [1.72, 0, 536], [1.95, -20, 526]], [NOW(9.15), 0, [3.3, 0, 446], [3.7, 4, 430]], [T.seer, 0, [2.5, -330, 520], [2.9, -300, 500]],
+  [0, 0, [1.42, 0, 520], [1.72, 0, 536]], [T.call + 0.5, 0, [1.72, 0, 536], [1.95, -20, 526]], [NOW(9.01), 0, [3.3, 0, 446], [3.7, 4, 430]], [T.seer, 0, [2.5, -330, 520], [2.9, -300, 500]],
   [T.swear, 0, [2.55, -190, 500], [2.7, -190, 494]], [T.king, 0, [3.5, 232, 494], [4.0, 226, 496]], [T.back, 0, [3.6, -300, 480], [3.75, -296, 474]],
   [T.sayit, 0, [2.5, -190, 510], [2.62, -190, 506]], [T.alive, 0, [3.6, -130, 470], [3.8, -128, 466]], [T.mean, 0, [2.1, 60, 520], [2.35, 120, 510], 0, 1.6],
   [T.he, 0, [2.0, -60, 516], [2.1, -40, 512]], [T.plague, 700, [1.8, 700, 530], [2.1, PL + 20, 528], PL + 20, 1.5],
   [T.rise - 0.1, 0, [2.0, 150, 512], [2.12, 150, 506]], [T.eyes, 0, [4.6, 214, 432], [6.0, 208, 412]], [T.up, 0, [1.75, 0, 536], [1.85, 0, 530]],
-  [T.misery - 0.2, 0, [2.0, -40, 516], [2.1, -40, 512]], [T.girl, 0, [3.5, 200, 460], [3.7, 200, 456]], [T.wife, 0, [2.9, 160, 480], [3.1, 150, 472]],
+  [T.misery - 0.2, 0, [2.0, -40, 516], [2.1, -40, 512]], [T.girl, PZ, [1.95, PZ, 536], [2.0, PZ + 6, 534]], [T.wife, PZ, [3.0, PZ + 112, 490], [3.15, PZ + 104, 486]],
   [T.another, 0, [3.3, 170, 470], [3.5, 165, 468]], [T.nothing, 0, [1.7, 0, 540], [1.8, 0, 536]],
-  [T.prize, 2700, [1.8, 2700, 536], [2.0, PZ - 110, 530], PZ - 110, 1.1], [T.prize + 1.1, PZ - 110, [2.0, PZ - 110, 530], [2.08, PZ - 114, 528]], [T.lose, PZ - 110, [2.08, PZ - 114, 528], [1.72, PZ + 40, 536], PZ + 40, 1.6],
+  [T.prize, 2700, [1.8, 2700, 536], [1.9, PZ, 536], PZ, 1.1], [T.prize + 1.1, PZ, [1.9, PZ, 536], [1.98, PZ, 534]], [T.lose, PZ, [1.98, PZ, 534], [1.8, PZ, 536]],
   [T.where, 0, [2.5, -20, 505], [2.62, -20, 500]], [T.let, 0, [1.95, 40, 520], [2.05, -70, 520]],
-  [T.now, 0, [3.2, 170, 470], [3.45, 165, 466]], [T.come, 0, [2.5, 160, 500], [2.6, 150, 500]], [T.ajax, AJ + 60, [2.0, AJ + 60, 520], [2.0, AJ + 60, 520]], [T.ody - 0.05, AJ + 60, [2.0, AJ + 60, 520], [2.2, OD + 50, 530], OD + 50, 0.45], [T.yours - 0.05, OD + 50, [2.2, OD + 50, 530], [2.8, ACH0 + 60, 480], 0, 0.5],
+  [T.now, 0, [3.2, 170, 470], [3.45, 165, 466]], [T.come, 0, [2.5, 160, 500], [2.6, 150, 500]], [T.ajax, AJ + 60, [2.0, AJ + 60, 520], [2.0, AJ + 60, 520]], [T.ody - 0.05, AJ + 60, [2.0, AJ + 60, 520], [2.2, OD + 50, 530], OD + 50, 0.45], [T.yours - 0.05, OD + 50, [2.2, OD + 50, 530], [2.0, HUT + 80, 530], HUT + 60, 0.55],
   [T.lean, 0, [1.8, 0, 536], [1.62, 0, 534]],
   [T.what, 0, [3.3, -100, 468], [3.5, -98, 464]], [T.cattle, OX - 40, [1.9, OX - 60, 545], [1.95, OX - 20, 545], OX], [T.hills, OX, [1.95, OX - 20, 545], [1.75, HILL + 780, 530], HILL + 780, T.sea - T.hills], [T.sea, HILL + 780, [1.75, HILL + 780, 530], [1.62, SEA + 600, 530], SEA + 600, 1.7],
   [T.dog, 0, [3.7, -92, 462], [4.0, -88, 458]], [T.face, 0, [4.0, 184, 404], [4.3, 182, 402]], [T.brother, MEN2, [2.9, MEN2, 500], [3.05, MEN2, 496]],
-  [T.mine, 0, [4.0, -92, 456], [4.2, -90, 454]], [T.fought, PZ - 100, [4.1, PZ - 76, 506], [5.8, PZ - 104, 534]],
+  [T.mine, 0, [4.0, -92, 456], [4.2, -90, 454]], [T.her, PZ - 100, [4.3, PZ + 28, 498], [4.4, PZ + 26, 499]], [T.fought, PZ - 100, [4.4, PZ + 26, 499], [5.8, PZ - 104, 534]],
   [T.hands, WORK, [2.1, WORK + 20, 560], [2.6, WORK + 50, 520]], [T.great, SHARE, [1.95, SHARE, 530], [2.05, SHARE + 10, 526]], [T.small, WALK, [2.0, WALK - 60, 540], [2.15, WALK + 90, 540], WALK + 120],
   [T.home, 0, [3.9, -98, 450], [4.0, -98, 448]], [T.away - 0.05, 0, [2.0, 30, 520], [2.05, 30, 518]], [T.stay, 0, [3.0, -190, 474], [3.15, -190, 470]], [T.rich, 0, [4.0, 184, 436], [4.2, 182, 434]],
   [T.run, 0, [2.0, 30, 518], [2.2, 60, 512]], [T.knees, 0, [2.9, 90, 480], [3.05, 80, 476]], [T.others, 0, [1.7, 0, 536], [1.76, 0, 534]], [T.zeus - 0.12, 0, [2.5, 60, 480], [2.7, 40, 455]], [T.ships, 0, [2.15, -70, 556], [2.25, -84, 562]],
-  [T.but, 0, [3.4, 172, 462], [3.6, 170, 460]], [T.hut, HUT + 60, [2.0, HUT + 80, 530], [2.4, HUT + 60, 526]], [T.your, 0, [4.4, -140, 436], [4.8, -140, 432]], [T.greater, 0, [1.9, 30, 536], [1.75, 30, 520]], [T.end, 0, [1.70, 0, 540], WIDE],
+  [T.but, PZ, [1.95, PZ - 14, 536], [2.02, PZ - 8, 534]], [T.hut, HUT + 60, [2.0, HUT + 80, 530], [2.4, HUT + 60, 526]], [T.your, 0, [4.4, -140, 436], [4.8, -140, 432]], [T.greater, 0, [1.9, 30, 536], [1.75, 30, 520]], [T.end, 0, [1.70, 0, 540], WIDE],
 ];
 
 kit.scene('s6', {
@@ -371,6 +391,7 @@ kit.scene('s6', {
     w.figs.forEach((f) => { if (HALOED.test(f.k)) w.el[f.k].setAttribute('filter', 'url(#s6-halo)'); });
     const NS = 'http://www.w3.org/2000/svg', into = (el, svg) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = svg; el.append(g); };
     ['ags', 'aga', 'agg'].forEach((k) => { CAST.wrath(w.el[k]); into(w.el[k].querySelector('.hd'), '<g class="hound" style="opacity:0">' + scratch(HOUND, 2.8) + '<g class="nose">' + fill('M70 -27 C80 -28 88 -22 84 -15 C78 -12 71 -16 70 -27 Z') + fill('M52 -1 C54 10 62 16 66 11 C68 5 64 -2 62 -4 Z', 'red', 'stroke:#17110E;stroke-width:1.6') + '</g></g>'); });
+    CAST.wrath(w.el.pag);
     this.night = CAST.grounds(w.band, 's6', [[-1370, 1370, 'night']]);
     this.dark = kit.h('<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%, rgba(20,10,4,0) 30%, rgba(12,6,3,.95) 100%);opacity:0"></div>'); kit.stage.append(this.dark);
   },

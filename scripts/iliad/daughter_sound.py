@@ -18,7 +18,7 @@ s = S.Scene(11)
 s.music = []
 END = s.end
 # as in daughter.js
-TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS = 0.95, 5.1, 5.78, 6.3, 7.45, 10.55, 11.84, 12.34, 14.02, 14.89, 16.24, 18.93, 20.0, 23.05, 25.16, 26.8
+TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS = 0.95, 5.12, 5.84, 6.37, 7.53, 10.62, 11.91, 12.41, 14.09, 14.96, 16.31, 19.0, 20.07, 23.12, 25.23, 26.87
 (TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS) = s.now(TURN, COMES, PUTS, GOES, ARMS, LIFTS, PRAYS, SMOKE, HEARS, BACK, OVER, STILL, ON, SITS, EATS, LONGS)
 GONE = END - 0.66                                                                                  # the battle is not there any more
 

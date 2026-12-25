@@ -22,6 +22,7 @@
 //   BODY.runner(i, o)       the same man at a run; o.d how far he has run, o.mode which arm is thrown up. BODY.achilles(o): lying with his back to us, o.b his breath
 //   BODY.stab(p, back)      a spear thrust, for soldier, trojan or hector; BODY.slain(i, s, o) falls by one on his back, BODY.fleeing(i, s, o) on his face; s: seconds since the blow
 //   BODY.whole(w, k, svg)   puts a body in the place of figure k of a scene, '' takes it away again
+//   BODY.maid               Chryses' daughter: .girl(o) her drawing for a scene (o: other arms), .walks(el, d, m, t) her steps (d how far, m 0 to 1), or .gown and .plait by themselves (she runs, scene 11)
 //   BODY.singer(o)          the poet with his lyre; o.t, o.play
 //   BODY.disc(i) .emblem(i) .head(i) .scratched(i)   shield, emblem and head of soldier i alone (and his head only scratched), their middle (the neck) at 0
 window.BODY = (() => {
@@ -350,5 +351,47 @@ window.BODY = (() => {
     return kit(s);
   }
 
-  return { soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, kneels, whole, grazer, cow, clover, covered, beached, hulk };
+  // ---------------------------------------------------------------- Chryses' daughter on her feet: her own drawing, without its gown, its foot and its plait, which are drawn new for every picture
+  const maid = (() => {
+    const { fill, line } = { fill: (d, c = 'glaze', style = '') => '<path class="' + c + '"' + (style ? ' style="' + style + '"' : '') + ' d="' + d + '"/>', line: (d, w, c = 'glaze-line') => '<path class="' + c + '" stroke-width="' + w + '" style="stroke-linecap:round;stroke-linejoin:round" d="' + d + '"/>' };
+    const RAD = Math.PI / 180, n1 = (x) => x.toFixed(2), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), mix2 = (a, b, p) => a.map((v, i) => mix(v, b[i], p)), EDGE = 'stroke:var(--accent);stroke-width:2.4;paint-order:stroke;stroke-linejoin:round';
+    const YOUNG = (o) => window.CAST.chryseis(o).replace('<g class="open">', '<g class="low" style="opacity:0">' + line('M8.6 -28.9 C13.5 -24.6 21.7 -24.6 25.5 -29.2 M13.4 -26 l-1.2 3 M17.6 -25.2 v3.2 M21.8 -26.2 l1.2 2.8', 1.9) + '</g><g class="open">');      // (she can shut her eyes)
+    let FOOT = '';
+    const girl = (o) => {                                               // o: as for CAST.chryseis; without it her hands are folded before her
+      let s = YOUNG(o);
+      const a = s.indexOf('>') + 1, up = s.indexOf('<g class="w-up">'); FOOT = s.slice(s.indexOf('>', a) + 1, s.lastIndexOf('</g>', up)); s = s.slice(0, a) + '<g class="gown"></g>' + s.slice(up);
+      const red = s.indexOf('<path class="red" d='), from = s.lastIndexOf('<path', s.lastIndexOf('<path', red - 1) - 1), over = s.indexOf('<path class="red" style=', red); s = s.slice(0, from) + s.slice(over);
+      const hd = s.indexOf('>', s.indexOf('class="hd"')) + 1; return s.slice(0, hd) + '<g class="plait"></g>' + s.slice(s.indexOf('<path class="white" style="stroke:none"', hd));
+    };
+    const spline = (P, f) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor(f * n)), u = f * n - i, g = (k) => P[clamp(k, 0, n)]; return [0, 1].map((j) => { const [a, b, c, d] = [g(i - 1)[j], g(i)[j], g(i + 1)[j], g(i + 2)[j]]; return 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3); }); };
+    const SKIN = 'stroke:var(--ground);stroke-width:1.6;stroke-linejoin:round', pts = (Q) => Q.map((p) => n1(p[0]) + ' ' + n1(p[1])).join(' L');
+    // w: where in her two steps she is; m: 0 she stands, 1 she runs
+    const leg = (p, k, m) => { const s = Math.sin(p), c = Math.cos(p), a = lerp(3 * k, 15 + 39 * s, m) * RAD, b = a - lerp(0, 14 + 66 * Math.max(0, c) ** 1.1 + 28 * Math.max(0, s) * Math.max(0, c + 0.45), m) * RAD, N = [52 * Math.sin(a), 52 * Math.cos(a)]; return { N, A: [N[0] + 50 * Math.sin(b), N[1] + 50 * Math.cos(b)], b }; };
+    // sway: how far the hem swings before her. Gives the drawing, and how much higher her hips are
+    function gown(w, m, sway) {
+      const near = leg(w, 1, m), far = leg(w + Math.PI, -1, m), air = m * m * 10 * Math.abs(Math.sin(w + 0.5)) ** 3, low = Math.max(near.A[1], far.A[1]), hy = -low - 13.4 - air, P = (q) => [q[0] + 1, q[1] + hy];
+      const limbs = [far, near].map(({ N, A, b }) => { const k = P(N), e = P(A), h = P([0, 0]); return fill(limb([[...h, 12, 12], [...k, 8, 8], [lerp(k[0], e[0], 0.35), lerp(k[1], e[1], 0.35), 8.4, 6], [...e, 5, 5]]).d, 'white', SKIN) + '<g transform="translate(' + n1(e[0]) + ' ' + n1(e[1]) + ') rotate(' + n1(-b / RAD * clamp((low - A[1]) / 14)) + ')">' + FOOT + '</g>'; }).join('');
+      const [F, B] = near.N[0] > far.N[0] ? [near, far] : [far, near], kf = P(F.N), kb = P(B.N), hf = P(mix(F.N, F.A, 0.62)), hb = P(mix(B.N, B.A, 0.55)), dy = hy + 115.4;
+      const stand = (k) => [[1 + 17 * k, -146], [1 + 21.9 * k, -110], [1 + 26.3 * k, -60], [1 + 31.9 * k, -9]];
+      const R = mix2(stand(1), [[18, -146 + dy], [Math.max(20, kf[0] * 0.55 + 13), hy + 0.45 * F.N[1] - 8], [kf[0] + 11, kf[1] - 1], [hf[0] + 13, hf[1]]], m), K = mix2(stand(-1), [[-16, -146 + dy], [Math.min(-21, kb[0] * 0.5 - 15), hy + 0.4 * B.N[1]], [Math.min(-30, kb[0] - 15), kb[1] + 2], [Math.min(-48, hb[0] - 18), Math.max(hb[1] + 4, -40)]], m);
+      [R, K].forEach((Q) => { Q[2][0] += 0.45 * sway; Q[3][0] += sway; }); const rows = [0, 1, 2, 3].map((i) => (f) => mix(K[i], R[i], f)), col = (f) => { const C = rows.map((r) => r(f)); C[3][1] = Math.min(-8, C[3][1] + 9 * m * Math.sin(Math.PI * f)); return C; };
+      const N = 18, hem = [], top = [], bot = []; for (let i = 0; i <= N; i++) { const C = col(i / N), [x, y] = C[3], dx = x - C[2][0], dv = y - C[2][1], l = Math.hypot(dx, dv) || 1, q = (d) => [x - dx / l * d, y - dv / l * d]; hem.push([x, y + (i % 2 ? 2.4 : 0)]); top.push(q(18)); bot.push(q(6.5)); }
+      const side = (f) => Array.from({ length: 19 }, (_, i) => spline(col(f), i / 18)), zig = top.flatMap((p, i) => (i < N ? [mix(p, bot[i], 0.8), mix(mix(p, top[i + 1], 0.5), mix(bot[i], bot[i + 1], 0.5), 0.2)] : []));
+      return { dy, svg: limbs + fill('M' + pts([...side(1), ...hem.slice().reverse(), ...side(0).reverse()]) + ' Z', 'white', 'stroke:var(--ground);stroke-width:1.8;stroke-linejoin:round') + line([0.14, 0.31, 0.48, 0.66, 0.84].map((f) => 'M' + pts(Array.from({ length: 13 }, (_, i) => spline(col(f), 0.08 + 0.76 * i / 12)))).join(' '), 1.25) +
+        fill('M' + pts([...top, ...bot.slice().reverse()]) + ' Z', 'red') + line('M' + pts(top) + ' M' + pts(bot), 1.6) + line('M' + pts(zig), 1.2) };
+    }
+    // back: how far the plait is from hanging down, in degrees; wave: how much it whips
+    function plait(t, back, wave) {
+      const Q = [], W = []; let x = -13, y = -22; for (let i = 0; i <= 20; i++) { const a = (17 * Math.max(0, 1 - i / 8) + back * (0.55 + 0.45 * Math.min(1, i / 6)) + wave * (i / 20) * Math.sin(t * 13 - i * 0.42)) * RAD; if (i) { x -= 5.75 * Math.sin(a); y += 5.75 * Math.cos(a); } Q.push([x, y, i % 2 ? 7.4 : 5.6, i % 2 ? 7.4 : 5.6]); W.push(a / RAD); }
+      return fill(limb(Q).d, 'glaze', EDGE) + Q.map(([a, b], i) => (i % 2 ? '<g transform="translate(' + n1(a) + ' ' + n1(b) + ') rotate(' + n1(W[i]) + ')">' + line('M-6.4 -4 Q0 1 5 6 M6.4 -4 Q3 -1 0 1', 1.15, 'clay-line') + '</g>' : '')).join('') + '<g transform="translate(' + n1(x) + ' ' + n1(y) + ') rotate(' + n1(W[20]) + ') translate(24 -92)">' + fill('M-32 90 C-28 86 -20 86 -16 90 L-13 106 L-19 101 L-23 111 L-28 101 L-35 106 Z', 'red', 'stroke:var(--ground);stroke-width:1.8;stroke-linejoin:round') + '</g>';
+    }
+    // how far she has walked (in her own measure) gives the phase, so that the foot she stands on stays where it is; W: how much of a walk it is
+    const W = 0.4, WAY = (() => { const at = (i) => [leg(i / 720 * 2 * Math.PI, 1, W).A, leg(i / 720 * 2 * Math.PI + Math.PI, -1, W).A], D = [0]; let q = at(0); for (let i = 1; i <= 720; i++) { const r = at(i), k = q[0][1] >= q[1][1] ? 0 : 1; D.push(D[i - 1] + Math.max(0.01, q[k][0] - r[k][0])); q = r; } return D; })();
+    const step = (d) => { const all = WAY[720], n = Math.floor(d / all), x = d - n * all; let a = 0, b = 720; while (b - a > 1) { const h = (a + b) >> 1; if (WAY[h] <= x) a = h; else b = h; } return (n + (a + (x - WAY[a]) / (WAY[b] - WAY[a])) / 720) * 2 * Math.PI; };
+    // the whole of her, in the figure el of a scene: d how far she has walked, m 0 she stands to 1 she walks, t the time
+    const walks = (el, d, m, t) => { const w = gown(step(d), W * m, -5 * m), hang = (e, s) => e.setAttribute('transform', s); el.querySelector('.gown').innerHTML = w.svg; hang(el.querySelector('.w-up'), 'translate(0 ' + n1(w.dy) + ') rotate(' + n1(3 * m) + ' 1 -128)'); el.querySelector('.plait').innerHTML = plait(t, 9 * m + 3 * m * Math.sin(2 * step(d)), 0.8 + 1.6 * m); };
+    return { girl, gown, plait, walks };
+  })();
+
+  return { maid, soldier, trojan, hector, stride, phase, horse, chariot, robed, singer, ship, little, dolphin, disc, emblem, head: (i) => head(i), scratched, kit, achilles, stand, runner, running, moves, athlete, held, DISCUS, stab, slain, fleeing, kneels, whole, grazer, cow, clover, covered, beached, hulk };
 })();

@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 15:29, of which 1:15 in 3D.
+Books 1 and 2. Target 15:30, of which 1:15 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
@@ -135,7 +135,7 @@ With each word an arrow crosses the panel and something falls. Then one of the d
 
 ## 6. The assembly
 
-VASE · Il. 1.53-187 · 2:57
+VASE · Il. 1.53-187 · 2:58
 
 The fires thin out. The army sits in a ring. Achilles stands alone in the middle.
 
@@ -149,14 +149,16 @@ The fires thin out. The army sits in a ring. Achilles stands alone in the middle
 > Say it. While I'm alive, nobody is going to lay a hand on you. Not even if you mean Agamemnon.
 
 **NARRATOR**
-> He means Agamemnon. Apollo sent the plague for his priest, and until the girl, Chryseis, goes home free, it won't stop.
+> He means Agamemnon. Apollo sent the plague for his priest, and until the priest's daughter goes home free, it won't stop.
 
-Agamemnon stands. His name brightens and stays bright. Red is added round his eyes.
+Agamemnon stands. His name brightens and stays bright. Red is added round his eyes. `[staging: at "that girl" the priest's daughter stands beside him, as tall as she is, her name over her, and hears it all. She shuts her eyes at "my own wife", and looks up at "I'll give her back"]`
 
 **AS AGAMEMNON** (loud)
 > Prophet of misery! I wanted that girl. I put her above my own wife.
 >
 > All right, I'll give her back. But you find me another prize, and find it now. I will not be the only man here who sits with nothing.
+
+`[staging: what a prize is, with her and the king alone. A man of the ranks brings her before him, the army strikes its spears, and he grows. The same man leads her away, the army turns its back, and he is small]`
 
 **NARRATOR**
 > A prize is the army's word on what a man is worth, spoken in front of everyone. To lose it in front of everyone is to be made small.
@@ -167,17 +169,21 @@ Agamemnon stands. His name brightens and stays bright. Red is added round his ey
 **AS AGAMEMNON**
 > Give me one now. Or I will come and get one: Ajax's, or Odysseus', or yours.
 
-The painted crowd leans back. A space opens between the two men.
+The painted crowd leans back. A space opens between the two men. `[staging: before that the king's staff reaches round the vase, over Ajax's cauldron, over Odysseus' cloth, and at "yours" to a door. It knocks at the post, and in the door stands a woman in red, with her name beside her: Briseis]`
+
+`[staging: at "Briseis?" we see her face. A man of the ranks has brought her. Her hand is laid in Achilles' hand, and she lowers her eyes]`
 
 **AS ACHILLES** (quiet, then fast and loud)
-> What have the Trojans done to me? Did they drive off my cattle? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. And now you want my prize? I fought for her, and the army gave her to me. My hands do the work, and you take the great prize, and I go back to my ships with some small thing that I'm fond of.
+> What have the Trojans done to me? Did they drive off my cattle? There are mountains between us, all those shadowy mountains, and a whole sea, roaring. We came for you, dog-face, for you and your brother. And now you want my prize? Briseis? I fought for her, and the army gave her to me. My hands do the work, and you take the great prize, and I go back to my ships with some small thing that I'm fond of.
 >
 > I'm going home. I won't stay here without honour, and make you rich.
+
+`[staging: at "Apollo" the god steps between the king's hand and the priest's daughter, who walks away home. At "your hut" the same door again, and the king's shadow falls on Briseis]`
 
 **AS AGAMEMNON** (slow, enjoying the space he has)
 > Run, then. I won't go down on my knees to you. I have others who will honour me, and I have Zeus. Go home with your ships, and be king of your Myrmidons.
 >
-> But Apollo is taking Chryseis from me. So I will come to your hut, myself, and take Briseis, your prize, so that you learn how much greater I am than you.
+> But Apollo is taking my prize from me. So I will come to your hut, myself, and take Briseis, your prize, so that you learn how much greater I am than you.
 
 (silence)
 
@@ -321,7 +327,7 @@ VASE · Il. 1.430-492 · 0:25
 **Return**, on his seated shape. The vase turns away from him to a ship coming in under sail, and an altar.
 
 **NARRATOR**
-> Odysseus takes Chryseis home, and puts her into her father's arms,
+> Odysseus takes the priest's daughter home, and puts her into her father's arms,
 
 He holds her.
 

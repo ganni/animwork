@@ -18,16 +18,16 @@ s.music = []
 L, E = s.L, s.E
 # as in assembly.js
 SEER, SWALLOW, BACK, MEAN, HE, PLAGUE = L(0, 1) - 0.25, L(1, 1) + 1.5, L(1, 1) + 3.55, L(2, 2) + 0.95, L(3) - 0.35, L(3, 1) - 0.2
-RISE, EYES, UP, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE = E(3) + 0.35, E(3) + 2.0, E(3) + 3.5, L(4, 2) - 0.1, L(5) - 0.25, L(5, 1) - 0.15, L(5, 2) - 0.2, L(6) - 0.35, L(6, 1) - 0.2
-WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN = L(7) - 0.35, L(7, 1) + 3, L(7, 1) + 4.75, L(8, 1) - 0.1, L(8, 1) + 2.18, L(8, 1) + 3.08, L(8, 1) + 4.08, E(8) + 0.1
+RISE, EYES, UP, GIRL, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE = E(3) + 0.35, E(3) + 2.0, E(3) + 3.5, L(4, 1) - 0.15, L(4, 2) - 0.1, L(5) - 0.25, L(5, 1) - 0.15, L(5, 2) - 0.2, L(6) - 0.35, L(6, 1) - 0.2
+WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN = L(7) - 0.35, L(7, 1) + 3, L(7, 1) + 4.75, L(8, 1) - 0.1, L(8, 1) + 2.18, L(8, 1) + 3.08, L(8, 1) + 4.08, E(8) + 0.55
 WHAT, CATTLE, HILLS, SEA, DOG, FACE = L(9) - 0.4, L(9, 1) - 0.2, L(9, 2) - 0.6, L(9, 2) + 4.46, L(9, 3) - 0.1, L(9, 3) + 0.76
-FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY = L(9, 5) - 0.1, L(9, 5) + 1.74, L(9, 6) + 0.05, L(9, 6) + 2.06, L(9, 6) + 4.26, L(10) - 0.55, L(10) + 0.75
+HER, FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY = L(9, 5) - 0.05, L(9, 6) - 0.1, L(9, 6) + 1.74, L(9, 7) + 0.05, L(9, 7) + 2.06, L(9, 7) + 4.26, L(10) - 0.55, L(10) + 0.75
 RUN, OTHERS, ZEUS, SHIPS, BUT, HUT = L(11) - 0.35, L(11, 2) - 0.05, L(11, 2) + 2.19, L(11, 3) - 0.1, L(12) - 0.4, L(12, 1) - 0.15
 TAKE, YOUR, GREATER, STILL = L(12, 1) + 2.56, L(12, 1) + 4.26, L(12, 1) + 5.56, E(12) + 0.05
-(SEER, SWALLOW, BACK, MEAN, HE, PLAGUE, RISE, EYES, UP, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE, WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN, WHAT, CATTLE, HILLS, SEA, DOG, FACE,
- FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY, RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL) = s.now(
-    SEER, SWALLOW, BACK, MEAN, HE, PLAGUE, RISE, EYES, UP, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE, WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN, WHAT, CATTLE, HILLS, SEA, DOG, FACE,
-    FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY, RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL)       # (in the reading that is heard)
+(SEER, SWALLOW, BACK, MEAN, HE, PLAGUE, RISE, EYES, UP, GIRL, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE, WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN, WHAT, CATTLE, HILLS, SEA, DOG, FACE,
+ HER, FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY, RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL) = s.now(
+    SEER, SWALLOW, BACK, MEAN, HE, PLAGUE, RISE, EYES, UP, GIRL, WIFE, GIVE, ANOTHER, NOTHING, PRIZE, LOSE, WHERE, THREE, FOUR, COME, AJAX, ODY, YOURS, LEAN, WHAT, CATTLE, HILLS, SEA, DOG, FACE,
+    HER, FOUGHT, GAVE, HANDS, GREAT, SMALL, HOME, AWAY, RUN, OTHERS, ZEUS, SHIPS, BUT, HUT, TAKE, YOUR, GREATER, STILL)       # (in the reading that is heard)
 END = s.end
 
 
@@ -45,7 +45,7 @@ def breath(t, gain=1.0):
 
 
 # ---------------------------------------------------------------- the place
-away = [(PLAGUE, RISE), (PRIZE, WHERE), (CATTLE, DOG), (FOUGHT, HOME), (HUT, YOUR)]                # the vase is turned to somewhere else
+away = [(PLAGUE, RISE), (PRIZE, WHERE), (YOURS, LEAN), (CATTLE, DOG), (HER, HOME), (BUT, YOUR)]                # the vase is turned to somewhere else
 
 
 def camp(*keys):
@@ -95,12 +95,15 @@ for i in range(6):
         s.add(puff(200, 1500, 0.6, 0.12), 0.014, 0.6, t + 0.95)
 
 # ---------------------------------------------------------------- the bargaining
-s.add(ring(0.9, (1318, 1, 0.20), (2637, 0.4, 0.12)), 0.0045, 0.0, WIFE + 0.5)                     # the girl on his hand, small as a thing
+s.add(puff(300, 2100, 0.5, 0.4, 1.3), 0.013, 0.05, GIRL + 0.2)                                    # his sleeve: a hand before her, over her, and away from her
+s.add(puff(300, 2100, 0.6, 0.5, 1.3), 0.015, 0.05, WIFE + 0.15)
+s.add(puff(260, 1700, 0.6, 0.4, 1.3), 0.012, 0.05, GIVE + 0.5)
+s.add(puff(700, 3000, 0.7, 0.6, 1.2), 0.006, -0.1, GIVE + 1.0)                                    # she looks up, and breathes
 for i in range(8):
     scratch(NOTHING + 0.1 + 0.1 * i, 0.42, 0.75, -0.7 if i < 4 else 0.7)
 s.turn(PRIZE, 1.4)
 s.steps(PRIZE + 0.7, PRIZE + 2.2, 0.46, 0.7, 0.3, -0.05)                                          # a man of the ranks brings her
-s.add(puff(300, 2100, 0.5, 0.4, 1.3), 0.014, -0.1, PRIZE + 1.9)                                   # her hand is laid in his
+s.add(puff(300, 2100, 0.5, 0.4, 1.3), 0.014, -0.1, PRIZE + 1.9)                                   # she stands before the king
 s.shout(PRIZE + 2.6, 1.5, 0.75)
 
 
@@ -113,10 +116,10 @@ def spears(t, gain=1.0):
 for i in range(6):                                                                                # the army says what he is worth
     if PRIZE + 2.7 + 0.604 * i < LOSE - 0.3:
         spears(PRIZE + 2.7 + 0.604 * i)
-s.steps(PRIZE + 3.6, PRIZE + 5.7, 0.52, 0.4, 0.0, 0.3)                                            # the man goes back to the king's side
-s.add(puff(300, 2100, 0.6, 0.4, 1.3), 0.014, 0.35, LOSE + 0.2)                                    # and leads the other one away; no spears now
-s.steps(LOSE + 0.6, WHERE - 0.3, 0.46, 0.7, 0.35, 0.9)
-s.steps(LOSE + 1.2, LOSE + 3.4, 0.30, 0.6, 0.7, 0.95, 2)                                          # the ranks turn their backs on him
+s.add(puff(300, 2100, 0.6, 0.4, 1.3), 0.014, -0.1, LOSE + 0.2)                                    # the same man leads her away; no spears now
+s.steps(LOSE + 0.7, WHERE - 0.3, 0.46, 0.7, -0.1, -0.7)
+s.steps(LOSE + 1.2, LOSE + 3.4, 0.30, 0.45, 0.7, 0.95)                                            # the ranks turn their backs on him, on both sides
+s.steps(LOSE + 1.05, LOSE + 3.2, 0.31, 0.45, -0.75, -0.95)
 s.shore((0, 0), (LOSE + 1.6, 0), (LOSE + 3.2, 0.5), (WHERE - 0.25, 0.5), (WHERE, 0), (999, 0))    # and round him there is only the sea
 for i, t in enumerate((THREE - 0.5, THREE - 0.15, THREE + 0.2, FOUR)):
     scratch(t, 0.5, 1.1, -0.4)
@@ -124,8 +127,11 @@ s.add(puff(300, 2000, 0.7, 0.7), 0.018, 0.2, COME + 0.7)                        
 for t, f, p in ((AJAX + 0.38, 372, -0.3), (ODY + 0.42, 0, -0.1)):
     s.add(puff(400, 2600, 0.32, 0.7, 1.0), 0.020, p, t - 0.34)
     s.add(ring(0.9, (f, 1, 0.18), (f * 2.3, 0.6, 0.12), (f * 4.1, 0.3, 0.06)) if f else puff(120, 800, 0.16, 0.08), 0.022, p, t)
-s.add(puff(400, 2600, 0.42, 0.7, 1.0), 0.022, 0, YOURS + 0.02)
-s.add(thud(118, 0.16), 0.11, 0, YOURS + 0.62)                                                     # and it touches him
+s.turn(YOURS - 0.05, 0.7, 0.9)
+s.add(puff(400, 2600, 0.42, 0.7, 1.0), 0.022, 0.4, YOURS + 0.25)
+s.add(thud(150, 0.12), 0.07, 0.1, YOURS + 0.68)                                                   # and it knocks at the door
+s.add(ring(0.09, (620, 1, 0.014), (1430, 0.7, 0.009), (2600, 0.35, 0.005)), 0.05, 0.1, YOURS + 0.68)
+s.fire(0.4, YOURS + 0.15, LEAN, -0.1)
 breath(LEAN - 0.1, 1.3)
 for t in rng.uniform(LEAN + 0.2, LEAN + 1.7, 22):                                                 # the ring leans back
     s.add(puff(80, 460, 0.12), 0.019 * rng.uniform(0.6, 1.1), rng.uniform(-0.85, 0.85), float(t))
@@ -167,6 +173,10 @@ scratch(ZEUS - 0.05, 0.85, 1.2, -0.1)
 s.add(puff(40, 160, 1.6, 0.3, 1.4), 0.032, 0, ZEUS + 0.35)                                       # thunder, very far
 for t in np.arange(SHIPS + 0.1, BUT - 0.2, 0.085):                                                # tiny feet
     s.add(puff(1500, 5200, 0.03, 0.1), 0.0055 * rng.uniform(0.5, 1), rng.uniform(-0.4, 0.1), float(t))
+s.add(thud(70, 0.5), 0.11, -0.15, BUT + 0.38)                                                     # the god sets down his foot between them, and his bow hums, as it did over the plague
+s.add(ring(2.6, (196, 1, 0.75), (392, 0.5, 0.40), (588, 0.18, 0.22)), 0.013, -0.1, BUT + 0.42)
+s.steps(BUT + 0.1, HUT - 0.2, 0.42, 0.35, -0.45, -0.9)                                            # and she goes home
+s.add(puff(200, 1100, 0.35, 0.3), 0.014, 0.25, BUT + 2.65)                                        # his fist
 s.turn(HUT - 0.05, 1.0, 0.8)
 s.fire(0.55, HUT + 0.1, YOUR, -0.1)
 s.bed(noise(38, 105), 0.026, (0, 0), (HUT + 0.4, 0), (TAKE + 0.7, 1), (YOUR - 0.05, 1), (YOUR + 0.05, 0), (999, 0))      # the shadow

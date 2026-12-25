@@ -17,7 +17,7 @@ const go = (t, a, b) => eio(seg(t, a, b)), between = (t, a, b, f = 0.3) => go(t,
 const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), on = (t, a, b) => t >= a && t < b;
 
 // ---------------------------------------------------------------- when things happen (the words inside a sentence: from the pauses in the voice)
-const T = { drain: 0.1, home: 3.03, comes: 5.1, puts: 5.78, goes: 6.3, arms: 7.45, lifts: 10.55, prays: 11.84, smoke: 12.34, hears: 14.02, back: 14.89, over: 16.24, still: 18.93, on: 20.0, sits: 23.05, eats: 25.16, longs: 26.8, end: CUES.at(-1).end };
+const T = { drain: 0.1, home: 3.03, comes: 5.12, puts: 5.84, goes: 6.37, arms: 7.53, lifts: 10.62, prays: 11.91, smoke: 12.41, hears: 14.09, back: 14.96, over: 16.31, still: 19.0, on: 20.07, sits: 23.12, eats: 25.23, longs: 26.87, end: CUES.at(-1).end };
 NOW.all(T, []);                                                        // (in the reading that is heard: iliad/ep1/when.js)
 
 // ---------------------------------------------------------------- who is where
@@ -61,7 +61,6 @@ function sea(t, rot, half) {
 }
 
 // ================================================================ the ship of Odysseus (red cheeks, 2.637; the sail it has in scene 14), and who stands in its bow
-const YOUNG = (o) => CAST.chryseis(o).replace('<g class="open">', '<g class="low" style="opacity:0">' + line('M8.6 -28.9 C13.5 -24.6 21.7 -24.6 25.5 -29.2 M13.4 -26 l-1.2 3 M17.6 -25.2 v3.2 M21.8 -26.2 l1.2 2.8', 1.9) + '</g><g class="open">');      // (she can shut her eyes)
 const ABOARD = '<g transform="translate(-52 0)">' + CAST.odysseus() + '</g><g transform="translate(46 0) scale(1.05)">' + CAST.chryseis() + '</g>';
 const sails = (t) => { const r = Math.max(0, NOW(5.2) - t); return SH - 66 * (r > 0.8 ? r - 0.4 : r * r / 1.6); };
 
@@ -84,38 +83,8 @@ const FA_C = [[16, -176], [44, -150], [78, -146], 9.6], NA_C = [[18, -198], [46,
 const oldMan = () => CAST.chryses({ no: ['kst', 'na', 'fa'], add: CAST.arm('fa', ...FA_C, 'open') }).replace('<g class="open">', '<g class="shut" style="opacity:0">' + line('M9.6 -30 Q17 -24 25.4 -30.4', 1.9, 'clay-line') + '</g><g class="open">').replace(/(<path[^>]*d="M-36 -153 L-24 -154[^>]*>)(<path[^>]*>)/, '<g class="tail">$1$2</g>');      // (.tail: the end of his sash)
 const hisArm = () => '<g transform="scale(' + CAST.size('chryses') + ')">' + hand2('na', ...NA_C, ['open', 'fist']) + '</g>';
 const STAFF = '<g transform="scale(.98) translate(-50 0)">' + CAST.chryses({ plain: true }).match(/<g class="kst">.*?<\/g>/)[0] + '</g>';      // (its foot at 0)
-// ---- the girl: her own drawing, without its gown, its foot and its plait, which are drawn new for every picture: she runs
-let FOOT = '';
-const girl = () => {
-  let s = YOUNG({ no: ['na', 'fa'], add: CAST.arm('fa', ...FA_G, 'open', true) + CAST.arm('na', ...NA_G, 'open', true) });
-  const a = s.indexOf('>') + 1, up = s.indexOf('<g class="w-up">'); FOOT = s.slice(s.indexOf('>', a) + 1, s.lastIndexOf('</g>', up)); s = s.slice(0, a) + '<g class="gown"></g>' + s.slice(up);
-  const red = s.indexOf('<path class="red" d='), from = s.lastIndexOf('<path', s.lastIndexOf('<path', red - 1) - 1), over = s.indexOf('<path class="red" style=', red); s = s.slice(0, from) + s.slice(over);
-  const hd = s.indexOf('>', s.indexOf('class="hd"')) + 1; return s.slice(0, hd) + '<g class="plait"></g>' + s.slice(s.indexOf('<path class="white" style="stroke:none"', hd));
-};
-const spline = (P, f) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor(f * n)), u = f * n - i, g = (k) => P[clamp(k, 0, n)]; return [0, 1].map((j) => { const [a, b, c, d] = [g(i - 1)[j], g(i)[j], g(i + 1)[j], g(i + 2)[j]]; return 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3); }); };
-const SKIN = 'stroke:var(--ground);stroke-width:1.6;stroke-linejoin:round', pts = (Q) => Q.map((p) => n1(p[0]) + ' ' + n1(p[1])).join(' L');
-// w: where in her two steps she is; m: 0 she stands, 1 she runs; sway: how far the hem swings before her. Gives the drawing, and how much higher her hips are
-function gown(w, m, sway) {
-  const leg = (p, k) => {
-    const s = Math.sin(p), c = Math.cos(p), a = lerp(3 * k, 15 + 39 * s, m) * RAD, b = a - lerp(0, 14 + 66 * Math.max(0, c) ** 1.1 + 28 * Math.max(0, s) * Math.max(0, c + 0.45), m) * RAD, N = [52 * Math.sin(a), 52 * Math.cos(a)];
-    return { N, A: [N[0] + 50 * Math.sin(b), N[1] + 50 * Math.cos(b)], b };
-  };
-  const near = leg(w, 1), far = leg(w + Math.PI, -1), air = m * m * 10 * Math.abs(Math.sin(w + 0.5)) ** 3, low = Math.max(near.A[1], far.A[1]), hy = -low - 13.4 - air, P = (q) => [q[0] + 1, q[1] + hy];
-  const limbs = [far, near].map(({ N, A, b }) => { const k = P(N), e = P(A), h = P([0, 0]); return fill(FG.limb([[...h, 12, 12], [...k, 8, 8], [lerp(k[0], e[0], 0.35), lerp(k[1], e[1], 0.35), 8.4, 6], [...e, 5, 5]]).d, 'white', SKIN) + '<g transform="translate(' + n1(e[0]) + ' ' + n1(e[1]) + ') rotate(' + n1(-b / RAD * clamp((low - A[1]) / 14)) + ')">' + FOOT + '</g>'; }).join('');
-  const [F, B] = near.N[0] > far.N[0] ? [near, far] : [far, near], kf = P(F.N), kb = P(B.N), hf = P(mix(F.N, F.A, 0.62)), hb = P(mix(B.N, B.A, 0.55)), dy = hy + 115.4;
-  const stand = (k) => [[1 + 17 * k, -146], [1 + 21.9 * k, -110], [1 + 26.3 * k, -60], [1 + 31.9 * k, -9]];
-  const R = mix2(stand(1), [[18, -146 + dy], [Math.max(20, kf[0] * 0.55 + 13), hy + 0.45 * F.N[1] - 8], [kf[0] + 11, kf[1] - 1], [hf[0] + 13, hf[1]]], m), K = mix2(stand(-1), [[-16, -146 + dy], [Math.min(-21, kb[0] * 0.5 - 15), hy + 0.4 * B.N[1]], [Math.min(-30, kb[0] - 15), kb[1] + 2], [Math.min(-48, hb[0] - 18), Math.max(hb[1] + 4, -40)]], m);
-  [R, K].forEach((Q) => { Q[2][0] += 0.45 * sway; Q[3][0] += sway; }); const rows = [0, 1, 2, 3].map((i) => (f) => mix(K[i], R[i], f)), col = (f) => { const C = rows.map((r) => r(f)); C[3][1] = Math.min(-8, C[3][1] + 9 * m * Math.sin(Math.PI * f)); return C; };
-  const N = 18, hem = [], top = [], bot = []; for (let i = 0; i <= N; i++) { const C = col(i / N), [x, y] = C[3], dx = x - C[2][0], dv = y - C[2][1], l = Math.hypot(dx, dv) || 1, q = (d) => [x - dx / l * d, y - dv / l * d]; hem.push([x, y + (i % 2 ? 2.4 : 0)]); top.push(q(18)); bot.push(q(6.5)); }
-  const side = (f) => Array.from({ length: 19 }, (_, i) => spline(col(f), i / 18)), zig = top.flatMap((p, i) => (i < N ? [mix(p, bot[i], 0.8), mix(mix(p, top[i + 1], 0.5), mix(bot[i], bot[i + 1], 0.5), 0.2)] : []));
-  return { dy, svg: limbs + fill('M' + pts([...side(1), ...hem.slice().reverse(), ...side(0).reverse()]) + ' Z', 'white', 'stroke:var(--ground);stroke-width:1.8;stroke-linejoin:round') + line([0.14, 0.31, 0.48, 0.66, 0.84].map((f) => 'M' + pts(Array.from({ length: 13 }, (_, i) => spline(col(f), 0.08 + 0.76 * i / 12)))).join(' '), 1.25) +
-    fill('M' + pts([...top, ...bot.slice().reverse()]) + ' Z', 'red') + line('M' + pts(top) + ' M' + pts(bot), 1.6) + line('M' + pts(zig), 1.2) };
-}
-// back: how far the plait is from hanging down, in degrees; wave: how much it whips
-function plait(t, back, wave) {
-  const Q = [], W = []; let x = -13, y = -22; for (let i = 0; i <= 20; i++) { const a = (17 * Math.max(0, 1 - i / 8) + back * (0.55 + 0.45 * Math.min(1, i / 6)) + wave * (i / 20) * Math.sin(t * 13 - i * 0.42)) * RAD; if (i) { x -= 5.75 * Math.sin(a); y += 5.75 * Math.cos(a); } Q.push([x, y, i % 2 ? 7.4 : 5.6, i % 2 ? 7.4 : 5.6]); W.push(a / RAD); }
-  return fill(FG.limb(Q).d, 'glaze', RIM) + Q.map(([a, b], i) => (i % 2 ? '<g transform="translate(' + n1(a) + ' ' + n1(b) + ') rotate(' + n1(W[i]) + ')">' + line('M-6.4 -4 Q0 1 5 6 M6.4 -4 Q3 -1 0 1', 1.15, 'clay-line') + '</g>' : '')).join('') + '<g transform="translate(' + n1(x) + ' ' + n1(y) + ') rotate(' + n1(W[20]) + ') translate(24 -92)">' + fill('M-32 90 C-28 86 -20 86 -16 90 L-13 106 L-19 101 L-23 111 L-28 101 L-35 106 Z', 'red', INK) + '</g>';
-}
+// ---- the girl, who runs: her gown, her legs and her plait are drawn new for every picture (BODY.maid)
+const { gown, plait } = BODY.maid, girl = () => BODY.maid.girl({ no: ['na', 'fa'], add: CAST.arm('fa', ...FA_G, 'open', true) + CAST.arm('na', ...NA_G, 'open', true) });
 const guide = () => CAST.odysseus({ no: ['na'], add: hand2('na', ...NA_O, ['open']) });
 
 // ================================================================ Apollo on his rock, as he sat in scene 5 (iliad/test/arrows/arrows.js): the quiver, the silver bow, the arrow
@@ -172,7 +141,6 @@ function battle(t, rot) {
     return a < 0.01 ? '' : put(u, 704, D * 1.04, 1.04, rot, '<g filter="url(#s11-ghost)">' + BODY[g.who](g.i, o) + '</g>', 0, a);
   }).join('');
 }
-const mix2 = (a, b, p) => a.map((v, i) => mix(v, b[i], p));
 
 // ---------------------------------------------------------------- the night: how far to the right its edge is, and the hairs of the brush that takes it off
 const FAR = N0 + 1700, WIPES = [[T.over, T.over + 0.55, N0 + 120], [T.over + 0.5, T.over + 1.1, N0 + 420], [T.over + 1.05, T.over + 1.65, N0 + 800], [T.over + 1.6, T.over + 2.3, FAR]];
@@ -212,8 +180,9 @@ const PANEL = {
 const cam = (r, s, y, u = r) => [r, s, u, y];
 const VIEWS = [[0, 0.95, cam(0, SC, YC), cam(0, 2.74, YC + 1)], [0.95, 2.7, 0, cam(1030, 1.62, 536)], [2.7, 3.85, 0, cam(1186, 2.5, 550)], [3.85, 4.1, 0, cam(1198, 2.55, 549)], [4.1, 5.25, 0, cam(1960, 1.9, 534)], [5.25, 6.4, 0, cam(1900, 2.05, 530)], [6.4, 7.55, 0, cam(1880, 2.1, 526)], [7.55, 8.6, 0, cam(1908, 2.85, 500)], [8.6, 10.2, 0, cam(1911, 3.05, 496)],
   [10.2, 11.5, 0, cam(2070, 1.86, 528)], [11.5, 13.04, 0, cam(2100, 1.95, 522)], [13.04, 14.19, 0, cam(AP - 20, 2.05, 520)], [14.19, 15.79, 0, cam(AP - 10, 2.25, 512)], [15.79, 16.84, 0, cam(2465, 1.4, 536)], [16.84, 18.14, 0, cam(2450, 1.45, 536)], [18.14, 19.2, 0, cam(1948, 2.75, 502)], [19.2, 20.0, 0, cam(1947, 2.85, 500)],
-  [20.0, 21.2, 0, cam(AS - 90, 1.62, 538)], [21.2, 22.5, 0, cam(AS - 40, 2.05, 566)], [22.5, 23.75, 0, cam(AC - 70, 1.6, 540)], [23.75, 25.0, 0, cam(AC - 30, 1.95, 560)], [25.0, 25.9, 0, cam(AC + 14, 3.0, 582)], [25.9, 26.4, 0, cam(AC + 16, 3.08, 580)], [26.4, 27.2, 0, cam(AC + 250, 1.5, 540)], [27.2, 99, 0, cam(AC + 225, 1.62, 545), END - NOW(27.2)]];
-VIEWS.forEach((v, i) => { v[0] = NOW(v[0]); v[1] = NOW(v[1]); if (!v[2]) v[2] = VIEWS[i - 1][3]; });
+  [20.0, 21.2, 0, cam(AS - 90, 1.62, 538)], [21.2, 22.5, 0, cam(AS - 40, 2.05, 566)], [22.5, 23.75, 0, cam(AC - 70, 1.6, 540)], [23.75, 25.0, 0, cam(AC - 30, 1.95, 560)], [25.0, 25.9, 0, cam(AC + 14, 3.0, 582)], [25.9, 26.4, 0, cam(AC + 16, 3.08, 580)], [26.4, 27.2, 0, cam(AC + 250, 1.5, 540)], [27.2, 99, 0, cam(AC + 225, 1.62, 545), END - NOW(27.27)]];
+const LATE = (x) => NOW(x > 5 ? x + 0.07 : x);                          // (typed for "takes Chryseis home"; "the priest's daughter" is so much longer)
+VIEWS.forEach((v, i) => { v[0] = LATE(v[0]); v[1] = LATE(v[1]); if (!v[2]) v[2] = VIEWS[i - 1][3]; });
 const camera = (t) => { const [a, b, P, Q, d] = VIEWS.findLast((v) => t >= v[0]), p = eio(seg(t, a, d ? a + d : b)), z = mix(P, Q, p); z[1] = Math.exp(lerp(Math.log(P[1]), Math.log(Q[1]), p)); return z; };
 
 // ---------------------------------------------------------------- how they move
