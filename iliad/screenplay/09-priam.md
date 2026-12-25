@@ -125,7 +125,7 @@ Hera hasn't turned her head. Behind her, scratched in the clay and small, a youn
 **NARRATOR**
 > Hera isn't sorry for anyone in Troy. Paris once had to choose between her, and Athena, and Aphrodite, and he chose Aphrodite, who gave him what he wanted. That's all they ever did to Hera.
 
-**This is the answer to Zeus' question in Episode 2, scene 6,** in his own words: "What did they ever do to you, Priam and his children?" Homer keeps it back until here, and tells it in one sentence (24.25-30). No golden apple: that is not in the poem.
+**Keep the words of Zeus' question in Episode 2, scene 6:** "What did they ever do to you, Priam and his children?" This is the answer to it. Homer keeps it back until here, and tells it in one sentence (24.25-30). No golden apple: that is not in the poem.
 
 A woman in a dark veil takes the seat beside Zeus. It is where she knelt in Episode 1, and he turns to her this time before she has touched him.
 

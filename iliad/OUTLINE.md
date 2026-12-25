@@ -1,12 +1,12 @@
 # The Iliad: outline
 
-Nine episodes, 146:26 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 147:41 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D | Where it leaves the vase |
 |---|---|---|---|---|---|
 | 1 | The quarrel | 1-2 | 17:56 | 1:20 | The shore, and the mother |
 | 2 | The duel and the broken truce | 3-5 | 13:10 | 0:55 | Helen's loom, first and last |
-| 3 | Hector's farewell | 6-7 | 13:20 | 4:00 | The farewell |
+| 3 | Hector's farewell | 6-7 | 14:35 | 4:00 | The farewell |
 | 4 | The embassy | 8-10 | 15:55 | 0:45 | "There are two roads to my death" |
 | 5 | The wall falls | 11-15 | 13:05 | 0:30 | Patroclus in the doorway |
 | 6 | Patroclus | 16-17 | 14:05 | 1:35 | He puts on the armour, and Achilles prays |
@@ -65,13 +65,13 @@ Left out: Sarpedon and Hector in Book 5 (5.454-710), and Diomedes wounding Ares 
 
 | # | Scene | World | Homer | Length |
 |---|---|---|---|---|
-| 1 | Soft heart. Menelaus is about to spare a man, and Agamemnon won't have it | Vase | 6.37-118 | 1:10 |
-| 2 | The leaves. Diomedes and Glaucus, guest and host | Vase | 6.119-236 | 1:30 |
+| 1 | Soft heart. Menelaus is about to spare a man, and Agamemnon won't have it | Vase | 6.37-118 | 1:15 |
+| 2 | The leaves. Diomedes and Glaucus, guest and host, and gold for bronze | Vase | 6.119-236 | 1:40 |
 | 3 | The women at the gate. No wine. Athena refuses the robe | Vase | 6.237-311 | 1:20 |
-| 4 | Paris at home, polishing his armour. Helen looks at us | Vase | 6.312-368 | 1:25 |
-| 5 | The farewell | 3D | 6.369-502 | 4:00 |
-| 6 | The horse let loose | Vase | 6.503-7.16 | 0:35 |
-| 7 | The challenge. Hector against Ajax | Vase | 7.17-282 | 1:55 |
+| 4 | Paris at home, polishing his armour, and Hector washing his hands. Helen looks at us | Vase | 6.312-368 | 1:35 |
+| 5 | The farewell | 3D | 6.369-496 | 4:00 |
+| 6 | The horse let loose. The women mourn round an empty bed, and Paris comes down laughing | Vase | 6.497-7.16 | 1:00 |
+| 7 | The challenge. Even Athena has had enough for one day, so Hector fights Ajax | Vase | 7.17-282 | 2:20 |
 | 8 | The gifts. A sword for a belt, then both armies wash their dead | Vase | 7.274-432 | 1:25 |
 
 Scene 5 follows the shots of the finished 65-second film (`out/hector_andromache_3d.mp4`), with the sculpted people that have replaced its cartoon ones, the wall of Troy as on the vase, and Andromache's plea and Hector's answer added.

@@ -106,7 +106,7 @@ Steam. Then an ordinary river, low, and brown. The last burnt leaves of the elms
 **AS APOLLO**
 > Fight you, over people? People are like leaves. They come up green, and eat what the earth gives them, and then they wither. Let them do their own fighting.
 
-**Keep "People are like leaves" word for word.** Glaucus says it in Episode 3, scene 2, and the leaves come down here as they did there.
+**Keep the words "People are like leaves".** Glaucus says them in Episode 3, scene 2, and the leaves come down here as they did there.
 
 A leaf settles on the water, and goes off with it. Apollo has turned away.
 

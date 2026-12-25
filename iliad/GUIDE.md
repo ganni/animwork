@@ -145,6 +145,7 @@ Vase emblems are the ones already in the panels.
 - **The chest his mother packed.** Patroclus lays the cloaks in it for the journey home, and takes them out again (4). Achilles takes his cup out of it, and prays for Patroclus (6). In Homer it is only in 16.221.
 - **Leaves.** Painted ones come down past Glaucus (3), burnt ones past Apollo (8), and both say "People are like leaves", word for word. Translate it identically.
 - **A question left open.** "What did they ever do to you?", Zeus asks Hera (2), and she doesn't say. The narrator tells us in Episode 9, scene 4: "That's all they ever did to Hera." In Mongolian too, the answer uses the words of the question.
+- **A dead enemy.** Achilles burned Andromache's father with his armour on, out of respect (3). What he does to Hector (8), until he gives him back (9), is measured against that.
 - **The shore.** Chryses walks it, then Achilles. Every grief in the Achaean camp goes to the edge of the water.
 - **Fire.** Plague pyres (1), the Trojans' watch fires (4), the burning ship (6), the flame over Achilles' head (7), Patroclus' pyre and Hector's (9).
 - **The helmet.** Taken off for a child (3). Knocked off Patroclus into the dust (6). On Hector's head when Achilles looks for the gap (8).
