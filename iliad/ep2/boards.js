@@ -41,8 +41,8 @@ board(2, {
     line('prz', 0, scr(CAST.helen({ no: ['held', 'fa'] })), { s: 0.62, y: 700 }),
     ...[-520, -440, -360, -280, -200, 210, 290, 370, 450, 530].map((u, i) => line('sp' + i, u, planted(), { s: 1 })), ...[-600, -330, -120, 130, 340, 610].map((u, i) => line('hp' + i, u, heapOf(i, u > 0), { s: 0.8, y: 706 })),
   ],
-  shots: (c) => [[0, 0, 2.9, -600, 480], [1.4, 0, 1.6, 0, 540, 2.2], [c.L(0), 520, 2.2, 0, 500], [c.L(0, 1), -520, 2.2, 0, 500], [c.L(0, 2), 0, 1.9, 60, 530], [c.L(1), 0, 2.1, -90, 520], [c.L(1, 1), 0, 2.2, 150, 540], [c.L(2), 0, 2.7, 250, 490],
-    [c.L(2, 2), 0, 2.1, 130, 500, 1.2], [c.L(2, 3), 0, 2.6, 200, 520], [c.L(3), 0, 3.3, 165, 460], [c.L(3, 2), 0, 1.75, 0, 540], [c.B(4), 0, 1.75, 0, 540], [c.L(4, 1), 0, 1.75, 0, 540]],
+  shots: (c) => [[0, 0, 2.9, -600, 480], [1.4, 0, 1.6, 0, 540, 2.2], [c.L(0), 520, 2.2, 0, 500], [c.L(0, 1), -520, 2.2, 0, 500], [c.L(0, 2), 0, 1.9, 60, 530], [c.L(1), 0, 2.1, -90, 520], [c.L(1, 1), 0, 2.2, 150, 540], [c.L(1, 2), 0, 3.0, 330, 440], [c.L(2), 0, 2.4, 250, 510],
+    [c.L(2, 2), 0, 2.1, 130, 500, 1.2], [c.L(2, 3), 0, 2.4, 200, 530], [c.B(3), 0, 2.7, 270, 500], [c.L(3), 0, 3.3, 165, 520], [c.L(3, 2), 0, 1.75, 0, 540], [c.B(4), 0, 1.75, 0, 540], [c.L(4, 1), 0, 1.75, 0, 540]],
   anim(t, F, w, c) {
     w.cloth.style.opacity = 0.86 * (1 - eio(seg(t, 0.5, 1.9)));
     const near = 0.35 * (1 - eio(seg(t, 1.2, c.L(0, 1)))), back = eo(seg(t, c.L(1, 1) + 0.4, c.L(1, 1) + 1.1)), sit = seg(t, c.L(3, 2) + 0.6, c.L(3, 2) + 2.4), wv = c.L(3, 3);
@@ -53,8 +53,9 @@ board(2, {
     const out = eio(seg(t, c.L(0, 2), c.L(0, 2) + 2.6)); F.par.op = F.ip.op = seg(t, c.L(0, 2), c.L(0, 2) + 0.3); F.par.u = lerp(360, 60, out) + 130 * back; F.par.y -= 60 * Math.sin(Math.PI * back); F.ip.u = F.par.u - 124; if (out < 1) walk(w, F, 'par', 1, t * 8);
     F.par.r += 9 * Math.sin(Math.PI * back); F.snk.op = 0.9 * fade(t, c.L(1, 1) + 0.2, c.L(2) - 0.2);
     const come = eio(seg(t, c.L(1), c.L(1) + 1.8)); F.men.op = F.im.op = seg(t, c.L(1), c.L(1) + 0.2) * (t < c.L(2) || t > c.L(3, 2) ? 1 : 0); F.men.u = lerp(-460, -190, come); F.im.u = F.men.u + 84; if (come < 1) walk(w, F, 'men', 1, t * 9);
-    if (t > c.L(1, 1) + 0.6 && t < c.L(3)) { F.hec.op = F.ih.op = seg(t, c.L(1, 1) + 1.4, c.L(2)); } else { F.hec.op = F.ih.op = t >= c.L(3) && t < c.L(4) ? 1 : 0; }
-    if (t > c.L(3)) CAST.nod(w.el.par, -3); else if (t > c.L(2)) CAST.nod(w.el.par, 12);                    // he hangs his head while he is told off, and lifts it to answer
+    if (t > c.L(1, 1) + 0.6 && t < c.L(3)) { F.hec.op = F.ih.op = seg(t, c.L(1, 2) - 0.5, c.L(1, 2) + 0.4); } else { F.hec.op = F.ih.op = t >= c.L(3) && t < c.L(4) ? 1 : 0; }
+    const less = [0, 1, 2, 3].reduce((m, j) => m - 0.05 * eio(seg(t, c.L(2, j) + 0.8, c.L(2, j) + 2.4)), 1); F.par.sx *= less; F.par.sy *= less; F.ip.y += 200 * (1 - less);                    // honour is size (GUIDE.md)
+    if (t > c.B(3) + 0.6) CAST.nod(w.el.par, -9); else if (t > c.L(2)) CAST.nod(w.el.par, 12);                    // he hangs his head while he is told off, and lifts it to answer
     const s = fade(t, c.L(2, 2), c.L(2, 3)); F.svs.op = F.svh.op = s; const go = 60 * (t - c.L(2, 2)) / 5; F.svs.u += go; F.svh.u += go;
     F.stn.op = fade(t, c.L(2, 3) + 1.4, c.L(3)); F.prz.op = fade(t, c.L(3, 2) + 3.0, wv + 0.4);
     for (let i = 0; i < 10; i++) { const a = c.B(4) + 0.08 * i, p = seg(t, a, a + 0.16); F['sp' + i].op = p > 0 ? 1 : 0; F['sp' + i].y -= 90 * (1 - p) ** 2; F['sp' + i].r = 3 * Math.sin((t - a) * 40) * Math.exp(-(t - a) * 6) * (p >= 1 ? 1 : 0); }
@@ -104,17 +105,18 @@ board(3, {
 
 // ---------------------------------------------------------------- 4. The strap
 // Helen stands on the wall in the corner of the panel the whole time, and nobody looks at her. The strap breaks one step before the line.
+// It ends on the whole panel, and scene 5 begins there.
 const town = (w, h, o = {}) => CAST.troy('x' + w, -w, w, { h, ...o }).map((f) => put(f.svg, f.u)).join('');           // a piece of the wall in one drawing, small and far away
 const pool = () => '<path class="red" d="M-120 0 C-90 -13 -40 -9 -10 -14 C30 -18 60 -7 110 -10 C140 -6 126 6 90 7 C40 12 -20 6 -70 9 C-110 8 -140 6 -120 0 Z"/>';
 const helmet = (strap = '') => fl('M-26 6 C-30 -30 -8 -46 14 -40 C30 -34 32 -16 30 -4 L18 -6 L14 14 L2 10 L-2 -6 C-10 -4 -18 0 -26 6 Z', 'white') + '<path class="red" style="stroke:var(--ground);stroke-width:2" d="M10 -44 C-14 -70 -56 -52 -62 -6 C-66 24 -58 40 -66 58 C-44 40 -40 10 -34 -8 C-28 -34 -10 -44 10 -44 Z"/>' + strap;
 const mist = () => '<g style="opacity:.85">' + [[-60, -60, 60, 40], [0, -110, 78, 54], [56, -60, 64, 42], [0, -30, 90, 34]].map(([x, y, a, b]) => '<ellipse class="white" cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" style="opacity:.6"/>').join('') + '</g>';
 const throwing = () => gl('M-150 0 H120', 6) + fl('M118 -3 L124 -8 C140 -10 152 -6 164 0 C152 6 140 10 124 8 L118 3 Z');
-const HW = 700;
+const HW = 590;
 board(4, {
   orn: [-1500, 2200], places: [[0, 1e4, 'troy']], open: true,
   figs: () => [
-    line('hel', HW, CAST.helen({ no: ['held', 'fa'] }), { s: 0.62, y: 560, flip: true }), ...CAST.troy('w', 610, 1500, { h: 150 }), above('ihe', HW + 4, 372, 'ХЭЛЭН'),
-    ...[-680, -610, -540, -470].map((u, i) => rests('as' + i, u)), ...[400, 470, 540].map((u, i) => troySits('ts' + i, u)),
+    line('hel', HW, CAST.helen({ no: ['held', 'fa'] }), { s: 0.62, y: 560, flip: true }), ...CAST.troy('w', 510, 1500, { h: 150 }), above('ihe', HW + 4, 372, 'ХЭЛЭН'),
+    ...[-680, -610, -540, -470].map((u, i) => rests('as' + i, u)), ...[300, 365, 430].map((u, i) => troySits('ts' + i, u)),
     line('pol', 0, pool(), { s: 1, y: 712 }), line('aga', -150, CAST.agamemnon()), line('pri', 150, CAST.priam(), { flip: true }), line('cua', -60, put(CAST.cup, 0, 0, 1.5), { s: 1, y: 520 }), line('cup', 60, put(CAST.cup, 0, 0, 1.5), { s: 1, y: 520 }), line('cht', 330, ''),
     line('men', -230, CAST.menelaus({ no: ['shd'] }), { who: 'MENELAUS' }), line('msh', -190, BODY.disc(5), { s: 1.1, y: 520 }), label('im', -330, 470, 'МЭНЭЛАЙ', 'MENELAUS'), line('par', 210, CAST.paris({ no: ['bow'] }), { flip: true }), line('psh', 170, WHO.trojanDisc(3), { s: 1.1, y: 520 }), label('ip', 320, 470, 'ПАРИС'),
     line('hlm', 210, helmet(gl('M-6 8 C-2 26 14 30 24 14', 4)), { s: 1.1, y: 440, flip: true }), line('sp1', 0, throwing(), { s: 1, y: 500, flip: true }), line('sp2', 0, throwing(), { s: 1, y: 500 }),
@@ -122,7 +124,7 @@ board(4, {
     line('wht', 0, CAST.arm('wa', [96, -96], [58, -60], [18, -16], 11, 'open', true), { s: 1.1 }), line('mis', 0, mist(), { s: 1 }),
   ],
   shots: (c) => [[0, 0, 2.9, 0, 610], [2.0, 60, 1.62, 0, 540, 1.6], [c.L(0, 1), 160, 1.62, 0, 540, 1.6], [c.L(1), 60, 1.62, 0, 540], [c.L(1) + 2.6, 60, 2.6, 90, 500], [c.L(1, 1), 60, 1.62, 0, 540], [c.L(1, 2), 60, 2.4, 70, 490], [c.L(2), 60, 2.8, 10, 450], [c.B(3), 60, 1.62, 0, 540],
-    [c.L(3), 60, 3.4, 0, 560], [c.B(4) - 0.5, 60, 5.4, -4, 590], [c.B(5) - 0.4, 60, 1.62, 0, 540], [c.L(5, 1), 60, 1.62, 0, 540], [c.L(5, 2) - 1.2, HW - 30, 3.2, 26, 470, 2.4], [c.E(5) - 0.9, HW - 30, 6.4, 28, 420, 0.9]],
+    [c.L(3), 60, 3.4, 0, 560], [c.B(4) - 0.5, 60, 5.4, -4, 590], [c.B(5) - 0.4, 60, 1.62, 0, 540], [c.L(5, 1), 60, 1.62, 0, 540]],
   anim(t, F, w, c) {
     const pour = t < c.L(1) ? 1 : 0, fight = 1 - pour, leave = eio(seg(t, c.L(0, 1) - 0.6, c.L(0, 1) + 0.6));
     F.aga.op = F.cua.op = pour; F.pri.op = pour * (leave < 0.5 ? 1 : 0); F.cup.op = F.pri.op; F.pol.op = 1 - 0.0 * t; F.pol.sx = 0.2 + 0.95 * eo(seg(t, 0.4, 5)); F.cua.r = -70 * seg(t, 0.2, 0.9); F.cup.r = 70 * seg(t, 0.2, 0.9); F.cua.r *= -1; F.cup.r *= -1;
@@ -148,34 +150,70 @@ board(4, {
     if (free) {
       const s = eo(seg(t, snap, snap + 0.8)); F.men.u -= 90 * s; F.men.r = -14 * bump(t, snap, snap + 1.4); F.hlm.u = F.men.u - 70; F.hlm.y = lerp(600, 470, s); F.hlm.r = 0; F.im.u = F.men.u + 80; F.par.op = 1 - seg(t, snap + 0.1, snap + 0.9);
       const m = seg(t, snap + 0.1, c.L(5) + 1.5); F.mis.op = 0.9 * Math.sin(Math.PI * Math.min(1, m * 1.15)); F.mis.u = lerp(290, 900, m); F.mis.y = lerp(690, 330, eio(m));
-      const q = Math.max(0, t - c.L(5, 1)), way = Math.sin(q * 0.62), dir = Math.cos(q * 0.62) > 0 ? 1 : -1; if (q > 0 && t < c.L(5, 2) + 0.4) { F.men.u = lerp(F.men.u, 120 + 210 * way, seg(q, 0, 1)); F.men.sx = 1.1 * dir; walk(w, F, 'men', 1, t * 8); F.men.r = 7 * dir; F.hlm.u = F.men.u - 50 * dir; F.hlm.y = 560; F.im.op = 0; [0, 1, 2].forEach((i) => CAST.nod(w.el['ts' + i], 10, F.men.u > 200 + i * 60 ? -1 : 1)); }
+      const q = Math.max(0, t - c.L(5, 1)), way = Math.sin(q * 0.62), dir = Math.cos(q * 0.62) > 0 ? 1 : -1; if (q > 0 && t < c.L(5, 2) + 0.4) { F.men.u = lerp(F.men.u, 90 + 190 * way, seg(q, 0, 1)); F.men.sx = 1.1 * dir; walk(w, F, 'men', 1, t * 8); F.men.r = 7 * dir; F.hlm.u = F.men.u - 50 * dir; F.hlm.y = 560; F.im.op = 0; [0, 1, 2].forEach((i) => CAST.nod(w.el['ts' + i], 10, F.men.u > 150 + i * 60 ? -1 : 1)); }
     } else F.mis.op = 0;
-    F.ihe.op = seg(t, c.L(5, 2) - 0.4, c.L(5, 2) + 0.4) * (1 - seg(t, c.E(5) - 1, c.E(5) - 0.6));
+    F.ihe.op = 0;
   },
-  black: (t, c) => 0.9 * seg(t, c.end - 0.35, c.end),
+});
+
+// ---------------------------------------------------------------- 5. The old woman
+// The same panel as 4, and now near. The women behind Helen talk through all of it. When the shawl slips there is gold at the servant's neck, real metal
+// on the 3D vase; when she is angry she is larger than anybody on the wall. Then Paris' hall, which comes back at the end of 7.
+const lampStand = () => fl('M-34 0 C-20 -8 -8 -10 -5 -20 L-4 -236 H4 L5 -20 C8 -10 20 -8 34 0 Z') + fl('M-26 -236 C-24 -254 20 -254 34 -246 L26 -236 Z', 'red');
+const couch = () => gl('M-196 0 V-150 M196 0 V-128', 13) + gl('M-196 -92 H196', 12) + fl('M-190 -96 V-122 C-120 -132 120 -132 190 -122 V-96 Z', 'red') + gl('M-150 -100 V-124 M-90 -100 V-127 M-30 -100 V-128 M30 -100 V-128 M90 -100 V-127 M150 -100 V-124', 1.6) + fl('M-206 -122 C-214 -160 -150 -168 -138 -128 Z', 'white') + fl('M-190 -92 L-184 -44 C-120 -34 120 -34 184 -44 L190 -92 Z', 'white') + gl('M-150 -88 V-42 M-90 -88 V-39 M-30 -88 V-38 M30 -88 V-38 M90 -88 V-39 M150 -88 V-42', 1.4);
+const sandal = () => ['glaze-line', 'white-line'].map((c, i) => '<path class="' + c + '" stroke-width="' + (i ? 4 : 7.5) + '" d="M-14 -6 C-10 -28 2 -28 6 -6 M8 -6 C10 -20 20 -20 22 -6"/>').join('') + fl('M-24 0 L28 0 L28 -7 L-24 -7 Z', 'white').replace('--ground);stroke-width:1.6','--ground);stroke-width:2.4');
+const shine = () => scr(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (1.06 + i * 0.063); return '<path d="M' + (150 * Math.cos(a)).toFixed(0) + ' ' + (64 * Math.sin(a)).toFixed(0) + ' L' + ((i % 2 ? 196 : 218) * Math.cos(a)).toFixed(0) + ' ' + ((i % 2 ? 92 : 110) * Math.sin(a)).toFixed(0) + '"/>'; }).join(''));
+const HALL = 3300, parisHall = (u) => [line('hal', u, hall(345), { s: 1 }), line('lmp', u - 268, lampStand(), { s: 1 }), line('lfl', u - 264, V.flame('lf'), { s: 0.8, y: 462 }), line('bed', u + 90, couch(), { s: 1.1 }), line('shn', u + 110, shine(), { s: 1, y: 566 }), line('pls', u + 268, CAST.paris({ no: ['bow'] }), { s: 0.98, y: 544 }), line('sd0', u + 176, sandal(), { s: 1.05, y: 700 }), line('sd1', u + 236, sandal(), { s: 1.05, y: 703 }), line('hls', u - 96, CAST.helenSits({ stool: false }), { s: 0.98, flip: true, y: 690, who: 'HELEN' })];
+const asleep = (t, F, w) => { F.pls.r = -86; CAST.reach(w.el.pls, 'fa', [44, -128]); F.pls.y += 1.6 * Math.sin(t * 1.3); F.lfl.sy *= 1 + 0.12 * Math.sin(t * 8); F.shn.op = 0.6; };
+const WOMEN = [800, 890, 970, 1065, 1150, 1245], wallTop = 560;
+board(5, {
+  orn: [-1500, 2300], places: [[0, 1e4, 'troy']], open: true,
+  figs: () => [
+    ...WOMEN.map((u, i) => line('wo' + i, u, CAST.woman(i), { s: 0.56, y: wallTop, flip: i % 2 === 0 })), line('hel', HW, CAST.helen({ no: ['held', 'fa'] }), { s: 0.62, y: wallTop, flip: true, who: 'HELEN' }),
+    line('cr0', HW + 84, CAST.crone(0), { s: 0.54, y: wallTop, flip: true, who: 'THE OLD WOMAN' }), line('cr1', HW + 84, CAST.crone(1), { s: 0.56, y: wallTop, flip: true, who: 'THE OLD WOMAN' }), ...CAST.troy('w', 510, 1500, { h: 150 }),
+    ...[300, 365, 430].map((u, i) => troySits('ts' + i, u)), ...[-540, -470, -400].map((u, i) => rests('as' + i, u)), label('ihe', HW - 76, 440, 'ХЭЛЭН', 'HELEN'), ...[0, 1, 2, 3, 4].map((i) => line('wd' + i, 0, scr('<path d="M-120 0 C-60 -16 -10 14 50 -2 C90 -12 104 -30 88 -38 C74 -42 68 -28 80 -24"/>'), { s: 0.7 - 0.08 * (i % 3), y: 380 + i * 34 })),
+    // what is only spoken of: Paris on his way to a dance; the bed; two men who wait in other towns
+    line('dan', HW + 148, scr(CAST.paris({ no: ['bow'] })), { s: 0.3, y: 420 }), line('oth', HW - 210, scr(put(town(200, 120), 0, 0, 0.36) + put(CAST.soldier(3, { stand: true, bare: true, spear: false }), 0, -44, 0.3)), { s: 1, y: 470 }),
+    ...parisHall(HALL), label('ipa', HALL + 330, 460, 'ПАРИС', 'PARIS'),
+  ],
+  shots: (c) => [[0, 60, 1.62, 0, 540], [0.7, HW, 3.2, 40, 480, 2.0], [c.L(0, 1), HW, 4.4, 60, 450], [c.L(0, 2), HW, 3.4, 110, 450], [c.B(1), HW, 5.0, 40, 430], [c.B(1) + 2.0, HW, 8.6, 74, 428], [c.B(1) + 4.0, HW, 7.0, -4, 420], [c.L(1, 1), HW, 4.2, 30, 440], [c.L(1, 3), HW, 5.6, 0, 430], [c.L(1, 5), HW, 3.4, 100, 450], [c.L(1, 6), HW + 300, 2.7, 0, 460, 1.6],
+    [c.B(2), HW + 300, 2.7, 0, 460], [c.L(2), HW, 5.0, 60, 420], [c.L(2, 1), HW, 6.8, 64, 408], [c.L(3), HW + 260, 2.4, 0, 480], [c.B(4), HALL, 1.75, 0, 540], [c.B(4) + 2.3, HALL, 4.6, 200, 660], [c.L(4), HALL, 2.5, -20, 530], [c.L(4, 2), HALL, 3.4, -100, 480], [c.L(4, 3), HALL, 2.2, 40, 550], [c.L(4, 5), HALL, 4.0, -112, 460], [c.L(5), HALL, 2.4, 60, 540], [c.L(5, 3), HALL, 4.4, -112, 450]],
+  anim(t, F, w, c) {
+    const wind = 1 - seg(t, c.B(2), c.B(2) + 0.3), slip = t > c.B(1) + 1.3 ? 1 : 0, big = eio(seg(t, c.L(2) - 0.6, c.L(2) + 1.4)), tug = bump(t, 1.6, 2.6) + bump(t, c.L(0, 1), c.L(0, 1) + 0.9) + bump(t, c.L(0, 3), c.L(0, 3) + 0.9);
+    WOMEN.forEach((_, i) => { CAST.nod(w.el['wo' + i], 5 * Math.sin(t * 3.1 + i * 2.1)); F['wo' + i].r = 1.2 * Math.sin(t * 1.7 + i); });       // they never stop, and never look
+    [0, 1, 2, 3, 4].forEach((i) => { F['wd' + i].u = 300 + ((i * 310 + t * 330) % 1500); F['wd' + i].op = 0.7 * wind * (t < c.B(4) ? 1 : 0) * Math.sin(Math.PI * ((i * 310 + t * 330) % 1500) / 1500); });
+    // she pulls; Helen turns round to her, and sees the neck
+    const turn = eio(seg(t, c.B(1) + 0.1, c.B(1) + 0.9)), go = eio(seg(t, c.L(3) + 1.8, c.L(3) + 6.2));
+    F.hel.sx = 0.62 * CAST.round(-1 + 2 * turn); F.hel.u += 5 * tug + 900 * go; F.hel.y -= go > 0 && go < 1 ? 4 * Math.abs(Math.sin(t * 7)) : 0; CAST.nod(w.el.hel, go > 0 ? 16 : slip && t < c.L(1) ? -4 : 0); F.hel.op = 1 - seg(go, 0.9, 1); F.ihe.op = t > c.L(0) && t < c.L(3) ? 1 : 0;
+    F.cr0.op = slip ? 0 : 1; F.cr1.op = slip * (1 - seg(t, c.L(3) + 0.6, c.L(3) + 1.8)); F.cr0.r = -9; F.cr1.r = -9 * (1 - big); F.cr1.sx *= 1 + 0.34 * big; F.cr1.sy *= 1 + 0.34 * big; F.cr1.u += 26 * big; CAST.reach(w.el.cr0, 'fa', [92 + 12 * tug, -140]); CAST.reach(w.el.cr1, 'fa', big > 0.4 ? [84, -214] : [88, -146]);
+    if (big > 0) CAST.nod(w.el.hel, 10 * big);
+    F.dan.op = 0.8 * fade(t, c.L(0, 2), c.B(1)); F.dan.y -= 9 * Math.abs(Math.sin(t * 5)); F.oth.op = 0.8 * fade(t, c.L(1, 1), c.L(1, 3));
+    asleep(t, F, w); CAST.nod(w.el.hls, 6); if (t > c.L(5)) CAST.reach(w.el.pls, 'fa', [70, -150 - 30 * seg(t, c.L(5, 3), c.L(5, 3) + 1)]);
+    const out = seg(t, c.B(6) + 1.0, c.B(6) + 1.3); F.lfl.op = 1 - out;
+  },
+  grade: (t, c) => 0.45 * seg(t, c.B(6) + 1.0, c.B(6) + 1.3), black: (t, c) => seg(t, c.B(6) + 1.1, c.B(6) + 2.0),
 });
 
 // ---------------------------------------------------------------- 6. The price
 const goldFloor = (w) => '<path class="gld" style="fill:var(--gld,#EBC27A);stroke:var(--ground);stroke-width:2" d="M' + -w + ' 0 H' + w + ' V-16 H' + -w + ' Z"/>';
-const door = () => fl('M-120 0 V-330 H120 V0 Z', 'red') + gl('M0 0 V-330 M-120 -40 H120 M-120 -290 H120 M-60 0 V-330 M60 0 V-330', 4) + post(-140, 340) + post(140, 340) + fl('M-190 -352 H190 V-374 H-190 Z');
 const cupOf = () => CAST.gilt(CAST.cup);
 board(6, {
   orn: [-900, 1500], places: [[-1e4, -1150, 'troy'], [-1150, 1650, 'olympus']],
   card: ['ХАЙЛААН IV', 'Пандарын сум'], cardAt: (c) => [0.5, c.L(0) + 1.2],
   figs: () => [
-    line('dor', -1700, door(), { s: 1 }),
+    line('dor', -1700, lampStand() + scr('<path d="M0 -258 C-16 -280 14 -300 0 -324 C-12 -344 10 -360 4 -384"/>'), { s: 1 }),
     line('flr', 0, goldFloor(760), { s: 1 }), line('apo', -560, CAST.sitter('apollo'), { y: 688, s: 0.98 }), line('aph', -360, CAST.sitter('aphrodite'), { y: 688, s: 1 }), line('zeu', -60, CAST.zeus({ no: ['bolt'] }), { y: 688, s: 1, who: 'ZEUS' }), line('her', 300, CAST.sitter('hera'), { y: 688, s: 0.98, flip: true, who: 'HERA' }), line('ath', 520, CAST.sitter('athena'), { y: 688, s: 0.98, flip: true }),
     label('iz', -210, 440, 'ЗЕВС', 'ZEUS'), label('ih', 400, 440, 'ХЭРА', 'HERA'), line('cz', 62, cupOf(), { s: 1.15, y: 560 }), line('ch', 200, cupOf(), { s: 1.15, y: 560 }),
     line('hom', 120, put(scr(BODY.little({ sail: 'g' })), 0, 0, 2.4) + scr(put(CAST.helen({ no: ['held', 'fa'] }), 6, -16, 0.26)), { s: 1, y: 470, flip: true }), line('try', 118, scr(town(330, 150, { tower: [-90, 90, 220] })), { s: 0.36, y: 500 }),
     ...[0, 1, 2].map((i) => line('ct' + i, 60 + i * 90, scr(put(town(170, 120), 0, 0, 0.42) + put(CAST.gate(), 0, 0, 0.26)), { s: 0.9, y: 660 })),
     ...[2500, 2570, 2640, 2710, 2780, 2850, 2920, 2990, 3060].map((u, i) => rests('m' + i, u, { s: 0.32, flip: i % 3 === 0 })), ...[2535, 2675, 2745, 2885, 3025].map((u, i) => line('hp' + i, u, heapOf(i, i % 2), { s: 0.3 })),
   ],
-  shots: (c) => [[0, -1700, 1.75, 0, 540], [1.5, 0, 1.75, 0, 540, 2.4], [c.L(0, 1), 0, 2.4, 110, 480], [c.L(0, 2), 0, 3.4, 270, 430], [c.L(1), 0, 2.5, 60, 470], [c.L(1, 1), 0, 3.8, -20, 400], [c.L(1, 3), 0, 3.0, 40, 450], [c.L(1, 5), 0, 4.4, -30, 390], [c.L(2), 0, 2.3, 190, 540], [c.L(2, 1), 0, 2.8, 250, 500], [c.L(2, 2), 0, 3.8, 280, 420], [c.B(3), 0, 5.0, 128, 520], [c.B(3) + 1.1, 2780, 1.6, 0, 500]],
+  shots: (c) => [[0, -1700, 1.75, 0, 540], [1.2, 0, 1.75, 0, 540, 2.2], [c.L(0, 1), 0, 2.4, 110, 480], [c.L(0, 2), 0, 3.4, 270, 430], [c.L(1), 0, 2.5, 60, 470], [c.L(1, 1), 0, 3.8, -20, 400], [c.L(1, 3), 0, 3.0, 40, 450], [c.L(1, 5), 0, 4.4, -30, 390], [c.L(2), 0, 2.3, 190, 540], [c.L(2, 1), 0, 2.8, 250, 500], [c.L(2, 2), 0, 3.8, 280, 420], [c.L(3), 0, 2.6, -10, 470], [c.L(3, 1), 0, 2.1, 330, 500], [c.L(3, 1) + 3.2, 0, 3.4, 500, 430], [c.B(4), 0, 5.0, 128, 520], [c.B(4) + 1.2, 2780, 1.6, 0, 500]],
   anim(t, F, w, c) {
     F.hom.op = fade(t, c.L(0, 1), c.L(0, 1) + 2.6); F.hom.u -= 16 * (t - c.L(0, 1)); F.try.op = fade(t, c.L(0, 1) + 2.4, c.L(0, 2)) + fade(t, c.L(1, 3), c.L(1, 4) + 1.5);
     const reachZ = t > c.L(1, 3) && t < c.L(1, 5) ? 1 : 0; CAST.reach(w.el.zeu, 'na', reachZ ? [112, -196] : [92, -150]);
     [0, 1, 2].forEach((i) => { const a = c.L(2) + 2.3 + i * 0.55, g = seg(t, c.L(2, 1) + 0.5 + i * 0.5, c.L(2, 1) + 1.1 + i * 0.5); F['ct' + i].op = seg(t, a, a + 0.35) * (1 - g); F['ct' + i].r = 60 * g; F['ct' + i].y += 30 * g; });
-    const k = eio(seg(t, c.B(3), c.B(3) + 0.5)); F.cz.u += 46 * k; F.ch.u -= 46 * k; if (reachZ) F.cz.op = 0;
+    const k = eio(seg(t, c.B(4), c.B(4) + 0.5)); CAST.nod(w.el.ath, t > c.L(3, 1) + 4.2 ? 9 : t > c.L(3) + 0.4 ? -5 : 0); F.cz.u += 46 * k; F.ch.u -= 46 * k; if (reachZ) F.cz.op = 0;
     if (t > c.L(1, 1) && t < c.L(1, 2)) CAST.nod(w.el.zeu, 4);
   },
 });
@@ -185,7 +223,7 @@ const PAN = 900, HIT = -900, arrow = () => gl('M-62 0 H48', 3.2) + fl('M46 -2 L6
 const fallingStar = () => put(WHO.harvestStar(), 0, 0, 1.15) + [[-20, -70], [14, -100], [-6, -140], [26, -60], [-34, -110], [6, -180]].map(([x, y], i) => '<circle class="' + (i % 2 ? 'red' : 'white') + '" cx="' + x + '" cy="' + y + '" r="' + (5 - i * 0.5) + '" style="stroke:var(--ground);stroke-width:1.2"/>').join('') + '<path class="red-line" stroke-width="4" d="M0 -44 V-250 M-16 -40 L-28 -190 M16 -40 L26 -200"/>';
 const blood = (id) => '<path class="red-line blood" stroke-width="5" d="M4 -132 C16 -118 24 -96 28 -74 C34 -54 36 -34 37 -14 M-2 -130 C-14 -108 -22 -88 -26 -70 C-32 -50 -38 -32 -42 -14" style="stroke:#A3201A" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
 board(7, {
-  orn: [-2400, 2400], places: [[300, 1e4, 'troy']], open: true,
+  orn: [-2400, 2300], places: [[300, 1e4, 'troy']], open: true,
   figs: () => [
     ...[1040, 1130, 1220, 600, 520, 420].map((u, i) => troySits('ts' + i, u)), ...[180, 100, -60, -180, -340, -460, -580].map((u, i) => rests('as' + i, u, { flip: i % 3 === 1 })), ...[1090, 560, 140, -120, -400, -520].map((u, i) => line('hp' + i, u, heapOf(i, u > 300), { s: 0.8, y: 706 })),
     ...[1000, 1180, 480, 60, -220, -300, -620, -700, -1130, -1210].map((u, i) => line('pl' + i, u, planted(), { s: 1 })),
@@ -197,9 +235,10 @@ board(7, {
     line('try', HIT + 260, scr(town(420, 160, { tower: [-90, 90, 240] })), { s: 0.42, y: 440 }), ...[-150, -80, -10, 60, 130, 200].map((x, i) => line('fr' + i, HIT + 260 + x * 0.8, V.flame('fl'), { s: 0.9, y: 384 + (i % 2) * 14 })),
     line('grv', HIT + 190, scr(grave()), { s: 0.8, y: 500 }), line('jmp', HIT + 190, scr(CAST.soldier(1, { stand: true, trojan: true, bare: true })), { s: 0.42, y: 430 }),
     ...[-120, -260, -420, 160, 420, 560].map((u, i) => (u > 300 ? troyMan : man)('up' + i, u)),
+    ...parisHall(3300),
   ],
   shots: (c) => [[0, PAN - 60, 1.75, 0, 480], [c.L(0), PAN - 60, 2.7, 0, 510], [c.L(0, 1), PAN - 60, 3.3, 0, 480], [c.L(1), PAN - 30, 2.4, 0, 510], [c.L(1, 1) + 1.0, PAN - 40, 3.4, 30, 480], [c.L(1, 1) + 5.8, PAN - 60, 4.6, 10, 500], [c.B(2) + 0.3, HIT + 190, 1.75, 0, 540, 2.3], [c.L(2), HIT + 190, 2.2, 0, 520], [c.L(2, 1), HIT + 40, 3.4, -30, 560], [c.L(2, 1) + 3.4, HIT, 3.6, 0, 650, 4],
-    [c.L(3), HIT - 90, 2.6, 0, 500], [c.L(4), HIT - 90, 3.6, -90, 440], [c.L(4) + 3.2, HIT, 2.0, 0, 520, 1.2], [c.L(4, 1), HIT - 90, 3.4, -80, 450], [c.L(4, 2), HIT, 2.1, 20, 510], [c.L(5), HIT - 60, 3.2, 40, 460], [c.B(6) - 0.4, 140, 1.75, 0, 540, 1.1]],
+    [c.L(3), HIT - 90, 2.6, 0, 500], [c.L(4), HIT - 90, 3.6, -90, 440], [c.L(4) + 3.2, HIT, 2.0, 0, 520, 1.2], [c.L(4, 1), HIT - 90, 3.4, -80, 450], [c.L(4, 2), HIT, 2.1, 20, 510], [c.L(5), HIT - 60, 3.2, 40, 460], [c.B(6) - 0.4, 140, 1.75, 0, 540, 1.1], [c.B(6, 1), 3300, 1.75, 0, 540], [c.B(6, 1) + 2.0, 3300, 3.0, -90, 500, 2.4]],
   anim(t, F, w, c) {
     const fell = seg(t, 0.2, 1.5); F.str.op = t < 1.8 ? 1 - seg(t, 1.5, 1.8) : 0; F.str.y = lerp(220, 660, fell ** 1.6); F.str.u += 60 * (1 - fell); const here = seg(t, 1.6, 2.2); F.ads.op = here * (t < c.L(1, 1) ? 1 : 0); F.adg.op = 0.55 * here * (t < c.L(1) + 1 ? 1 : 0); F.iad.op = F.ads.op;
     F.ads.r += 5 * seg(t, 2.4, 3.2); F.gft.op = fade(t, c.L(0, 2) + 0.3, c.L(1));
@@ -217,6 +256,7 @@ board(7, {
     F.grv.op = fade(t, c.L(4, 2) + 0.4, c.L(5)); F.jmp.op = F.grv.op * seg(t, c.L(4, 2) + 1.6, c.L(4, 2) + 2); F.jmp.y -= 46 * Math.abs(Math.sin(t * 4.4));
     const end = t > c.B(6) - 0.4; for (let i = 0; i < 6; i++) F['up' + i].op = end && t > c.B(6) + 0.1 * i ? 1 : 0; for (let i = 0; i < 10; i++) { const p = seg(t, c.B(6) + 0.08 * i, c.B(6) + 0.08 * i + 0.3); F['pl' + i].y -= 130 * p; F['pl' + i].op = 1 - seg(p, 0.6, 1); }
     ['ts3', 'ts4', 'as0', 'as2', 'as3', 'as4'].forEach((k, i) => { if (end && t > c.B(6) + 0.1 * i) F[k].op = 0; });
+    asleep(t, F, w); const heard = eio(seg(t, c.B(6, 1) + 2.4, c.B(6, 1) + 3.4)); CAST.nod(w.el.hls, 6 * (1 - heard), CAST.round(1 - 2 * heard));
   },
 });
 
@@ -225,27 +265,37 @@ const poplar = () => fl('M-9 0 C-7 -120 -6 -220 -4 -300 H4 C6 -220 7 -120 9 0 Z'
 const sheep = () => fl('M-40 -24 C-46 -52 -20 -62 0 -58 C22 -64 42 -52 38 -28 C34 -16 -34 -14 -40 -24 Z', 'white') + fl('M34 -52 C48 -58 60 -46 56 -36 L42 -32 Z') + gl('M-28 -20 V0 M-16 -18 V0 M16 -18 V0 M28 -20 V0', 5) + gl('M-24 -38 q6 -8 12 0 q6 -8 12 0 M0 -44 q6 -8 12 0', 1.6);
 const babe = () => fl('M-34 0 C-40 -20 -20 -26 4 -24 C20 -24 24 -4 14 0 Z', 'white') + gl('M-24 -2 L-16 -22 M-10 0 L-2 -23', 2) + fl('M18 -24 a12 12 0 1 1 -1 1 Z', 'white') + gl('M24 -14 q4 -3 7 0', 1.4);
 const POP = 3600, RIV = 2700;
+const SHIPS = -1750, CITY = 760;
 board(8, {
-  orn: [-1500, 5200], places: [[0, 1150, 'troy']], open: true,
+  orn: [-2600, 5200], places: [[0, 1420, 'troy']], open: true,
   figs: () => [
+    line('apo', CITY + 190, CAST.apollo(), { s: 1.18, y: 700, flip: true, who: 'APOLLO' }), above('iao', CITY + 340, 420, 'АПОЛЛО', 'APOLLO'), ...CAST.troy('w', CITY, 1420, { h: 150 }),
     ...[-360, -300, -240, -180].map((u, i) => line('a' + i, u, CAST.soldier(i, { stand: true, level: true }), { s: CAST.tall(i), man: true })), ...[210, 280, 350, 420].map((u, i) => line('t' + i, u, CAST.soldier(i, { stand: true, level: true, trojan: true }), { s: CAST.tall(i), man: true, flip: true })),
     line('mt', 1760, hills(), { s: 1.15 }), line('m2', 2340, hills(), { s: 0.7, flip: true }), line('slp', 1620, fl('M-20 0 L-20 -150 C120 -140 420 -40 720 0 Z')), line('wom', 1900, CAST.briseis(), { s: 0.86, y: 640 }), line('fa', 1790, CAST.peleus(), { s: 0.86, y: 620 }), line('mo', 1710, CAST.helen({ no: ['held', 'fa'] }), { s: 0.78, y: 604 }), ...[2010, 2090, 2170, 2060].map((u, i) => line('s' + i, u, sheep(), { s: 0.9, y: 672 + (i % 2) * 22 })),
-    line('riv', 0, '<path class="sea" d="M0 0"/>', { raw: true }), line('bab', RIV - 60, babe(), { s: 1.5, y: 690 }), line('mum', RIV - 150, scr(CAST.briseis()), { s: 0.01 }),
-    line('boy', 130, CAST.pandarus({ bow: false, i: 2 }).replace('</g>', '</g>'), { flip: true, s: 1.06 }), line('bs', 98, WHO.trojanDisc(4), { s: 1.06, y: 520 }), line('aja', -330, CAST.ajax(), {}), label('iaj', -432, 470, 'ИХ АЯКС'), line('spr', -190, throwing(), { s: 1.1, y: 520 }),
+    line('riv', 0, '<path class="sea" d="M0 0"/>', { raw: true }), line('bab', RIV - 60, babe(), { s: 1.5, y: 690 }),
+    line('boy', 130, CAST.pandarus({ bow: false, i: 2 }), { flip: true, s: 1.06 }), line('bs', 98, WHO.trojanDisc(4), { s: 1.06, y: 520 }), above('ib', 140, 368, 'СИМОИСИЙ'), line('aja', -330, CAST.ajax(), {}), label('iaj', -432, 470, 'ИХ АЯКС'), line('spr', -190, throwing(), { s: 1.1, y: 520 }),
     line('pop', POP, poplar(), { s: 1 }), line('axe', POP - 120, CAST.soldier(3, { stand: true, bare: true, spear: false }), { s: 0.98 }), line('whl', POP + 260, '<g transform="translate(0 -58)"><circle class="glaze-line" stroke-width="10" r="52"/><path class="glaze-line" stroke-width="6" d="M-52 0 H52 M0 -52 V52"/></g>', { s: 1 }),
     ...[POP - 120, POP + 1010].map((u, i) => line('da' + i, u, CAST.fallen(i), { s: 0.94, y: 706 - i * 6 })), ...[POP + 545, POP + 780].map((u, i) => line('dt' + i, u, CAST.fallen(i + 3), { s: 0.94, y: 706 - i * 6, flip: true })),
+    // the whole battle, from the city to the ships, and the one who sits with his back to it
+    ...[-60, -330, -640, -930].map((u, i) => line('ba' + i, u, CAST.soldier(i + 1, { stand: true, level: true }), { s: CAST.tall(i + 1), man: true })), ...[120, -150, -460, -750].map((u, i) => line('bt' + i, u, CAST.soldier(i + 2, { stand: true, level: true, trojan: true }), { s: CAST.tall(i + 2), man: true, flip: true })), ...[-230, -545, -840].map((u, i) => line('bd' + i, u, CAST.fallen(i + 2), { s: 0.9, y: 712 })),
+    ...[-420, -130, 170].map((d, i) => line('sh' + i, SHIPS + d, BODY.beached({ rail: [i, i + 3] }), { s: 0.62, y: 640 - (i % 2) * 8 })), line('sea', 0, '<path class="sea" d="M0 0"/>', { raw: true }), line('ach', SHIPS + 330, sat(CAST.achilles()), { flip: true }), label('iac', SHIPS + 430, 500, 'АХИЛЛЭС'),
   ],
-  shots: (c) => [[0, 0, 1.75, 0, 540], [2.6, 1860, 1.75, 0, 540, 2.2], [c.L(0) + 1.4, 1960, 2.2, -20, 530, 1.6], [c.L(0) + 7.6, RIV, 2.2, 0, 580, 2.4], [c.L(0, 1), RIV, 3.6, -40, 640, 1.2], [c.B(1) + 0.4, 30, 1.85, 0, 520, 2.8], [c.L(1), 120, 3.2, 20, 470, 1.2], [c.L(1, 1) - 0.6, -40, 1.85, 0, 540, 0.9], [c.L(1, 1) + 4.4, POP - 20, 1.75, 0, 540], [c.L(1, 1) + 10.6, POP + 100, 1.9, 0, 560, 2.0], [c.B(2), POP + 240, 1.6, 0, 560, 2.6]],
+  shots: (c) => [[0, 0, 1.75, 0, 540], [1.7, 1860, 1.75, 0, 540, 1.7], [c.L(0) + 1.4, 1960, 2.2, -20, 530, 1.6], [c.L(0) + 7.0, RIV, 2.2, 0, 580, 2.4], [c.L(0, 1), RIV, 3.6, -40, 640, 1.2], [c.B(1) + 0.3, 30, 1.85, 0, 520, 2.4], [c.L(1), 120, 3.2, 20, 450, 1.2], [c.L(1, 1) - 0.6, -40, 1.85, 0, 540, 0.9], [c.L(1, 1) + 4.4, POP - 20, 1.75, 0, 540], [c.L(1, 1) + 11.5, POP + 100, 1.9, 0, 560, 2.0], [c.B(2), POP + 190, 2.4, 0, 610],
+    [c.B(2, 2), 420, 1.6, 0, 540], [c.B(2, 2) + 2.4, CITY + 60, 2.3, 60, 500, 1.8], [c.L(2, 1), CITY - 40, 1.9, 0, 520], [c.L(2, 2), CITY + 60, 3.2, 130, 430], [c.B(3), 300, 1.7, 0, 540], [c.B(3) + 0.4, SHIPS + 120, 1.7, 0, 540, c.B(3, 1) - c.B(3) - 0.4], [c.B(3, 1) + 0.4, SHIPS + 250, 2.6, 60, 560, 1.8], [c.B(3, 2), POP + 240, 1.6, 0, 560]],
   anim(t, F, w, c) {
-    const run = 1 - seg(t, 0, 1.1) ** 1.4, clash = t - 1.1; for (let i = 0; i < 4; i++) { F['a' + i].u -= 260 * run - 24; F['t' + i].u += 260 * run - 24; if (run > 0) { walk(w, F, 'a' + i, 1, t * 11 + i); walk(w, F, 't' + i, 1, t * 11 + i); } if (t > 6) F['a' + i].op = 0; }
-    w.shake = clash > 0 ? Math.exp(-clash * 3) : 0; F.pop.op = 1; const later = t > 6 ? 1 : 0; F.boy.op = F.bs.op = F.aja.op = F.iaj.op = F.spr.op = later; if (later) [0, 1, 2, 3].forEach((i) => { F['t' + i].u = 210 + 80 * i + 40; });
-    const w0 = 34 * Math.max(0, t - 2.4) / 3, slope = (u) => 710 - 144 * clamp(1 - (u - 1640) / 640) ** 1.25;      // down from the mountain, on foot
+    const run = 1 - seg(t, 0, 0.9) ** 1.4, clash = t - 0.9; for (let i = 0; i < 4; i++) { F['a' + i].u -= 260 * run - 24; F['t' + i].u += 260 * run - 24; if (run > 0) { walk(w, F, 'a' + i, 1, t * 11 + i); walk(w, F, 't' + i, 1, t * 11 + i); } if (t > 6) F['a' + i].op = 0; }
+    const all = t > c.B(2, 2) ? 1 : 0, later = t > 6 && !all ? 1 : 0; w.shake = clash > 0 ? Math.exp(-clash * 3) + 0.25 * bump(t, c.B(2, 2), c.B(2, 2) + 0.8) : 0; F.pop.op = 1; F.boy.op = F.bs.op = F.ib.op = F.aja.op = F.iaj.op = F.spr.op = later; if (later) [0, 1, 2, 3].forEach((i) => { F['t' + i].u = 210 + 80 * i + 40; });
+    const w0 = 34 * Math.max(0, t - 1.6) / 3, slope = (u) => 710 - 144 * clamp(1 - (u - 1640) / 640) ** 1.25;      // down from the mountain, on foot
     ['wom', 'fa', 'mo'].forEach((k, i) => { F[k].u += w0; F[k].y = slope(F[k].u) - 4 * Math.abs(Math.sin(t * 4 + i)); }); [0, 1, 2, 3].forEach((i) => { F['s' + i].u += w0 * 1.2; F['s' + i].y = slope(F['s' + i].u) + 2 + (i % 2) * 8 - 3 * Math.abs(Math.sin(t * 6 + i)); });
-    w.el.riv.firstChild.setAttribute('d', [700, 684, 668].map((y, i) => V.sea(-24 * t + 20 * i, y, w.rot, RIV + 20 + 30 * i, POP - 270)).join(' ')); F.bab.op = seg(t, c.L(0) + 8.4, c.L(0) + 9.6); F.mum.op = 0;
+    w.el.riv.firstChild.setAttribute('d', [700, 684, 668].map((y, i) => V.sea(-24 * t + 20 * i, y, w.rot, RIV + 20 + 30 * i, POP - 270)).join(' ')); F.bab.op = seg(t, c.L(0) + 7.6, c.L(0) + 8.8);
     // the spear, and he falls as the tree falls: the cut comes at the same angle
-    const h = c.L(1, 1) + 1.9, th = seg(t, h - 0.4, h); F.spr.u = lerp(-190, 40, th); F.spr.op = later * (t > c.L(1, 1) - 0.4 ? 1 : 0); const fall = seg(t, h + 0.2, h + 2.9); F.boy.r = 46 * fall ** 1.6; F.spr.r = 0; F.spr.u += 10 * fall; F.bs.op = later * (t < h ? 1 : 0); if (t > h) F.spr.u = 40 + 40 * fall;
-    const cut = c.L(1, 1) + 4.4, chop = c.L(1, 1) + 9.6; F.axe.op = t > cut && t < c.B(2) ? seg(t, chop - 2.4, chop - 1.6) * (1 - seg(t, chop + 3, chop + 4)) : 0; F.axe.r = 8 * Math.sin(t * 6) * (t < chop ? 1 : 0); F.pop.r = 90 * seg(t, chop, chop + 1.3) ** 2; F.pop.y = 704 - 8 * seg(t, chop, chop + 1.3); F.whl.op = fade(t, chop + 1.6, c.B(2) + 0.6);
-    ['da0', 'da1', 'dt0', 'dt1'].forEach((k, i) => { F[k].op = seg(t, c.B(2) + 0.2 + i * 0.3, c.B(2) + 1.0 + i * 0.3); });
+    const h = c.L(1, 1) + 1.9, th = seg(t, h - 0.4, h); F.spr.u = lerp(-190, 40, th); F.spr.op = later * (t > c.L(1, 1) - 0.4 ? 1 : 0); const fall = seg(t, h + 0.2, h + 2.9); F.boy.r = 46 * fall ** 1.6; F.ib.op *= 1 - seg(t, h, h + 0.8); F.spr.r = 0; F.spr.u += 10 * fall; F.bs.op = later * (t < h ? 1 : 0); if (t > h) F.spr.u = 40 + 40 * fall;
+    const cut = c.L(1, 1) + 4.4, chop = c.L(1, 1) + 11.4; F.axe.op = t > cut && t < c.B(2) ? seg(t, chop - 2.4, chop - 1.6) * (1 - seg(t, chop + 3.4, chop + 4.4)) : 0; F.axe.r = 8 * Math.sin(t * 6) * (t < chop ? 1 : 0); F.pop.r = 90 * seg(t, chop, chop + 1.3) ** 2; F.pop.y = 704 - 8 * seg(t, chop, chop + 1.3); F.whl.op = fade(t, chop + 1.9, c.B(2) - 0.2);
+    // then the noise again: Troy's men go backwards, and he calls to them from the city
+    [0, 1, 2, 3].forEach((i) => { const b = 'ba' + i, tr = 'bt' + i, q = t - c.B(2, 2); F[b].op = F[tr].op = all; if (i < 3) F['bd' + i].op = all; if (all) { const back = i ? 0 : 9 * Math.min(q, 8); F[b].u += back + 7 * Math.sin(t * 5 + i); F[tr].u += back - 7 * Math.sin(t * 5 + i); F['t' + i].u = 300 + 75 * i + (t < c.L(2) + 1 ? 14 * Math.min(q, 6) : 84); if (t < c.L(2) + 1) walk(w, F, 't' + i, -1, t * 7 + i); } });
+    const up = eio(seg(t, c.B(2, 2) + 1.4, c.B(2, 2) + 3.0)); F.apo.op = up; F.apo.y += 150 * (1 - up); F.iao.op = all * seg(t, c.L(2) - 0.8, c.L(2) - 0.2); if (t > c.L(2)) CAST.reach(w.el.apo, 'na', [64, -232]);
+    F.ach.op = all; F.ach.r = 0.5 * Math.sin(t * 0.9); CAST.nod(w.el.ach, 14); F.iac.op = all * seg(t, c.B(3, 1) - 0.6, c.B(3, 1) + 0.4); w.el.sea.firstChild.setAttribute('d', [672, 654].map((y, i) => V.sea(-20 * t + 24 * i, y, w.rot, SHIPS - 900, SHIPS - 560)).join(' '));
+    ['da0', 'da1', 'dt0', 'dt1'].forEach((k) => { F[k].op = t > c.B(3) ? 1 : 0; });
   },
 });
 
@@ -321,8 +371,9 @@ const EDGE = [1120, WEB.y + WEB.h];                                        // wh
 // Helen from behind, standing: a light veil, one arm up to the cloth. Feet at 0, 180 high. The arm is drawn apart, so that it can move
 const helenBack = () => P('M-15 -164 C-18 -186 18 -186 15 -164 C22 -140 26 -110 24 -84 L-24 -84 C-26 -110 -22 -140 -15 -164 Z', '#d8d0c2') + P('M-23 -142 C-10 -150 10 -150 23 -142 L19 -90 L29 0 L-29 0 L-19 -90 Z', '#c8bfb0') + LN('M-13 -160 C-20 -120 -21 -90 -19 -50 M13 -160 C20 -120 21 -90 19 -50', 1.6, '#aaa192');
 const hand = () => P('M-60 14 C-40 -4 -16 -12 6 -12 L30 -10 C36 -9 36 -3 30 -2 L12 0 L34 3 C40 4 39 11 33 11 L12 10 L28 14 C33 16 31 22 26 21 L4 20 C-14 24 -34 34 -52 44 Z', '#d9cdbb') + P('M-60 14 L-52 44 L-330 190 L-360 120 Z', '#c8bfb0');
+const shuttle = () => '<g class="shu"><path d="M-46 0 C-24 -10 24 -10 46 0 C24 10 -24 10 -46 0 Z" fill="#8d7a5e"/><path d="M-20 0 H20" stroke="#a33a5e" stroke-width="7"/></g>';
 grey(1, {
-  svg: () => loomRoom('#6f7378', '#5b5a57', '#cfd5d8') + webAndThreads() + '<g class="shu"><path d="M-46 0 C-24 -10 24 -10 46 0 C24 10 -24 10 -46 0 Z" fill="#8d7a5e"/><path d="M-20 0 H20" stroke="#a33a5e" stroke-width="7"/></g><path class="new" d="M0 0" stroke="#7a2f55" stroke-width="3"/><g class="hel">' + helenBack() + '</g><path class="lim" d="M0 0" fill="none" stroke="#d9cdbb" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><g class="hnd">' + hand() + '</g>',
+  svg: () => loomRoom('#6f7378', '#5b5a57', '#cfd5d8') + webAndThreads() + shuttle() + '<path class="new" d="M0 0" stroke="#7a2f55" stroke-width="3"/><g class="hel">' + helenBack() + '</g><path class="lim" d="M0 0" fill="none" stroke="#d9cdbb" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><g class="hnd">' + hand() + '</g>',
   // threads, very close; a long way over the men, from the camp's side to the dead one in the middle; the hand; then the room, and her name
   cam: (c) => [[0, EDGE[0] - 40, EDGE[1] + 6, 6.2], [2.3, 520, 560, 3.3], [2.31, 960, 520, 3.3, 5.0], [c.L(0) + 0.2, EDGE[0] - 60, EDGE[1] - 20, 3.0, 2.4], [c.L(0) + 4.4, 960, 560, 1.0], [c.L(0) + 9.4, 820, 330, 2.3], [c.L(0) + 9.41, 1180, 330, 2.3, 4.4], [c.L(0) + 14, 1010, 600, 1.45], [c.L(1) - 0.2, 1040, 610, 1.9], [c.B(2), EDGE[0] - 20, EDGE[1] + 14, 3.7]],
   anim(t, q, c) {
@@ -334,39 +385,13 @@ grey(1, {
   },
 });
 grey(10, {
-  svg: () => loomRoom('#5d4c42', '#3f342e', '#e8a262') + webAndThreads() + P('M110 130 L1500 610 L1500 830 L420 830 L110 470 Z', '#f0a45c', 0.2) + '<rect class="blk" x="-2000" y="-1500" width="6000" height="4400" fill="#0b0807" opacity="0"/>',
-  // three pictures and no movement but the light: the room without her, the men, the threads where today will go
-  cam: (c) => [[0, 960, 560, 1.0], [5.2, 1010, 430, 2.2], [c.B(0, 1) + 0.4, EDGE[0], EDGE[1] + 50, 3.0]],
-  anim(t, q, c) { q('blk').style.opacity = lerp(0, 0.35, seg(t, 0, c.B(0, 2))) + 0.65 * eio(seg(t, c.end - 3.0, c.end - 1.2)); },
-});
-
-// ---------------------------------------------------------------- 5. The old woman
-// Three places in one flat world: the top of the wall (0), the neck (4000), the bedroom (8000).
-const veil = (f, k = 1) => P('M-46 -330 C-52 -400 52 -400 46 -330 C60 -296 120 -270 134 -180 L150 40 L-150 40 L-134 -180 C-120 -270 -60 -296 -46 -330 Z', f) + LN('M-34 -350 C-50 -280 -84 -200 -92 0 M30 -350 C48 -280 70 -200 84 0', 3 * k, '#0002');
-const crone = () => P('M-40 -330 C-44 -396 46 -396 44 -326 C70 -300 104 -260 108 -170 L120 40 L-116 40 L-104 -180 C-96 -260 -66 -300 -40 -330 Z', '#54565a') + '<g class="tug">' + LN('M-70 -200 L-150 -150 L-226 -164', 34, '#54565a') + P('M-250 -178 C-236 -190 -214 -186 -208 -168 L-214 -146 L-246 -148 Z', '#b8aea0') + '<circle cx="-252" cy="-150" r="20" fill="#e6e0d4"/><path d="M-252 -130 C-248 -80 -264 -40 -250 10" stroke="#e6e0d4" stroke-width="3" fill="none"/></g>';
-grey(5, {
-  svg: () => '<defs><radialGradient id="lit"><stop offset="0" stop-color="#fff6e2" stop-opacity="0.95"/><stop offset="1" stop-color="#fff6e2" stop-opacity="0"/></radialGradient></defs>' +
-    // the wall top, looking out over the plain: two armies like two lines of dust, and the ships
-    '<rect x="-1500" y="-1500" width="5000" height="2020" fill="#a9b0b5"/><rect x="-1500" y="430" width="5000" height="70" fill="' + G.sea + '"/><rect x="-1500" y="490" width="5000" height="900" fill="#99958a"/>' + LN('M300 560 H1500', 7, '#6b675f') + LN('M240 596 H1600', 7, '#7b766c') + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => P('M' + (260 + i * 190) + ' 494 q50 -6 100 0 l10 -26 l-16 12 h-80 z', G.far)).join('') +
-    P('M-1500 760 H3500 V1700 H-1500 Z', '#77716a') + Array.from({ length: 14 }, (_, i) => P('M' + (-1200 + i * 330) + ' 760 v-120 h190 v120 z', '#77716a')).join('') + LN('M-1500 762 H3500', 4, '#5f5a54') +
-    '<g class="v0">' + veil('#6a6d73') + '</g><g class="v1">' + veil('#5b5f66') + '</g><g class="hel">' + veil('#d8d0c2') + '<path class="hem" d="" fill="#d8d0c2"/></g><g class="cr">' + crone() + '</g><g class="v2">' + veil('#4a4d53') + '</g><g class="v3">' + veil('#3f4247') + '</g><g class="lk">' + LN('M0 0 C40 -6 80 -26 120 -20 M4 14 C44 10 84 -8 128 2', 3, '#e9e2d5') + '</g>' +
-    // the neck: her veil has slipped, the hand with the wool below it, and a light that has no source
-    '<rect x="3000" y="-600" width="2400" height="2400" fill="#33363a"/>' + P('M3560 1200 C3540 760 3600 470 3760 360 C3860 280 4090 270 4170 380 C4230 470 4214 560 4180 610 L4120 660 C4116 760 4180 850 4330 900 C4420 930 4470 1060 4480 1200 Z', '#4d5055') +
-    P('M3860 620 C3900 560 4080 540 4128 620 C4118 760 4160 840 4260 900 L3800 1010 C3850 900 3872 760 3860 620 Z', '#ead9c0') + '<ellipse class="glow" cx="4000" cy="770" rx="330" ry="330" fill="url(#lit)"/>' + P('M3540 1200 L3690 950 C3860 1030 4130 980 4296 888 C4420 930 4470 1060 4480 1200 Z', '#4d5055') + LN('M3930 660 C3936 760 3960 850 4010 920', 3, '#c9b496') + P('M4130 470 C4190 480 4220 520 4214 560 L4180 610 L4120 640 C4080 600 4090 500 4130 470 Z', '#8f867a') + '<path d="M4146 520 q18 6 34 2 M4142 548 q20 8 40 2 M4150 580 q14 6 24 0" stroke="#6d655b" stroke-width="4" fill="none"/>' +
-    // the bedroom, from the bed: her back, a door with the day in it, and one clean sandal
-    '<rect x="7000" y="-600" width="2400" height="1500" fill="#5c5650"/><rect x="7000" y="830" width="2400" height="900" fill="#46403b"/>' + P('M8230 830 V280 H8500 V830 Z', '#d8d2c4') + '<path class="door" d="" fill="#3b342e"/>' + P('M7000 1080 C7300 990 7700 960 8000 970 C8300 980 8700 1000 9400 1040 V1700 H7000 Z', '#8d8272') + '<g class="sit">' + P('M-86 0 C-96 -80 -70 -150 -62 -190 C-50 -236 50 -236 62 -190 C70 -150 96 -80 86 0 Z', '#c8bfb0') + P('M-34 -236 C-42 -306 42 -306 34 -236 C52 -180 58 -130 50 -70 L-50 -70 C-58 -130 -52 -180 -34 -236 Z', '#d8d0c2') + '</g>' +
-    '<g class="san">' + P('M-196 40 C-194 20 -160 12 -124 6 C-72 -6 -34 -44 -6 -100 L96 -112 L100 30 C94 50 60 52 30 48 L-160 56 C-184 56 -198 52 -196 40 Z', '#a98a6c') + LN('M-200 64 L104 58', 13, '#efe3cc') + LN('M-120 8 L-104 56 M-56 -22 L-20 52 M-20 52 L40 -104 M-10 -70 L98 -78', 9, '#efe3cc') + '</g>',
-  // the wall from behind her; the neck, and we stay on it; the women talk without a sound; she goes; the room
-  cam: (c) => [[0, 960, 610, 1.9], [0.01, 960, 610, 1.15, 2.4], [c.L(0, 1), 1090, 700, 1.75], [c.L(0, 2), 960, 640, 1.3], [c.L(0, 3), 1170, 730, 2.3], [c.B(1), 1010, 640, 1.9], [c.B(1) + 1.5, 4010, 660, 1.15], [c.L(1, 1), 4010, 740, 1.9, 7], [c.B(2), 960, 640, 1.05], [c.L(2), 4060, 640, 1.5], [c.L(2, 1), 4010, 760, 2.2, 3.5], [c.L(3) - 0.3, 960, 640, 1.05],
-    [c.B(4), 8060, 700, 1.0], [c.L(4, 3), 8020, 740, 1.45, 8], [c.L(5) - 0.3, 8060, 700, 1.0]],
+  svg: () => loomRoom('#5d4c42', '#3f342e', '#e8a262') + webAndThreads() + '<path class="new" d="M0 0" stroke="#7a2f55" stroke-width="3"/>' + shuttle() + '<g class="hnd">' + hand() + '</g>' + P('M110 130 L1500 610 L1500 830 L420 830 L110 470 Z', '#f0a45c', 0.2) + '<rect class="blk" x="-2000" y="-1500" width="6000" height="4400" fill="#0b0807" opacity="0"/>',
+  // no movement but the light: the room without her, the men, the threads where today will go. Then the hand of scene 1, and one thread goes through
+  cam: (c) => [[0, 960, 560, 1.0], [5.2, 1010, 430, 2.2], [c.B(0, 1) + 0.4, EDGE[0], EDGE[1] + 50, 3.0], [c.B(0, 2), EDGE[0] - 20, EDGE[1] + 14, 3.7]],
   anim(t, q, c) {
-    const wind = 1 - seg(t, c.B(2), c.B(2) + 0.25) * (1 - seg(t, c.L(3) - 0.4, c.L(3))), chat = Math.sin(t * 5), go = eio(seg(t, c.L(3) + 1.6, c.L(3) + 5.6)), tug = bump(t, 1.2, 2.2) + bump(t, c.L(0, 1), c.L(0, 1) + 0.9) + bump(t, c.L(0, 3), c.L(0, 3) + 0.9), turn = eio(seg(t, c.B(1), c.B(1) + 1.2));
-    const sway = (k) => wind * 1.6 * Math.sin(t * 1.7 + k);
-    at(q('v0'), 380, 1000, 0.86, 1, sway(0) + 0.8 * chat); at(q('v1'), 1640, 1000, 0.86, 1, sway(1) - 0.8 * chat); at(q('v2'), 90, 1210, 1.35, 1, sway(2) + 1.2 * Math.sin(t * 4.1)); at(q('v3'), 1870, 1230, 1.4, 1, sway(3) + 1.2 * Math.sin(t * 3.3 + 1));
-    at(q('hel'), lerp(880, 1500, go) - 10 * tug + 10 * turn, lerp(1010, 1080, go) + (go > 0 && go < 1 ? 6 * Math.sin(t * 7) : 0), 0.92, 1 - seg(go, 0.86, 1), sway(4) + 3 * turn);
-    at(q('cr'), lerp(1210, 1830, go), lerp(1050, 1110, go), 0.86, 1 - seg(go, 0.86, 1), 2 * tug); setT(q('tug'), 'translate(' + (16 * tug).toFixed(1) + ' 0)'); at(q('lk'), lerp(905, 1525, go), lerp(690, 750, go), 1, wind * (1 - go), 5 * Math.sin(t * 2.6));
-    q('glow').style.opacity = 0.55 + 0.35 * seg(t, c.L(1), c.L(1) + 6) + 0.1 * Math.sin(t * 0.8);
-    at(q('sit'), 7960, 1035, 1.5, 1, 0.5 * Math.sin(t * 0.9)); at(q('san'), 8800, 900, 1.25);
-    const shut = eio(seg(t, c.B(6), c.B(6) + 1.1)); q('door').setAttribute('d', 'M8500 830 V280 L' + (8500 - 270 * shut) + ' ' + (280 - 26 * (1 - shut)) + ' V' + (830 + 40 * (1 - shut)) + ' Z');
+    const a = c.B(0, 2), come = eio(seg(t, a + 0.2, a + 1.3)), push = eio(seg(t, a + 1.4, a + 2.9)), x = lerp(120, -200, push);
+    at(q('shu'), EDGE[0] + lerp(420, 120, come) + (push > 0 ? x - 120 : 0), EDGE[1] + 12, 1, t > a ? 1 : 0); q('new').setAttribute('d', push > 0 ? 'M' + (EDGE[0] + 380) + ' ' + (EDGE[1] + 2) + ' H' + (EDGE[0] + x) : 'M0 0');
+    q('hnd').style.opacity = t > a ? 1 : 0; setT(q('hnd'), 'translate(' + (EDGE[0] + lerp(480, 178, come) - 90 * push).toFixed(1) + ' ' + (EDGE[1] + lerp(150, 14, come)).toFixed(1) + ') scale(-0.62 0.62)');
+    q('blk').style.opacity = lerp(0, 0.3, seg(t, 0, a)) + 0.7 * eio(seg(t, a + 3.0, c.end - 0.9));
   },
 });
