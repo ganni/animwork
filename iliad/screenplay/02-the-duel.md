@@ -1,8 +1,8 @@
 # Episode 2: The duel and the broken truce
 
-Books 3 to 5. Target 12:50, of which 0:55 in 3D.
+Books 3 to 5. Target 13:10, of which 0:55 in 3D.
 
-**On screen:** ХЭЛЭН Helen · ПАРИС Paris · МЭНЭЛАЙ Menelaus · ХЭКТОР Hector · ИРИС Iris · ПРИАМ Priam · ОДИССЭЙ Odysseus · ИХ АЯКС Ajax · АГАМЭМНОН Agamemnon · АФРОДИТА Aphrodite · ЗЕВС Zeus · ХЭРА Hera · АФИНА Athena · ПАНДАР Pandarus · ДИОМЭД Diomedes · ЭНЭЙ Aeneas · АПОЛЛО Apollo
+**On screen:** ХЭЛЭН Helen · ПАРИС Paris · МЭНЭЛАЙ Menelaus · ХЭКТОР Hector · ИРИС Iris · ПРИАМ Priam · ОДИССЭЙ Odysseus · ИХ АЯКС Ajax · АГАМЭМНОН Agamemnon · АФРОДИТА Aphrodite · ЗЕВС Zeus · ХЭРА Hera · АФИНА Athena · ПАНДАР Pandarus · СИМОИСИЙ Simoisius · ДИОМЭД Diomedes · ЭНЭЙ Aeneas · АПОЛЛО Apollo
 
 **This is Helen's episode.** It begins and ends at her loom. Everyone in it fights over her, and the goddess who runs her life gets hurt. It leaves the vase only for her loom.
 
@@ -32,7 +32,7 @@ VASE · Il. 3.1-120 · 1:30
 **NARRATOR**
 > The Trojans come on screaming, like cranes when they fly from the winter. The Achaeans come without a sound. And out in front walks Paris, in a leopard skin, calling for the best man they have.
 >
-> He gets Menelaus, the husband. And Paris jumps back into the crowd, like a man who has nearly stepped on a snake.
+> He gets Menelaus, the husband. And Paris jumps back into the crowd, like a man who has nearly stepped on a snake. His brother Hector sees it.
 
 **AS HECTOR**
 > Beautiful Paris. I wish you had never been born. You were brave enough to sail across the sea and carry off a soldier's wife, and you can't wait here and find out what sort of man he is? If we weren't cowards ourselves, we would have put you under a heap of stones.
@@ -67,7 +67,7 @@ The top of the wall. Old men sit along it in a row, like cicadas on a branch.
 > Come here, dear child, and sit by me. I don't blame you for any of this. I blame the gods. Now tell me, who is that one, who looks so much like a king?
 
 **AS HELEN**
-> That is Agamemnon. He was my brother-in-law, shameless as I am, if any of that was ever real. I wish I had died before I followed your son here, and left my little girl.
+> That is Agamemnon. He was my brother-in-law, before I lost all shame, if any of that was ever real. I wish I had died before I followed your son here, and left my little girl.
 
 Her arm moves along the line, and the names brighten where she points: ОДИССЭЙ, ИХ АЯКС.
 
@@ -151,12 +151,12 @@ Her face stays where it is. The lamp goes out, and the picture with it.
 
 ## 6. The price
 
-VASE · Il. 4.1-72 · 0:50
+VASE · Il. 4.1-72 · 1:05
 
-Card: **ХАЙЛААН IV**, *Пандарын сум*. Then up, to a gold floor and the gods with their cups.
+Card: **ХАЙЛААН IV**, *Пандарын сум*. Then up, to a gold floor and the gods with their cups. Athena sits beside Hera, and says nothing.
 
 **NARRATOR**
-> Menelaus has won. By the oath, she goes home, and Troy goes on standing. And Hera can't keep it in.
+> Menelaus has won. By the oath, Helen should go home now, and Troy should be left standing. And Hera can't keep her anger in.
 
 **AS ZEUS**
 > What did they ever do to you, Priam and his children? I think you would like to go in there and eat them raw. Very well. But of all the cities under the sun, that is the one I have loved best. One day I will want to destroy one that you love. Don't get in my way.
@@ -164,13 +164,16 @@ Card: **ХАЙЛААН IV**, *Пандарын сум*. Then up, to a gold floor
 **AS HERA**
 > I have three that I love best: Argos, Sparta and Mycenae. Destroy them whenever you feel like it. I won't say a word.
 
+**AS ZEUS**
+> Athena. Go down there, and see to it that the Trojans are the first to break the oath.
+
 Two cups touch. Far below, very small, men are lying on the grass beside their armour.
 
 ---
 
 ## 7. The arrow
 
-VASE · Il. 4.73-222 · 1:30
+VASE · Il. 4.73-222 · 1:35
 
 A star falls, spitting sparks. Where it lands, a Trojan soldier is sitting who wasn't there before. He leans over to an archer.
 
@@ -195,6 +198,8 @@ One note. The arrow goes round the vase, and we go with it, over all the men on 
 
 All round the vase, the spears are pulled out of the ground.
 
+The sound carries over into Paris' hall. He is asleep. Helen sits on the edge of the bed with her back to him, as we left her, and she turns her head towards it. Nobody speaks. `[staging: the whole picture. Homer leaves her in 3.448]`
+
 ---
 
 ## 8. The boy from the river
@@ -204,9 +209,9 @@ VASE · Il. 4.422-489, 4.507-513, 4.536-544 · 1:20
 The lines meet, with one sound, like two rivers in flood falling into the same ravine. Then the vase turns away from it, up a mountain path, where a young woman is walking down behind some sheep.
 
 **NARRATOR**
-> There was a woman who went up the mountain with her mother and father, to see to the flocks, and on the way down her child was born, on the bank of the river Simois. So they named him after the river.
+> There was a Trojan woman who went up the mountain with her mother and father, to see to the flocks, and on the way down her child was born, on the bank of the river Simois. So they named him Simoisius, after the river.
 
-The path brings us back down to the battle. He is standing in the front row.
+The path brings us back down to the battle. He is standing in the front row, with his name painted over him.
 
 **NARRATOR**
 > He never married, and he never had time to pay his parents back for bringing him up. Ajax's spear takes him in the chest, and he goes down in the dust like a poplar that has grown up smooth and straight in a wet meadow, with its branches all at the top, and a man cuts it down to make a wheel, and leaves it to dry beside the river.
@@ -233,7 +238,7 @@ VASE · Il. 5.1-430 · 1:50
 Card: **ХАЙЛААН V**, *Диомэд Афродитаг шархдуулав*. A young warrior with his star on his shield: the bright one of harvest time, which Homer compares him to here (5.5). Fire stands on his helmet.
 
 **NARRATOR**
-> Diomedes is the youngest of the kings, and today Athena has lit a fire on his head. Pandarus shoots him through the shoulder. He has somebody pull the arrow out, and goes on.
+> Diomedes is the youngest of the Achaean kings, and today Athena has lit a fire on his head. Pandarus, who broke the oath, shoots him through the shoulder. He has somebody pull the arrow out, and goes on.
 
 **AS ATHENA**
 > I have taken the mist off your eyes, so that you can tell a god from a man. Leave the gods alone. But if Aphrodite comes anywhere near this, use your spear.
@@ -276,4 +281,4 @@ The cut on her wrist closes. The vase turns down, to the plain, where the poplar
 
 (silence)
 
-The duduk, unfinished. Black.
+Helen's hand comes back, the same hand as in scene 1, and the shuttle goes through the first bare thread. Black, with the duduk unfinished.

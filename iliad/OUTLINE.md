@@ -1,13 +1,13 @@
 # The Iliad: outline
 
-Nine episodes, 144:46 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 145:31 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D | Where it leaves the vase |
 |---|---|---|---|---|---|
 | 1 | The quarrel | 1-2 | 17:56 | 1:20 | The shore, and the mother |
-| 2 | The duel and the broken truce | 3-5 | 12:50 | 0:55 | Helen's loom, first and last |
+| 2 | The duel and the broken truce | 3-5 | 13:10 | 0:55 | Helen's loom, first and last |
 | 3 | Hector's farewell | 6-7 | 13:20 | 4:00 | The farewell |
-| 4 | The embassy | 8-10 | 15:30 | 0:45 | "There are two roads to my death" |
+| 4 | The embassy | 8-10 | 15:55 | 0:45 | "There are two roads to my death" |
 | 5 | The wall falls | 11-15 | 13:05 | 0:30 | Patroclus in the doorway |
 | 6 | Patroclus | 16-17 | 14:05 | 1:35 | He puts on the armour, and Achilles prays |
 | 7 | Grief and the shield | 18-19 | 15:50 | 2:45 | The news, and "Then let me die now" |
@@ -42,7 +42,7 @@ Episode 1 is as long as its cut (v20). The others are worked out from it: the na
 
 ## Episode 2: The duel and the broken truce
 
-**Helen's episode.** **Asks:** can two men settle it alone? **Ends on:** her loom, with the threads still bare where today will go.
+**Helen's episode.** **Asks:** can two men settle it alone? **Ends on:** her loom, and her hand putting the first thread through where today will go.
 
 | # | Scene | World | Homer | Length |
 |---|---|---|---|---|
@@ -51,8 +51,8 @@ Episode 1 is as long as its cut (v20). The others are worked out from it: the na
 | 3 | The wall. Priam is gentle with her. She looks for her two brothers, who are dead | Vase | 3.121-244 | 1:40 |
 | 4 | The strap. Oaths, the duel, and Aphrodite lifts Paris away | Vase | 3.245-382, 3.448-454 | 1:30 |
 | 5 | The old woman. Aphrodite in disguise orders Helen to his bed. She refuses, is threatened, goes | Vase | 3.383-447 | 1:45 |
-| 6 | The price. Zeus and Hera trade cities | Vase | 4.1-72 | 0:50 |
-| 7 | The arrow. Pandarus shoots Menelaus, and the truce is dead | Vase | 4.73-222 | 1:30 |
+| 6 | The price. Zeus and Hera trade cities, and Zeus sends Athena to break the truce | Vase | 4.1-72 | 1:05 |
+| 7 | The arrow. Pandarus shoots Menelaus, and the truce is dead. Helen hears it | Vase | 4.73-222 | 1:35 |
 | 8 | The boy from the river. One death told in full, and Achilles, who isn't fighting | Vase | 4.422-489, 4.507-513, 4.536-544 | 1:20 |
 | 9 | The wrist. Diomedes can see the gods now, and cuts Aphrodite | Vase | 5.1-430 | 1:50 |
 | 10 | The edge of the cloth | 3D | 3.125-128, again | 0:20 |
@@ -82,13 +82,13 @@ Scene 5 follows the shots of the finished 65-second film (`out/hector_andromache
 
 | # | Scene | World | Homer | Length |
 |---|---|---|---|---|
-| 1 | The scales. Zeus begins to do what Thetis asked | Vase | 8.1-79, 8.133-135, 8.370-372, with the wall from 7.433-441 | 1:40 |
+| 1 | The scales. Zeus begins to do what Thetis asked | Vase | 8.1-79, 8.133-135, 8.370-372, with the wall from 7.433-441 | 1:45 |
 | 2 | A thousand fires | Vase | 8.485-565 | 1:10 |
 | 3 | The list. Agamemnon in tears, Nestor tells him what he did, then the gifts | Vase | 9.1-181 | 1:45 |
-| 4 | The lyre. The offer, Achilles' answer, and the life he could have at home | Vase | 9.182-409 | 4:25 |
+| 4 | The lyre. The offer, Achilles' answer, and the life he could have at home | Vase | 9.182-409 | 4:40 |
 | 5 | Two roads | 3D | 9.410-431 | 0:45 |
 | 6 | The man who came too late. Phoenix's story | Vase | 9.432-605 | 1:30 |
-| 7 | Ajax gets closest | Vase | 9.606-668 | 1:25 |
+| 7 | Ajax gets closest, and the cloaks come out of the chest again | Vase | 9.606-668 | 1:30 |
 | 8 | The answer | Vase | 9.669-713 | 0:25 |
 | 9 | The wolf. Dolon, and the white horses | Vase | 10.1-579 | 2:05 |
 | 10 | First light | Vase | 11.1-14 | 0:20 |
@@ -194,9 +194,9 @@ Scene 4 of Episode 1 and Scene 6 here must rhyme: the same old man's walk, the s
 
 In the scripts but not in `names.json`:
 
-- **People and gods:** Cassandra (9), Niobe (9), Bellerophon and the Chimaera (3), Danaë, Semele, Demeter (5), the Muses (1), the Furies (7)
+- **People and gods:** Simoisius (2, СИМОИСИЙ in the script until it is decided), Cassandra (9), Niobe (9), Bellerophon and the Chimaera (3), Danaë, Semele, Demeter (5), the Muses (1), the Furies (7)
 - **Places:** Olympus (1, 2, 5, 8), Lycia (5, 6), Argos, Sparta and Mycenae (1, 2), Pylos, Salamis and Ithaca (1), the river Simois (2), the Hellespont (3), Ocean (7)
 
 The glossary has both ХАДЭС and АИД for Hades. The scripts need one of them throughout.
 
-Left unnamed on purpose, so they need no spelling: Machaon, Eurypylus, Protesilaus, Adrestus, Simoeisius, Rhesus, Meleager, Polydorus, Eumelus.
+Left unnamed on purpose, so they need no spelling: Machaon, Eurypylus, Protesilaus, Adrestus, Rhesus, Meleager, Polydorus, Eumelus.

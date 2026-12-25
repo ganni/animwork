@@ -29,8 +29,8 @@ const QUIET_DB = -5;
 const SAY = {
   Agamemnon: "Agga memnon", Achaeans: "a keeans", Calchas: "Kalkus", Thersites: "Thur sightees", Diomedes: "Dyo meedeez", Mycenae: "My seenee",
   Briseis: "Bry seeiss", Chryseis: "Cry seeiss", Thetis: "Theetiss", Hephaestus: "Hef eestus", Salamis: "Sallamiss", Menelaus: "Mennuh layuss", Argos: "Argoss", Pylos: "Pyloss",
-  Myrmidons: "Murmidons", Pandarus: "Panderus", Aeneas: "a neeus", Simois: "Simmowiss",
-  Andromache: "An drommakee", Atreus: "Atrius", Peleus: "Peelius",
+  Myrmidons: "Murmidons", Pandarus: "Panderus", Aeneas: "a neeus", Simoisius: "Simmo eezius", Simois: "Simmowiss", Achaean: "a keean",   // (a longer name goes before the shorter one inside it)
+  Andromache: "An drommakee", Atreus: "Atrius", Peleus: "Peelius", Niobe: "Nyobee",
   ...(EP === 1 ? {} : { Priam: "Pryum" }),   // (Episode 1 was made with "Pree-um", in three lines)
   "see it again": "see it, again",       // (without the comma it swallows the "it")
 };

@@ -1,6 +1,6 @@
 # Episode 4: The embassy
 
-Books 8 to 10. Target 15:30, of which 0:45 in 3D.
+Books 8 to 10. Target 15:55, of which 0:45 in 3D.
 
 **On screen:** ЗЕВС Zeus · ДИОМЭД Diomedes · НЭСТОР Nestor · ХЭРА Hera · АФИНА Athena · ХЭКТОР Hector · АГАМЭМНОН Agamemnon · ОДИССЭЙ Odysseus · ИХ АЯКС Ajax · ФЭНИКС Phoenix · АХИЛЛЭС Achilles · ПАТРОКЛ Patroclus · ДОЛОН Dolon
 
@@ -8,7 +8,7 @@ Books 8 to 10. Target 15:30, of which 0:45 in 3D.
 
 ## 1. The scales
 
-VASE · Il. 8.1-79, 8.133-135, 8.370-372, with the wall from 7.433-441 · 1:40
+VASE · Il. 8.1-79, 8.133-135, 8.370-372, with the wall from 7.433-441 · 1:45
 
 Card: **ХАЙЛААН VIII**, *Зевсийн алтан дэнс*. A new wall stands in front of the ships, with a trench at its foot.
 
@@ -30,12 +30,12 @@ The beam trembles. (silence) One pan goes down until it touches the painted grou
 White lightning, scratched straight through the glaze. The Achaean line, on the left of the panel, turns round, all at once.
 
 **NARRATOR**
-> And they run, Agamemnon, and Odysseus, and even Ajax.
+> And the Achaeans run, Agamemnon, and Odysseus, and even Ajax.
 
 Up again. The row of gods, looking at their feet. Hera's hands are fists. Beside her, level, without turning her head:
 
 **AS ATHENA**
-> It's Thetis. She kissed his knees, and put her hand under his chin, and begged him to honour Achilles. Now he is doing it.
+> Thetis is behind this. She kissed his knees, and put her hand under his chin, and begged him to honour Achilles, and let the Trojans win, until the Achaeans give him what he is owed. Now he is doing it.
 
 As she says it, the picture comes up behind her, small, scratched in the clay: one hand on the knees, the other under the chin. Far below, the Achaeans are still running.
 
@@ -80,7 +80,7 @@ Card: **ХАЙЛААН IX**, *Ахиллэс элч нарыг угтав*. The 
 The king's own table, and the elders sitting round it. Nestor leans over to him: two heads, close together, one of them white. Beside them, listening, are Odysseus and Ajax.
 
 **AS NESTOR** (low, and for once he is short)
-> I told you then, and you wouldn't hear it. He's the best man we have, and the gods themselves honour him, and you shamed him. You took his prize, and you keep it.
+> I told you then, and you wouldn't hear it. Achilles is the best man we have, and the gods themselves honour him, and you shamed him. You took his prize, and you keep it.
 
 **Keep the last sentence word for word.** It is the line from Episode 1, and Homer has it here too (9.111). Achilles, Thetis and Thersites have said it. This is the first time that somebody says it and the king listens.
 
@@ -97,7 +97,7 @@ Each gift has been painted in as he names it, Briseis standing in the row betwee
 
 ## 4. The lyre
 
-VASE · Il. 9.182-409 · 4:25
+VASE · Il. 9.182-409 · 4:40
 
 Night. Three men walk along the border, small, with the sea beside them, the way Chryses walked in Episode 1.
 
@@ -111,7 +111,7 @@ Hands on strings. The hands stop. He has jumped up with the lyre still in them, 
 **AS ODYSSEUS**
 > Your health, Achilles. We couldn't ask for a better dinner. But it isn't dinner we have come about. They are camped outside our wall, and Hector is praying for the morning. I am afraid, and I don't mind saying so.
 >
-> I seem to remember what your father said, the day you left. Hera and Athena will make you strong, my boy. Your temper, you will have to look after yourself. Well, it isn't too late. Let me just tell you what Agamemnon is offering.
+> I seem to remember what your father said, the day you left. Hera and Athena will make you strong, my boy. Keeping your temper is up to you. Well, it isn't too late. Let me just tell you what Agamemnon is offering.
 
 Odysseus counts on his fingers, without sound, and with each finger one of the king's gifts is scratched in the clay behind him, until the wall of them is there again. Achilles is looking at the fire.
 
@@ -125,21 +125,21 @@ The fingers stop. Achilles puts the lyre down.
 >
 > What thanks do I get for it, all that fighting? The man who stays at home gets the same share as the man who goes out. The coward and the brave man get the same honour, and then they both die. I was like a bird, bringing her chicks every scrap she can find, and going hungry herself. I took twelve cities with my ships, and eleven on foot, and I gave it all to him, and he sat there, and handed out a little. And kept a lot.
 
-As he talks, his own pictures come up behind him, scratched over the gifts: a bird at her nest, cities burning, a long row of nights. They come faster, and crowd him.
+As he talks, his own pictures come up behind him, scratched over the gifts: a bird at her nest, then cities burning, one after another, faster and faster. They cover the tripods, and the horses, and the seven cities. Only Briseis isn't covered. He turns his head, and sees her there in the row, and while he speaks of her she stands alone, at her full size. Then the wall goes up, and the ditch with its stakes, and Hector is over them. `[staging: the pictures]`
 
 **AS ACHILLES** (faster, then very fast and loud)
 > The others got their prizes, and they still have them. Mine he took, only mine, and he keeps her. Well, let him lie beside her, and enjoy it.
 >
-> Why are we here? For Helen, isn't it, with her lovely hair? So are the sons of Atreus the only men on earth who love their wives? Any man who is worth anything loves his own. I loved mine, with all my heart, though I won her with my spear.
+> Why are we here? For Helen, isn't it, with her lovely hair? So are the sons of Atreus the only men on earth who love their wives? Any man who is worth anything loves his own. I loved mine, with all my heart, though I won her with my spear. He took her out of my arms, and cheated me. And now he offers her back? No. I know him.
 >
 > He doesn't need me. Look at everything he has done without me! He has built a wall. He has dug a ditch in front of it, a good wide one, with stakes. And he still can't keep Hector out. When I was fighting, Hector never came further than the oak tree by his own gate.
 >
-> And his daughter! I wouldn't have her if she were as beautiful as Aphrodite. Let him find her a husband who is more of a king than I am.
+> And Agamemnon's daughter! I wouldn't have her if she were as beautiful as Aphrodite. Let him find her a husband who is more of a king than I am.
 
 Odysseus' cup stops, halfway to his mouth. Nobody told him that part. `[staging: the cup. The answer to what was left out is Homer's, 9.160 and 9.392]`
 
 **AS ACHILLES** (loud)
-> I hate his gifts. I wouldn't take them if he gave me as many as there are grains of sand.
+> I hate his gifts. He shamed me, and they don't pay for that. I wouldn't take them if he gave me as many as there are grains of sand.
 
 The pictures stop coming. Then there is one more, slower than the others and smaller: an old man in an open hall, and an empty chair beside him. `[staging: the chair]`
 
@@ -172,7 +172,7 @@ He stops dead. Everything that was scratched behind him goes, the old man and th
 
 VASE · Il. 9.432-605 · 1:30
 
-**Return**, on Phoenix's bent head. A different painter's hand: older, rougher figures. A tale inside the tale.
+**Return**, on Phoenix's bent head, in our own painter's hand. Only when he says "So let me tell you a story" does another hand take over, with older, rougher figures: a tale inside the tale.
 
 **AS PHOENIX** (crying)
 > If you go, dear child, how can I stay here without you? I had no son. I made you mine. You wouldn't eat for anyone else. I had to take you on my knee, and cut up your meat, and hold the cup, and many's the time you spat wine all down my shirt.
@@ -188,12 +188,12 @@ A man at a closed door. The pile of gifts outside it. Someone carries them away 
 
 ## 7. Ajax
 
-VASE · Il. 9.606-668 · 1:25
+VASE · Il. 9.606-668 · 1:30
 
-The hut again, in our own painter's hand. The fire is lower.
+The hut again, in our own painter's hand. The fire is lower. Behind them Patroclus is laying warm cloaks in an open chest, for the journey home. `[staging: the packing]`
 
 **AS ACHILLES** (kindly)
-> I don't need that sort of honour, old father. I have mine from Zeus. And don't cry for him, or I might stop loving you. Stay here tonight, there's a bed. In the morning we'll decide if we are going or staying.
+> I don't need that sort of honour, old father. I have mine from Zeus. And don't cry for Agamemnon, or I might stop loving you. Stay here tonight, there's a bed. In the morning we'll decide if we are going or staying.
 
 Ajax gets up. His head is over the border. He speaks to Odysseus, as if Achilles were not in the room.
 
@@ -211,7 +211,7 @@ Ajax gets up. His head is over the border. He speaks to Odysseus, as if Achilles
 >
 > Tell them this. I won't think of fighting until Hector comes as far as my own ships, with fire.
 
-He no longer looks like a man who is packing. They go, Ajax last.
+Achilles nods to Patroclus, and he takes the cloaks out of the chest again, and spreads them on the floor, a bed for the old man. Odysseus and Ajax go, Ajax last. `[staging: the chest. The nod and the bed are Homer's, 9.620 and 9.658-661, but there he nods before Ajax speaks]`
 
 ---
 
@@ -277,6 +277,6 @@ Added white along the rim. The painted sun comes up.
 **NARRATOR**
 > Then Dawn gets up from her bed, beside her old husband, to bring light to the gods and to men. The sun that rises now brings the longest day in the song.
 
-Achilles, on the stern of his ship, watching the battle line form. `[staging: Homer puts him there later that day, 11.600]`
+Achilles, on the stern of his ship, watching the battle line form. The ship is still up on the sand. `[staging: Homer puts him there later that day, 11.600]`
 
 The duduk, unfinished. Black.
