@@ -17,7 +17,7 @@ def _low(c,h,f,S,G,d,line,*m):          # a khan's moustache with its tips down,
     for q in(-1,1): c.fill(limb([(d+q*2,y-7),(d+q*11,y-5),(d+q*19,y+4)],[3,4,1]),col,h=4,r=5)
     c.fill(cr([(d-7,y+5),(d+7,y+5),(d+3,ch+16),(d,ch+22)]),col,h=4,r=4)
 figs.beard=_low
-FEEL=dict(tender=(-.4,False,dict(brow='sad',by=-57,eye='droop')),calm=(None,False,{}),shut=(None,True,{}),grit=(1,False,{}),strain=(1,True,dict(mouth='set')),grief=(-1,False,SAD),weep=(-1,True,SAD),worn=(-.25,False,dict(brow='flat',by=-56,eye='droop',es=.92,mouth='set')),glad=(4,False,{}),warm=(4,False,dict(brow='arch',eye='sharp')),laugh=(2,False,{}),shock=(3,False,{}),pain=(1,True,dict(mouth='set')))
+FEEL=dict(tender=(-.4,False,dict(brow='sad',by=-57,eye='droop')),calm=(None,False,{}),shut=(None,True,{}),grit=(1,False,{}),strain=(1,True,dict(mouth='set')),grief=(-1,False,SAD),weep=(-1,True,SAD),worn=(-.25,False,dict(brow='flat',by=-56,eye='droop',es=.92,mouth='set')),glad=(4,False,{}),warm=(4,False,dict(brow='arch',eye='sharp')),laugh=(2,False,{}),shock=(3,False,{}),shout=(6,False,{}),pain=(1,True,dict(mouth='set')))
 LONG={'jangar','tseej','gumbe','foekhan','girl','elder','shigshirge','mingyan'}
 class P:
     """One person. draw(): x,y the ground between the feet, k the size; everything else in the person's own measure (hips 152 over the ground when standing)."""

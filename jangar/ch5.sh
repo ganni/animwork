@@ -9,7 +9,7 @@ PY=${PY:-$HOME/codes/vase3d-test/venv/bin/python}; OUT=${OUT:-$(cd .. && pwd)/re
 mkdir -p "$W" cache; [ -f k.so ] || ./build.sh compile
 # ---- the pictures: each scene in parts, six at a time
 : > "$W/jobs"; : > "$W/err.txt"
-for s in ${@:-$ALL}; do case $s in e8) n=6;; e3|e6) n=5;; e4|e7) n=4;; *) n=3;; esac; rm -f "$W/${s}"_*.mp4; for ((i=0;i<n;i++)); do echo "$s $i $n" >> "$W/jobs"; done; done
+for s in ${@:-$ALL}; do case $s in e8) n=6;; e3|e5|e6) n=5;; e4|e7) n=4;; *) n=3;; esac; rm -f "$W/${s}"_*.mp4; for ((i=0;i<n;i++)); do echo "$s $i $n" >> "$W/jobs"; done; done
 export PY W; xargs -P 6 -L 1 sh -c 'nice -n 5 "$PY" $0.py part $1 $2 "$W/$0_$1.mp4" 2>> "$W/err.txt"' < "$W/jobs" || { tail -5 "$W/err.txt"; exit 1; }
 # ---- the sound
 [ -f "$OUT/e6_mix.wav" ] || "$PY" e6_sound.py "$OUT/e6_voice.wav" "$OUT/e6_mix.wav"

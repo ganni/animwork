@@ -31,7 +31,7 @@ def farm(c):
     c.fill(limb([(0,0),(0,50)],[16,13]),arm_col(),GOLD,4,h=10,r=15); c.fill(limb([(0,43),(0,53)],[14.5,15.5]),TURQ,INK,2.4,h=5,r=7,tex='silk')
 def hand(c): c.fill([limb([(-11,y),(11,y-1)],[5.4,5.4]) for y in(-9,-1,7)]+[circ(-2,0,11,13)],'#a8704a',INK,2.6,h=6,r=7); [c.cord([(-6,y),(11,y-1)],1.7,'#5a3520',tw=False) for y in(-5,3)]
 def hbody(c):
-    B=cr([(-126,-34),(-100,-60),(-46,-52),(20,-50),(78,-64),(122,-38),(130,6),(100,42),(36,50),(-34,40),(-88,34),(-132,2)]); c.fill(B,M_,CD,5.5,h=12,r=26); c.cord(spiral(-92,-14,24,1.35,.4,1),4,CD); c.cord(spiral(88,-8,20,1.3,2.4,-1),4,CD)
+    B=cr([(-126,-34),(-100,-60),(-46,-52),(20,-50),(78,-64),(122,-38),(130,6),(100,42),(36,50),(-34,40),(-88,34),(-132,2)]); c.fill(B,M_,CD,5.5,h=12,r=26); c.cord(spiral(-92,-14,24,1.35,.4,1),4,CD); c.cord(spiral(88,-8,20,1.3,2.4,-1),4,CD); M_==COAT['tsokhor'][0] and spots(c,SPB)
     c.fill(cr([(-52,-56),(0,-52),(44,-56),(50,-10),(44,22),(0,28),(-50,20),(-56,-14)]),NAVY,GOLD,5,h=4,r=8,tex='silk'); c.cord(cr([(-42,-46),(34,-46),(38,8),(0,16),(-42,8)]),2.6,IV,True); [c.cord(spiral(x,-12,9,1.2,x*.1),2.6,GOLD,tw=False) for x in(-26,0,24)]
     c.fill(cr([(-46,-52),(-40,-74),(-22,-62),(16,-62),(32,-78),(40,-52),(0,-48)]),BRWN,GOLD,4,h=8,r=9)
 def seg(w,l,col,hoof=False):            # one piece of a horse's leg, hanging straight down
@@ -43,7 +43,7 @@ def hhead(hang,eye):                    # neck and head, hinged at 0,0. hang: ho
     g=np.array([sin(hang),cos(hang)])*1.25
     def go(c):
         N=cr([(-34,-24),(0,-74),(34,-116),(60,-136),(84,-134),(104,-112),(136,-80),(152,-62),(152,-46),(138,-40),(120,-46),(96,-62),(78,-60),(66,-34),(56,6),(34,50),(-10,40),(-40,6)]); e1=cr([(62,-128),(50,-158),(78,-136)]); e2=cr([(74,-130),(70,-160),(90,-128)])
-        c.fill(e2,DK,CD,4,h=4,r=5); c.fill([N,e1],M_,CD,5.5,h=10,r=22); L=[]
+        c.fill(e2,DK,CD,4,h=4,r=5); c.fill([N,e1],M_,CD,5.5,h=10,r=22); M_==COAT['tsokhor'][0] and spots(c,SPN); L=[]
         for i,(x,y) in enumerate(((-30,-26),(-18,-46),(-6,-64),(6,-82),(19,-98),(33,-113),(47,-127))):
             p=np.array([x+9,y+5.]); o=np.array([-.62,-.78])*(1-.45*(hang>.5)); z=1. if i<5 else (.62,.34)[i-5]; L.append(limb([p,p+o*15+g*8*z,p+o*17+g*30*z,p+o*12+g*(52+6*(i%3))*z],[10,11*(.6+.4*z),7.5*(.5+.5*z),1.6]))
         L.append(limb([(58,-134),np.array([70,-141])+g*2,np.array([76,-136])+g*9],[8,8,2])); c.fill(L,MANE,CD,4,h=6,r=9)
@@ -55,7 +55,7 @@ def hhead(hang,eye):                    # neck and head, hinged at 0,0. hang: ho
         c.fill(circ(90,-88,5.5),GOLD,h=4,r=5,gloss=.8)
     return go
 def htail(c):
-    T=[limb([(0,0),(-24-i*5,22+i*4),(-32-i*7,72+i*3),(-24-i*8,l)],[9,14,12,2]) for i,l in enumerate((150,166,140))]; c.fill(T,MANE,CD,4.5,h=6,r=9)
+    z=.5 if M_==COAT['tsokhor'][0] else 1.; T=[limb([(0,0),(-24-i*5,(22+i*4)*z),(-32-i*7,(72+i*3)*z),(-24-i*8,l*z)],[9,14,12,2]) for i,l in enumerate((150,166,140))]; c.fill(T,MANE,CD,4.5,h=6,r=9)
 class T_:                               # a place, a turn and a size
     def __init__(s,x,y,r=0.,k=1.): s.x,s.y,s.r,s.k=x,y,r,k
     def at(s,px,py): c,n=cos(s.r),sin(s.r); return (s.x+(px*c-py*n)*s.k,s.y+(px*n+py*c)*s.k)
@@ -119,7 +119,8 @@ class Figs:
     def horse(s,f,x,y,k,rot,hooves,neck,eye,up=.30,tail=0.,part='all'):
         """The horse on its own legs. hooves: near front, near hind, far front, far hind (where the leg ends)."""
         O=T_(x,y,rot,k)
-        s.put(f,'tail',*O.at(-122,-34),k,rot*.4+tail,sh=.3); s.fleg(f,O.at(104,8),hooves[2],k,1); s.rleg(f,O.at(-78,-4),hooves[3],k,up,1)
+        if tail is not None: s.put(f,'tail',*O.at(-122,-34),k,rot*.4+tail,sh=.3)      # None: somebody holds it, and it is drawn there
+        s.fleg(f,O.at(104,8),hooves[2],k,1); s.rleg(f,O.at(-78,-4),hooves[3],k,up,1)
         s.put(f,'hb',*O.at(0,0),k,rot,sh=.45); s.hang(f,O,k/HS,'horse','front'); s.rleg(f,O.at(-90,-2),hooves[1],k,up,0); s.fleg(f,O.at(86,14),hooves[0],k,0); s.hang(f,O,k/HS,'horse','roll'); s.hang(f,O,k/HS,'horse','over')
         s.put(f,f'hh1{eye}',*O.at(94,-30),k,rot+neck,sh=.4); return O,O.to(94,-30,neck)
     def upper(s,f,x,y,k,lean,nod,face,part,hands=None,sides=(1,-1),feet=None,sq=1.):       # the man from the hips up; the hands come later, over what they touch

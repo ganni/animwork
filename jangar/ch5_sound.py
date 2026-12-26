@@ -1,7 +1,7 @@
 # The sound of Sanal's chapter (e1 to e8): what is heard on the spot, the music with the instruments of score.py, and the voice on top.
 # e6 has its own (e6_sound.py) and is laid in whole.     python ch5_sound.py voicedir e6mix.wav out.wav
 import sys,wave,numpy as np
-src=open('score.py',encoding='utf-8').read().split('# ---- the tunes')[0]; assert 'T=846' in src; exec(src.replace('T=846','T=209'))
+src=open('score.py',encoding='utf-8').read().split('# ---- the tunes')[0]; assert 'T=846' in src; exec(src.replace('T=846','T=219'))      # T: a little longer than the chapter
 import e1,e2,e3,e4,e5,e7,e7b,e8
 from scipy.signal import resample_poly
 from scipy.ndimage import gaussian_filter1d as gf,maximum_filter1d
@@ -28,7 +28,8 @@ def walk_(a,b,v,pan=0.,ph=0.,T=1.15):
     while t<b: hit('frame',t,v,pan,.2); hit('sand',t,v*.6,pan,.2); t+=T/4
 def rumble(a,b,v,lo=36,hi=190): n=sec(b-a); u=U(n); q=np.random.default_rng(3); add(np.stack([flt(q.normal(size=n),'band',(lo,hi))*(.7+.3*np.sin(2*np.pi*4*u+c)) for c in(0,2)])*env(n,.6,1.),a,v,0,.2)
 def sob(t,v): n=sec(.5); u=U(n)/.5; add(flt(np.random.default_rng(int(t*10)).normal(size=n),'band',(380,1700))*np.sin(np.pi*u)**2*(.6+.4*np.sin(2*np.pi*7*u*.5)),t,v,.05,.2)
-def drum(t,pat,v,st=.375):              # x: great drum, o: frame drum, .: rest
+def snort(t,v,d=.55): n=sec(d); u=U(n)/d; add(flt(R.normal(size=n),'band',(260,2100))*(.45+.55*np.sin(2*np.pi*24*d*u)**2)*np.minimum(1,u*14)*np.exp(-u*3.4),t,v,-.1,.25)
+def drum(t,pat,v,st=.375):             # x: great drum, o: frame drum, .: rest
     for i,c in enumerate(pat): c=='x' and hit('boom',t+i*st,v,0,.35); c=='o' and hit('frame',t+i*st,v*.75,.1,.3); c=='s' and hit('tap',t+i*st,v*.6,-.2,.25)
 bow=lambda t,ms,ds,v,pan=.12,send=.55:add(khuur(tuple(ms),tuple(ds)),t,v,pan,send)
 def bed(t,ms,d,v,ins='strings'): [note(ins,t,m,d,v,0,.55) for m in ms]
@@ -68,8 +69,12 @@ gallop_(A,B,.42,0); drum(A,'x.ox.ox.ox.ox.',.5,.25); bed(A,(43,50,55,58),1.8,.19
 rumble(B-.2,Z4,1.25,34,220); [gallop_(B,Z4,.26,p,ph) for p,ph in((-.4,0),(.0,.13),(.4,.27),(.6,.38))]
 for i,(m,d) in enumerate((((38,50,57,62),1.9),((46,53,58,62),1.9),((43,55,58,62),1.8))): bed(B+i*1.85,m,d,.26); add(tov(m[0],0),B+i*1.85,.6,-.3); hit('boom',B+i*1.85,.6)
 bow(B+.15,(69,74,72,69,67,69,74),(.55,.8,.35,.35,.45,.6,1.7),.60)
-# ---- e5: the spears
-o=O['e5']; S5=e5.Scene(); wind(o,o+DU['e5'],.09,180,1000,23); bed(o,(38,45,51),5.6,.18,'low'); drum(o+.05,'x..ox..ox..ox..o',.42,.36)
+# ---- e5: the khan comes after him, has the tail, shouts, lets go; the ring; the spears
+o=O['e5']; Z5=o+DU['e5']; G_,L_=o+e5.GR+.05,o+e5.LG; A,B,C,D=o+e5.H2,o+e5.SH,o+e5.H3,o+e5.A0; gallop_(o,A,.40,.3); gallop_(o+.9,A,.46,-.45,.13); rumble(o,A+.3,1.0,34,200); drum(o+.05,'x.ox.oxxx.ox.oxxx.ox.o',.48,.24); bed(o,(38,45,50),2.2,.18,'low'); bed(o+1.8,(39,46,51),3.4,.20,'low'); note('reed',o+1.6,51,1.9,.22,-.3)
+swish(G_-.22,.40,.26,700,3600); hit('frame',G_,.85,-.1); rip(G_+.02,.22,.30); snort(G_+.12,.8); bow(G_+.05,(74,73),(.18,.75),.42); hit('boom',A+.02,.95); fallen(A+.05,.75); snort(A+.35,.7,.7); [step(A+.45+i*.38,.42,.1) for i in range(7)]; bed(A,(38,44,50),3.0,.20)      # the horse on its hind legs: no drum
+hit('boom',B,.65); [step(B+.35+i*.085,.13+.008*i,(-.7,.7)[i%2]) for i in range(32)]; rumble(B+.3,D,1.0,34,200); drum(B+.35,'o.o.o.oxo.oxoxoxoxx',.42,.17); swish(L_,.45,.30,900,5200); fallen(L_+.42,.7,.1); hit('boom',L_+.42,.6)
+[(swish(C+q,.22,.22,1500,5200,p),steel(C+q+.30,.13,1150+140*i,.5,p)) for i,(q,p) in enumerate(((0,-.6),(.05,.6),(.12,-.5),(.18,.5),(.27,-.4),(.36,.4)))]; bed(C,(39,45,51),1.2,.20,'low')
+o=D; S5=e5.Scene(); wind(O['e5'],Z5,.09,180,1000,23); bed(o,(38,45,51),5.6,.18,'low'); drum(o+.05,'x..ox..ox..ox..o',.42,.36)
 for i,(w,bx,by,an,ti) in enumerate(S5.J): p=-.35 if w==0 else .35; swish(o+ti-.26,.17,.27,1400,5200,p); hit('frame',o+ti,.34,p,.2); hit('tap',o+ti+.005,.42,p,.2)
 for i in range(26): swish(o+.5+R.uniform(0,4.4),.06,.5,1600,5200,R.uniform(-.8,.8))
 add(khoomii(38,(6,7,6,8,7),1.0),o+.3,.20,0,.5); U5=o+e5.C1; bed(U5,(38,50,57),1.4,.22); bow(U5+.3,(50,57,62,65,69),(.35,.35,.4,.4,1.5),.60); hit('boom',U5+.35,.6); [hit('tap',U5+1.5+i*.095,.22,0,.2) for i in range(18)]
@@ -77,7 +82,7 @@ for i,q in enumerate(S5.off):
     if i==0: swish(o+e5.CAPE-.10,.22,.55,900,6500,-.3); swish(o+e5.CAPE+.15,.8,.22,200,1500,-.45)       # his cape is torn off, and sails away
     l=o+q+(.55 if i!=15 else .42); hit('tap',l,.55 if i!=15 else .9,R.uniform(-.4,.4),.3); hit('tap',l+.10,.30 if i!=15 else .5,R.uniform(-.4,.4),.3); hit('frame',l,.16 if i!=15 else .4,0,.3)
 fallen(U5+3.92,.9); hit('boom',U5+3.92,.9); bed(U5+2.,(46,53,58),2.2,.18); bed(U5+4.1,(38,50,57),3.2,.13); bow(U5+5.45,(57,62),(.35,.6),.40)
-Q=o+e5.C2; gallop_(Q,o+DU['e5'],.50,0); drum(Q,'x.oox.oo',.62,.3); swish(Q+.18,.45,.3,700,3800); [(hit('boom',Q+q,.62),steel(Q+q,.4,800+90*i,.8,.1*i),fallen(Q+q+.8,.42,.2+.1*i)) for i,q in enumerate((.53,.88,1.27,1.66))]; bed(Q,(43,50,55,58),1.3,.22); bed(Q+1.25,(46,53,58,62),1.3,.22); bow(Q+.05,(62,65,69,67,65,62),(.3,.3,.45,.3,.35,.8),.54)      # out
+Q=o+e5.C2; gallop_(Q,Z5,.50,0); drum(Q,'x.oox.oo',.62,.3); swish(Q+.18,.45,.3,700,3800); [(hit('boom',Q+q,.62),steel(Q+q,.4,800+90*i,.8,.1*i),fallen(Q+q+.8,.42,.2+.1*i)) for i,q in enumerate((.53,.88,1.27,1.66))]; bed(Q,(43,50,55,58),1.3,.22); bed(Q+1.25,(46,53,58,62),1.3,.22); bow(Q+.05,(62,65,69,67,65,62),(.3,.3,.45,.3,.35,.8),.54)      # out
 # ---- e7: he sees; they all want to go; the race
 o=O['e7']; A,B=o+e7.C1,o+e7.C2; [note('glass',o+.5+i*.16,m,1.,.20,-.4+i*.2,.7) for i,m in enumerate((74,77,81,86))]; bed(o,(50,53,57),3.4,.10); note('choir',o+.4,62,2.6,.14,0,.6); bow(o+2.3,(62,65,68),(.35,.35,.7),.34)
 for i in range(13): add(tov((50,50,57,53,50,55,57,53)[i%8],i%3),A+.05+i*.25,.62,-.2,.25); hit('tap' if i%2 else 'frame',A+.05+i*.25,.30,.2,.2)
@@ -88,7 +93,6 @@ gallop_(B,o+DU['e7'],.42,.15); gallop_(B,B+2.4,.20,-.5,.2); rumble(B,o+DU['e7'],
 for i,(m,d) in enumerate((((43,50,55,58),1.5),((46,53,58,62),1.5),((41,53,57,60),1.4))): bed(B+i*1.45,m,d,.21)
 bow(B+.1,(67,70,69,67,65,67,70,74),(.3,.3,.3,.3,.35,.4,.5,1.5),.56)
 # ---- e7b: the red dust at dawn; what he will have to listen to; the horse gets up
-def snort(t,v,d=.55): n=sec(d); u=U(n)/d; add(flt(R.normal(size=n),'band',(260,2100))*(.45+.55*np.sin(2*np.pi*24*d*u)**2)*np.minimum(1,u*14)*np.exp(-u*3.4),t,v,-.1,.25)
 o=O['e7b']; A,B=o+e7b.C1,o+e7b.C2; wind(o,A,.05,200,1000,26); swish(o+.15,.10,.5,1800,6000,-.1); swish(o+1.12,.10,.5,1800,6000,-.1); note('glass',o+.72,81,1.4,.16,-.1,.7); note('glass',o+1.65,86,1.8,.24,-.1,.7); snort(o+2.3,.16); bed(o+4.2,(46,53,58),1.2,.12); wind(B,o+DU['e7b'],.05,200,1000,27); bed(o,(43,50,55),2.2,.10); bed(o+2.1,(46,53,58,62),2.2,.13); [sob(o+q,.07) for q in(.4,3.2,4.6)]; [note('felt',o+2.75+i*.32,m,1.4,.24,-.4,.6) for i,m in enumerate((70,74,77))]; gallop_(o+2.7,A+.2,.07,-.6,0.,True)
 pl(A+.05,(46,0,53,58,0,53,46,0,51,0,58,63,0,58,51,0,48,0,57,60,0),.25,.36); [note('stac',A+.55+i*.5,m,.16,.22,.2) for i,m in enumerate((70,74,70,75,72,69,70))]; [note('reed',A+2.9+i*.16,m,.13,.15,-.4) for i,m in enumerate((74,77,74,79,77,81))]; note('reed',A+4.0,70,.34,.17,.25); note('reed',A+4.38,65,.75,.19,.25); hit('frame',A+4.4,.35,.2,.3)
 bed(B,(41,48,53),1.3,.12); bed(B+1.2,(43,50,58,62),1.3,.18); bed(B+2.4,(46,53,58,65),2.6,.23); bow(B+.35,(53,55,58,62,65,70),(.35,.35,.35,.4,.5,1.7),.46); step(B+.62,.45,-.1); step(B+.86,.5,-.1); step(B+1.72,.6,.2); step(B+1.80,.5,.2); snort(B+2.22,.42); steel(B+e7b.N9+.85,.42,1180,1.5,-.2); walk_(B+e7b.N9,o+DU['e7b'],.14,.1); [step(B+e7b.N9+.30+i*.60,.26,-.2) for i in range(3)]

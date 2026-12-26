@@ -1,7 +1,9 @@
 from eng import *
 GOLD='#e9b84c'; IV='#f7ead0'; INK='#1c1a22'; RED='#c4281f'; DRED='#7f1a1c'; BLUE='#1f6fb0'; NAVY='#16284d'; TURQ='#1ba39c'; GREEN='#3f8f4a'; PINK='#e58a94'; SKIN='#e9b183'; ORNG='#e2782a'; PURP='#6d3a7c'; GREY='#8f97a3'; WHITE='#fbf6ea'; BRWN='#6b3f26'; YEL='#f2c33c'
 # ------------------------------------------------------------------ horses
-COAT=dict(aranzal=('#c8402a','#8e2418','#f3c04e','#f7ead0'),grey=('#a9b6c6','#6e7f97','#eef2f4','#1c2c50'),bay=('#8a4a2a','#5c2d1b','#20191c','#e9b84c'),roan=('#b9907a','#7f5a4c','#3a2a30','#f7ead0'),gold=('#e8b34a','#b07b26','#fbf0d2','#7f1a1c'),black=('#33323f','#1e1d28','#5a5f78','#e9b84c'),white=('#f4ecdc','#c3b9a8','#d7a94c','#7f1a1c'),green=('#5a8f5c','#35603f','#20191c','#f2c33c'),dun=('#c79a5b','#8d683a','#3d2a22','#f7ead0'))
+COAT=dict(aranzal=('#c8402a','#8e2418','#f3c04e','#f7ead0'),grey=('#a9b6c6','#6e7f97','#eef2f4','#1c2c50'),bay=('#8a4a2a','#5c2d1b','#20191c','#e9b84c'),roan=('#b9907a','#7f5a4c','#3a2a30','#f7ead0'),gold=('#e8b34a','#b07b26','#fbf0d2','#7f1a1c'),black=('#33323f','#1e1d28','#5a5f78','#e9b84c'),white=('#f4ecdc','#c3b9a8','#d7a94c','#7f1a1c'),green=('#5a8f5c','#35603f','#20191c','#f2c33c'),dun=('#c79a5b','#8d683a','#3d2a22','#f7ead0'),tsokhor=('#d9a93f','#7a4a1c','#2a1c22','#f7ead0'))
+def spots(c,L): [c.fill(cr([(x+rx*cos(a)*(1+.18*sin(a*3+x)),y+ry*sin(a)*(1+.18*sin(a*3+x))) for a in np.arange(0,2*pi,pi/4)]),COAT['tsokhor'][1],h=2,r=5) for x,y,rx,ry in L]      # the khan's Shara Tsokhor: yellow, spotted, and with a bob-tail
+SPB=((-106,-30,9,7),(-74,-40,8,6),(-98,14,8,6),(-66,24,9,6),(66,-34,9,7),(98,-34,8,6),(110,6,9,7),(76,22,8,6),(-120,-6,5,6)); SPN=((14,-34,9,8),(38,-66,9,8),(40,4,8,9),(8,10,8,7),(52,-96,7,7),(58,-30,6,8))
 def hleg(o,a,b,l1,l2,w):     # upper and lower angle, from straight down, forward positive
     k=(o[0]+l1*sin(a),o[1]+l1*cos(a)); f=(k[0]+l2*sin(b),k[1]+l2*cos(b)); return k,f
 def leg_shapes(front,ph,stand=False):
@@ -23,7 +25,7 @@ def horse(c,coat='aranzal',ph=0.,stand=None,neck=0.,wave=0.,saddle=True,sadc=RED
     if tail:
         w=lambda i,j:14*sin(wave-j*.9+i*.6)*(j/3); T=[]
         for i,(l,dy) in enumerate(((150,8),(172,26),(150,44),(118,60))): 
-            s=1. if g else .45; T.append(limb([(-120,-30),(-120-l*.35*s,-38+dy*.3+w(i,1)),(-120-l*.7*s,-22+dy*(1 if g else 2.0)+w(i,2)),(-120-l*s,(-20+dy*1.3 if g else 60+dy*1.2)+w(i,3))],[9,15,12,2]))
+            s=1. if g else .45; l*=.42 if coat=='tsokhor' else 1.; T.append(limb([(-120,-30),(-120-l*.35*s,-38+dy*.3+w(i,1)),(-120-l*.7*s,-22+dy*(1 if g else 2.0)+w(i,2)),(-120-l*s,(-20+dy*1.3 if g else 60+dy*1.2)+w(i,3))],[9,15,12,2]))
         c.fill(T,mane,cd,4.5,h=6,r=9)
         for q in T[:3]: c.cord((q[2:len(q)//2-6:1]+q[::-1][8:len(q)//2]*1)[:1] if 0 else cr([q[4],q[len(q)//4],q[len(q)//2-8]],False),2.4,cd,tw=False)
     P1,h1,_=leg_shapes(1,ph if g else stand[0],not g); P2,h2,_=leg_shapes(0,ph+pi*.92 if g else stand[1],not g)
@@ -42,6 +44,9 @@ def horse(c,coat='aranzal',ph=0.,stand=None,neck=0.,wave=0.,saddle=True,sadc=RED
     elif body: c.fill([B]+P1+P2,m,cd,5.5,h=10,r=22)
     elif head: c.push(90,-34,neck); c.fill([e2],dk,cd,4,h=4,r=5); c.fill([N,e1],m,cd,5.5,h=10,r=22); c.fill(L,mane,cd,4.5,h=6,r=9); c.pop()
     if body: c.cord(spiral(-88,-10,27,1.35,.4,1),4,cd); c.cord(spiral(82,-2,22,1.3,2.4,-1),4,cd)
+    if coat=='tsokhor':
+        if body: spots(c,SPB)
+        if head: c.push(90,-34,neck); spots(c,SPN); c.pop()
     if head:
         c.push(90,-34,neck); c.fill(circ(94,-104,6.4,5),'#ffffff',INK,2.4,h=3,r=4,tex='silk'); c.fill(circ(95.5,-104,3.6),INK,h=2,r=3); c.fill(circ(141,-60,3,4),INK,h=0,r=2); c.cord([(147,-50),(132,-54)],2.4,INK,tw=False)
         if not wild: c.cord(cr([(74,-128),(86,-104),(92,-66)],False),4,GOLD); c.cord(cr([(88,-90),(112,-96),(126,-86)],False),4,GOLD); c.cord(cr([(126,-88),(120,-66),(116,-48)],False),4,GOLD); c.fill(circ(90,-88,5.5),GOLD,h=4,r=5,gloss=.8)
@@ -73,7 +78,7 @@ EY=dict(narrow=(11,2.4,1.7,1.5,3.8),round=(8.6,6.2,5.,0,2.8),hood=(10.5,1.6,3.8,
     droop=(10,3.8,2.6,-4.5,3.),small=(6,2.9,2.3,0,3.4),big=(11.5,6.,4.6,1.5,3.2),glare=(10.5,2.,4.,4,5.))
 FACE0=dict(sk='egg',eye='sharp',ex=14,ey=-46,nose='straight',mouth='thin',my=-16,brow='plain',bw=4,by=-59,iris=INK)
 def face(c,h,look=1,mood=0,sleep=False):      # every character has a skull, eyes, nose, mouth and brows of their own
-    f={**FACE0,**h.get('f',{})}; sk=h.get('sk',SKIN); L=look or 1; laugh,shock,glad=mood==2,mood==3,mood==4; sad,ang,grave=mood==-1,mood==1,mood==5; mood=.3 if grave else .6 if laugh else -.7 if shock else 0 if glad else mood
+    f={**FACE0,**h.get('f',{})}; sk=h.get('sk',SKIN); L=look or 1; laugh,shock,glad,shout=mood==2,mood==3,mood==4,mood==6; sad,ang,grave=mood==-1,mood==1 or shout,mood==5; mood=1 if shout else .3 if grave else .6 if laugh else -.7 if shock else 0 if glad else mood
     d=7*look; S=SK_[f['sk']]; dk=mixc(sk,'#5a2412',.45); G=lambda y:float(np.interp(y,[q[0] for q in S],[q[1] for q in S]))
     line=lambda p,w,col=dk:c.cord(cr(p,False),w,col,tw=False)
     e=f.get('ear',1.); c.fill(circ(-L*(G(-42)-1),-42,8*e,11*e),sk,INK,3,h=4,r=5)
@@ -95,7 +100,7 @@ def face(c,h,look=1,mood=0,sleep=False):      # every character has a skull, eye
     nose(c,f,d,L,sk,dk,line)
     if ang and not sleep: [line([(d+q*3.2,-55),(d+q*2.4,-49)],2.,dk) for q in(-1,1)]      # the frown between the brows
     if h.get('beard'): beard(c,h,f,S,G,d,line,1 if sad or shock else .5 if ang or grave else 0)
-    mouth(c,f,d,L,mood,laugh,shock,dk,line,glad,sleep,sad,ang,grave)
+    mouth(c,f,d,L,mood,laugh,shock,dk,line,glad,sleep,sad,ang,grave,shout)
 def eye(c,h,f,x,q,L,mood,laugh,shock,sleep,dk,line,sad=False,ang=False):
     w,hu,hl,ti,lw=EY[f['eye']]; z=f.get('es',1.); w*=z; hu*=z; hl*=z; y=f['ey']; o=q*w
     if sleep: line([(x-w,y),(x,y+4),(x+w,y)],3,INK); return
@@ -137,8 +142,9 @@ def nose(c,f,d,L,sk,dk,line):
     elif n=='bulb': c.fill(circ(d+2*L,-30+y,10,8.5),mixc(sk,'#d9604a',.30),dk,2.2,h=8,r=8)
     elif n=='small': line([(d-3,-28+y),(d+L,-25.5+y),(d+4,-28.5+y)],2.2)
     else: line([(d+1,-48),(d+5*L,-31+y),(d-2*L,-27+y)],2.4)
-def mouth(c,f,d,L,mood,laugh,shock,dk,line,glad=False,sleep=False,sad=False,ang=False,grave=False):
+def mouth(c,f,d,L,mood,laugh,shock,dk,line,glad=False,sleep=False,sad=False,ang=False,grave=False,shout=False):
     k=f['mouth']; y=f['my']+f.get('under',0); lip=f.get('lip','#b32a2c'); lips=k in('full','bud'); w=11 if k in('wide','full') else 8.5
+    if shout: c.fill(cr([(d-10,y-4),(d,y-6),(d+10,y-4),(d+11,y+5),(d+6,y+12),(d,y+13),(d-6,y+12),(d-11,y+5)]),'#6a1418',INK,2.4,h=2,r=4); c.fill(cr([(d-8,y-3),(d,y-4.6),(d+8,y-3),(d+7,y),(d,y+.6),(d-7,y)]),'#fffaf0',h=1,r=2); return      # an angry man calls out
     if grave and k in('smile','smirk','grin','gap','wide'): k='set'
     if glad and k!='gap': k='gladlips' if lips else 'smile'
     elif sleep and k!='thin' and not lips: k='thin'
@@ -408,7 +414,7 @@ def cup(c): c.fill(cr([(-22,-24),(22,-24),(14,-4),(0,2),(-14,-4)]),GOLD,INK,3,h=
 def tovsh(c,rot=-1.0):
     c.push(0,0,rot); c.fill(limb([(0,-10),(0,-190)],[6,5]),BRWN,GOLD,3,h=6,r=6); c.fill(cr([(-9,-188),(0,-224),(20,-226),(12,-206),(9,-186)]),RED,GOLD,3,h=6,r=7); c.fill(cr([(-14,-22),(14,-22),(40,34),(30,66),(-30,66),(-40,34)]),ORNG,GOLD,4.5,h=13,r=20); c.cord(spiral(0,34,15,1.3),3,INK); [c.cord([(x,56),(x*.5,-186)],1.8,IV,tw=False) for x in(-5,5)]; c.pop()
 # ------------------------------------------------------------------ baked figures
-def gallop(coat,n=None,hold=None,back=None,k=.9,flip=1,lean=.16,aim=None,N=30,sadc=None,tag='',child=False,passenger=None,dead=False,w=760,h=760,oy=470,ox=400,seed=3):
+def gallop(coat,n=None,hold=None,back=None,k=.9,flip=1,lean=.16,aim=None,N=30,sadc=None,tag='',child=False,passenger=None,dead=False,w=760,h=760,oy=470,ox=400,seed=3,tail=True):      # tail=False: give it a tag of its own
     key=f'g15|{coat}|{n}|{tag}|{k}|{flip}|{lean}|{aim}|{N}|{child}|{dead}'
     def one(i):
         ph=i/N*2*pi; c=Cv(w,h,ox if flip>0 else w-ox,oy,k,flip,seed=seed); bob=9*sin(ph+2.1); pit=.055*sin(ph+.6); c.push(0,bob,pit); wv=ph
@@ -419,7 +425,7 @@ def gallop(coat,n=None,hold=None,back=None,k=.9,flip=1,lean=.16,aim=None,N=30,sa
             else:
                 torso(c,n,1,'ride'); c.push(5,-122,-lean*.75+.03*sin(ph)); head(c,n,1,wv); c.pop(); a=aim or(.75,1.5); arm(c,n,-24,-98,a[0]+.06*sin(ph+3),a[1]+.06*sin(ph+3.4),hold=hold)
             c.pop()
-        rider(True); horse(c,coat,ph,None,.36+.07*sin(ph+.9),wv,sadc=sadc or RED,saddle=bool(n) or dead,wild=not(n or dead))
+        rider(True); horse(c,coat,ph,None,.36+.07*sin(ph+.9),wv,sadc=sadc or RED,saddle=bool(n) or dead,wild=not(n or dead),tail=tail)
         if n:
             q=.72 if child else .92; c.push(-4,-58,0,q); h_=H_[n]; c.fill([limb([(-6,0),(34,34),(26,84)],[24,20,14])],h_['coat'],GOLD,4,h=9,r=15,tex='silk' if h_.get('pat') else 'felt'); c.fill(cr([(12,76),(40,76),(38,104),(66,110),(70,98),(66,122),(14,120)]),DRED if h_['coat']!=RED else INK,GOLD,3,h=6,r=8); c.cord([(24,26),(26,-2)],3,GOLD) ; c.pop()
         rider(False); return c.done()
