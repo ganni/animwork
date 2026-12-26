@@ -108,10 +108,12 @@ This is where the viewer gave up on him: "Geser punishes Rogmo. What did she do?
 | **Longer** | 6.1, 6.8, 8.2, 8.8, 9.4 |
 | **Could be cut, only noted** | Chapter V from five scenes to two (the weeping city; the trials with his song, and "three years"), 6.3 with 6.4, 7.5, 12.2 (it repeats 0.1) |
 | **The same in the second version, only noted** (its numbers) | e6 to e9 first (four small endings in a row), then f11, f12, g19, i4, j5 to j7 (the heads that grow back), k13. Chapter XIII no longer: it explained the story, now it is Geser's sleepless night |
+| **After the fourth listener, only noted** (numbers of the third version) | Low attention at b7, b8, c5, c6, f11, f12, g4, g10, g19 and j7. And z1, a slogan for what the story has shown: without it the film ends on the singer of n4 |
 
 **Aju** is the lightest of the three, and good company. Geser shoots at a deer and misses, she hits it: "I let you shoot first, because you are a man" (L1182). He kneels to thank her for his life: "Does a man bow to his wife?" (L1173). One of the two would do for her.
 
 ## Still to do
 
-1. The user's word on the second version (`SCRIPT.md`), above all on what is ours in it: the list is at its end.
+1. The user's word on the third version as a whole (`SCRIPT.md`), above all on what is ours in it: the list is at its end. The 28 scenes of `SCRIPT_CHANGES.md` are in it at their word (2026-12-26).
 2. The captions: no native reader has checked them, neither the old ones nor the new.
+3. A fresh listener for the third version: does chapter IX hold now (i5 to i9), and does Rogmo's door (l11)?

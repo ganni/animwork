@@ -6,7 +6,7 @@ Every picture, the music and the sound effects are made by this code. There is n
 
 - `docs/sources.pdf` (also `sources.md`): where each scene, name, costume and fact comes from, what is our own, and what has not been checked
 - `docs/script.md`: every scene with its time, Mongolian text, English narration and picture
-- `SCRIPT.md`: the second version of the words, in English and Mongolian, not drawn yet. `SCRIPT_CHECK.md`: the first version checked against the epic, and why the second is as it is
+- `SCRIPT.md`: the third version of the words, in English and Mongolian, not drawn yet. `SCRIPT_CHECK.md`: the first version checked against the epic, and why the second is as it is. `SCRIPT_CHANGES.md`: what the third changed, and why
 - `docs/characters.jpg`, `docs/faces.jpg`: the characters
 - `board/index.html`: the storyboard with pictures of all 76 scenes as they are in the finished film. Open it in a browser
 

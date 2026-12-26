@@ -70,6 +70,7 @@ const NUM = ["", "one", "two", "three", "four", "five", "six", "seven", "eight",
 const items = []; let ch = 0;
 for (const line of readFileSync(path.join(HERE, "SCRIPT.md"), "utf8").split("\n")) {
   const h = line.match(/^## ([IVX]+)\. (.*?) \/ /), s = line.match(/^\| ([a-z]\d+b?) \| (.*?) \| /);
+  if (h?.[1] === "XIV") break; // the voice ends with Rogmo's ladle (m4): chapter XIV is writing and music
   if (h) items.push({ title: `${h[1]}. ${h[2]}`, halves: [`Chapter ${NUM[++ch]}. ${h[2]}${/[?!]$/.test(h[2]) ? "" : "."}`] });
   else if (s) items.push({ id: s[1], halves: s[2].split(" / ") });
 }
