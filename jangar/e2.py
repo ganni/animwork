@@ -11,12 +11,16 @@ class Scene(Film_):
         s.H=palacehall(); s.th=throne(1.); s.near=tuple(P(n,q=3.) for n in('sanal','khongor','gumbe','savar')); s.J,s.S,s.T,s.K,s.V,s.G,s.M=(P(n) for n in('jangar','sanal','tseej','khongor','savar','gumbe','mingyan')); s.dr=cine.near('drape','#3a0f1c'); s.st=seat(DRED)
     def rise(s,f,t):                    # one after another
         f.cam=cams(t,(0,1000,470,1.12),(C1,1000,470,1.20)); f.b(s.H,0,0); f.b(s.th,340,690,1.12); s.J.draw(f,340,690,1.12,t,1,h=22,sit=True,hands=((-44,66),(60,62)),feel='tender')
-        for w,x,F,t0,tx in((s.T,640,1,99,0),(s.V,800,1,.45,815),(s.K,1210,-1,1.35,1195),(s.G,1400,-1,2.2,1385),(s.M,1590,-1,99,0)):
+        for w,x,F,t0,tx in((s.T,640,1,99,0),(s.V,800,1,.45,815),(s.K,1210,-1,1.35,1195),(s.G,1400,-1,2.2,1385),(s.M,1590,-1,2.75,1572)):
             f.b(s.st,x,716,.46); u=t-t0; up=float(ss(0,.7,u)); lk=float(ss(.2,.6,t-.2))
             if up<.02: w.draw(f,x,712,.88,t,F,h=20,sit=True,nod=.14*(1-lk),hands=((-34,62),(38,64)),feel='calm' if lk>.5 or w is s.T else 'worn'); continue
             d=abs(tx-x); k=lerp(.96,1.06,float(ss(.5,1.6,u))); m,ft,fr,ri=walk(u,.55,2,d/2/k,.42); y=lerp(738,770,float(ss(.5,1.6,u))); w.draw(f,x+F*m*k,y,k,t,F,h=lerp(40,150,up)+ri,lean=.40*sin(pi*up)*(1-up*.6),feet=ft,frot=fr,hands=REST,grip=(0,0),feel='calm')
-        lo=1-float(ss(2.55,3.35,t)); hv=float(ss(1.05,1.6,t)); f.b(HELM(-1),1005-128*1.3,815,1.2,-.06,sh=.4)       # he is still on his knee; he hears them, lifts his face, and gets up
-        s.S.draw(f,1005,812,1.3,t,-1,h=lerp(150,88,lo),lean=.03+(.20-.08*hv)*lo,feet=((lerp(-26,-86,lo),-4*lo-14*sin(pi*lo)),(lerp(24,40,lo),0)),frot=(1.15*lo,0),nod=lerp(.24,-.02,hv),bare=True,feel='weep' if t<.9 else 'grief' if t<1.75 else 'tender',hands=((lerp(2,8,lo),lerp(66,62,lo)),(lerp(14,62,lo),lerp(70,66,lo))),grip=(1,1),look=-1 if 1.5<t<2.3 else 1); s.edge(f,s.dr,(-60,470,1.,1),(1990,470,1.,-1))
+        lo=1-float(ss(2.55,3.35,t)); hv=float(ss(1.05,1.6,t)); h_,ln,nd=lerp(150,88,lo),.03+(.20-.08*hv)*lo,lerp(.24,-.02,hv)       # he is still on his knee; he hears them, lifts his face, takes up his helmet, and gets up
+        z=float(ss(2.5,3.6,t)); gr=float(ss(2.1,2.5,t)); hp=ontop(1005,812,1.3,h_,ln,nd,-1); hx=lerp(1005-128*1.3,hp[0],z)-60*sin(pi*z); hy=lerp(815,hp[1],z); z<=0 and f.b(HELM(-1),hx,hy,1.2,-.06,sh=.4)
+        r0,r1=(1005-lerp(2,8,lo)*1.3,812-(h_+98-lerp(66,62,lo))*1.3),(1005-lerp(14,62,lo)*1.3,812-(h_+98-lerp(70,66,lo))*1.3)
+        s.S.draw(f,1005,812,1.3,t,-1,h=h_,lean=ln,feet=((lerp(-26,-86,lo),-4*lo-14*sin(pi*lo)),(lerp(24,40,lo),0)),frot=(1.15*lo,0),nod=nd,bare=z<1,feel='weep' if t<.9 else 'grief' if t<1.75 else 'tender',hands=((lerp(2,8,lo),lerp(66,62,lo)),(lerp(14,62,lo),lerp(70,66,lo))) if gr<=0 else (('w',lerp(r0[0],hx+34,gr),lerp(r0[1],hy-10,gr)),('w',lerp(r1[0],hx-44,gr),lerp(r1[1],hy-10,gr))),grip=(1,1),look=-1 if 1.5<t<2.1 else 1)
+        if 0<z<1: f.b(HELM(-1),hx,hy,lerp(1.2,1.3,z),-.06*(1-z),sh=.4)
+        s.edge(f,s.dr,(-60,470,1.,1),(1990,470,1.,-1))
     # a friend holds his weapon out, Sanal takes it and puts it away
     def give(s,f,t,u,who,F,W,ho,rest,extra=()):
         """u: time in the shot. ho: how the weapon lies while it is given (its turn). rest: where it ends on him."""

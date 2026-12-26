@@ -1,9 +1,11 @@
 from eng import *
 GOLD='#e9b84c'; IV='#f7ead0'; INK='#1c1a22'; RED='#c4281f'; DRED='#7f1a1c'; BLUE='#1f6fb0'; NAVY='#16284d'; TURQ='#1ba39c'; GREEN='#3f8f4a'; PINK='#e58a94'; SKIN='#e9b183'; ORNG='#e2782a'; PURP='#6d3a7c'; GREY='#8f97a3'; WHITE='#fbf6ea'; BRWN='#6b3f26'; YEL='#f2c33c'
 # ------------------------------------------------------------------ horses
-COAT=dict(aranzal=('#c8402a','#8e2418','#f3c04e','#f7ead0'),grey=('#a9b6c6','#6e7f97','#eef2f4','#1c2c50'),bay=('#8a4a2a','#5c2d1b','#20191c','#e9b84c'),roan=('#b9907a','#7f5a4c','#3a2a30','#f7ead0'),gold=('#e8b34a','#b07b26','#fbf0d2','#7f1a1c'),black=('#33323f','#1e1d28','#5a5f78','#e9b84c'),white=('#f4ecdc','#c3b9a8','#d7a94c','#7f1a1c'),green=('#5a8f5c','#35603f','#20191c','#f2c33c'),dun=('#c79a5b','#8d683a','#3d2a22','#f7ead0'),tsokhor=('#d9a93f','#7a4a1c','#2a1c22','#f7ead0'))
-def spots(c,L): [c.fill(cr([(x+rx*cos(a)*(1+.18*sin(a*3+x)),y+ry*sin(a)*(1+.18*sin(a*3+x))) for a in np.arange(0,2*pi,pi/4)]),COAT['tsokhor'][1],h=2,r=5) for x,y,rx,ry in L]      # the khan's Shara Tsokhor: yellow, spotted, and with a bob-tail
-SPB=((-106,-30,9,7),(-74,-40,8,6),(-98,14,8,6),(-66,24,9,6),(66,-34,9,7),(98,-34,8,6),(110,6,9,7),(76,22,8,6),(-120,-6,5,6)); SPN=((14,-34,9,8),(38,-66,9,8),(40,4,8,9),(8,10,8,7),(52,-96,7,7),(58,-30,6,8))
+COAT=dict(aranzal=('#c8402a','#8e2418','#f3c04e','#f7ead0'),grey=('#a9b6c6','#6e7f97','#eef2f4','#1c2c50'),bay=('#8a4a2a','#5c2d1b','#20191c','#e9b84c'),roan=('#b9907a','#7f5a4c','#3a2a30','#f7ead0'),gold=('#e8b34a','#b07b26','#fbf0d2','#7f1a1c'),black=('#33323f','#1e1d28','#5a5f78','#e9b84c'),white=('#f4ecdc','#c3b9a8','#d7a94c','#7f1a1c'),green=('#5a8f5c','#35603f','#20191c','#f2c33c'),dun=('#c79a5b','#8d683a','#3d2a22','#f7ead0'),shara=('#d8b878','#8a6a3a','#2a1c22','#f7ead0'))
+def spots(c):                    # the khan's Shara Tsokhor: a pale yellow horse, white over the croup, and there it is spotted. (Big spots on the neck made a giraffe of it.)
+    c.fill(cr([(-122,-32),(-99,-55),(-60,-50),(-57,-12),(-60,18),(-72,31),(-90,29),(-127,2)]),'#f6eedd',h=2,r=9)
+    for x,y,rx,ry in SPB: c.fill(circ(x,y,rx*1.1,ry*1.1,x*.3),'#4a2c20',h=2,r=4)
+SPB=((-104,-38,5.5,4.5),(-86,-42,5,4),(-70,-36,5,4.5),(-114,-20,5,5),(-96,-20,6,5),(-78,-18,5.5,5),(-116,0,4.5,5),(-100,0,5.5,5),(-82,2,5.5,5),(-68,-4,4.5,5),(-94,18,5,4.5),(-76,19,5,4.5),(66,-36,3.5,3),(84,-44,3.5,3),(80,24,3.5,3),(98,28,3,3))
 def hleg(o,a,b,l1,l2,w):     # upper and lower angle, from straight down, forward positive
     k=(o[0]+l1*sin(a),o[1]+l1*cos(a)); f=(k[0]+l2*sin(b),k[1]+l2*cos(b)); return k,f
 def leg_shapes(front,ph,stand=False):
@@ -25,7 +27,7 @@ def horse(c,coat='aranzal',ph=0.,stand=None,neck=0.,wave=0.,saddle=True,sadc=RED
     if tail:
         w=lambda i,j:14*sin(wave-j*.9+i*.6)*(j/3); T=[]
         for i,(l,dy) in enumerate(((150,8),(172,26),(150,44),(118,60))): 
-            s=1. if g else .45; l*=.42 if coat=='tsokhor' else 1.; T.append(limb([(-120,-30),(-120-l*.35*s,-38+dy*.3+w(i,1)),(-120-l*.7*s,-22+dy*(1 if g else 2.0)+w(i,2)),(-120-l*s,(-20+dy*1.3 if g else 60+dy*1.2)+w(i,3))],[9,15,12,2]))
+            s=1. if g else .45; l*=.42 if coat=='shara' else 1.; T.append(limb([(-120,-30),(-120-l*.35*s,-38+dy*.3+w(i,1)),(-120-l*.7*s,-22+dy*(1 if g else 2.0)+w(i,2)),(-120-l*s,(-20+dy*1.3 if g else 60+dy*1.2)+w(i,3))],[9,15,12,2]))
         c.fill(T,mane,cd,4.5,h=6,r=9)
         for q in T[:3]: c.cord((q[2:len(q)//2-6:1]+q[::-1][8:len(q)//2]*1)[:1] if 0 else cr([q[4],q[len(q)//4],q[len(q)//2-8]],False),2.4,cd,tw=False)
     P1,h1,_=leg_shapes(1,ph if g else stand[0],not g); P2,h2,_=leg_shapes(0,ph+pi*.92 if g else stand[1],not g)
@@ -44,9 +46,7 @@ def horse(c,coat='aranzal',ph=0.,stand=None,neck=0.,wave=0.,saddle=True,sadc=RED
     elif body: c.fill([B]+P1+P2,m,cd,5.5,h=10,r=22)
     elif head: c.push(90,-34,neck); c.fill([e2],dk,cd,4,h=4,r=5); c.fill([N,e1],m,cd,5.5,h=10,r=22); c.fill(L,mane,cd,4.5,h=6,r=9); c.pop()
     if body: c.cord(spiral(-88,-10,27,1.35,.4,1),4,cd); c.cord(spiral(82,-2,22,1.3,2.4,-1),4,cd)
-    if coat=='tsokhor':
-        if body: spots(c,SPB)
-        if head: c.push(90,-34,neck); spots(c,SPN); c.pop()
+    if coat=='shara' and body: spots(c)
     if head:
         c.push(90,-34,neck); c.fill(circ(94,-104,6.4,5),'#ffffff',INK,2.4,h=3,r=4,tex='silk'); c.fill(circ(95.5,-104,3.6),INK,h=2,r=3); c.fill(circ(141,-60,3,4),INK,h=0,r=2); c.cord([(147,-50),(132,-54)],2.4,INK,tw=False)
         if not wild: c.cord(cr([(74,-128),(86,-104),(92,-66)],False),4,GOLD); c.cord(cr([(88,-90),(112,-96),(126,-86)],False),4,GOLD); c.cord(cr([(126,-88),(120,-66),(116,-48)],False),4,GOLD); c.fill(circ(90,-88,5.5),GOLD,h=4,r=5,gloss=.8)
@@ -75,7 +75,7 @@ SK_=dict(
     kheart=[(-82,20),(-66,36),(-44,36),(-26,27),(-11,12),(-5,4)])
 # Eyes: half width, height above and below the middle, lift of the outer corner, lid thickness.
 EY=dict(narrow=(11,2.4,1.7,1.5,3.8),round=(8.6,6.2,5.,0,2.8),hood=(10.5,1.6,3.8,-1,6.),sharp=(12,3.8,2.4,5,3.4),
-    droop=(10,3.8,2.6,-4.5,3.),small=(6,2.9,2.3,0,3.4),big=(11.5,6.,4.6,1.5,3.2),glare=(10.5,2.,4.,4,5.))
+    droop=(10,3.8,2.6,-4.5,3.),small=(6,2.9,2.3,0,3.4),big=(11.5,6.,4.6,1.5,3.2),kind=(11,4.4,3.,1.2,3.2),glare=(10.5,2.,4.,4,5.))
 FACE0=dict(sk='egg',eye='sharp',ex=14,ey=-46,nose='straight',mouth='thin',my=-16,brow='plain',bw=4,by=-59,iris=INK)
 def face(c,h,look=1,mood=0,sleep=False):      # every character has a skull, eyes, nose, mouth and brows of their own
     f={**FACE0,**h.get('f',{})}; sk=h.get('sk',SKIN); L=look or 1; laugh,shock,glad,shout=mood==2,mood==3,mood==4,mood==6; sad,ang,grave=mood==-1,mood==1 or shout,mood==5; mood=1 if shout else .3 if grave else .6 if laugh else -.7 if shock else 0 if glad else mood
@@ -259,7 +259,7 @@ def hat(c,kind,col=RED,look=1,wave=0.):
         for x in(-20,0,20): c.fill(circ(x,-79,4.6),RED if x else TURQ,h=4,r=4,tex='silk',gloss=1.)
 H_={}
 def hero(n,**k): H_[n]=k
-hero('jangar',coat='#d9a02e',trim=RED,sash=RED,hat='khan',hatc=RED,beard=INK,pat='cloud',fw=1.08,sk='#f3cfa4')
+hero('jangar',coat='#d9a02e',trim=RED,sash=RED,hat='khan',hatc=RED,beard=INK,pat='cloud',fw=1.08,sk='#e3ac7c')
 hero('khongor',coat=RED,trim=INK,sash=GOLD,hat='lionhelm',hatc=RED,beard=None,brow='#5c1a12',sk='#df8060',arm=1,fw=1.08,jaw=1.12,bw=5.6,lion=1)
 hero('tseej',coat='#e9dfc8',trim=BLUE,sash=BLUE,hat='fur',hatc=BLUE,beard='#f5efe2',old=1,brow='#e8e0d0',fw=.94)
 hero('savar',coat='#5a4636',trim=ORNG,sash=ORNG,hat='bear',hatc=ORNG,beard='#2b211c',bk='full',arm=1,fat=1.16,fw=1.1,jaw=1.1,bw=6.5,scar=1,sk='#d79a6c')
@@ -292,7 +292,7 @@ hero('folkw',coat='#3f7fa8',trim=GOLD,sash=ORNG,hat='toortsg',hatc=RED,fem=1,mar
 # Whose face is whose.
 def fc(n,**k): H_[n]['f']=k
 def st(n,**k): H_[n].update(k)
-fc('jangar',sk='round',eye='sharp',mouth='thin',brow='arch',bw=4,blush=.3)
+fc('jangar',sk='round',eye='kind',mouth='thin',brow='plain',bw=4,blush=.3)      # sharp eyes under arched brows looked sly when he smiled
 fc('khongor',sk='square',eye='glare',nose='broken',mouth='wide',brow='bushy',bw=5.5,by=-58,blush=.6,iris='#8a4a14')
 fc('tseej',sk='long',eye='hood',ey=-47,nose='long',my=-13,brow='sad',bw=5,by=-60,age=2,blush=.15); st('tseej',bk='long')
 fc('savar',sk='block',eye='small',ex=13,nose='flat',mouth='down',my=-14,brow='flat',bw=7,by=-55,scar=[(-19,-64),(-12,-46),(-17,-26)],blush=.2)

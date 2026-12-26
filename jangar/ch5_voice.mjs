@@ -22,6 +22,7 @@ const table = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byt
 // The Mongolian names in Mongolian sounds (names.json), by the rules the user approved for Geser; names_even.py then evens them out.
 const NAMES = {}, MONGOLIAN = JSON.parse(readFileSync(`${JANGAR}/names.json`, "utf8"));
 for (const n of MONGOLIAN) { NAMES[n.en] = n.say; NAMES[`${n.en}'s`] = n.say + (n.en.endsWith("j") ? "ɪz" : "z"); }
+Object.assign(NAMES, { bows: "bˈaʊz", "and tears": "and tˈeəz", close: "klˈəʊz" });      // the khan bows, Sanal tears down the banner, the men close in; by itself the voice says an archer's bow, the tears one weeps, and "close" as in "near"
 const keys = Object.keys(NAMES).sort((x, y) => y.length - x.length);
 const split = new RegExp(`\\b(${keys.join("|")})(?![\\w'])|([,.;:!?]+)`, "g");
 const clean = (p) => p.replace(/ʲ/g, "j").replace(/r/g, "ɹ").replace(/x/g, "k").replace(/ɬ/g, "l").replace(/\u0361/g, "");
@@ -47,15 +48,16 @@ function spoken(key) {
 }
 
 // Each line is spoken in one breath and then cut at its pauses (|), so that the pictures can wait for the words.   node voice_ch.mjs outdir
-const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If he wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / To follow you, I left everyone I had, says Sanal. / Who will think of me, out there?",
+const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If the khan wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / To follow you, I left everyone I had, says Sanal. / Who will think of me, out there?",
  e2: "Then the others stand up, one after another. / Savar gives him his axe.| Khongor gives him his sword.| Gumbe gives him his dagger.",
  e3: "On the road a lovely woman offers him food and drink. / I am in a hurry, says Sanal.| I will eat on my way back. / Then a beak of black steel grows out of her face. / She is a witch. / You would not taste my food, she cries.| Then my beak will taste your heart! / For forty-nine days she flies after him. / She has almost caught his horse,| when Khongor's sword cuts off the beak.",
- e4: "The khan chooses war. / With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
- e5: "The khan rides after him, with his whole army. / He catches Sanal's horse by the tail. / Seize him! he shouts,| and his men close in all around. / Five thousand spears strike him in the back,| and five thousand strike his horse. / The horse rears up,| and shakes itself,| until the last one has fallen out. / And the men he leaves behind say: / Now that is the messenger of a mighty khan!",
- e6: "Then it can go no further. / So Sanal lifts his horse onto his own back, / and carries it up the mountain.",
- e7: "Far away, Altan Tseej sees it.| The heroes all try to get through the door at once. / Savar rides ahead of them all, under a cloud of red dust.",
- e7b: "Sanal sees the red dust, and knows who is coming. / At every feast, he thinks, Savar will say:| I saved you, all by myself. / So he leads out his horse, and fights.",
- e8: "Come here, my Sanal, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come. / They win the day. / Here is the khan's banner, says Sanal,| and here are his horses. / But Jangar looks only at Sanal. / And Sanal rides home, among his friends." };
+ e4: "Peace, or war? asks Sanal. / The khan chooses war. / With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
+ e5: "The khan rides after him, with his whole army. / He catches Sanal's horse by the tail. / Seize him! he shouts,| and his men close in all around. / Five thousand spears strike Sanal in the back,| and five thousand strike his horse. / Sanal grits his teeth, and shouts Jangar's battle cry. / At that, his horse rears up,| and shakes itself,| until the last spear has fallen out. / And the men he leaves behind say: / Now that is the messenger of a mighty khan!",
+ e5b: "He drives the black horses on, toward home,| through a land with no water, and no grass.",
+ e6: "At the white mountain, his own horse can go no further. / So Sanal lifts his horse onto his own back, / and carries it up the mountain.",
+ e7: "Far away, wise Altan Tseej sees Sanal, alone among his enemies. / The heroes all try to get through the door at once. / Savar rides ahead of them all, under a cloud of red dust.",
+ e7b: "Sanal sees the red dust, and knows who is coming. / At every feast, he thinks, Savar will say:| I saved you, all by myself. / So he leads out his horse,| and goes down to fight.",
+ e8: "Come here, my Sanal, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come,| and together they win the day. / Three times the khan bows down before Jangar. / Here is his banner, says Sanal,| and here are his horses. / But Jangar looks only at Sanal. / And Sanal rides home, among his friends." };
 const lines = mkdtempSync(path.join(tmpdir(), "ch5_voice-")), todo = Object.entries(LINES).filter(([n]) => !rest.length || rest.includes(n));
 for (const n of MONGOLIAN) if (n.ts) await speak(`ts-${n.say}`, n.ts);
 for (const [n, l] of todo) for (const [i, part] of l.split(" / ").entries()) await speak(`${n}-${i}`, part.replaceAll("|", ""));

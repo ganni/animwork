@@ -31,19 +31,20 @@ def farm(c):
     c.fill(limb([(0,0),(0,50)],[16,13]),arm_col(),GOLD,4,h=10,r=15); c.fill(limb([(0,43),(0,53)],[14.5,15.5]),TURQ,INK,2.4,h=5,r=7,tex='silk')
 def hand(c): c.fill([limb([(-11,y),(11,y-1)],[5.4,5.4]) for y in(-9,-1,7)]+[circ(-2,0,11,13)],'#a8704a',INK,2.6,h=6,r=7); [c.cord([(-6,y),(11,y-1)],1.7,'#5a3520',tw=False) for y in(-5,3)]
 def hbody(c):
-    B=cr([(-126,-34),(-100,-60),(-46,-52),(20,-50),(78,-64),(122,-38),(130,6),(100,42),(36,50),(-34,40),(-88,34),(-132,2)]); c.fill(B,M_,CD,5.5,h=12,r=26); c.cord(spiral(-92,-14,24,1.35,.4,1),4,CD); c.cord(spiral(88,-8,20,1.3,2.4,-1),4,CD); M_==COAT['tsokhor'][0] and spots(c,SPB)
+    B=cr([(-126,-34),(-100,-60),(-46,-52),(20,-50),(78,-64),(122,-38),(130,6),(100,42),(36,50),(-34,40),(-88,34),(-132,2)]); c.fill(B,M_,CD,5.5,h=12,r=26); c.cord(spiral(-92,-14,24,1.35,.4,1),4,CD); c.cord(spiral(88,-8,20,1.3,2.4,-1),4,CD); M_==COAT['shara'][0] and spots(c)
     c.fill(cr([(-52,-56),(0,-52),(44,-56),(50,-10),(44,22),(0,28),(-50,20),(-56,-14)]),NAVY,GOLD,5,h=4,r=8,tex='silk'); c.cord(cr([(-42,-46),(34,-46),(38,8),(0,16),(-42,8)]),2.6,IV,True); [c.cord(spiral(x,-12,9,1.2,x*.1),2.6,GOLD,tw=False) for x in(-26,0,24)]
     c.fill(cr([(-46,-52),(-40,-74),(-22,-62),(16,-62),(32,-78),(40,-52),(0,-48)]),BRWN,GOLD,4,h=8,r=9)
 def seg(w,l,col,hoof=False):            # one piece of a horse's leg, hanging straight down
     def go(c):
         c.fill(limb([(0,0),(0,l*.5),(0,l)],w),col,CD,4.4,h=9,r=14)
+        if w[0]>40 and col==COAT['shara'][0]: c.fill(cr([(-36,-26),(0,-37),(33,-20),(31,8),(16,28),(-14,29),(-33,8)]),'#f6eedd',h=2,r=9); [c.fill(circ(x,y,5.8,5.2),'#4a2c20',h=2,r=4) for x,y in((-22,-18),(-4,-26),(15,-19),(-26,2),(-9,-6),(8,-3),(23,-3),(-14,15),(3,14),(17,11))]      # the spotted croup goes over the top of the thigh
         if hoof: c.fill(np.array([(-11,l-3),(10,l-3),(16,l+14),(-13,l+14)],float),INK,CD,3.2,h=4,r=5)
     return go
 def hhead(hang,eye):                    # neck and head, hinged at 0,0. hang: how far it is turned down, so that the mane falls
     g=np.array([sin(hang),cos(hang)])*1.25
     def go(c):
         N=cr([(-34,-24),(0,-74),(34,-116),(60,-136),(84,-134),(104,-112),(136,-80),(152,-62),(152,-46),(138,-40),(120,-46),(96,-62),(78,-60),(66,-34),(56,6),(34,50),(-10,40),(-40,6)]); e1=cr([(62,-128),(50,-158),(78,-136)]); e2=cr([(74,-130),(70,-160),(90,-128)])
-        c.fill(e2,DK,CD,4,h=4,r=5); c.fill([N,e1],M_,CD,5.5,h=10,r=22); M_==COAT['tsokhor'][0] and spots(c,SPN); L=[]
+        c.fill(e2,DK,CD,4,h=4,r=5); c.fill([N,e1],M_,CD,5.5,h=10,r=22); L=[]
         for i,(x,y) in enumerate(((-30,-26),(-18,-46),(-6,-64),(6,-82),(19,-98),(33,-113),(47,-127))):
             p=np.array([x+9,y+5.]); o=np.array([-.62,-.78])*(1-.45*(hang>.5)); z=1. if i<5 else (.62,.34)[i-5]; L.append(limb([p,p+o*15+g*8*z,p+o*17+g*30*z,p+o*12+g*(52+6*(i%3))*z],[10,11*(.6+.4*z),7.5*(.5+.5*z),1.6]))
         L.append(limb([(58,-134),np.array([70,-141])+g*2,np.array([76,-136])+g*9],[8,8,2])); c.fill(L,MANE,CD,4,h=6,r=9)
@@ -55,7 +56,7 @@ def hhead(hang,eye):                    # neck and head, hinged at 0,0. hang: ho
         c.fill(circ(90,-88,5.5),GOLD,h=4,r=5,gloss=.8)
     return go
 def htail(c):
-    z=.5 if M_==COAT['tsokhor'][0] else 1.; T=[limb([(0,0),(-24-i*5,(22+i*4)*z),(-32-i*7,(72+i*3)*z),(-24-i*8,l*z)],[9,14,12,2]) for i,l in enumerate((150,166,140))]; c.fill(T,MANE,CD,4.5,h=6,r=9)
+    z=.5 if M_==COAT['shara'][0] else 1.; T=[limb([(0,0),(-24-i*5,(22+i*4)*z),(-32-i*7,(72+i*3)*z),(-24-i*8,l*z)],[9,14,12,2]) for i,l in enumerate((150,166,140))]; c.fill(T,MANE,CD,4.5,h=6,r=9)
 class T_:                               # a place, a turn and a size
     def __init__(s,x,y,r=0.,k=1.): s.x,s.y,s.r,s.k=x,y,r,k
     def at(s,px,py): c,n=cos(s.r),sin(s.r); return (s.x+(px*c-py*n)*s.k,s.y+(px*n+py*c)*s.k)
@@ -101,7 +102,7 @@ class Figs:
         B=T_(x,y,lean,k); n=B.at(0,-124); hk=k*HS; o=(n[0]+(hx+lag)*k,n[1]+hy*k); lx,gy,w,wf,wh=lie or (0,0,1.,1.,1.); o=(lerp(lx,o[0],w),lerp(gy-60*hk,o[1],w)); O=T_(*o,hrot,hk)
         s.put(f,'tail',*O.at(-122,-34),hk,hrot*.3+tail,sh=.3)
         if not lie: s.leg(f,B.at(12,-2),feet[1],k,1,frot[1],knee[1])
-        s.put(f,'hb',*O.at(0,-40*breath),hk,hrot,sh=.45,lift=1.4,sy=1+breath); s.hang(f,O,k,'horse','front'); s.hang(f,O,k,'horse','roll')
+        s.put(f,'hb',*O.at(0,-40*breath),hk,hrot,sh=.45,lift=1.4,sy=1+breath); s.hang(f,O,k,'horse','front')
         s.put(f,f'hh1{eye}',*O.at(94,-30),hk,hrot+neck,sh=.35)
         H4=[B.at(*q) for q in((8,12),(24,6),(-14,10),(-30,2))]                 # where the hooves hang: over his shoulders and down his chest
         if lie: H4=[(lerp(lx+a*hk,p[0],q),lerp(gy-b*hk,p[1],q)-hk*46*sin(pi*q)) for (a,b),p,q in zip(((84,9),(106,11),(-20,8),(10,9)),H4,(wf,wf,wh,wh))]
@@ -110,7 +111,7 @@ class Figs:
         if lie: legs(float(af<1),float(ah<1)); s.leg(f,B.at(12,-2),feet[1],k,1,frot[1],knee[1])
         s.leg(f,B.at(-10,0),feet[0],k,0,frot[0],knee[0])
         s.hang(f,B,k,'man','back'); s.put(f,'sk',*B.at(0,0),k,lean*.35+skew,sh=.35,sy=sq,sx=1+(1-sq)*.35); s.put(f,'body',*B.at(0,0),k,lean,sh=.4); s.hang(f,B,k,'man','front')
-        a,b,c,d=legs(af,ah); s.hang(f,O,k,'horse','over')
+        a,b,c,d=legs(af,ah); s.hang(f,O,k,'horse','roll'); s.hang(f,O,k,'horse','over')      # the banner hangs over its croup, as when it stands
         r1,r2=O.to(94,-30,neck).at(30+pat,-30-pat),O.at(-6,-58); g1,g2=((lerp(r[0],lerp(p[0],q[0],u),v),lerp(r[1],lerp(p[1],q[1],u),v)) for r,p,q,u,v in((r1,a,b,.42,grab[0]),(r2,c,d,.40,grab[1])))
         if needle: q=O.at(*needle[:2]); g1=(lerp(g1[0],q[0],needle[2]),lerp(g1[1],q[1],needle[2]))        # his hand is at a seam, and not at its neck
         s.armto(f,B.at(34,-98),g1,k,1); s.armto(f,B.at(-34,-98),g2,k,-1)

@@ -31,7 +31,7 @@ class Scene(Film_):
         s.B=bg('#6a4a8a','#f0b078',key='e3a',y0=0,y1=780); s.N=bg('#1c1030','#8a2c3c',key='e3b',y0=0,y1=800); s.h=hills('#6a4a5a','#e0a070',36,5,n=2); s.h2=hills('#8a6a8a','#d9a890',100,8); s.nh=hills('#1c1020','#7a3040',36,5,n=2); s.nh2=hills('#3a1a34','#8a3a4a',110,8)
         s.R=Rider(cp=NAVY); s.W=P('girl',long=True); s.gr=cine.near('grass','#2a1a34'); s.gn=cine.near('grass','#120812'); s.tree=tree('#8a5a7a',YEL); s.moon=moonp(70); s.tab=mk('e3tab3',240,200,120,120,lambda c:([c.fill(limb([(q,20),(q*1.1,66)],[8,7]),BRWN,GOLD,3,h=5,r=7) for q in(-70,70)],c.fill(limb([(-88,16),(88,16)],[13,13]),RED,GOLD,4,h=8,r=12),[c.fill(circ(q,y,13),'#c4281f','#7f1a1c',2.6,h=8,r=11,tex='silk',gloss=.8) for q,y in((-62,-22),(-38,-26),(-14,-22),(-50,-42),(-26,-43))],c.fill(cr([(-80,-18),(4,-18),(-8,6),(-24,12),(-52,12),(-68,6)]),'#f2ead6',BLUE,3.4,h=8,r=14,tex='silk',gloss=.6),
             c.cord(cr([(66,-70),(92,-62),(90,-28),(70,-20)],False),6,'#8a4f1c',tw=False),c.fill(limb([(34,-26),(16,-52),(12,-72)],[9,6,5]),'#b9743a','#6b3a16',3,h=6,r=8,tex='silk'),c.fill(cr([(30,10),(34,-40),(42,-84),(60,-84),(68,-40),(74,10)]),'#b9743a','#6b3a16',3.4,h=10,r=18,tex='silk',gloss=.8),[c.fill(limb([(a_,y),(b_,y)],[4,4]),GOLD,h=3,r=4,tex='silk') for a_,b_,y in((36,68,-34),(33,71,-6))],c.fill(circ(51,-91,15,8),GOLD,'#6b3a16',2.6,h=5,r=7,tex='silk')),1.)      # a bowl of red fruit, a tall copper teapot
-        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.smk=puff('#2c1838'); s.hair,s.beak=_dparts(3.,1,True,parts=True); s.sun=plainsun('#f4a23a','#ffe08a',95,1.5); s.milk=puff('#fbf6ea')
+        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.smk=[dustp(c) for c in('#17101f','#251a30','#0f0a16')]; s.hair,s.beak=_dparts(3.,1,True,parts=True); s.sun=plainsun('#f4a23a','#ffe08a',95,1.5); s.milk=puff('#fbf6ea')
     # on the road
     def road(s,f,t):
         f.cam=cams(t,(0,1000,480,1.16),(4.8,1050,470,1.26),(C1,1070,470,1.28)); f.b(s.B,0,0); strip(f,s.h2,t*4,740,.6); f.b(s.tree,1690,770,1.15); strip(f,s.h,0,776)
@@ -53,13 +53,13 @@ class Scene(Film_):
             v=u-2.45; e=min(1.,v/.42); bx,by=X+62*k+30*e,Y-(150+98-36)*k; by=lerp(by,Y+2,e*e); f.b(CUP(1),bx,by,k,1.75*e,sh=.35,mul=m if dk>.1 else None)
             if 0<v-.40<.7: z=(v-.40)/.7; [f.b(s.milk,bx+(28+26*i)*z*(1 if i%2 else -.5),Y-6-60*sin(pi*min(1,z*1.2))*(.5+.25*i),.20*(1-z)+.08,i+z*2,a=(1-z),sh=.1) for i in range(5)]
         g=key(u,(BK,0.),(BK+.55,.26),(BK+1.0,.30),(BK+1.6,.72),(BK+1.95,.74),(BK+2.5,1.06),(BK+2.7,1.))      # in three pushes
-        if g>0 and w<1: p=H.at(lerp(11,14,g)-14*g,lerp(-29,-47,g)+47*g); f.b(s.beak,*p,k*g,H.r,sh=.35)
+        if g>0 and w<1: gy=lerp(.50,1.,min(1.,g)) if g<=1 else g; gy*=float(ss(0,.12,g)); p=H.at(lerp(0,6,min(1.,g))-14*g,lerp(-27,-36,min(1.,g))+36*gy); f.b(s.beak,*p,k,H.r,sx=g,sy=gy,sh=.35)      # broad from the first: her nose and her mouth turn into a crow's beak, and it grows longer
         if w>0:                          # and all of her follows: hair, claws, the red eye
             tk=sin(u*7.5)*float(ss(8.,8.2,u)*(1-ss(12.0,12.2,u))); re=.15+.30*float(ss(7.3,8.2,u))+.40*float(ss(10.2,10.8,u))+.10*sin(t*6); lr=lp/.8
             demon(f,H.x-8*k+250*lr*lr,H.y+66*k-70*sin(pi*min(1,lr*.7)),k*(1+.10*up),t,lerp(.03+.03*sin(t*4)*w,1.0,min(1,lr*1.3)),reach=re,steel=True,al=w,nod=lerp(H.r-.13-.07*sin(t*5.),-.10+.07*tk,up)-.60*min(1,lr*1.3))
-        for i in range(14):              # dark smoke, while the last of the woman goes
-            q=(u-CH+.16)/.95; z=i*2.4
-            if 0<q<1: rd=(30+20*(i%4))+(150+34*(i%3))*(1-(1-q)**2.4); f.b(s.smk,H.x+14+rd*1.05*cos(z),H.y+185+rd*1.25*sin(z)-50*q,(1.75-.12*(i%4))*sin(pi*min(1.,.16+.84*q)),z+q*1.6,sh=.25)
+        for i in range(26):              # black smoke whirls up round her from the ground, while the last of the woman goes
+            q=(u-CH+.20-.012*i)/.95; z=i*2.4+q*4.2
+            if 0<q<1: up_=(i/26+.55*q); rd=(120+30*(i%3))*(1-.45*up_)*(.55+.75*q); f.b(s.smk[i%3],H.x+4+rd*cos(z),Y+10-430*up_+26*sin(z),(1.45-.10*(i%4))*sin(pi*min(1.,.20+.80*q)),.35*sin(z),sy=.85,a=min(1,(1-q)*2.6),sh=.12)
         return mixL(DAYL,(900,400,760,1.18,.46,(1.06,.94,1.04)),dk)
     def spur(s,f,t):                    # he sees her, and rides for his life
         u=t-X1; off=200*u+350*u*u if u<1 else 550+900*(u-1); f.cam=cams(u,(0,930,400,1.34),(X2-X1,1130,400,1.56)); f.b(s.N,0,0); f.b(s.moon,560-.05*off,150,1.,d=.25); strip(f,s.nh2,off*.35,740,.6); m=(.50,.44,.60)

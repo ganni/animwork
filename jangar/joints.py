@@ -12,12 +12,12 @@ SAD=dict(brow='sad',by=-57)
 import figs
 _beard=figs.beard
 def _low(c,h,f,S,G,d,line,*m):          # a khan's moustache with its tips down, for when he isn't smiling
-    if h.get('bk')!='low': return _beard(c,h,f,S,G,d,line,*m)
-    col=h['beard']; ch=S[-1][0]; y=f['my']
-    for q in(-1,1): c.fill(limb([(d+q*2,y-7),(d+q*11,y-5),(d+q*19,y+4)],[3,4,1]),col,h=4,r=5)
+    if h.get('bk') not in('low','level'): return _beard(c,h,f,S,G,d,line,*m)
+    col=h['beard']; ch=S[-1][0]; y=f['my']; e=4 if h['bk']=='low' else -3
+    for q in(-1,1): c.fill(limb([(d+q*2,y-7),(d+q*11,y-5),(d+q*19,y+e)],[3,4,1]),col,h=4,r=5)
     c.fill(cr([(d-7,y+5),(d+7,y+5),(d+3,ch+16),(d,ch+22)]),col,h=4,r=4)
 figs.beard=_low
-FEEL=dict(tender=(-.4,False,dict(brow='sad',by=-57,eye='droop')),calm=(None,False,{}),shut=(None,True,{}),grit=(1,False,{}),strain=(1,True,dict(mouth='set')),grief=(-1,False,SAD),weep=(-1,True,SAD),worn=(-.25,False,dict(brow='flat',by=-56,eye='droop',es=.92,mouth='set')),glad=(4,False,{}),warm=(4,False,dict(brow='arch',eye='sharp')),laugh=(2,False,{}),shock=(3,False,{}),shout=(6,False,{}),pain=(1,True,dict(mouth='set')))
+FEEL=dict(tender=(-.4,False,dict(brow='sad',by=-57,eye='droop')),calm=(None,False,{}),shut=(None,True,{}),grit=(1,False,{}),strain=(1,True,dict(mouth='set')),grief=(-1,False,SAD),weep=(-1,True,SAD),worn=(-.25,False,dict(brow='flat',by=-56,eye='droop',es=.92,mouth='set')),glad=(4,False,{}),warm=(4,False,dict(brow='plain',eye='kind')),laugh=(2,False,{}),shock=(3,False,{}),shout=(6,False,{}),teeth=(1,False,dict(mouth='set')),pain=(1,True,dict(mouth='set')))
 LONG={'jangar','tseej','gumbe','foekhan','girl','elder','shigshirge','mingyan'}
 class P:
     """One person. draw(): x,y the ground between the feet, k the size; everything else in the person's own measure (hips 152 over the ground when standing)."""
@@ -25,7 +25,7 @@ class P:
         s.n=n; s.q=q or Q; h=s.h=H_[n]; s.f=h.get('fat',1.); s.co=h['coat']; s.tr=h['trim']; s.tex='silk' if h.get('pat') else 'felt'; s.long=n in LONG if long is None else long; s.sk=h.get('sk',SKIN); s.c={}; s.fem=h.get('fem'); s.b=(36 if not s.fem else 27)*s.f; s.w=(34 if not s.fem else 27)*min(s.f,1.2); s.edge=GOLD if s.co!=GOLD else INK; s.arm=mixc(s.co,'#ffffff',.10) if h.get('arm') else s.co; s.bo=DRED if s.co!=RED else INK
     def pc(s,key_,w,h,ox,oy,fn,flip):
         q=(key_,flip)
-        if q not in s.c: s.c[q]=mk(f'jt5{s.n}{key_}',w,h,ox if flip>0 else w-ox,oy,fn,s.q,flip,seed=6)
+        if q not in s.c: s.c[q]=mk(f'jt5{s.n}{"2" if s.n=="jangar" else ""}{key_}',w,h,ox if flip>0 else w-ox,oy,fn,s.q,flip,seed=6)
         return s.c[q]
     def piece(s,n,flip):
         f=s.f; af=min(f,1.15); b=s.b
@@ -51,11 +51,11 @@ class P:
     def face(s,feel,look,flip,wave=0,bare=False):
         m,z,ft=FEEL[feel]
         def go(c):
-            o=H_[s.n]; H_[s.n]={**o,**(dict(bk='low') if o.get('beard') and o.get('bk','khan')=='khan' and feel in('tender','worn','grief','weep','strain') else {}),'f':{**o.get('f',{}),**ft}}
+            o=H_[s.n]; H_[s.n]={**o,**(dict(bk='low') if o.get('beard') and o.get('bk','khan')=='khan' and feel in('tender','worn','grief','weep','strain') else dict(bk='level') if s.n=='jangar' and feel in('calm','shut','warm','glad') else {}),'f':{**o.get('f',{}),**ft}}
             try: head(c,s.n,look,wave,m,z,bare)
             finally: H_[s.n]=o
             if bare: c.fill(cr([(-35,-40),(-38,-74),(-20,-96),(4,-100),(26,-93),(38,-72),(35,-40),(28,-58),(14,-69),(-6,-66),(-26,-58)]),INK,'#5a5564',2.6,h=9,r=13); [c.cord(spiral(X,Y,q,1.3,u,z_),2.4,'#6a6478',tw=False) for X,Y,q,u,z_ in((-20,-78,9,.3,1),(0,-84,10,1.6,-1),(20,-79,9,2.8,1),(-31,-60,6,.9,1),(32,-59,6,2.,-1))]
-        return s.pc(f'h{feel}{look}{wave}'+('b2' if bare else ''),220,330,110,205,go,flip)
+        return s.pc(f'h{feel}{"2" if feel=="warm" else ""}{look}{wave}'+('b2' if bare else ''),220,330,110,205,go,flip)
     def draw(s,f,x,y,k,t=0.,flip=1,h=150.,dx=0.,lean=0.,feet=((-26,0),(24,0)),frot=(0.,0.),hands=((-52,6),(56,4)),grip=(1,1),side=(-1,1),feel='calm',look=1,nod=0.,sit=False,ride=False,hold=(None,None),wear=(),back=(),a=1.,mul=None,sq=None,skew=0.,farb=False,knee=(1,1),blink=True,bare=False,sh=.4,legs=True,palm=(None,None),arms=(1,1),tw=1.):
         """hands: near and far hand, from the shoulders' middle (0,-98), in the body's own directions unless given as ('w',x,y) on the picture.
         hold: (sprite function(flip), turn) for each hand; wear, back: (sprite function, x, y, turn) on the body, in front and behind."""
@@ -98,7 +98,12 @@ def walk(t,t0,n,L=60.,dt=.44):           # n steps from a standing place: how fa
     for i in range(n): e=float(ss(0,.94*dt,t-t0-i*dt)); p[i%2]+=(L if i in(0,n-1) else 2*L)*e; up[i%2]=max(up[i%2],sin(pi*e) if e<1 else 0)
     m=(p[0]+p[1])/2+1; return m,((p[0]-m,-15*up[0]),(p[1]-m,-15*up[1])),(-.28*up[0],-.28*up[1]),5*max(up)
 def held(n,w,h,ox,oy,fn): return lambda F:mk('hle'+n,w,h,ox if F>0 else w-ox,oy,fn,Q,F,seed=7)
-AXE=held('axe',200,360,90,250,axe(190)); SWORD=held('sword',80,250,40,200,sword(170)); DAGGER=held('dagger',60,150,30,110,lambda c:(c.fill(cr([(-7,-10),(-8,-50),(0,-88),(8,-50),(7,-10)]),'#4a5266',GOLD,3,h=6,r=7,tex='silk',gloss=1.),c.fill(limb([(-14,-9),(14,-9)],[5,5]),GOLD,INK,2.4,h=5,r=5,tex='silk'),c.cord([(0,-6),(0,20)],8,INK)))
+def axe2(c):                            # Savar's axe: a bearded blade of dark steel with a bright edge, and a spike behind (a round pale one looked like a fan)
+    c.cord([(0,70),(0,-206)],9,BRWN,tw=False); c.fill(np.array([(-4,-192),(-40,-176),(-4,-164)],float),'#6f7a8a',INK,2.6,h=6,r=6,tex='silk',gloss=1.)
+    E=[(74,-246),(88,-214),(91,-180),(84,-146),(66,-112)]; c.fill(cr([(4,-194),(34,-204)]+E+[(56,-138),(34,-156),(4,-158)]),'#6f7a8a',INK,3.4,h=9,r=12,tex='silk',gloss=1.)
+    c.fill(cr(E+[(72,-146),(78,-180),(76,-212)]),'#e6ecf1',h=3,r=4,tex='silk',gloss=1.); c.cord(spiral(38,-180,10,1.2),3,GOLD); c.fill(limb([(0,-204),(0,-148)],[8,8]),GOLD,INK,2.4,h=6,r=7,tex='silk'); [c.cord([(-8,y),(8,y)],2.4,DRED,tw=False) for y in(-192,-160)]
+AXE=held('axe2',220,380,90,270,axe2); SWORD=held('sword',80,250,40,200,sword(170))
+DAGGER=held('dagger2',70,190,35,145,lambda c:(c.fill(cr([(-9,-10),(-11,-56),(-6,-94),(0,-122),(6,-94),(11,-56),(9,-10)]),'#566078','#eef2f6',3,h=6,r=7,tex='silk',gloss=1.),c.cord([(0,-18),(0,-100)],2,'#c9d2dc',tw=False),c.fill(limb([(-17,-9),(17,-9)],[5.5,5.5]),GOLD,INK,2.4,h=5,r=5,tex='silk'),c.cord([(0,-6),(0,22)],9,INK)))      # Gumbe's black steel dagger, long enough to be seen
 SPEAR=held('spear',90,560,45,410,spear(300,120)); CUP=held('cup',70,60,35,40,cup)
 if __name__=='__main__':
     import sys; f=Fr(PH); f.im[:]=(214,186,150); G=800; f.im[G-30:]=(120,90,80); k=1.05

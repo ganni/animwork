@@ -5,7 +5,7 @@ from film import *
 import sys,subprocess
 from bearer import *; from math import log
 C1,C2,C3,DUR=3.8,11.1,20.3,30.6         # the three cuts, and the length
-CAPS=(('Хүлэг нь цаашаа явж чадсангүй.\nТэгэхэд Санал морио өөрөө үүрээд',.5,10.8),('уул өөд гарлаа.',11.6,18.6)); SECOND=5.0      # when the second line of the first caption comes
+CAPS=(('Цагаан уулын бэлд\nхүлэг нь цаашаа явж чадсангүй.',.45,5.0),('Тэгэхэд Санал морио\nөөрөө үүрээд',5.3,10.9),('уул өөд гарлаа.',11.95,18.6))
 G=770; K1=1.4; HK=K1*HS
 def key(t,*ks):                         # (time, value) with soft ways between
     if t<=ks[0][0]: return ks[0][1]
@@ -78,10 +78,10 @@ class Dark:                             # everything sent through it is black, b
 class Scene:
     def __init__(s):
         import bearer as b; q_=b.Q; b.Q=3.2; s.FC=Figs(); b.Q=q_; s.big=plainsun('#d63a22','#f0a040',235,1.7); s.low=plainsun(RED,GOLD,120,1.8)
-        from stage import YSWORD,AXE,SDAG,TORN,BACK,load; s.F=Figs(); s.F.gear=load(TORN)+((YSWORD(1),-40,-2,1.30,'horse','front',1.),(AXE(1),-70,-26,1.42,'horse','front',1.),(SDAG(1),15,-4,-.55,'man','front',1.))+tuple((m(1),x,y,r,'man','front',1.) for m,x,y,r in BACK); s.FC.gear=s.F.gear; s.band=bandp('#2a3a50',GOLD); s.B=bg('#33244f','#ea935c',key='e6a',y0=40,y1=800); s.B3=bg('#33244f','#f0a262',key='e6b',y0=0,y1=760); s.sun=sunp(RED,GOLD,120); s.h=hills('#4a2c3c','#c98a5a',34,5,n=2); s.h2=hills('#6f4460','#b9789a',90,8); s.mt=mountain(1250,820,'#cfc7e0','#8f82b4',IV); s.sp=spearsp(); s.sl=slopep(); s.cave=cavep(); s.peb=pebble(); s.tear=drop('#7cc6e8'); s.far=mountain(900,420,'#8a6a9a','#c79ab8','#e8c8d0',seed=3); s.gr=near('grass','#24141a') if 0 else cine.near('grass','#24141a'); s.rk=cine.near('rock','#2a2040'); s.caps=[(capt(a),t0,t1) for a,t0,t1 in CAPS]; r,y,_,m=s.caps[0][0][1]; s.caps[0][0][1]=(r,y,SECOND-CAPS[0][1],m)
+        from stage import SDAG,TORN,BACK,load,hung,ground,grazers; s.gz=grazers; s.g=ground('#7e4e4e','#b87a56','#4a2a34',3); s.set=plainsun('#e2602f','#f4b050',105,1.6); s.F=Figs(); s.F.gear=load(TORN)+hung()+((SDAG(1),15,-4,-.55,'man','front',1.),)+tuple((m(1),x,y,r,'man','front',1.) for m,x,y,r in BACK); s.FC.gear=s.F.gear; s.band=bandp('#2a3a50',GOLD); s.B=bg('#33244f','#ea935c',key='e6a',y0=40,y1=800); s.B3=bg('#33244f','#f0a262',key='e6b',y0=0,y1=760); s.h2=hills('#6f4460','#b9789a',90,8); s.mt=mountain(1250,820,'#cfc7e0','#8f82b4',IV); s.sp=spearsp(); s.sl=slopep(); s.cave=cavep(); s.peb=pebble(); s.tear=drop('#7cc6e8'); s.far=mountain(900,420,'#8a6a9a','#c79ab8','#e8c8d0',seed=3); s.gr=cine.near('rock','#3a2030');s.caps=[(capt(a),t0,t1) for a,t0,t1 in CAPS]
         s.B4=bg('#141230','#3d3a70',key='e6n',y0=0,y1=760); s.moon=moonp(64); s.wall=wallp(); s.ledge=ledgep(); s.plain=hills('#1d1834','#3b3466',40,12,n=2); s.far4=mountain(900,420,'#3a3566','#5a5590','#8f93c4',seed=3); s.flake=mk('e6flake',16,16,8,8,lambda c:c.fill(circ(0,0,4.5),IV,h=2,r=3)); s.mist=puff('#c9d2ee')
-    def place(s,f,t):
-        f.b(s.B,0,0); f.b(s.sun,1215,560+3*t,1.3,t*.05,d=.25,mul=(1.,.92,.86)); f.b(s.mt,1690,800,1.,d=.5); strip(f,s.h2,0,740,.6); f.b(s.sp,-60+t*5,700,.8,d=.62,sh=0); f.b(s.sp,-560+t*5,706,.9,d=.64,sh=0); strip(f,s.h,0,G+4)
+    def place(s,f,t):                   # the dry land and the sun of e5b, on the same side, a little lower
+        f.b(s.B,0,0); f.b(s.set,400,606+3*t,1.,t*.04,d=.25,sh=.1); f.b(s.mt,1690,800,1.,d=.5); strip(f,s.h2,0,740,.6); f.b(s.sp,-60+t*5,700,.8,d=.62,sh=0); f.b(s.sp,-560+t*5,706,.9,d=.64,sh=0); s.gz(f,t,[(1230+i*74+(i*41)%46,698+(i*7)%15,.25+.03*(i%3),1 if i%3 else -1) for i in range(9)],(.56,.48,.56),.8); strip(f,s.g,0,G-62)      # the herd has found grass at the foot of the mountain
     # ---------- the horse falls
     def fall(s,f,t):
         s.place(f,t); F=s.F; X=880
@@ -155,7 +155,7 @@ class Scene:
             else: z=float(ss(M2,C3-C2,u)); f.cam=(lerp(962,1072,z),lerp(336,274,z),lerp(2.9,3.25,z)); how='near'
             c0=f.cam; s.climb(f,u,how)
         z=c0[2]; zz=1+(z-1)*.5; ox=(960-c0[0])*.55; f.cam=(960,425,1.)
-        if t<C2: f.b(s.gr,40+ox,915,1.1*zz,.02*sin(t*1.3),sh=0); f.b(s.gr,1900+ox,925,1.*zz,.02*sin(t*1.1+2),sh=0,sx=-1)
+        if t<C2: f.b(s.gr,40+ox,965,.9*zz,sh=0); f.b(s.gr,1890+ox,980,.8*zz,sh=0,sx=-1)
         f.im[:PH]=cv2.multiply(f.im[:PH],cine.lightmap(L_),scale=1/128.); f.h=H; f.im[PH:]=s.band
         for C,t0,t1 in s.caps:
             al=float(1-ss(t1-.3,t1,t))

@@ -1,9 +1,10 @@
 # Jangar, e7b: dawn at the cave (Ovla, 1908: Sanal sees a thin column of red dust and knows Savar's mare. "At the feast he'll boast: I got to you first,
 # and I alone saved you!" So he leads Burul Galzan out, and fights).
 from stage import *; from e2 import AX,SW,DG; from e3 import Rider; from e7 import column,REDD
-from e6 import wallp,ledgep,spearsp; from bearer import LIE
-VO=(('e7ba',1.7),('e7bb',5.75),('e7bc',8.55),('e7bd',11.55)); C1,C2=5.4,10.9
-G=756; K_=1.2; N9=2.75                  # N9: the horse stands; a cut inside the last shot, to him leading it out
+from e6 import wallp,ledgep,spearsp,slopep,cavep,ridge,slope; from bearer import LIE
+C1,C2=5.4,10.9; G=756; K_=1.2; N9=2.75  # N9: the horse stands; a cut inside the last shot, to him leading it out
+C3=C2+4.75                              # down the mountain
+VO=(('e7ba',1.7),('e7bb',5.75),('e7bc',8.55),('e7bd',12.75),('e7be',C3+.3))
 class Mir:                              # the same drawing, looking the other way: everything sent through it is mirrored at cx
     def __init__(s,f,cx): s.f,s.cx=f,cx
     def b(s,sp,x=0,y=0,k=1.,rot=0.,sx=1.,skew=0.,**kw): s.f.b(sp,2*s.cx-x,y,k,-rot,sx=-sx,skew=-skew,**kw)
@@ -15,11 +16,11 @@ def hooves(x,y,k,tau=0.,v=74.,up=1.):   # where they stand after a time tau of w
 def stand(F,f,x,y,k,t,neck=.16,eye='open',tau=0.,up=.25,tail=None):      # a horse on its four legs, that breathes, and listens
     hk=k*HS; X,H4=hooves(x,y,k,tau,up=up); b=1.2*sin(t*1.9)+2.4*sin(4*pi*(tau/1.15+.97))*min(1,tau*2); return F.horse(f,X,y-(164+b)*hk,hk,.006*sin(t*1.9),H4,neck+.03*sin(t*1.3),eye,.32,.07*sin(t*2.2) if tail is None else tail)
 class Scene(Film_):
-    DUR=15.8; CUTS=(C1,C2)
-    CAPS=(('Санал улаан тоосыг хараад\nхэн ирж явааг мэдэв.',1.7,C1),('«Савар одоо найр болгонд',5.75,8.4),('„Чамайг би ганцаараа аварсан“\nгэж сайрхах нь дээ!»',8.55,C2),('Тэгээд морио хөтлөн гарч,\nдахин тулалдав.',11.55,15.4))
+    DUR=C3+2.9; CUTS=(C1,C2,C2+N9,C3)
+    CAPS=(('Санал улаан тоосыг хараад\nхэн ирж явааг мэдэв.',1.7,C1),('«Савар одоо найр болгонд',5.75,8.4),('„Чамайг би ганцаараа аварсан“\nгэж сайрхах нь дээ!»',8.55,C2),('Тэгээд морио хөтлөн гарч,',12.75,C3),('тулалдахаар уруудав.',C3+.3,C3+2.7))
     def make(s):
         s.B=bg('#5468a4','#f6b48c',key='e7ba',y0=0,y1=760); s.wall=wallp(); s.ledge=ledgep(); s.plain=hills('#4a4678','#8a7aa8',40,12,n=2); s.far=mountain(900,420,'#7a6fa8','#b79ac0','#e8d0dc',seed=3); s.sp=spearsp(); s.mist=puff('#e4e6f4')
-        s.R=Rider(); s.F=s.R.F; g_=((YSWORD(1),-40,-2,1.30,'horse','front',1.),(AXE(1),-70,-26,1.42,'horse','front',1.),(SDAG(1),15,-4,-.55,'man','front',1.))+tuple((m(1),x,y,r,'man','front',1.) for m,x,y,r in BACK); s.g=(load(SEWN),load(SEWN)+g_); s.thr=mk('e7bthr2',220,14,8,7,lambda c:c.cord([(0,0),(200,0)],2.6,'#f2c33c'),1.); s.nee=mk('e7bnee',90,20,10,10,lambda c:(c.fill(limb([(0,0),(34,0),(74,0)],[3.6,3.4,.8]),'#cfd6dc',INK,1.6,h=4,r=3,tex='silk',gloss=1.),c.cord([(3,0),(9,0)],1.6,INK,tw=False)),1.5); s.S,s.V,s.G,s.M=(P(n) for n in('sanal','savar','gumbe','mingyan')); s.sun=sunp('#f0a050',GOLD,90)
+        s.R=Rider(); s.F=s.R.F; g_=((YSWORD(1),-40,-2,1.30,'horse','front',1.),(AXE(1),-70,-26,1.42,'horse','front',1.),(SDAG(1),15,-4,-.55,'man','front',1.))+tuple((m(1),x,y,r,'man','front',1.) for m,x,y,r in BACK); s.g=(load(SEWN),load(SEWN)+g_); s.thr=mk('e7bthr2',220,14,8,7,lambda c:c.cord([(0,0),(200,0)],2.6,'#f2c33c'),1.); s.nee=mk('e7bnee',90,20,10,10,lambda c:(c.fill(limb([(0,0),(34,0),(74,0)],[3.6,3.4,.8]),'#cfd6dc',INK,1.6,h=4,r=3,tex='silk',gloss=1.),c.cord([(3,0),(9,0)],1.6,INK,tw=False)),1.5); s.S,s.V,s.G,s.M=(P(n) for n in('sanal','savar','gumbe','mingyan')); s.sun=sunp('#f0a050',GOLD,90); s.sl=slopep(); s.cave=cavep(); s.h2=hills('#8a86b8','#d8b0b8',90,8); s.foe=Foes(); s.gr=cine.near('grass','#2c2a4a')
         def vis(c): c.fill(circ(0,0,236),'#9a2a30',GOLD,12,h=14,r=26,tex='silk'); [c.cord(spiral(q*150,-110,22,1.4,0,q),4.5,GOLD) for q in(-1,1)]; c.fill(cr([(-206,104),(0,96),(206,104),(168,158),(96,204),(0,222),(-96,204),(-168,158)]),'#d9a02e',RED,4,h=8,r=18)
         s.vis=mk('e7bvis',560,560,280,280,vis,1.6); s.halo=mk('e7halo',640,640,320,320,lambda c:[c.cord(circ(0,0,262),5,GOLD,True)]+[c.cord(spiral(280*cos(q),280*sin(q),16,1.3,q),4,GOLD) for q in np.arange(0,6.2,pi/8)],1.2); s.peb=star(9,GOLD)
     def place(s,f,t,far=0.):
@@ -40,14 +41,15 @@ class Scene(Film_):
     # what he will have to listen to
     def boast(s,f,t):
         u=t-C1; f.cam=cams(u,(0,960,430,1.10),(5.5,945,425,1.20)); f.b(s.B,0,0); f.b(s.wall,1560,G+60,1.25); f.b(s.ledge,0,G+50,1.); a=float(ss(.2,.95,u)); X,Y=600,392
+        s.F.gear=s.g[0]; hk=1.62*HS; x_,g_=1770,858; s.F.horse(f,x_,g_-60*hk,hk,0.,[(x_+a_*hk,g_-b_*hk) for a_,b_ in((84,9),(-20,8),(106,11),(10,9))],.52,'open',LIE,.55+.05*sin(t*1.6))      # his horse still lies behind him
         fp=float(ss(3.7,4.15,u)); th=float(ss(.7,1.3,u)); o=s.S.draw(f,1330,858,1.75,t,-1,h=150,lean=-.02+.05*fp,nod=-.06+.05*th+.16*fp,look=1,hands=((lerp(-47,-6,th),lerp(101,50,th)),(lerp(45,14,th),lerp(99,2,th))) if fp<=0 else ((-6,50),(lerp(14,16,fp),lerp(2,-62,fp))),grip=(1,0),side=(-1,1),palm=(None,lerp(0,-1.0,th)-.7*fp),feel='calm' if u<3.0 else 'worn' if u<3.95 else 'shut',back=s.R.back,wear=s.R.wear+BACK)
         if a>0:
             z=1.38*(.35+.65*a); f.b(s.halo,X,Y,z,t*.08,a=a,sh=.3); f.b(s.vis,X,Y,z,0,a=a,sh=.45)
             q=float(ss(.7,1.,a))
             if q>0:                      # Savar with his cup, and those who have heard it before
                 b_=.5+.5*sin(t*5.2); say=float(ss(2.7,3.1,u)); yf=Y+208
-                s.G.draw(f,X-196,yf-8,.84,t,1,h=146-5*abs(sin(t*6)),lean=-.05+.05*sin(t*6),hands=((-20,54),(30,50)),grip=(0,0),feel='laugh',a=q,blink=False); s.M.draw(f,X+196,yf-8,.80,t+1,-1,h=148,nod=.05*sin(t*3),hands=((-46,56),(54,-20)),hold=(None,(CUP,0)),grip=(1,1),feel='warm',a=q)
-                s.V.draw(f,X,yf+34,1.16,t,1,h=150+3*say*abs(sin(t*5)),lean=-.07*say+.03*sin(t*2.6),nod=-.10*say+.05*sin(t*5),hands=((lerp(-46,-2,say),lerp(56,28+7*b_,say)),(lerp(56,72,say),lerp(10,-58+10*b_,say))),hold=(None,(CUP,.12*sin(t*5.2))),grip=(1,1),side=(-1,1),feel='glad' if u<2.8 else 'laugh',a=q,blink=False)
+                s.G.draw(f,X-196,yf-8,.84,t,1,h=146-5*abs(sin(t*6)),lean=-.05+.05*sin(t*6),hands=((-20,54),(30,50)),grip=(0,0),feel='laugh',a=q,blink=False); s.M.draw(f,X+196,yf-8,.80,t+1,-1,h=148,nod=.05*sin(t*3),hands=((-46,56),(54,-6)),hold=(None,(BOWL,0)),grip=(1,0),feel='warm',a=q)
+                s.V.draw(f,X,yf+34,1.16,t,1,h=150+3*say*abs(sin(t*5)),lean=-.07*say+.03*sin(t*2.6),nod=-.10*say+.05*sin(t*5),hands=((lerp(-46,-2,say),lerp(56,28+7*b_,say)),(lerp(56,72,say),lerp(10,-58+10*b_,say))),hold=(None,(BOWL,.12*sin(t*5.2))),grip=(1,0),side=(-1,1),feel='glad' if u<2.8 else 'laugh',a=q,blink=False)
         return (860,420,1000,1.14,.60,(1.08,.98,.94))
     # it gets up
     def rise(s,f,t):
@@ -65,7 +67,14 @@ class Scene(Film_):
     def lead(s,f,t,u):                  # out of the cave, and down to where the spears are
         f.cam=cams(u,(0,690,400,2.15),(1.0,735,484,1.44),(2.2,690,488,1.48)); s.place(f,t,1.); k=K_; hk=k*HS; g=G; x=1120; m=Mir(f,x); tau=.45+u; X,H4=hooves(x,g,k,tau,up=1.)
         O,Hd=s.F.horse(m,X,g-(163+2.4*sin(4*pi*tau/1.15))*hk,hk,.012*sin(2*pi*tau/1.15),H4,.10+.05*sin(4*pi*tau/1.15+1),'open',.32,.07*sin(t*2.2)); b=Hd.at(96,-48); tx,ty=2*x-b[0],b[1]      # its bridle, on the picture
-        mw,ft,fr,ri=walk(u,-.30,5,37,.60); sw=float(ss(.75,1.25,u)); s.S.draw(f,628-mw*k,g,k,t,-1,h=150+ri,lean=.05,nod=-.03,feet=ft,frot=fr,hands=((lerp(10,40,sw),lerp(40,-52,sw)),('w',tx,ty)),hold=((YSWORD,lerp(2.7,.42,sw)),None),grip=(1,1),side=(-1,1),feel='grit' if sw>.3 else 'calm',back=(s.R.back[0],),wear=s.R.wear+BACK,blink=False)
+        mw,ft,fr,ri=walk(u,-.30,5,37,.60); sw=float(ss(.75,1.25,u)); s.S.draw(f,602-mw*k,g,k,t,-1,h=150+ri,lean=.05,nod=-.03,feet=ft,frot=fr,hands=((lerp(10,40,sw),lerp(40,-52,sw)),('w',tx,ty)),hold=((YSWORD,lerp(2.7,.42,sw)),None),grip=(1,1),side=(-1,1),feel='grit' if sw>.3 else 'calm',back=((lambda F:AXE(-F),-12,-66,.16),),wear=s.R.wear+BACK,blink=False)      # the axe upright, clear of the horse's face
         return (700,470,1050,1.14,.58,(1.08,.98,.95))
-    def pic(s,f,t): return (s.dawn if t<C1 else s.boast if t<C2 else s.rise)(f,t)
+    def down(s,f,t):                    # down the way he came up, to where the spears are
+        s.F.gear=s.g[0]; u=t-C3; f.cam=cams(u,(0,930,418,1.17),(2.9,760,488,1.12)); f.b(s.B,0,0); f.b(s.sun,470,560-6*u,1.,t*.05,d=.35); strip(f,s.h2,300,852,.6); f.b(s.sp,-420+t*4,838,.95,d=.62,sh=0); f.b(s.cave,1600,ridge(1600)+14,1.,slope(1600)*.6); f.b(s.sl,0,0,sh=0)
+        for i in range(5): x=270-i*88; s.foe.v(i).draw(f,x,ridge(x)+12+10*(i%2),.80,t+i,1,h=146,lean=.10,hands=((10,22),(62,2)),hold=((SPEAR,1.05+.05*sin(t*3+i)),None),feel='grit',mul=(.80,.76,.92))      # they are waiting
+        k=.98; hk=k*HS; v=70.; tau=.30+u; cx=1000; m=Mir(f,cx); gd=lambda X:ridge(2*cx-X)+4; X,H4=hooves(728,0.,k,tau,v=v); H4=[(a,gd(a)+b) for a,b in H4]; r_=atan2(gd(X+80)-gd(X-80),160)
+        O,Hd=s.F.horse(m,X+30*hk*sin(r_)*.4,(gd(X+84*hk)+gd(X-84*hk))/2-158*hk,hk,r_*.86+.012*sin(2*pi*tau/1.15),H4,.02+.05*sin(4*pi*tau/1.15+1),'open',.32,.07*sin(t*2.2)); b=Hd.at(96,-48); tx,ty=2*cx-b[0],b[1]
+        L=v*.60/k; mw,ft,fr,ri=walk(u,-.30,8,L,.60); xm=836-mw*k; y0=ridge(xm)+6; ft=tuple((a,b_+(ridge(xm-a*k)+6-y0)/k) for a,b_ in ft); s.S.draw(f,xm,y0,k,t,-1,h=146+ri,lean=.02,nod=.03,feet=ft,frot=tuple(q+.30 for q in fr),hands=((40,-52),('w',tx,ty)),hold=((YSWORD,.42),None),grip=(1,1),side=(-1,1),feel='grit',back=((lambda F:AXE(-F),-12,-66,.16),),wear=s.R.wear+BACK,blink=False)
+        s.edge(f,s.gr,(60,960,.9,1),(1880,960,.9,-1)); return (900,470,1050,1.14,.58,(1.08,.98,.95))
+    def pic(s,f,t): return (s.dawn if t<C1 else s.boast if t<C2 else s.rise if t<C3 else s.down)(f,t)
 if __name__=='__main__': main(Scene)

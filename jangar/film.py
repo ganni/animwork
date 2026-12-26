@@ -62,7 +62,16 @@ def rider(coat,n,flip=1,hold=None,tag='',aim=None,**k): return gallop(coat,n,hol
 UP=(3.75,3.30,1.2,1.75)
 KH=lambda flip=1:rider('grey','khongor',flip,spear(300,110,.25),'sp',UP); JA=lambda flip=1:rider('aranzal','jangar',flip); JS=lambda flip=1:rider('aranzal','jangar',flip,spear(300,110,.25),'sp',UP); SA=lambda flip=1:rider('bay','savar',flip,axe(190,.35),'ax',UP,sadc=DRED); SN=lambda flip=1:rider('roan','sanal',flip,spear(300,110,.25,('#2a2f4a','sun')),'fl',UP,sadc=NAVY); MI=lambda flip=1:rider('gold','mingyan',flip,sadc=PURP); GU=lambda flip=1:rider('black','gumbe',flip,sword(150,.4),'sw',UP,sadc=GREEN); FO=lambda flip=1:rider('black','foe',flip,spear(300,110,.25),'sp',UP,sadc=DRED); TS=lambda flip=1:rider('white','tseej',flip,sadc=BLUE)
 def seat(col=RED,k=1.): return mk(f'seat{col}',420,130,210,30,lambda c:(c.fill(limb([(-160,20),(160,20)],[26,26]),col,GOLD,5,h=11,r=22,tex='silk'),c.fill(limb([(-176,62),(176,62)],[26,26]),TURQ if col!=TURQ else RED,GOLD,5,h=11,r=22,tex='silk'),[c.cord(spiral(x,20,13,1.3),3.4,GOLD) for x in range(-120,121,60)]),k)
-def throne(k=1.): return mk('throne',460,520,230,420,lambda c:(c.fill(cr([(-150,60),(-160,-200),(-110,-300),(0,-370),(110,-300),(160,-200),(150,60)]),GOLD,INK,5,h=14,r=26,tex='silk',gloss=.7),c.fill(cr([(-122,40),(-130,-190),(-86,-270),(0,-326),(86,-270),(130,-190),(122,40)]),DRED,INK,3,h=6,r=14,tex='silk'),[c.cord(spiral(s*66,-190,36,1.6,0,s),6,GOLD) for s in(-1,1)],c.fill(circ(0,-346,18),TURQ,INK,3,h=9,r=14,tex='silk',gloss=1.),c.fill(np.array([(-190,30),(190,30),(206,92),(-206,92)],float),RED,GOLD,6,h=10,r=18)),k)
+def throne(k=1.,foe=False):        # no spirals at the height of a head: they looked like big ears. foe: the foreign khan's, of dark wood, with horns
+    def fn(c):
+        if foe:
+            for q in(-1,1): c.fill(limb([(q*96,-296),(q*150,-352),(q*176,-420),(q*150,-478)],[22,17,11,2]),'#cbb692',INK,4,h=10,r=12,tex='silk',gloss=.5); [c.cord([(q*x-9,y),(q*x+9,y+7*q)],3,'#7a6240',tw=False) for x,y in((128,-322),(150,-350),(164,-380))]
+            c.fill(np.array([(-150,60),(-172,-290),(-120,-318),(0,-300),(120,-318),(172,-290),(150,60)],float),'#4a2f2c',INK,5,h=14,r=24); c.fill(np.array([(-116,40),(-134,-262),(0,-252),(134,-262),(116,40)],float),'#5a1620',INK,3,h=6,r=14,tex='silk'); [c.fill(circ(q*x,y,8),GREY,INK,2,h=5,r=6,gloss=.8) for q in(-1,1) for x,y in((135,20),(139,-60),(144,-140),(149,-220))]
+        else:
+            c.fill(cr([(-150,60),(-160,-200),(-110,-300),(0,-370),(110,-300),(160,-200),(150,60)]),GOLD,INK,5,h=14,r=26,tex='silk',gloss=.7); c.fill(cr([(-122,40),(-130,-190),(-86,-270),(0,-326),(86,-270),(130,-190),(122,40)]),DRED,INK,3,h=6,r=14,tex='silk')
+            c.cord(cr([(-104,30),(-111,-186),(-74,-254),(0,-304),(74,-254),(111,-186),(104,30)],False),4,GOLD); c.fill(circ(0,-346,18),TURQ,INK,3,h=9,r=14,tex='silk',gloss=1.)
+        c.fill(np.array([(-190,30),(190,30),(206,92),(-206,92)],float),'#7a1a20' if foe else RED,GREY if foe else GOLD,6,h=10,r=18)
+    return mk('throneF' if foe else 'throne2',460,600,230,500,fn,k)
 def hall(key,wall='#8a2430',fl='#d9a44c'):
     def fn(c):
         for x in(60,420,1500,1860): c.fill(np.array([(x-34,-80),(x+34,-80),(x+34,640),(x-34,640)],float),'#b8322a',GOLD,6,h=14,r=30,tex='silk'); [c.cord(spiral(x,y,20,1.4,0,1),5,GOLD) for y in range(60,600,90)]; c.fill(np.array([(x-54,610),(x+54,610),(x+60,652),(x-60,652)],float),GOLD,INK,4,h=8,r=12)

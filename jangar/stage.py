@@ -33,8 +33,26 @@ SEWN=held('sewn',70,56,35,28,lambda c:(c.cord([(-26,0),(26,0)],3,'#5a3a34',tw=Fa
 ROLL=held('roll',110,130,55,30,lambda c:(c.fill(cr([(-34,-6),(34,-6),(38,40),(30,82),(10,74),(-8,84),(-28,76),(-38,38)]),'#17151d',GOLD,3.4,h=7,r=12),[c.fill(circ(x,y,6.5),GOLD,h=4,r=5,tex='silk') for x,y in((-16,22),(14,34),(-8,54),(20,60))],c.fill(limb([(-36,-8),(36,-8)],[13,13]),'#17151d',GOLD,3.4,h=11,r=12),[c.cord([(x,-21),(x,5)],4,RED) for x in(-18,18)]))      # the khan's banner, tied behind the saddle
 HURT=((108,-2,.5),(80,20,-.4),(104,34,.2)); BACK=((TORN,-30,-72,.7),(TORN,-20,-40,-.5))      # where the spears were: on the horse's chest, and on his back
 def load(*marks): return ((ROLL(1),-78,-48,.05,'horse','roll',1.),)+tuple((m(1),x,y,r,'horse','over',1.) for m in marks for x,y,r in HURT)
-def loaded(f,X,Y,r,k,m=None):          # the same on a baked galloping horse; X,Y: where its rider sits
+def hung(): return ((YSWORD(1),-40,-2,1.30,'horse','front',1.),(AXE(1),-70,-26,1.42,'horse','front',1.))      # Sanal's sword and axe, hung on his saddle, as he carries it up the mountain (e6)
+def ground(col,cd,crack,seed):          # dried mud: plates with gaps between them, flatter and smaller further away
+    def go(c):
+        r=rn(seed); x=np.arange(0,2401,40.); ph=r.uniform(0,6,3); y=-sum(9/(i+1.)*np.sin(x/2400*2*pi*(i*2+2)+ph[i]) for i in range(3)); top=np.stack([x,y],1); c.fill(np.vstack([[[-30,y[0]]],top,[[2430,y[-1]],[2430,260],[-30,260]]]),col,cd,5,h=6,r=22)
+        from scipy.spatial import Voronoi
+        p=np.array([(i*150+(j%2)*75+r.uniform(-52,52),j*1.+r.uniform(-.36,.36)) for j in range(-1,8) for i in range(-1,18)]); V=Voronoi(p*np.array([1/150.,1.])); y_=lambda v:30+7.5*np.maximum(v,0)+3.6*np.maximum(v,0)**2      # each plate of mud is what lies nearest to its own middle
+        for q in V.point_region:
+            g=V.regions[q]
+            if not g or -1 in g: continue
+            P=V.vertices[g]
+            if P[:,1].min()<.05 or P[:,1].max()>8: continue
+            m=P.mean(0); d=.055; P=m+(P-m)*(1-d/np.maximum(np.hypot(*(P-m).T),.2))[:,None]; j=m[1]; c.fill(np.stack([P[:,0]*150,y_(P[:,1])],1),mixc(col,crack,.04+.18*r.uniform()),crack,2.4,h=3+j*.6,r=6+j*1.6)
+    return mk(f'e5bv{col}{crack}{seed}',2400,300,0,40,go)
+def loaded(f,X,Y,r,k,m=None):         # the same on a baked galloping horse; X,Y: where its rider sits
     T=T_(X,Y,r,k*1.02); f.b(ROLL(1),*T.at(-66,16),k*.92,r+.05,sh=.3); m and [f.b(m(1),*T.at(x-2,y+46),k*.8,r+q,sh=.2) for x,y,q in HURT]
+BOWL=held('bowl3',120,80,60,62,lambda c:(c.push(0,-24),c.fill(circ(0,-15,42,10),'#fbf6ea',INK,2.4,h=3,r=5,tex='silk'),c.fill(cr([(-46,-17),(-22,-8),(22,-8),(46,-17),(37,7),(15,17),(-15,17),(-37,7)]),'#b9743a','#6b3a16',3.4,h=7,r=10,tex='silk',gloss=1.),c.cord([(-38,-2),(0,5),(38,-2)],2.6,GOLD,tw=False),c.fill(limb([(-14,20),(14,20)],[4.5,4.5]),GOLD,INK,2,h=3,r=4,tex='silk'),c.pop()))      # a low copper bowl, as one drinks at a feast; it stands on the hand
+def ontop(X,Y,k,h,lean,nod,F): p=T_(X,Y-h*k,lean,k).to(3,-119,-lean*.45+nod).at(-1,-56); return X+F*(p[0]-X),p[1]      # where the lower edge of his helmet is, when he wears it
+def grazers(f,t,L,mul=(.62,.58,.66),d=1.):       # the black horses, at grass. L: (x, the ground, size, which way: 1 or -1)
+    def one(i): return mk(f'graze{i}',620,480,320,220,lambda c:horse(c,'black',0,(.05,.10,-.07,-.12),1.30+.04*i if i<6 else .12,0.,saddle=False,wild=True),.55)
+    for j,(x,y,k,F) in enumerate(L): i=6 if j%5==3 else int(2.99+2.9*sin(t*(.8+.13*(j%4))+j*1.9)); f.b(one(i),x,y-166*k,k,sx=F,sh=.3,mul=mul,d=d)
 def tear(s,f,o,t,t0,px=20,py=-40,k=1.,run=30,fall=1.):      # a tear: along the cheek, then down
     u=t-t0
     if not 0<u<1.6: return

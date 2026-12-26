@@ -1,11 +1,11 @@
 # Jangar, e1: Jangar sends Sanal out alone, and he weeps (Ovla, 1908: he takes off his helmet, bows, and names everyone he left;
 # Jangar strokes his hair: "You are alone, but I won't leave you in trouble").
 from stage import *; from e6 import spearsp
-VO=(('e1a',.45),('e1b',4.35),('e1c',8.75),('e1d',12.3),('e1e',13.45),('e1f',16.8),('e1g',20.9)); C1,C0,C2,C3=3.75,8.3,16.1,23.8
-N0,N2=11.95,20.75                       # two cuts inside a shot: from Jangar's face to the whole hall; to Sanal's face
+VO=(('e1a',.45),('e1b',4.35),('e1c',8.65),('e1d',12.45),('e1e',13.65),('e1f',16.8),('e1g',20.9)); C1,C0,C2,C3=3.75,8.3,16.1,23.8
+N0,N2=12.2,20.75                      # two cuts inside a shot: from Jangar's face to the whole hall; to Sanal's face
 class Scene(Film_):
     DUR=28.4; CUTS=(C1,C0,C2,C3)
-    CAPS=(('Зан тайж Бумбын орныг\nэзлэхээр завдав.',.45,C1),('Жангар Саналыг\nганцааранг нь илгээв.',4.35,C0),('«Эв хүсвэл үгийг нь авчир.',8.75,12.15),('Дайн хүсвэл тугийг нь,\nадууг нь авчир» гэв.',12.3,C2),('«Би бүхнээ орхиж таныг дагасан.',16.8,20.7),('Харь газар намайг хэн санах вэ?»\nгэж Санал уйлав.',20.9,27.7))
+    CAPS=(('Зан тайж Бумбын орныг\nэзлэхээр завдав.',.45,C1),('Жангар Саналыг\nганцааранг нь илгээв.',4.35,C0),('«Хаан эв хүсвэл\nүгийг нь авчир.',8.65,12.3),('Дайн хүсвэл тугийг нь,\nадууг нь авчир» гэв.',12.45,C2),('«Би бүхнээ орхиж таныг дагасан.',16.8,20.7),('Харь газар намайг хэн санах вэ?»\nгэж Санал уйлав.',20.9,27.7))
     def make(s):
         s.B=bg('#2a1228','#b8482c',key='e1a',y0=0,y1=780); s.h=hills('#2c1420','#a8502c',40,5,n=2); s.h2=hills('#4a1f2c','#b8603a',90,8); s.sp=spearsp(); s.fl=flags(MOTLEY); s.pal=palace(.62,('#3a2430','#8a4a2a','#5a2a30','#a8683a'),'zan',4,dark=True)
         s.foe=Foes(); s.zan=P('foekhan'); s.H=palacehall(); s.th=throne(1.); s.SC,s.JC=P('sanal',q=4.),P('jangar',q=3.); s.J,s.S,s.T,s.K,s.V,s.G,s.M=(P(n) for n in('jangar','sanal','tseej','khongor','savar','gumbe','mingyan')); s.dr=cine.near('drape','#3a0f1c'); s.gr=cine.near('grass','#1a0c14'); s.st=seat(DRED); s.herd=gallop('black',None,k=.9,tag='h'); s.fl2=flags(MOTLEY,l=420,w=250,h=150,tag='o')
@@ -32,10 +32,10 @@ class Scene(Film_):
         s.edge(f,s.dr,(-60,470,1.,1),(1990,470,1.,-1)); return HALLL
     # what he is to bring back: a word, or a banner and a herd
     def order(s,f,t):
-        u=t-C0; n=N0-C0; f.cam=cams(u,(0,640,520,1.86),(n,665,512,2.0),(n,930,470,1.12),(7.8,960,455,1.20)); f.b(s.H,0,0); f.b(s.th,430,730,1.45); pk=float(ss(.3,.9,u)); wr=float(ss(3.5,4.0,u)); fist=wr
+        u=t-C0; n=N0-C0; f.cam=cams(u,(0,640,520,1.86),(n,665,512,2.0),(n,930,470,1.12),(7.8,960,455,1.20)); f.b(s.H,0,0); f.b(s.th,430,730,1.45); pk=float(ss(.3,.9,u)); wr=float(ss(3.8,4.25,u)); fist=wr
         (s.JC if u<n else s.J).draw(f,430,730,1.45,t,1,h=22,sit=True,hands=((-44,66),(lerp(58,lerp(84,96,wr),pk),lerp(60,lerp(18,-34,wr),pk)+3*sin(u*4))),grip=(1,1 if fist>.5 else 0),palm=(None,None if fist>.5 else lerp(0,-1.9,pk)),nod=.03+.03*sin(u*3.1),feel='calm')
         s.S.draw(f,1400,806,1.45,t,-1,h=150,nod=lerp(.05,.16,float(ss(6.3,7.3,u))),hands=FOLD,feel='calm' if u<4.4 else 'worn')
-        a=float(ss(3.8,4.5,u)); X,Y=940,338; z=.84*(.35+.65*a)
+        a=float(ss(3.95,4.6,u)); X,Y=940,338; z=.84*(.35+.65*a)
         if a>0:
             f.b(s.halo,X,Y,z,t*.08,a=a,sh=.3); f.b(s.vis,X,Y,z,0,a=a,sh=.45); q=float(ss(.7,1.,a)); h_=float(ss(5.9,6.6,u))
             if h_>0: [f.b(s.herd[int(t*60+p)%30],X+dx+90*(1-h_),Y+dy,.40,a=h_,sh=.3,mul=(.62,.60,.68)) for dx,dy,p in((-96,52,4),(66,58,17),(-14,92,9))]
@@ -44,8 +44,10 @@ class Scene(Film_):
     # he kneels, bareheaded
     def kneel(s,f,t,X,k,Y,low=0.,w=None,up=0.):     # up: he lifts his face again
         u=t-C2; sob=float(ss(4.3,5.2,u))*(1-up); q=sob*.5*(sin(u*9.5)*.5+.5)**3
-        f.b(HELM(-1),X-128*k,Y+2*k,k*.92,-.06,sh=.4)
-        o=(w or s.S).draw(f,X,Y,k,t,-1,h=88-9*low-2.5*q,lean=.16+.12*sob+.17*low+.03*q,feet=((-86,-4),(40,0)),frot=(1.15,0),nod=.06+.16*sob+.20*low+.05*q-.10*up,feel='tender' if up>.55 else 'grief' if u<4.9 else 'weep',hands=((8,62),(62,66)),grip=(1,1),bare=True,sq=.62)
+        z=float(ss(.45,1.25,u)); hp=ontop(X,Y,k,88,.16,.06,-1); hx=lerp(hp[0],X-128*k,z)-46*k*sin(pi*z); hy=lerp(hp[1],Y+2*k,z**1.4); off=u>.42; bk=float(ss(1.25,1.65,u))      # first he takes off his helmet, and puts it down before him
+        z>=1 and f.b(HELM(-1),hx,hy,k*.92,-.06,sh=.4); g=lambda dx,q_:('w',lerp(hx+dx*k,X-q_[0]*k,bk),lerp(hy-6*k,Y-(88+98-q_[1])*k,bk))
+        o=(w or s.S).draw(f,X,Y,k,t,-1,h=88-9*low-2.5*q,lean=.16+.12*sob+.17*low+.03*q,feet=((-86,-4),(40,0)),frot=(1.15,0),nod=.06+.16*sob+.20*low+.05*q-.10*up,feel='tender' if up>.55 else 'grief' if u<4.9 else 'weep',hands=((8,62),(62,66)) if bk>=1 else (g(26,(-14,62)),g(-34,(36,66))),grip=(1,1),bare=off,sq=.62)
+        if off and z<1: f.b(HELM(-1),hx,hy,k*lerp(1.,.92,z),-.06*z,sh=.4)
         return o
     def plead(s,f,t):
         u=t-C2; n=N2-C2
