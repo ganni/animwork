@@ -1,7 +1,7 @@
 # The sound of Sanal's chapter (e1 to e8): what is heard on the spot, the music with the instruments of score.py, and the voice on top.
 # e6 has its own (e6_sound.py) and is laid in whole.     python ch5_sound.py voicedir e6mix.wav out.wav
 import sys,wave,numpy as np
-src=open('score.py',encoding='utf-8').read().split('# ---- the tunes')[0]; assert 'T=846' in src; exec(src.replace('T=846','T=219'))      # T: a little longer than the chapter
+src=open('score.py',encoding='utf-8').read().split('# ---- the tunes')[0]; assert 'T=846' in src; exec(src.replace('T=846','T=226'))      # T: a little longer than the chapter
 import e1,e2,e3,e4,e5,e7,e7b,e8
 from scipy.signal import resample_poly
 from scipy.ndimage import gaussian_filter1d as gf,maximum_filter1d
@@ -82,7 +82,8 @@ for i,q in enumerate(S5.off):
     if i==0: swish(o+e5.CAPE-.10,.22,.55,900,6500,-.3); swish(o+e5.CAPE+.15,.8,.22,200,1500,-.45)       # his cape is torn off, and sails away
     l=o+q+(.55 if i!=15 else .42); hit('tap',l,.55 if i!=15 else .9,R.uniform(-.4,.4),.3); hit('tap',l+.10,.30 if i!=15 else .5,R.uniform(-.4,.4),.3); hit('frame',l,.16 if i!=15 else .4,0,.3)
 fallen(U5+3.92,.9); hit('boom',U5+3.92,.9); bed(U5+2.,(46,53,58),2.2,.18); bed(U5+4.1,(38,50,57),3.2,.13); bow(U5+5.45,(57,62),(.35,.6),.40)
-Q=o+e5.C2; gallop_(Q,Z5,.50,0); drum(Q,'x.oox.oo',.62,.3); swish(Q+.18,.45,.3,700,3800); [(hit('boom',Q+q,.62),steel(Q+q,.4,800+90*i,.8,.1*i),fallen(Q+q+.8,.42,.2+.1*i)) for i,q in enumerate((.53,.88,1.27,1.66))]; bed(Q,(43,50,55,58),1.3,.22); bed(Q+1.25,(46,53,58,62),1.3,.22); bow(Q+.05,(62,65,69,67,65,62),(.3,.3,.45,.3,.35,.8),.54)      # out
+Q=o+e5.C2; Y5=o+e5.C3; gallop_(Q,Y5+.1,.50,0); drum(Q,'x.oox.oo',.62,.3); swish(Q+.18,.45,.3,700,3800); [(hit('boom',Q+q,.62),steel(Q+q,.4,800+90*i,.8,.1*i),fallen(Q+q+.8,.42,.2+.1*i)) for i,q in enumerate((.53,.88,1.27,1.66))]; bed(Q,(43,50,55,58),1.3,.22); bed(Q+1.25,(46,53,58,62),1.3,.22); bow(Q+.05,(62,65,69,67,65,62),(.3,.3,.45,.3,.35,.8),.54)      # out
+gallop_(Y5,Y5+3.4,.20,.35,.1,True); gallop_(Y5+3.0,Z5,.09,.45,.1,True); [step(Y5+q,.34,p) for q,p in((1.5,-.35),(2.1,-.1))]; bed(Y5+.1,(38,45,50),3.2,.13); bed(Y5+3.2,(38,50,57),2.8,.14); bow(Y5+.35,(62,60,57),(.7,.6,1.4),.30,.3); bow(Y5+4.9,(62,65),(.4,.9),.26,.3); snort(Y5+4.0,.16)     # they put their spears down and look after him; his gallop goes away
 # ---- e7: he sees; they all want to go; the race
 o=O['e7']; A,B=o+e7.C1,o+e7.C2; [note('glass',o+.5+i*.16,m,1.,.20,-.4+i*.2,.7) for i,m in enumerate((74,77,81,86))]; bed(o,(50,53,57),3.4,.10); note('choir',o+.4,62,2.6,.14,0,.6); bow(o+2.3,(62,65,68),(.35,.35,.7),.34)
 for i in range(13): add(tov((50,50,57,53,50,55,57,53)[i%8],i%3),A+.05+i*.25,.62,-.2,.25); hit('tap' if i%2 else 'frame',A+.05+i*.25,.30,.2,.2)

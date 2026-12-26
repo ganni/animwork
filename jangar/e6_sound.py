@@ -1,11 +1,11 @@
 # The sound of e6: wind, steps, thuds, the horse's breath and a quiet khuur, with the instruments of score.py, under the voice.
-#   python e6_sound.py voice.wav out.wav      (voice.wav: the three phrases, at the times in SRC)
+#   python e6_sound.py voicedir out.wav      (voicedir: where ch5_voice.mjs put e6a.wav, e6b.wav and e6c.wav)
 import sys,wave,numpy as np
 src=open('score.py',encoding='utf-8').read().split('# ---- the tunes')[0]; assert 'T=846' in src; exec(src.replace('T=846','T=31'))
 from e6 import C1,C2,C3,DUR,Scene
 from scipy.signal import resample_poly
 from scipy.ndimage import gaussian_filter1d as gf,maximum_filter1d
-SRC=((.40,3.6,.45),(4.30,9.2,5.30),(9.95,14.,C2+.85))      # where each phrase is in the recording (from, to), and when it is spoken in the scene
+VO=(('e6a',.45),('e6b',5.30),('e6c',C2+.85))      # each phrase, and when it is spoken in the scene
 sec=lambda d:int(d*SR); U=lambda n:np.arange(n)/SR
 # ---- what is heard on the spot
 def wind(a,b,v,lo,hi,seed):
@@ -47,9 +47,9 @@ n=sec(3.2); tt=U(n); L=sec(DUR)
 def hall(c):
     ir=np.random.default_rng(50+c).normal(size=n)*np.exp(-tt*2.1)*(1-np.exp(-tt*60)); ir=flt(flt(ir,'low',4600),'high',170); ir/=np.sqrt((ir**2).sum()); return flt((dry[c]+fftconvolve(wet[c],ir)[:N]*.58)[:L],'high',34)
 M=np.stack([hall(0),hall(1)]); M/=np.percentile(np.abs(M),99.9)/.42
-w=wave.open(sys.argv[1]); x=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,w.getnchannels())[:,0]/32768.; r=w.getframerate(); V=np.zeros(L+SR)
-for a,b,t in SRC:
-    y=resample_poly(x[int(a*r):int(b*r)],SR,r); on=np.nonzero(np.abs(y)>.012)[0]; y=y[max(0,on[0]-sec(.03)):on[-1]+sec(.12)].copy(); f=sec(.012); y[:f]*=np.linspace(0,1,f); y[-3*f:]*=np.linspace(1,0,3*f); i=sec(t); V[i:i+len(y)]+=y; print('voice',round(t,2),'to',round(t+len(y)/SR,2))
+V=np.zeros(L+SR)
+for id_,t in VO:
+    w=wave.open(f'{sys.argv[1]}/{id_}.wav'); x=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,w.getnchannels())[:,0]/32768.; y=resample_poly(x,SR,w.getframerate()); on=np.nonzero(np.abs(y)>.012)[0]; y=y[max(0,on[0]-sec(.03)):on[-1]+sec(.12)].copy(); f=sec(.012); y[:f]*=np.linspace(0,1,f); y[-3*f:]*=np.linspace(1,0,3*f); i=sec(t); V[i:i+len(y)]+=y; print('voice',round(t,2),'to',round(t+len(y)/SR,2))
 V=V[:L]; V=V/np.sqrt((V[np.abs(V)>.02]**2).mean())*.13; e=np.sqrt(gf(V[::48]**2,6)); d=gf(maximum_filter1d((e>.012).astype(float),420),150); D=np.interp(np.arange(L),np.arange(len(d))*48,d)
 rm=[flt(np.random.default_rng(4+c).normal(size=sec(.9))*np.exp(-U(sec(.9))*7),'band',(250,5000)) for c in(0,1)]; rm=[q/np.sqrt((q**2).sum()) for q in rm]
 o=np.stack([V+.075*fftconvolve(V,q)[:L] for q in rm])*1.2+M*10**(-8*D/20); g=np.ones(L); g[-sec(.5):]=np.cos(np.linspace(0,np.pi/2,sec(.5))); g[:sec(.05)]=np.linspace(0,1,sec(.05)); o*=g; o=np.where(np.abs(o)>.72,np.sign(o)*(.72+.2*np.tanh((np.abs(o)-.72)/.2)),o)
