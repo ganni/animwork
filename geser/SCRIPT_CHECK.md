@@ -114,6 +114,6 @@ This is where the viewer gave up on him: "Geser punishes Rogmo. What did she do?
 
 ## Still to do
 
-1. The user's word on the third version as a whole (`SCRIPT.md`), above all on what is ours in it: the list is at its end. The 28 scenes of `SCRIPT_CHANGES.md` are in it at their word (2026-12-26).
+1. The user's word on the fourth version as a whole (`SCRIPT.md`), above all on what is ours in it: the list is at its end. The 28 scenes of `SCRIPT_CHANGES.md` and the 24 of `SCRIPT_CHANGES_WOMEN.md` are in it at their word (2026-12-26).
 2. The captions: no native reader has checked them, neither the old ones nor the new.
-3. A fresh listener for the third version: does chapter IX hold now (i5 to i9), and does Rogmo's door (l11)?
+3. A fifth listener heard the fourth version while it was being written, above all the women. Chapter IX holds better, but two recognitions and two forgettings (i5 to i9) are still many for the ear. What is left is at the end of `SCRIPT_CHANGES_WOMEN.md`.

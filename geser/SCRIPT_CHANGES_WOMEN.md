@@ -1,6 +1,6 @@
 # Geser: Arlan and Rogmo, easier to follow
 
-2026-12-26. **A proposal. Nothing of it is in `SCRIPT.md` yet.** The user, after the third reading: "It's kinda hard to follow the female characters."
+2026-12-26. **All of it is in `SCRIPT.md` since the user's yes, the same day.** This page keeps the old lines and the reasons. The user, after the third reading: "It's kinda hard to follow the female characters."
 
 L is the line in `_sources/nine-chapter-mongolian/text.txt`, JY is *Joro's Youth*, **[ours]** isn't in the epic. Four scenes are new (c0, c0b, f4b, i19b), twenty are changed, nothing is cut. The Mongolian lines are drafts. All of them spoken in a row, with f5, f6 and i6 (unchanged) in between so that it can be followed: `renders/geser/script_women.m4a`, with the time of each in `script_women.txt`.
 
@@ -199,5 +199,3 @@ One listener read the spoken words three times: the whole script, then the chapt
 - **"This is Tsoton, and Rogmo"** (f5): how does Arlan know about Rogmo? She guesses, from what Tsoton told her in f2. In the epic she puts it to the messenger as a question (L535).
 - **Aju** disappears for the nine years, and comes back angry. It is so in the epic too. Left alone, she isn't hard to follow.
 - **Why Geser hid Arlan** for all those years as a grown man: nobody says it, and nobody excuses it. The epic only says that he did (L525).
-
-If it goes in: SCRIPT.md's lists "What is ours" and "Left out on purpose" get the new points above, and the reading of the whole script is made anew.
