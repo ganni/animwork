@@ -57,7 +57,7 @@ const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal t
  e6: "At the white mountain, his own horse can go no further. / So Sanal lifts his horse onto his own back, / and carries it up the mountain.",
  e7: "Far away, wise Altan Tseej sees Sanal, alone among his enemies. / The heroes all try to get through the door at once. / Savar rides ahead of them all, under a cloud of red dust.",
  e7b: "Sanal sees the red dust, and knows who is coming. / At every feast, he thinks, Savar will say:| I saved you, all by myself. / So he leads out his horse,| and goes down to fight.",
- e8: "Come here, my Sanal, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come,| and together they win the day. / Three times the khan bows down before Jangar. / Here is his banner, says Sanal,| and here are his horses. / But Jangar looks only at Sanal. / And Sanal rides home, among his friends." };
+ e8: "Come here, my friend, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come,| and together they win the day. / Three times the khan bows down before Jangar. / Here is his banner, says Sanal,| and here are his horses. / But Jangar looks only at Sanal. / And Sanal rides home, among his friends." };
 const lines = mkdtempSync(path.join(tmpdir(), "ch5_voice-")), todo = Object.entries(LINES).filter(([n]) => !rest.length || rest.includes(n));
 for (const n of MONGOLIAN) if (n.ts) await speak(`ts-${n.say}`, n.ts);
 for (const [n, l] of todo) for (const [i, part] of l.split(" / ").entries()) await speak(`${n}-${i}`, part.replaceAll("|", ""));
