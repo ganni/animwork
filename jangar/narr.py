@@ -32,7 +32,7 @@ d6|But princess {Gerenzel} knows who he is.|I was the swan, she says. I was the 
 d7|There are three contests for her hand, and the heroes of {Bumba} win them all.|They feast for forty-nine days. Then she flies ahead of him, as a swan.
 x5|Chapter five. {Sanal}, the envoy.|
 e1|Prince {Zan} is preparing to attack. {Jangar} sends {Sanal} against him, alone.|So the other heroes lend him their finest weapons.
-e2|On the road, a lovely woman offers him a bowl of milk.|But she has an iron beak. She is a demon.
+e2|On the road, a lovely woman offers him a bowl of milk liquor.|But she has an iron beak. She is a demon.
 e3|{Sanal} seizes the enemy's banner,|and drives away eighty thousand of their horses.
 e4|His horse is pierced by a forest of spears. It leaps, and leaps, until the last one shakes loose.|Far away, {Altan Tseej} sees it all, and help rides out from {Bumba}.
 x6|Chapter six. {Savar} is offended.|

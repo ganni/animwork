@@ -73,7 +73,7 @@ EY=dict(narrow=(11,2.4,1.7,1.5,3.8),round=(8.6,6.2,5.,0,2.8),hood=(10.5,1.6,3.8,
     droop=(10,3.8,2.6,-4.5,3.),small=(6,2.9,2.3,0,3.4),big=(11.5,6.,4.6,1.5,3.2),glare=(10.5,2.,4.,4,5.))
 FACE0=dict(sk='egg',eye='sharp',ex=14,ey=-46,nose='straight',mouth='thin',my=-16,brow='plain',bw=4,by=-59,iris=INK)
 def face(c,h,look=1,mood=0,sleep=False):      # every character has a skull, eyes, nose, mouth and brows of their own
-    f={**FACE0,**h.get('f',{})}; sk=h.get('sk',SKIN); L=look or 1; laugh,shock,glad=mood==2,mood==3,mood==4; mood=.6 if laugh else -.7 if shock else 0 if glad else mood
+    f={**FACE0,**h.get('f',{})}; sk=h.get('sk',SKIN); L=look or 1; laugh,shock,glad=mood==2,mood==3,mood==4; sad,ang,grave=mood==-1,mood==1,mood==5; mood=.3 if grave else .6 if laugh else -.7 if shock else 0 if glad else mood
     d=7*look; S=SK_[f['sk']]; dk=mixc(sk,'#5a2412',.45); G=lambda y:float(np.interp(y,[q[0] for q in S],[q[1] for q in S]))
     line=lambda p,w,col=dk:c.cord(cr(p,False),w,col,tw=False)
     e=f.get('ear',1.); c.fill(circ(-L*(G(-42)-1),-42,8*e,11*e),sk,INK,3,h=4,r=5)
@@ -91,25 +91,35 @@ def face(c,h,look=1,mood=0,sleep=False):      # every character has a skull, eye
         for x,y in((-19,-33),(-14,-30),(-20,-28),(14,-31),(19,-33),(20,-28)): c.fill(circ(d+x,y,1.5),dk,h=1,r=2)
     if f.get('mole'): c.fill(circ(d+f['mole'][0]*L,f['mole'][1],2.3),INK,h=2,r=2)
     if f.get('scar'): line([(x*L,y) for x,y in f['scar']],3.,'#a33f34')
-    for q in(-1,1): eye(c,h,f,d+q*f['ex'],q,L,mood,laugh,shock,sleep,dk,line); brow(c,f,h.get('brow',INK),d+q*f['ex'],q,mood)
+    for q in(-1,1): eye(c,h,f,d+q*f['ex'],q,L,mood,laugh,shock,sleep,dk,line,sad,ang); brow(c,f,h.get('brow',INK),d+q*f['ex'],q,mood,'sad' if sad else 'angry' if ang else 'shock' if shock else '')
     nose(c,f,d,L,sk,dk,line)
-    if h.get('beard'): beard(c,h,f,S,G,d,line)
-    mouth(c,f,d,L,mood,laugh,shock,dk,line,glad,sleep)
-def eye(c,h,f,x,q,L,mood,laugh,shock,sleep,dk,line):
+    if ang and not sleep: [line([(d+q*3.2,-55),(d+q*2.4,-49)],2.,dk) for q in(-1,1)]      # the frown between the brows
+    if h.get('beard'): beard(c,h,f,S,G,d,line,1 if sad or shock else .5 if ang or grave else 0)
+    mouth(c,f,d,L,mood,laugh,shock,dk,line,glad,sleep,sad,ang,grave)
+def eye(c,h,f,x,q,L,mood,laugh,shock,sleep,dk,line,sad=False,ang=False):
     w,hu,hl,ti,lw=EY[f['eye']]; z=f.get('es',1.); w*=z; hu*=z; hl*=z; y=f['ey']; o=q*w
     if sleep: line([(x-w,y),(x,y+4),(x+w,y)],3,INK); return
     if laugh: line([(x-w,y+3),(x-w*.4,y-3),(x+w*.4,y-3),(x+w,y+3)],3.6,INK); return
-    if shock: hu=hu*1.5+1.5
+    if shock: hu,hl,ti=max(hu*1.5+1.5,6.8),max(hl,4.6),ti*.4
+    elif sad: hu,hl,ti,lw=max(hu*.8,2.8),max(hl,3.2),-5.2,min(lw,3.6)      # the outer corners sink
+    elif ang: hu,ti=max(hu*.72,1.9),max(ti,4.6)
     c.fill(cr([(x-o,y+1),(x-o*.45,y-hu),(x+o*.4,y-hu-ti*.4),(x+o,y-ti),(x+o*.4,y+hl-ti*.3),(x-o*.4,y+hl)]),'#fffaf0',h=1,r=2,tex='silk')
-    r=min(max((hu+hl)*.52,2.7),5.2)*(.75 if shock else 1); X,Y=x+L*w*.16,y+(hl-hu)*.42-ti*.15
+    r=min(max((hu+hl)*.52,2.7),5.2)*(.75 if shock else 1); X,Y=x+L*w*.16,y+(hl-hu)*.42-ti*.15+(1.2 if sad else 0)
     if f['iris']==INK: c.fill(circ(X,Y,r),INK,h=1.6,r=3,gloss=.9)
     else: c.fill(circ(X,Y,r),f['iris'],INK,1.3,h=1.6,r=3,gloss=.9); c.fill(circ(X,Y,r*.42),INK,h=1,r=2)
     c.fill(circ(X-1.2,Y-r*.4,1.1),'#ffffff',h=0,r=1)
     line([(x-o*1.08,y+1.5),(x-o*.45,y-hu-.6),(x+o*.4,y-hu-ti*.4-.6),(x+o*1.12,y-ti)],lw,INK)
-    if f['eye'] in('hood','droop'): line([(x-o*.8,y+hl+3),(x,y+hl+5),(x+o*.8,y+hl+2)],1.8)
+    if sad: c.fill(circ(X+1.6,Y+r*.35,1.3),'#ffffff',h=0,r=1)
+    if f['eye'] in('hood','droop') or sad: line([(x-o*.8,y+hl+3),(x,y+hl+5),(x+o*.8,y+hl+2)],1.8)
     if h.get('fem') and not f.get('age'): c.cord([(x+o,y-ti),(x+o*1.45,y-ti-4)],2.2,INK,tw=False)
-def brow(c,f,col,x,q,mood):
-    y,w,k=f['by'],f['bw'],f['brow']; i,o=x-q*10,x+q*11; m=mood*(2.5 if mood>0 else 4.5); a,b=y+m,y-m      # inner and outer end; anger lowers the inner one
+def brow(c,f,col,x,q,mood,e=''):
+    y,w,k=f['by'],f['bw'],f['brow']; i,o=x-q*10,x+q*11
+    if e:      # a clear mood bends every brow the same way; its thickness stays the character's own
+        P={'sad':[(i-q*1.5,y-6),(x-q*3,y-2.5),(o,y+7)],'angry':[(i-q*1.5,y+8),(x,y+1),(o+q*2,y-6)],'shock':[(i,y-4),(x,y-9),(o,y-3)]}[e]; w=max(w,3.2)
+        c.fill(limb(P,[w*.62,w*.56,w*.3] if e!='sad' else [w*.6,w*.58,w*.34]),col,h=4,r=5)
+        if k=='bushy': [c.cord([(P[j][0]+u,P[j][1]-1),(P[j][0]+u+q*3,P[j][1]-6)],1.8,col,tw=False) for j,u in((0,q*3),(1,0),(1,q*5))]
+        return
+    m=mood*(2.5 if mood>0 else 4.5); a,b=y+m,y-m      # inner and outer end; anger lowers the inner one
     if k=='bushy':
         c.fill(limb([(i,a+2),(x,y-3),(o,b)],[w*.8,w,w*.4]),col,h=5,r=5)
         for t in(-6,0,6): c.cord([(x+t,y-2),(x+t+q*3,y-7)],1.8,col,tw=False)
@@ -127,13 +137,23 @@ def nose(c,f,d,L,sk,dk,line):
     elif n=='bulb': c.fill(circ(d+2*L,-30+y,10,8.5),mixc(sk,'#d9604a',.30),dk,2.2,h=8,r=8)
     elif n=='small': line([(d-3,-28+y),(d+L,-25.5+y),(d+4,-28.5+y)],2.2)
     else: line([(d+1,-48),(d+5*L,-31+y),(d-2*L,-27+y)],2.4)
-def mouth(c,f,d,L,mood,laugh,shock,dk,line,glad=False,sleep=False):
+def mouth(c,f,d,L,mood,laugh,shock,dk,line,glad=False,sleep=False,sad=False,ang=False,grave=False):
     k=f['mouth']; y=f['my']+f.get('under',0); lip=f.get('lip','#b32a2c'); lips=k in('full','bud'); w=11 if k in('wide','full') else 8.5
+    if grave and k in('smile','smirk','grin','gap','wide'): k='set'
     if glad and k!='gap': k='gladlips' if lips else 'smile'
     elif sleep and k!='thin' and not lips: k='thin'
     elif mood<=-.4 and not(laugh or shock): k='sadlips' if lips else 'sad'
     elif mood>=.9 and k in('smile','gap','wide'): k='set'
-    if laugh: c.fill(cr([(d-13,y-5),(d,y-3),(d+13,y-5),(d+9,y+6),(d,y+10),(d-9,y+6)]),'#6a1418',INK,2.4,h=2,r=4); c.fill(cr([(d-10,y-4),(d,y-2.4),(d+10,y-4),(d+8,y+.4),(d,y+1.4),(d-8,y+.4)]),'#fffaf0',h=1,r=2)
+    if sad and not sleep:      # corners far down, a trembling lower lip
+        if lips: c.fill(cr([(d-11,y+6),(d-4,y-3.6),(d,y-2.2),(d+4,y-3.6),(d+11,y+6),(d+4,y+3.6),(d-4,y+3.6)]),lip,h=4,r=4,tex='silk')
+        else: c.fill(cr([(d-13,y+7),(d-6,y-1.4),(d,y-3),(d+6,y-1.4),(d+13,y+7),(d+6,y+3.2),(d,y+1.8),(d-6,y+3.2)]),'#8f2f28',INK,1.5,h=2,r=3)
+        line([(d-5,y+8.5),(d,y+7),(d+5,y+8.5)],1.8,dk); return
+    if ang and k!='grin' and not sleep:      # pressed lips, or bared teeth for the hot-headed
+        if k in('wide','down','set','sad'): c.fill(cr([(d-13,y+4),(d-9,y-3),(d,y-4.4),(d+9,y-3),(d+13,y+4),(d+7,y+4.6),(d,y+3.6),(d-7,y+4.6)]),'#fffaf0',INK,2.3,h=1,r=3); [c.cord([(d+x,y-3.4+abs(x)*.1),(d+x,y+3.4+abs(x)*.1)],1.3,INK,tw=False) for x in(-7,-2.4,2.4,7)]; line([(d-9,y),(d,y-.8),(d+9,y)],1.2,INK)
+        elif lips: c.fill(cr([(d-9.5,y+3),(d-3,y-3),(d,y-2),(d+3,y-3),(d+9.5,y+3),(d,y+3)]),lip,h=3,r=3,tex='silk')
+        else: line([(d-11,y+4.5),(d-4,y),(d+4,y),(d+11,y+4.5)],3.8,'#7d2420')
+        return
+    if laugh: g=.74 if lips else 1.; c.fill(cr([(d-13*g,y-5),(d,y-3),(d+13*g,y-5),(d+9*g,y+6*g),(d,y+10*g),(d-9*g,y+6*g)]),lip if lips else '#6a1418',INK,2.4,h=2,r=4); c.fill(cr([(d-10*g,y-4),(d,y-2.4),(d+10*g,y-4),(d+8*g,y+.4),(d,y+1.4),(d-8*g,y+.4)]),'#fffaf0',h=1,r=2)
     elif shock: c.fill(circ(d,y+1,5.5,7),'#6a1418',INK,2.4,h=2,r=4)
     elif k=='full':
         c.fill(cr([(d-9,y+.4),(d,y+1),(d+9,y+.4),(d,y+7)]),lip,h=4,r=4,tex='silk'); c.fill(cr([(d-10.5,y),(d-4,y-4.5),(d,y-2.6),(d+4,y-4.5),(d+10.5,y),(d,y+1)]),mixc(lip,'#4a0c12',.25),h=3,r=3,tex='silk')
@@ -151,13 +171,13 @@ def mouth(c,f,d,L,mood,laugh,shock,dk,line,glad=False,sleep=False):
     elif k=='gap': c.fill(cr([(d-9,y-3),(d,y-1),(d+9,y-3),(d,y+6)]),'#6a1418',INK,2,h=2,r=3); c.fill(np.array([(d-5,y-1.8),(d-.8,y-1),(d-.8,y+2),(d-5,y+1)],float),'#fffaf0',h=1,r=1)
     elif k=='smile': line([(d-9,y-3),(d,y+2.5),(d+9,y-3)],3,lip)
     else: line([(d-9,y-mood*1.5),(d,y+mood),(d+9,y-mood*1.5)],2.8,'#8f2a22')
-def beard(c,h,f,S,G,d,line):
+def beard(c,h,f,S,G,d,line,low=False):
     k=h.get('bk','khan'); col=h['beard']; ch=S[-1][0]; y=f['my']; white=col=='#f5efe2'; hi='#b7ab98' if white else mixc(col,'#ffffff',.25)
     def must(p,w,rim=None):
         for q in(-1,1): c.fill(limb([(d+q*a,y+b) for a,b in p],w),col,rim,1.6,h=4,r=5)
-    if k=='khan': must([(2,-7),(12,-6),(21,-13)],[3,4,1]); c.fill(cr([(d-7,y+5),(d+7,y+5),(d+3,ch+16),(d,ch+22)]),col,h=4,r=4)
+    if k=='khan': must([(2,-7),(13,-4),(20,7)] if low==1 else [(2,-6),(13,-6),(23,-2)] if low else [(2,-7),(12,-6),(21,-13)],[3,4,1]); c.fill(cr([(d-7,y+5),(d+7,y+5),(d+3,ch+16),(d,ch+22)]),col,h=4,r=4)
     elif k=='droop': must([(2,-6),(13,-5),(17,8),(15,24)],[2.6,3.2,2.6,1])
-    elif k=='big': must([(1,-6),(13,-3),(27,-13)],[4.5,7.5,1.5],INK)
+    elif k=='big': must([(1,-7),(14,-3),(24,12)] if low==1 else [(1,-6),(14,-4),(27,-2)] if low else [(1,-6),(13,-3),(27,-13)],[4.5,7.5,1.5],INK)
     elif k=='full':
         c.fill(cr([(1-G(-38),-40),(-G(-26)*.72,-27),(d-11,y-8),(d,y-10),(d+11,y-8),(G(-26)*.72,-27),(G(-38)-1,-40),(G(-14)+3,-10),(18,ch+14),(0,ch+20),(-18,ch+14),(-G(-14)-3,-10)]),col,INK,2.6,h=8,r=10)
         for x in(-20,-10,0,10,20): line([(x,y+9),(x*.95,y+16),(x*.75,ch+13)],1.9,hi)
@@ -307,7 +327,7 @@ def head(c,n,look=1,wave=0.,mood=None,sleep=False,hatless=False):
     elif h.get('fem'):          # a girl: one braid, loose hair at the temples
         for s in(-1,1): c.fill(limb([(s*27,-56),(s*35,-38),(s*33,-14+2*sin(wave))],[8,6,2]),INK,h=4,r=5)
         B_=[(-31*look,-32),(-41*look,0),(-39*look,40),(-35*look,82+4*sin(wave))]; c.fill(limb(B_,[10,9.5,8.5,6]),INK,'#4a4552',2,h=7,r=8); [c.cord([(x*look-7,y-5),(x*look,y+3),(x*look+7,y-5)],2.2,'#5a5564',tw=False) for x,y in((-36,-14),(-40,2),(-40.5,18),(-39.5,34),(-38,50),(-36.5,65))]; c.fill(limb([(-35*look,82+4*sin(wave)),(-34*look,100+6*sin(wave))],[7,4]),h.get('hatc',RED),GOLD,2,h=4,r=5,tex='silk')
-    elif not h.get('kid') and not h.get('old'): c.fill(limb([(-28*look,-50),(-40*look,-14),(-38*look,30+3*sin(wave))],[10,8,3]),INK,GOLD,2.4,h=5,r=6)
+    elif not h.get('kid') and not h.get('old') and not h.get('crop'): c.fill(limb([(-28*look,-50),(-40*look,-14),(-38*look,30+3*sin(wave))],[10,8,3]),INK,GOLD,2.4,h=5,r=6)
     c.fill(cr([(-34,-40),(-32,-76),(0,-86),(32,-76),(34,-40),(0,-24)]),INK if not(h.get('old') or n=='crone') else '#cfc8bb',INK,3,h=5,r=8) if not h.get('kid') else None
     face(c,h,look,h.get('mood',0) if mood is None else mood,sleep)
     if not hatless: hat(c,h['hat'],h.get('hatc',RED),look,wave)
@@ -427,8 +447,8 @@ class Man:                      # a figure sewn from pieces that move on their o
 def steed(coat,k=1.,flip=1,saddle=True,sadc=RED,neck=-.05,tag='',legs=(.03,.02,-.06,.12)):
     k=round(k*RES[0],2)
     def mk():
-        o={}; c=Cv(480,460,260,200,k,flip,seed=9); horse(c,coat,0,legs,saddle=saddle,sadc=sadc,head=False,tail=False); o['b']=c.done(); c=Cv(480,460,260,240,k,flip,seed=9); horse(c,coat,0,(0,0,0,0),neck,head=True,body=False,tail=False,wild=not saddle); o['h']=c.done(); c=Cv(480,460,260,200,k,flip,seed=9); horse(c,coat,0,(0,0,0,0),head=False,body=False); o['t']=c.done(); return o
-    return cached(f's6|{coat}|{k}|{flip}|{saddle}|{sadc}|{neck}|{legs}',mk)
+        o={}; c=Cv(480,460,260,200,k,flip,seed=9); horse(c,coat,0,legs,saddle=saddle,sadc=sadc,head=False,tail=False); o['b']=c.done(); c=Cv(*((760,700,260,240) if neck>.3 else (480,460,260,240)),k,flip,seed=9); horse(c,coat,0,(0,0,0,0),neck,head=True,body=False,tail=False,wild=not saddle); o['h']=c.done(); c=Cv(480,460,260,200,k,flip,seed=9); horse(c,coat,0,(0,0,0,0),head=False,body=False); o['t']=c.done(); return o
+    return cached(f's6|{coat}|{k}|{flip}|{saddle}|{sadc}|{neck}|{legs}'+('|w' if neck>.3 else ''),mk)
 def dsteed(f,o,x,y,k=1.,t=0.,flip=1,nod=0.,rot=0.,**kw):
     c_,s_=cos(rot),sin(rot); P=lambda px,py:(x+(px*flip*c_-py*s_)*k,y+(px*flip*s_+py*c_)*k)
     def part(sp,px,py,r): # rotate about the joint (px,py)

@@ -1,33 +1,86 @@
-import json,sys; from film import *
+# storyboard stills of the redrawn scenes: board/<scene><a-d>.jpg. python3 board.py [a1,a2,...]
+import sys,os,importlib
+from redo import *; import figs
+for c in sorted(f[:-3] for f in os.listdir('.') if f.startswith('ch') and f.endswith('.py')): importlib.import_module(c)
 from multiprocessing import Pool
-A=dict(o1='A singer tunes his товшуур by the fire. His song rises as three coloured threads.',o2='Title. The sun is sewn on, the name appears, Жангар gallops across the hills.',
-a1='A five-headed мангас rises over the camp. The gers burn. The boy is left alone with his horse.',a2='The small boy gallops at three fortresses and the gates fly open.',a3='Five мангас fall one after another. Then Шигшрэг steps in and ropes the boy.',a4='Шигшрэг raises his sword. Little Хонгор jumps in between with open arms.',a5='The boy drives off a huge herd. Алтан Цээж draws his bow, and the arrow hits his back.',a6='Хонгор’s mother steps over him three times and prays. The arrow falls out.',a7='The elders bow. A khan’s hat comes down on the boy’s head and flowers bloom around him.',
-b1='Spring meadow: people dance, horses run, flowers sway.',b2='The view lifts from the waves to the white mountain. Swans fly past.',b3='The palace grows floor by floor. Алтан Цээж holds up a hand: not all the way to the sky.',b4='Night. Шавдал begins to shine, and by her light a woman sews and horses stay in sight.',b5='The great feast seen from above, circles turning, cups rising. Then heads sink: they are bored.',
-c1='The wheel of time turns forward, then backward, around Алтан Цээж.',c2='Хонгор rides, with a lion running beside him.',c3='Гүмбэ sits down and pushes the others aside. Савар splits a boulder with one blow.',c4='Санал rides away from his father. Минъяан sings, and everyone turns to look.',c5='Аранзал outruns the wind. Then a quiet moment: rider and horse face each other.',
-d1='Хонгор bows before the throne. Алтан Цээж warns, Жангар waves it off.',d2='Хонгор finds the bride with another man. They wrestle while sun and moon race overhead.',d3='Man and horse collapse in the desert. Three swans bring them food.',d4='A great fish drags him down. The horse lowers its tail into the sea and pulls him up.',d5='Хонгор turns into a ragged boy and wins every shagai from the khan’s children.',d6='Гэрэнзэл knows him. The swan and the fish appear beside her words, and he takes his true form.',d7='The race, then the ride home with a white swan flying in front.',
-e1='Санал admits he is alone. Three heroes step up and lend him their weapons.',e2='A girl offers a cup. In a flash she is an iron-beaked demon chasing him.',e3='Санал tears down the enemy flag and drives 80,000 horses away.',e4='Spears pierce the horse. It leaps and shakes them all off. Алтан Цээж sees it, and help rides in.',
-f1='The envoy names his three demands. Everyone looks down. Only Хонгор stands up.',f2='Жангар scolds the silent men. Савар gets up, walks out and rides off at dusk.',f3='At night the horse knocks at the door and tells him Жангар is in chains.',f4='Савар and the khan charge at each other again and again. Then the water of life heals his friends.',
-g1='Two tears fall. We see what he fears: horses with wings over Бумбын орон.',g2='A wall of steel spears. He takes eight needles from the mute girl’s throat, and she gives him the key.',g3='He shouts and ten thousand horses bolt. Later he stands captured, and two friends come.',g4='A fire-breathing camel, then two giant wasps in the rain.',g5='A spider comes down on its thread and steals the sleeping khan’s charm. Later the girl becomes a yellow scarf.',
-h1='A giant threatens. The heroes look at their boots. A three-year-old playing shagai stands up.',h2='Three boys ride out. In the desert the old horse falls, speaks, and rises again.',h3='The boy crawls past the guards as a snake. The giant rides home in a sack.',
-i1='A grey morning. Жангар rides away, then the others leave one by one. Хонгор stays at the door.',i2='Хонгор alone on one side. Шар Гүргүү and three armies on the other.',i3='He shoots for two weeks. Full of arrows, he falls, gets up and laughs.',i4='He is lowered in chains into the dark. Бумбын орон burns and its people are led away.',i5='Far away Жангар has a family. His son brings home a blue arrow with the seal of Бумбын орон.',i6='Memories appear around him. He rides back and finds only weeds.',i7='He climbs down a rope into the underworld. With a broken leg he watches mice heal with a leaf.',i8='The leaf brings Хонгор back from his bones. The son defeats Шар Гүргүү and the palace rises again.',
-j1='Хонгор is dragged behind a horse. A shepherd boy sees it and runs.',j2='The whole army rides and meets the enemy. Sun and moon race over the battle.',j3='Жангар’s spear breaks in two. As a boy he works at the forge until it is whole.',j4='The lion says no, the eagle says no. On the shore a giant pike opens its mouth and Хонгор jumps out.',j5='Healing rain, a rainbow, the fallen stand up. The enemy sits at the table and the seal is stamped.',
-k1='A family walks through snow behind its cart. Above them the dream of Бумбын орон opens.',k2='Жангар stands alone in a ring. Friends come in from both sides.',k3='Friends and enemies share one table. The seal lands on the khan’s cheek.',k4='An empty throne with falling leaves. Outside, the palace sinks into the earth.',
-l1='A map. A red thread is stitched from the Altai to the Volga as riders cross it.',l2='A book fills with writing. Then the singer Ээлян Овлаа plays while Номт Очиров writes.',l3='1943: freight wagons in the snow. 1957: people walking home in spring.',l4='Many small singers in Xinjiang. Then three singers, joined by one thread.',z1='The fire goes out. Then all the heroes ride once more through spring. The end.')
-A.update({'a1': 'A five-headed мангас rises over the burning camp. The camera closes in on the terrified boy and his horse.', 'a4': 'Close on Шигшрэг’s raised sword and the frightened boy. Little Хонгор jumps in between with open arms.', 'a5': 'The boy drives off a huge herd. Close-up: Алтан Цээж draws his bow, and the arrow hits the boy’s back.', 'b1': 'Close on laughing faces in the dance, then the view opens over the whole spring meadow.', 'b3': 'The palace grows floor by floor. Алтан Цээж steps in, large in the foreground: not all the way to the sky.', 'b4': 'Close on the couple in the dark. Шавдал begins to shine, and the view opens: a woman sews and horses stay in sight.', 'b5': 'The great feast from above, circles turning, cups rising. Slow move in to Жангар as the heads sink: they are bored.', 'c2': 'Хонгор rides, and a giant lion appears beside him as the camera moves in.', 'c5': 'Аранзал outruns the wind. Then a quiet close-up: rider and horse face each other.', 'd1': 'Хонгор bows before the throne. Close on Жангар as he waves away Алтан Цээж’s warning.', 'd2': 'Хонгор finds the bride with another man. The camera pushes in on the wrestling while sun and moon race overhead.', 'd3': 'Close on man and horse, collapsed in the desert. Three swans fly in with food.', 'e1': 'Close-up: Санал is alone. The view opens as three heroes step up and lend him their weapons.', 'f1': 'The envoy names his three demands. Everyone looks down. Хонгор stands up, face to face with him.', 'h1': 'A giant threatens. The heroes look at their boots. A three-year-old playing shagai stands up to him.', 'i1': 'A grey morning. Жангар rides away, then the others, one by one. A slow close-up of Хонгор, left alone.', 'i2': 'Close on Хонгор, alone. The view opens: Шар Гүргүү and three armies stand against him.', 'i3': 'He shoots for two weeks. Full of arrows, he falls, gets up, and laughs in close-up.', 'i6': 'Close-up as memories appear around him. He rides back and finds only weeds.', 'i7': 'He climbs down a rope into the underworld. With a broken leg he watches, close up, as mice heal with a leaf.', 'i8': 'The leaf wakes Хонгор’s bones and he stands up laughing. The son defeats Шар Гүргүү and the palace rises again.', 'j1': 'Хонгор is dragged behind a horse. A shepherd boy sees it, horrified, and runs.', 'k1': 'A family walks through snow behind its cart, seen close. Then the dream of Бумбын орон opens above them.', 'k2': 'Жангар alone, close up, in an empty ring. The view opens and friends come in from both sides.', 'l1': 'The map starts at the Altai camp. The view widens as riders stitch a red thread to the Volga.', 'd4': 'A great fish drags him down. The camera rises to the surface, where his horse lowers its tail and pulls him up.'})
-TM=dict(o1=(4,10),o2=(4,8),a2=(3.2,8),a3=(3.4,9.5),a4=(4,9),a5=(4,9),a6=(4,10.6),a7=(4,10.5),b4=(3,10),c4=(4,10),d2=(4,8.6),d4=(4.4,8.6),d5=(1.4,10),e4=(4,10.6),f4=(3.9,11),g2=(4,9.4),g5=(4.2,8.6),h2=(4,10.8),i1=(3.6,11.3),i4=(3,9),i3=(4.6,10.6),i8=(4.7,10.8),d6=(4.2,10.6),b5=(4.6,10.8),h1=(4.6,10.6),j1=(4,8.2),j3=(3,9.3),j4=(4,10.4),j5=(5.6,10),k4=(4,9.4),l1=(4,8.8),l3=(4,10.5),z1=(3,15))
 figs.BLINK[0]=0
+# times that differ from "62% into each shot"
+TM=dict(g3=(1.6,4.7,7.6,11.),j2=(1.9,5.,7.0,9.8),d5=(1.4,4.9,7.9,10.9),e2=(1.9,4.9,7.2,8.7),g5=(2.,4.75,8.6,10.8),k4=(1.9,5.1,7.1,11.),o2=(2.,5.2,8.3,10.2),a5=(2.2,5.2,7.2,10.8),d2=(1.9,4.9,7.8,10.),f4=(1.3,3.4,7.6,10.8),z1=(2.,4.8,9.9,15.),b5=(2.,4.6,7.6,10.8),b2=(1.8,4.6,7.6,10.6))
+def times(n):
+    if n in TM: return TM[n]
+    S=[k[0] for k in cine.CAM[n][::2]]+[film.D_[n].dur]
+    while len(S)<5: i=max(range(len(S)-1),key=lambda i:S[i+1]-S[i]); S.insert(i+1,(S[i]+S[i+1])/2)
+    return tuple(round(a+.62*(b-a),2) for a,b in zip(S,S[1:]))[:4]
 def g(n):
-    s=D_[n](); T=TM.get(n,(4.6,10.4)) if n[0]!='x' else (4.5,)
-    for i,t in enumerate(T): cv2.imwrite(f'board/{n}{"ab"[i]}.jpg',cv2.resize(s.frame(t),(960,540),interpolation=cv2.INTER_AREA)[:,:,::-1],[1,80])
+    s=film.D_[n]()
+    for i,t in enumerate(times(n)): cv2.imwrite(f'board/{n}{"abcd"[i]}.jpg',cv2.resize(s.frame(t),(960,540),interpolation=cv2.INTER_AREA)[:,:,::-1],[1,84])
     return n
+A=dict(
+o1='Night on the steppe, one fire far away. Close on the singer tuning his товшуур. The song rises as coloured threads, and Жангар rides out of them.',
+o2='Title. The sun is sewn on and the name appears. Below it the heroes gallop past: Жангар with the flag, Хонгор, Савар, Минъяан, Санал.',
+a1='A five-headed мангас rises behind the hill. It tears into the burning camp while people run and two men fight back. Close on the crying boy. Then only he and his horse are left.',
+a2='The boy rides close to us, his cape flying. A black shape against the sun, he nears three fortresses and breaks through the gates. The horse rears among the ruins.',
+a3='The boy leaps at a мангас, sword first. He stands laughing on a heap of beaten monsters. Then Шигшрэг reaches for him and lifts him up by a rope.',
+a4='Close on Шигшрэг and his raised blade. The boy kneels below it. Little Хонгор jumps in between, arms wide, and keeps them there.',
+a5='The boy rides in the middle of a stolen herd that fills the plain. Алтан Цээж draws his bow. We fly along with the arrow until it hits the boy’s back.',
+a6='The horse brings the wounded boy to the ger. Хонгор runs to his mother and begs. She steps over the boy three times, and he wakes with a smile.',
+a7='Алтан Цээж sees the future in the moon. He kneels before the boy. The khan’s hat comes down on Жангар’s head, and flowers fall.',
+b1='A big spring meadow with horses, gers and swans. People dance in a ring. An old man jumps up young again. Close on three laughing faces.',
+b2='Swans cross the sun above Бумба далай. The white mountain rises out of the water, and Жангар rides along its foot.',
+b3='Builders swing hammers while others carry a beam. The palace grows floor by floor. As the last piece comes down, Алтан Цээж lifts his hand: not all the way to the sky.',
+b4='Жангар walks past the khans’ daughters to Агай Шавдал. Close on the two, hand in hand. By her light a woman sews and a herder sees his horses at night.',
+b5='The feast from above: seven circles of heroes, cups going up. Then close to the table, where they yawn, sulk and sleep: they are bored.',
+c1='Close on Алтан Цээж, one finger raised. The wheel of time turns around him, forward and back. Stroking his beard, he sees in the moon what has been and what will come.',
+c2='Close on Хонгор, a lion behind him. They run side by side. He steps in front of his friends and rides alone into a wall of spears.',
+c3='Гүмбэ sits down laughing, and his neighbours fly off the bench. Close on his big face and his cup. Савар splits a boulder with one blow. Close on him, his huge axe on his shoulder.',
+c4='Санал’s father reaches after him, but he rides away with the flag against the sun. Минъяан plays under the blossoms, and everyone listens.',
+c5='Close on Аранзал at full gallop. He outruns the wind and an eagle. Then Жангар lays his hands on the horse’s head, and they stand quietly at sunset.',
+d1='Жангар and Хонгор talk face to face. Жангар rides off to ask for the bride. Алтан Цээж calls a warning, and in the evening he watches alone.',
+d2='Хонгор finds the bride drinking with another man. Close on his anger, his fist at his chest. They wrestle, holding each other fast, while sun and moon race by. Хонгор throws him down head first.',
+d3='A tiny rider under a huge sun. Horse and man fall in the sand. Three swans land beside them, and in close-up one drops food into Хонгор’s hands.',
+d4='Хонгор throws up his arms as he sinks. The great fish has him by the legs. Under water he catches the horse’s tail, and the horse pulls him out.',
+d5='Хонгор turns into a ragged boy and walks up to the khan’s children. They play shagai on the carpet. He laughs over his heap of winnings, and they cannot believe it.',
+d6='Гэрэнзэл sees the boy from her tower. Close: she speaks to him and he is caught out. The swan and the fish appear beside her. He takes his own shape, and they hold hands.',
+d7='A horse race, then the three games side by side: riding, archery, wrestling. A dance around the fire. The ride home, with the white swan in front.',
+e1='Зан тайж stabs a knife into the map beside Бумбын орон. Жангар turns to Санал. Савар and Хонгор bring him their weapons. Close on Санал, ready to go.',
+e2='A girl offers Санал a cup. Behind her smile the sun shows another shadow. She is an iron-beaked шулмас, and she reaches for him with long claws. The horse rears, and he cuts her down.',
+e3='Санал tears the flag off the wall and jumps out of the fortress, black against the sun. He drives 80,000 horses home with the flag in his hand.',
+e4='Spears pierce the horse from both sides. It leaps, and spears and soldiers fly away. Алтан Цээж sees it from far off, and the friends charge in.',
+f1='The envoy demands Агай Шавдал, Аранзал and Минъяан. Жангар covers his mouth with his hand. The heroes look down. Only Хонгор points him to the door.',
+f2='Жангар stands up and shouts at his men. Close on Савар: a tear, then a clenched fist. He walks out through the door and rides away in the rain.',
+f3='At night the horse knocks on the ger. It puts its head in and tells him: Жангар is in chains. Савар takes his axe.',
+f4='Two riders charge and strike, then fight hand to hand, close up. Савар pours the water of life over the fallen heroes. He and Жангар embrace.',
+g1='Close on Жангар, his hand on his heart, as two tears fall. Хонгор and Цээж are startled. We see what he fears: horses with wings coming over the palace.',
+g2='Минъяан before a forest of steel spears: not even a needle fits through. He draws eight needles from the mute girl’s throat. She gives him the key, and the spears part.',
+g3='He shouts, close up, and ten thousand horses bolt. Later he kneels tied up between two guards. Хонгор and Савар ride in, the guards fly, and he is free.',
+g4='The camel breathes fire at the rearing horse. He jumps over it and strikes. In the rain he shoots at two giant wasps and brings them down.',
+g5='The girl comes down on a thread as a spider and steals the charm from the sleeping khan’s chest. Then she turns into a yellow scarf, and Минъяан keeps it by his heart.',
+h1='A giant’s boot comes down beside the running people. In the hall the heroes look away. Between their legs a three-year-old is playing shagai. He gets up: I will go.',
+h2='Three boys ride out. Three small shapes under a red sun. They fall down from thirst, and the old horse speaks to them. They wake up laughing.',
+h3='The boy turns into a snake and crawls between the guards’ boots. Two boys push the giant into a sack and tie it up. They carry him before Жангар.',
+i1='Close on Жангар, silent. Хонгор reaches after him as he rides away. The others leave too, black against the evening sun. Хонгор stands alone beside the empty throne.',
+i2='Хонгор stands before the palace with his spear. Close on his face. Шар Гүргүү points at him. One man against a whole army.',
+i3='Хонгор shoots, then fights with his sword until soldiers fly. Full of arrows, he leans on his blade. Then he gets up, beats his chest and laughs.',
+i4='Soldiers pull at his chains. He is lowered into the dark. The palace burns, and close to us the people are led away.',
+i5='Far away: Жангар, his wife and a baby. He throws his son in the air. The boy brings a blue arrow, and Жангар reaches for it: it bears the seal of Бумбын орон.',
+i6='Close on Жангар as he remembers palace, friends and wife. He rides home through high grass and ruins, kneels and weeps.',
+i7='He climbs down a rope, and eyes shine in the dark. He fights the demons below. With a broken leg he sees a mouse heal itself with a leaf.',
+i8='He lays the leaf on Хонгор’s bones. The two friends embrace. His son rides down Шар Гүргүү, and before the new palace everybody cheers.',
+j1='Хонгор is dragged behind a black horse. Close on him, both hands on the rope. A shepherd boy sees it and runs to the palace.',
+j2='The army passes in front of the sun. Close: all the heroes at full gallop. They crash into the enemy. The horses rear and Жангар and Хар Киннис cross swords, through sun, falling leaves and snow.',
+j3='Spear against sword: the spear breaks. Close on Жангар’s angry face and the broken shaft. As a boy he comes to the smith, and the hammer falls until the spear is whole.',
+j4='He asks the lion and the eagle. On the shore a giant pike opens its mouth and Хонгор flies out. The friends embrace.',
+j5='Healing rain on the fallen heroes. Under the rainbow Савар helps Санал up. Жангар presses the seal on Хар Киннис’s cheek, and they drink together.',
+k1='A family moves through the snow. Close on the mother and her child. Above them opens the dream of Бумбын орон. By the fire a singer tells of it.',
+k2='Жангар kneels among six enemies. Close: alone. Then Хонгор gives him his hand, and all the friends stand beside him.',
+k3='Two cups meet in close-up. Friends and enemies sit at one table. The seal lands on the khan’s cheek, and the two shake hands.',
+k4='An empty throne and falling leaves. Someone walks out through the door. The palace falls to pieces. A girl sits by the lost hat, and a shadow with yellow eyes stands behind her.',
+l1='A singer by the fire. On the map riders set out from the Altai. We see them close, with camels and children. A red thread is sewn to the Volga.',
+l2='Close on Бергман’s hand, copying the vertical script. The pages fly over the roofs of Europe. In 1908 Ээлян Овлаа sings, and Номт Очиров writes by candlelight.',
+l3='1943: a train in the snow, and faces behind the bars. 1957: a family walks home in spring. A boy plays the товшуур, and his grandfather listens.',
+l4='Singers fill the map of Xinjiang. Three of them play, close up. A thread joins Kalmykia, Xinjiang and Mongolia. A child learns the song.',
+z1='The fire goes out. Close on the singer as he sings the last line. The heroes ride once more through spring. Everyone stands together: the end.')
 if __name__=='__main__':
-    todo=sys.argv[1].split(',') if len(sys.argv)>1 else NAMES
-    with Pool(4) as p: list(p.imap_unordered(g,todo,chunksize=1))
-    u=0; ch=[dict(t='Оршил',num='',col='#1b2348',s=0,shots=[])]; k=0
-    for n,c in FILM:
-        if n[0]=='x': ch.append(dict(t=c.title,num=c.num,col='',s=u,card=n,shots=[])); k=0
-        elif n=='z1': ch.append(dict(t='Төгсгөл',num='',s=u,shots=[]));k=0
-        if n[0]!='x':
-            k+=1; i=len(ch)-1; ch[-1]['shots'].append(dict(id=n,no=f'{i}.{k}' if 0<i<13 else ('0.' if i==0 else '13.')+str(k),s=u,d=c.dur,cap=list(c.cap) if n!='o2' else ['Жангар','Ойрад Монголын баатарлаг тууль'],act=A[n]))
-        u+=c.dur
-    json.dump(ch,open('board/board.json','w'),ensure_ascii=False,indent=0); print(u,sum(len(c['shots']) for c in ch))
+    todo=sys.argv[1].split(',') if len(sys.argv)>1 else [n for n in film.NAMES if n[0]!='x']
+    with Pool(4) as p:
+        for n in p.imap_unordered(g,todo,chunksize=1): print(n,end=' ',flush=True)

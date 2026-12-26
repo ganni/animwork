@@ -1,5 +1,5 @@
 #!/bin/sh
-# Makes jangar-small.mp4 (about 520 MB) from the finished parts in seg/. Run build.sh first.
+# Makes jangar-small.mp4 from the finished parts in seg/. Run build.sh first.
 set -e
 cd "$(dirname "$0")"
 mkdir -p seg2

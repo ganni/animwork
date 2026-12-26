@@ -90,12 +90,12 @@ class Cv:                       # one piece of needlework, drawn at twice its si
         a=(m*al*(s.A[y0:y1,x0:x1]>0))[:,:,None]; s.C[y0:y1,x0:x1]=s.C[y0:y1,x0:x1]*(1-a)+hx(c)*a
     def grad(s,c0,c1,y0,y1):
         yy=(np.arange(s.h*SS)/SS-s.oy)/s.k; u=ss(y0,y1,yy)[:,None,None].astype(np.float32); s.C*=1; l=s.C.mean(2,keepdims=True); f=l/max(float(l.mean()),1e-3); s.C=((hx(c0)*(1-u)+hx(c1)*u)*f).astype(np.float32)
-    def text(s,t,size,x,y,c='#fff3da',anchor='mm',track=0,h=3.4,r=3.2,edge='#00000000',gloss=.35,rim=None):
-        ft=font(size*s.k*SS); im=Image.new('L',(s.w*SS,s.h*SS)); d=ImageDraw.Draw(im); X,Y=(x*s.k+s.ox)*SS,(y*s.k+s.oy)*SS; tr=track*s.k*SS
+    def text(s,t,size,x,y,c='#fff3da',anchor='mm',track=0,h=3.4,r=3.2,edge='#00000000',gloss=.35,rim=None,bold=0.):
+        ft=font(size*s.k*SS); bw=int(round(bold*s.k*SS)); im=Image.new('L',(s.w*SS,s.h*SS)); d=ImageDraw.Draw(im); X,Y=(x*s.k+s.ox)*SS,(y*s.k+s.oy)*SS; tr=track*s.k*SS
         if track:
             w=sum(d.textlength(ch,ft)+tr for ch in t)-tr; X-=w/2 if anchor[0]=='m' else 0
-            for ch in t: d.text((X,Y),ch,255,ft,anchor='l'+anchor[1]); X+=d.textlength(ch,ft)+tr
-        else: d.text((X,Y),t,255,ft,anchor=anchor)
+            for ch in t: d.text((X,Y),ch,255,ft,anchor='l'+anchor[1],stroke_width=bw,stroke_fill=255); X+=d.textlength(ch,ft)+tr
+        else: d.text((X,Y),t,255,ft,anchor=anchor,stroke_width=bw,stroke_fill=255)
         m=np.array(im); ys,xs=np.flatnonzero(m.any(1)),np.flatnonzero(m.any(0)); x0,x1,y0,y1=max(xs[0]-20,0),min(xs[-1]+20,m.shape[1]),max(ys[0]-20,0),min(ys[-1]+20,m.shape[0]); m=m[y0:y1,x0:x1].copy()
         if rim: q=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(rim[1]*s.k*SS)*2+1,)*2)); s.paint(q,x0,y0,x1,y1,rim[0],2.2,3,'felt',.05)
         s.paint(m,x0,y0,x1,y1,c,h,r,'silk',gloss); yy,xx=np.mgrid[y0:y1,x0:x1]; st=np.sin((xx*.35+yy)*2*pi/(3.4*max(s.k,.7)*1.3)); s.C[y0:y1,x0:x1]*=(1+.05*st*(m/255.))[:,:,None].astype(np.float32); return (x0/SS-s.ox)/s.k,(x1/SS-s.ox)/s.k

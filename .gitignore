@@ -15,6 +15,9 @@ iliad/test/animatic/base.css
 iliad/test/animatic/scenes.json
 iliad/test/crossing/crossing.ass
 
+# Jangar's storyboard for print, 24 MB: the same is in jangar/storyboard/
+jangar/docs/Jangar storyboard.pdf
+
 # Source texts kept for reference, never committed (same convention as in bookish)
 */_sources/
 

@@ -199,11 +199,11 @@ def bandp(col,cd):
     def go():
         c=Cv(W,H-PH+14,0,14,1,bg=col,seed=9); c.fill(np.array([(-20,-30),(W+20,-30),(W+20,4),(-20,4)],float),mixc(col,'#000000',.35),h=0,r=3); c.cord([(-20,6),(W+20,6)],9,cd); meander(c,6,W,17,20,cd,4); c.cord([(-20,46),(W+20,46)],5,cd); return c.flat()[14:]
     return cached(f'band4{col}{cd}',go)
-def capt(s,size=66):
+def capt(s,size=74):
     L=s.split('\n'); o=[]
     for i,l in enumerate(L):
         z=size
         while font(z*2).getlength(l)/2>1700: z-=2
-        def go(l=l,z=z): c=Cv(1900,120,950,60,1,seed=4); c.text(l,z,0,0,(1.2,1.15,1.04),track=.8,h=2.6,r=2.6,rim=('#130d10',2.2)); return c.done()
-        sp=cached(f'cap6|{l}|{z}',go); o.append((rev(sp,'x',.55+len(l)*.012),1008-28 if len(L)==1 else 947+i*70,i*.45,len(l)))
+        def go(l=l,z=z): c=Cv(1900,120,950,60,1,seed=4); c.text(l,z,0,0,(1.2,1.15,1.04),track=1.6,h=2.8,r=2.8,rim=('#130d10',2.6),bold=.75); return c.done()
+        sp=cached(f'cap8|{l}|{z}',go); o.append((rev(sp,'x',.55+len(l)*.012),982 if len(L)==1 else 947+i*77,i*.45,len(l)))
     return o

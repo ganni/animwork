@@ -7,9 +7,9 @@ def shot(n,a,b,dur=12):
         class S:
             pass
         S.name,S.dur,S.cap,S.kind=n,dur,(a,b),'shot'; S.ch=ch
-        def init(s): figs.RES[0]=cine.res(n); s.pic=fn(); figs.RES[0]=1.; s.c1=capt(a); s.c2=capt(b); s.band=bandp(ch['col'],ch['cd'])
+        def init(s): figs.RES[0]=cine.res(n); s.pic=cine.OVER.get(n,fn)(); figs.RES[0]=1.; s.c1=capt(a); s.c2=capt(b); s.band=bandp(ch['col'],ch['cd'])
         def frame(s,t,cap=True):
-            f=Fr(PH); f.cam=cine.cam(n,t); C0=f.cam; s.pic(f,t); f.cam=C0; cine.front(f,n,t); cine.light(f.im,n,t); f.h=H; f.cam=(960,425,1.); f.im[PH:]=s.band
+            f=Fr(PH); f.cam=cine.cam(n,t); C0=f.cam; s.pic(f,t); f.cam=C0; (None if n in cine.OVER else cine.front(f,n,t)); cine.light(f.im,n,t); f.h=H; f.cam=(960,425,1.); f.im[PH:]=s.band
             if cap:
                 for C,t0,t1 in((s.c1,.55,T0),(s.c2,T0+.35,dur+9)):
                     al=float(1-ss(t1-.3,t1,t))
@@ -71,7 +71,7 @@ def hall(key,wall='#8a2430',fl='#d9a44c'):
     return bg(wall,mixc(wall,'#000000',.25) if 0 else wall,fn,key='hall3'+fl)
 # ======================================================================== opening
 CH.update(col='#1b2348',cd=GOLD)
-@shot('o1','Хээр тал. Шөнө. Гал.','Жангарч товшуураа хөглөж,\nтуулиа хайлж эхэллээ.')
+@shot('o1','Хээр тал. Шөнө. Ганц гал.','Жангарч товшуураа хөглөж,\nтуулиа хайлж эхэллээ.')
 def _():
     B=bg('#131a3a','#2f2a55'); h1=hills('#24264f','#5b62a8',110,4); h2=hills('#1a1c3a','#7a5a3a',70,7,orn=False); m=Man('singer','sit',1.5,front=None,rear=(.9,2.2),hold=None,rhold=None); g=gerp('#cfc2a4',DRED,1.); ts=mk('tovs',240,340,120,250,lambda c:tovsh(c,0),1.5); ls=[Man(n,'sit',.95,flip=fl) for n,fl in(('folk',-1),('folkw',-1),('boy',1),('elder',1))]; N=[rev(mk(f'son{i}',1300,220,20,110,lambda c,i=i:c.cord(cr([(j*92,(26+j*2.2)*sin(j*1.25+i)) for j in range(14)],False),6-i,[GOLD,TURQ,PINK][i])),'x',3.2) for i in range(3)]; glow=mk('glow',900,700,450,350,lambda c:c.fill(circ(0,0,300,240),'#c8703a',h=0,r=2)); 
     glow=Spr(np.ascontiguousarray(cv2.GaussianBlur(cv2.copyMakeBorder(glow.im,230,230,230,230,cv2.BORDER_CONSTANT),(0,0),70)),glow.ox+230,glow.oy+230,glow.k,None,False)
@@ -86,8 +86,8 @@ class Title:
     def __init__(s):
         s.B=bg('#1d5f93','#2f8f9e',key='t',y1=1000); s.J=JA(); s.h=hills('#c8402a',GOLD,90,3); s.h2=hills('#7a2f6a',GOLD,140,9); s.c=cloud(IV,BLUE); s.sun=rev(sunp(GOLD,RED,150),'r',1.0)
         def tx(): c=Cv(1700,420,850,210,1,seed=5); c.text('ЖАНГАР',285,0,0,(1.22,1.10,.86),track=16,h=9,r=9,rim=('#5a1014',9)); return c.done()
-        def tx2(): c=Cv(1700,140,850,70,1,seed=5); c.text('Ойрад Монголын баатарлаг тууль',66,0,0,(1.2,1.15,1.05),track=2,h=3,r=3,rim=('#3a1014',3)); return c.done()
-        s.t=rev(cached('title5',tx),'x',2.2); s.t2=rev(cached('title6',tx2),'x',1.4)
+        def tx2(): c=Cv(1700,140,850,70,1,seed=5); c.text('Ойрад Монголын баатарлаг тууль',72,0,0,(1.25,1.2,1.1),track=2.4,h=3,r=3,rim=('#3a1014',4),bold=.9); return c.done()
+        s.t=rev(cached('title5',tx),'x',2.2); s.t2=rev(cached('title6b2',tx2),'x',1.4)
     def frame(s,t,cap=True):
         f=Fr(H); f.cam=(960,425,1.03-.02*ss(0,12,t)); f.im[:]=cv2.resize(s.B.im[80:930,160:2080,:3],(W,H)); sew(f,s.sun,960,300,t,.3,k=1.25,d=.3); drift(f,s.c,((100,140,1.,-16),(1500,220,1.2,-20),(900,90,.7,-10),(2100,330,.9,-24)),t)
         strip(f,s.h2,t*120,920,.6); strip(f,s.h,t*430,1000); x=lerp(-420,2500,ss(4.6,12.6,t)*1.) if t>4.6 else -500; dust(f,x-130,920,t,1.1); run(f,s.J,x,800,t,.86); 
@@ -134,7 +134,7 @@ def _():
         f.b(B,0,0); f.cam=(f.cam[0]+30*ss(6,8,t),f.cam[1],f.cam[2]); si.draw(f,560,540,1.7,t,lean=.05*ss(0,3,t),a=-.25*ss(5,6.2,t)+.2*ss(6.8,7.2,t)); j.draw(f,1330,670,1.05,t,lean=.05,nod=.1); u=back(6.1,6.8,t)
         if t>6.1: f.b(gl,1010,560,2.6*u,t*.15,a=.55,sh=0); k.draw(f,lerp(1750,1020,u),660,1.15,t)
     return pic
-@shot('a5','Зургаан настайд нь Шигшрэг түүнийг\nАлтан Цээжийн адууг хөөлгөхөөр илгээв.','Мэргэн Алтан Цээжийн хортой сум\nдалыг нь онов.')
+@shot('a5','Зургаан настайд нь Шигшрэг түүнийг\nАлтан Цээжийн адууг хөөж ирэхээр явуулав.','Мэргэн Алтан Цээжийн хортой сум\nдалыг нь онов.')
 def _():
     B=bg('#3f7f9a','#e8cf90'); h=hills('#6f8f3f',GOLD,50,8); h2=hills('#4f7a6a',IV,150,3); G=rider('aranzal','boyj',child=True,tag='6'); H1=[gallop(c,None,k=.62) for c in('grey','white')]; T=Man('tseej','stand',1.15,flip=1,front=(1.55,1.55),rear=(1.5,1.5),hold=bow(110,26)); T0_=Man('tseej','stand',1.15,flip=1,front=(1.5,1.5),rear=(1.2,1.4),hold=bow(110,0,arrow=False)); ar=arrowp(1.,'#4a7a2a'); r=rn(4); L=sorted([(r.uniform(150,1500),r.uniform(560,700),r.integers(0,30),r.integers(0,2)) for _ in range(13)],key=lambda q:q[1])
     def pic(f,t):
@@ -155,7 +155,7 @@ def _():
         else: u=min((t-9.4)/.6,1); f.b(ar,X-18+u*120,700-60*sin(u*pi)+u*70,.75,pi*.5+.12+u*3.); 
     return pic
 clamp=lambda x,a,b:min(max(x,a),b)
-@shot('a7','Алтан Цээж хүүгийн ирээдүйг харж,\nөөрөө дагаар оров.','Долоон настайдаа\nЖангар хаан болов.')
+@shot('a7','Алтан Цээж хүүгийн ирээдүйг харж,\nсайн дураараа дагаар оров.','Долоон настайдаа\nЖангар хаан болов.')
 def _():
     B=bg('#1f6fa0','#f0c878'); s=rev(sunp(GOLD,RED,150),'r',1.); th=throne(1.15); j=Man('boyj','sit',1.0,mood=4,front=(.4,1.2),rear=(.4,1.2)); T=Man('tseej','sit',1.2,front=(.9,2.),rear=(.9,2.)); k=Man('boyk','stand',1.05,mood=4,flip=-1,front=(.4,1.2),rear=(.4,1.2)); si=Man('shigshirge','sit',1.2,flip=-1,front=(.9,2.),rear=(.9,2.)); h=hills('#3f8f6a',GOLD,60,4); cr_=mk('kh',200,220,100,190,lambda c:hat(c,'khan')); st=seal(1.)
     def pic(f,t):
@@ -166,7 +166,7 @@ def _():
     return pic
 # ======================================================================== II
 card('x2','II','Бумбын орон','#155a6e')
-@shot('b1','Бумбын орон өвөлгүй,\nүргэлж хаврын хэвээр.','Тэнд үхэл үгүй. Хүн бүр\nмөнхөд хорин таван настай.')
+@shot('b1','Бумбын орон өвөлгүй,\nүргэлж хаврын хэвээр.','Тэнд үхэл үгүй.\nХүн бүр мөнхөд хорин таван настай.')
 def _():
     B=bg('#3aa5c4','#d9f0c0'); h=hills('#4fa858',GOLD,80,4); h2=hills('#7cc06a',IV,150,2); c=cloud(); g=gerp(); tr=tree(); P=[Man(n,'stand',.95,flip=fl,front=(.5+.5*(i%2),1.2+.8*(i%2)),rear=(.5,1.3),mood=2,tag=str(i)) for i,(n,fl) in enumerate((('folk',1),('folkw',-1),('mingyan',1),('girl',-1),('boy2',1),('girl2',-1)))]; hs=gallop('white',None,k=.5); hb=gallop('bay',None,k=.5); sw=swan(.6)
     def pic(f,t):
@@ -175,7 +175,7 @@ def _():
         for i,m in enumerate(P): u=back(4.+i*.2,4.6+i*.2,t) if 0 else 1; m.draw(f,730+i*165,668-abs(sin(t*2.6+i*.9))*14,.95*(.78 if i==4 else 1),t+i,a=.25*sin(t*2.6+i),lean=.03*sin(t*2.6+i))
         meadow(f,-20,22,t,lambda x:770)
     return pic
-@shot('b2','Дундуур нь Бумба далай мэлтэлзэж,','дэргэд нь Манхан Цагаан уул\nсүндэрлэнэ.')
+@shot('b2','Дунд нь Бумба далай мэлтэлзэж,','дэргэд нь Манхан Цагаан уул\nсүндэрлэнэ.')
 def _():
     B=bg('#e88a5a','#f7d9a0'); m=mountain(1100,640,'#e9e6f2',BLUE,WHITE); m2=mountain(700,380,'#8f8fc0',IV,None,seed=3); w=waves('#1b7f9c','#8fe0dc',IV); c=cloud(IV,RED); sw=swan(1.); wh=whale(.7)
     def pic(f,t):
@@ -183,7 +183,7 @@ def _():
         for i in range(4): strip(f,w,(t*(26+i*16)*(1 if i%2 else -1))+i*70,585+i*76+8*sin(t*1.2+i),.8+.08*i)
         [dswan(f,sw,(200+t*70+i*230),(330 if 0 else 300)+i*46+14*sin(t+i),.8,t+i*.5) for i in range(3)]
     return pic
-@shot('b3','Зургаан мянган арван хоёр дархан\nЖангарт ордон барив.','Алтан Цээж зөвлөв: «Тэнгэрт тулгаж\nболохгүй. Арай доогуур барь.»')
+@shot('b3','Зургаан мянган арван хоёр дархан\nЖангарт ордон барив.','Алтан Цээж: «Тэнгэрт тулгаж болохгүй.\nАрай доогуур барь.»')
 def _():
     B=bg('#2f7fb0','#f0d9a0'); h=hills('#5a9a55',GOLD,50,5); p=rev(palace(1.),'up',6.5); W_=[Man(n,'stand',.62,flip=fl,front=(2.2,2.5),rear=(1.8,2.2),hold=axe(70,.2,20) if i%2 else None,tag='w') for i,(n,fl) in enumerate((('folk',1),('folk',-1),('elder',1),('folkw',-1)))]; T=Man('tseej','stand',2.6,flip=-1,front=(1.9,2.75),rear=(.4,1.)); c=cloud()
     def pic(f,t):
@@ -191,7 +191,7 @@ def _():
         for i in range(8): m=W_[i%4]; x=(300,440,1240,1380,200,1130,560,1480)[i]; m.draw(f,x,700+(i%3)*30,.62,t+i,a=.6*sin(t*6+i)*(t<7.2))
         if t>5.8: T.draw(f,lerp(2500,1640,out(5.8,6.8,t)),730,2.6,t,a=.05*sin(t*2.4))
     return pic
-@shot('b4','Дөрвөн хааны охиноос татгалзаж,\nЖангар Агай Шавдалыг сонгов.','Түүний гэрэлд шөнө ч\nадуу манаж, оёдол оёж болно.')
+@shot('b4','Дөрвөн хааны охиноос татгалзаж,\nЖангар Агай Шавдалыг сонгов.','Түүний гэрэлд шөнө ч\nадуу манаж, оёдол оёдог байв.')
 def _():
     B=bg('#1a1f4a','#4a3a7a'); h=hills('#2a3a5a','#8fa0d8',70,4); m=Man('shavdal','stand',1.6,mood=4,front=(.5,1.6),rear=(.5,1.6)); ry=mk('rays',1000,1000,500,500,lambda c:[c.fill(cr([(-16,-190),(0,-460 if i%2 else -380),(16,-190)]) if 0 else rotp(cr([(-15,-200),(0,-460 if i%2 else -370),(15,-200)]),i*pi/12),'#f6d774' if i%2 else '#f3b15a',h=5,r=8,tex='silk') for i in range(24)]); se=Man('folkw','sit',.95,flip=-1,front=(.9,2.),rear=(.8,1.9)); j=Man('jangar','stand',1.45,mood=4,front=(.4,1.2)); hs=steed('white',.62,-1,False); hs2=steed('bay',.62,1,False); th=mk('thr',400,120,10,60,lambda c:c.cord(cr([(0,0),(100,-26),(200,18),(300,-12),(370,0)],False),4,RED))
     def pic(f,t):
@@ -221,7 +221,7 @@ def _():
         for i,(s,k) in enumerate(zip(ic,ks)): a=an+i*pi/4-pi/2; f.b(s,960+640*cos(a),420+320*sin(a)+(60 if i==4 else 40 if i in(2,5,7) else 20 if i==6 else 0),k*1.15)
         T.draw(f,960,560,2.,t,nod=.12*(1 if t<6 else -1)*0+.06*sin(t*.8))
     return pic
-@shot('c2','Зүүн биеийн ахлагч\nАрслангийн Араг Улаан Хонгор.','Хүнд цагт\nхамгийн түрүүнд тэр босдог.')
+@shot('c2','Зүүн биеийн ахлагч\nАрслангийн Араг Улаан Хонгор.','Хүнд цагт тэр\nхамгийн түрүүнд босдог.')
 def _():
     B=bg('#d9822f','#f3cf7a'); K_=KH(); h=hills('#8a2a20',GOLD,60,8); h2=hills('#b5442a',YEL,170,3); li=lion(1.6); c=cloud(IV,RED)
     def pic(f,t):
@@ -285,7 +285,7 @@ def _():
             x=960+50*sin(t*1.7); r=.10*sin(t*2.3); P=[(x-118,r),(x+118,r)]; [f.b(mk(f'lg{i}',220,260,110,30,lambda c,c_=(RED,'#2b2a38')[i],s=(1,-1)[i]:(c.fill([limb([(0,0),(-s*50,90),(-s*70,170)],[34,24,18]),limb([(0,0),(s*50,80),(s*30,170)],[34,24,18])],c_,GOLD,4.5,h=10,r=20),[c.fill(cr([(X-s*22,160),(X+s*16,160),(X+s*46,190),(X-s*22,190)]),DRED if i else INK,GOLD,3,h=6,r=8) for X in(-s*68,s*32)]),1.),P[i][0]-(-1)**i*20,590,1.18) for i in(0,1)]
             k2.draw(f,x-125,590+8*sin(t*5),1.5,t,lean=.34+r); b2.draw(f,x+125,590-8*sin(t*5),1.5,t,lean=-.34+r); dust(f,960,780,t,1.3); dust(f,960,780,t,1.3,dirn=1)
     return pic
-@shot('d3','Уй гашууд автан төөрч,\nморьтойгоо говьд унав.','Гурван цагаан хун\nтэднийг хооллож аварлаа.')
+@shot('d3','Уй гашууд автан төөрч,\nморьтойгоо говьд тамирдан унав.','Гурван цагаан хун\nтэднийг хооллож аварлаа.')
 def _():
     B=bg('#f0b45a','#e8c890'); h=hills('#d99a4a','#a8603a',90,6); h2=hills('#e8b86a','#c8803a',150,3); S=steed('grey',1.05,1,True,neck=.75,legs=(1.25,1.0,1.1,1.0)); k=Man('khongor','stand',1.05,sleep=True,front=(.1,.2),rear=(.1,.2)); sw=swan(1.1,-1); bn=mk('skull',160,120,80,60,lambda c:(c.fill(cr([(-50,-20),(-10,-36),(40,-10),(60,10),(30,22),(-30,20)]),IV,INK,4,h=10,r=16),c.fill(circ(-12,-8,8),INK,h=0,r=3)))
     def pic(f,t):
@@ -295,7 +295,7 @@ def _():
             w=(t*.6+i/8)%1
             if t>8: f.b(drop(YEL),1050-60+i%3*22,600+w*130,.32,a=1-w,sh=.2)
     return pic
-@shot('d4','Далайд аварга загас\nтүүнийг ёроол руу чирэв.','Хүлэг нь сүүлээ сунгаж,\nэзнээ татаж гаргалаа.')
+@shot('d4','Далайд аварга загас\nтүүнийг ёроол руу чирэв.','Хүлэг нь сүүлээ сунгаж,\nэзнээ татан гаргалаа.')
 def _():
     B=bg('#0f3f66','#0a2340',y0=300,y1=850); w=waves('#1b6f94','#7fd0dc',IV,rows=2); wh=whale(1.25,-1); k=Man('khongor','ride',1.0,front=(3.6,3.3),rear=(2.6,2.9),tag='sw'); S=steed('grey',1.1,1); tl=mk('tail',120,520,60,20,lambda c:c.fill([limb([(x,0),(x*1.5+10*sin(i),160),(x*.8-8,320),(x*.4,470)],[9,10,8,3]) for i,x in enumerate((-22,-6,10,24))],'#eef2f4','#1c2c50',4,h=6,r=9)); bb=mk('bub',50,50,25,25,lambda c:c.cord(circ(0,0,16),5,'#bfeaf0',True)); lg=mk('klg',160,200,80,20,lambda c:(c.fill([limb([(-16,0),(-34,70),(-30,140)],[24,17,13]),limb([(16,0),(30,74),(44,136)],[24,17,13])],RED,GOLD,4,h=9,r=16)))
     def pic(f,t):
@@ -364,7 +364,7 @@ def _():
         for x,y,p,c in L: run(f,HH[c],x+lerp(1500,-60,u)+40*sin(t+p),y,t,.62,p*2)
         dust(f,900,780,t,1.7); dust(f,1300,780,t+.4,1.6); run(f,R,lerp(760,480,u),600,t,.98)
     return pic
-@shot('e4','Жаданд шархадсан хүлэг нь үсэрч,\nбүх жадыг сэгсрэн унагав.','Алтан Цээж алсаас харж,\nБумбын орноос тусламж ирэв.')
+@shot('e4','Жаданд шархадсан хүлэг нь үсэрсээр\nбүх жадыг сэгсрэн унагав.','Алтан Цээж алсаас харж,\nБумбын орноос тусламж илгээв.')
 def _():
     B=bg('#6a3a3a','#d98a5a'); h=hills('#4a2a30','#d98a5a',60,5); S=steed('roan',1.5,1,sadc=NAVY); s=Man('sanal','ride',1.35,front=(3.75,3.3),rear=(1.,1.6),hold=sword(150,.3),tag='e4',mood=1); sp=spearp(1.,330); T=Man('tseej','stand',1.7,front=(1.7,2.7),rear=(.4,1.),tag='look'); R=[JS(-1),SA(-1),KH(-1)]; h3=hills('#5a7a5a',GOLD,60,5); B2=bg('#3a6a9a','#e8c890',key='e4')
     def pic(f,t):
@@ -379,7 +379,7 @@ def _():
     return pic
 # ======================================================================== VI
 card('x6','VI','Саварын гомдол','#4a2a1c',ORNG)
-@shot('f1','Хилгэн хааны элч Агай Шавдал,\nАранзал, Минъяан гурвыг нэхэв.','Бүгд дуугүй байхад\nганц Хонгор л хариу хэлэв.')
+@shot('f1','Хилгэн хааны элч\nАгай Шавдал, Аранзал, Минъяан гурвыг нэхэв.','Бүгд дуугүй байхад\nганц Хонгор л хариу хэлэв.')
 def _():
     B=hall('f1','#6a2a30','#c8954a'); e=Man('foe','stand',1.55,flip=-1,front=(1.4,1.6),rear=(.4,1.1),mood=1); L=[Man(n,'sit',.95,front=(.4,1.3),rear=(.4,1.3),tag='q') for n in('savar','sanal','gumbe','mingyan')]; j=Man('jangar','sit',1.15,front=(.4,1.3)); th=throne(1.1); k=Man('khongor','stand',1.5,front=(1.5,1.7),rear=(-.4,-.9),mood=1); bb=[mk('bubb',300,250,150,125,lambda c:c.fill([circ(0,-10,104,84),circ(104,86,14)],IV,GOLD,5,h=7,r=20)),Man('shavdal','ride',.5),steed('aranzal',.42,1),Man('mingyan','ride',.5)]
     def pic(f,t):
@@ -417,7 +417,7 @@ def _():
     return pic
 # ======================================================================== VII
 card('x7','VII','Минъяаны аян','#12605a')
-@shot('g1','Жангар гэнэт\nхоёр дусал нулимс унагав.','Түрэг хааны адуу удахгүй жигүүр\nургаж, Бумбын орон руу нисэх байлаа.')
+@shot('g1','Жангар гэнэт\nхоёр дусал нулимс унагав.','Түрэг хааны адуу удахгүй жигүүр ургаж,\nБумбын орон руу нисэх байлаа.')
 def _():
     B=bg('#2a4a6a','#7a8ab0'); j=Man('jangar','sit',2.7,front=(.3,1.2),rear=(.3,1.2),mood=-1); D=drop(); HH=[gallop(c,None,k=.8) for c in('dun','gold')]; w=eagle(.8)[1]; c=cloud(); B2=bg('#d9784a','#f5d090',key='g1')
     def pic(f,t):
@@ -431,7 +431,7 @@ def _():
             for i,(x,y,k) in enumerate(((420,300,.8),(1500,260,.85),(960,470,1.15),(300,610,.8),(1580,600,.9))):
                 X=x+40*sin(t+i); Y=y+30*sin(t*2+i); q=.5*sin(t*6+i); z=back(6.3+i*.25,7.1+i*.25,t); f.b(w,X+0*k,Y-40*k,1.25*k*max(z,.01),-.5+q,mul='#d8c8a8'); run(f,HH[i%2],X,Y,t,k,i*7); f.b(w,X+10*k,Y-30*k,1.35*k*max(z,.01),-.3+q)
     return pic
-@shot('g2','Зам дээр нь ган жадны ой:\nзүү ч багтахгүй.','Хэлгүй бүсгүйн хоолойноос\nнайман зүү авахад тэр түлхүүрээ өгөв.')
+@shot('g2','Замыг нь зүү ч багтамгүй\nган жадны ой хаалаа.','Хэлгүй бүсгүйн хоолойноос\nнайман зүү авахад тэр түлхүүрээ өгөв.')
 def _():
     B=bg('#3a4a5a','#a8b0b0'); h=hills('#3a4a48',GREY,40,5); sp=mk('lance',70,760,35,740,lambda c:(c.cord([(0,0),(0,-600)],12,'#5a6270',gloss=1.),c.fill(cr([(-5,-590),(-22,-630),(0,-720),(22,-630),(5,-590)]),'#dfe6ee',INK,4,h=10,r=11,tex='silk',gloss=1.))); S=steed('gold',1.05,1,sadc=PURP); m=Man('mingyan','stand',1.25,front=(.9,1.6),rear=(.6,1.4)); g=Man('girl','stand',1.25,flip=-1,front=(1.2,1.8),rear=(.5,1.2)); n=mk('ndl',70,20,5,10,lambda c:(c.cord([(0,0),(56,0)],4,'#dfe6ee',tw=False,gloss=1.),c.cord(circ(2,0,4),2,'#dfe6ee',True,tw=False))); ky=keyp()
     def pic(f,t):
@@ -471,7 +471,7 @@ def _():
             for i in range(2): X=lerp(2300,1180+i*420,out(6.1,7.3,t))+60*sin(t*2.2+i*2); Y=300+i*150+50*sin(t*3.1+i); q=.5*sin(t*38+i); f.b(wp[1],X+20,Y-20,1.3,.3+q,a=.8,mul=(.8,.8,.85)); f.b(wp[0],X,Y,1.3,.08*sin(t*3)); f.b(wp[1],X+10,Y-16,1.3,-.1+q,a=.85)
             for i in range(40): v=(t*1.6+i*.137)%1; f.b(rn_,(i*211)%2000-v*60,-60+v*980,.8,a=.7,sh=0)
     return pic
-@shot('g5','Хүрмэний хүч цээжин дэх сахиусанд нь\nбайв. Бүсгүй аалз болж түүнийг авав.','Дараа нь тэр бүсгүй\nшар алчуур болон хувилав.')
+@shot('g5','Хүрмэний хүч сахиусанд нь байв.\nБүсгүй аалз болж түүнийг хулгайлав.','Дараа нь тэр бүсгүй\nшар алчуур болон хувилав.')
 def _():
     B=hall('g5','#2a2348','#6a4a3a'); kh=Man('khurmen','stand',2.0,front=(.1,.15),rear=(.1,.15),sleep=True); bd=mk('bed2',1300,260,650,90,lambda c:(c.fill(limb([(-520,0),(520,0)],[46,46]),DRED,GOLD,6,h=16,r=36,tex='silk'),c.fill(np.array([(-600,50),(600,50),(600,130),(-600,130)],float),ORNG,GOLD,6,h=8,r=16),meander(c,-580,590,74,28,DRED,5),c.fill(limb([(-352,-44),(-206,-50)],[38,38]),IV,GOLD,5,h=14,r=30,tex='silk'))); sp_=spider(1.1); am=seal(.6,TURQ,GOLD); g=Man('girl','stand',1.5,front=(1.2,1.8),rear=(.5,1.3)); m=Man('mingyan','stand',1.5,flip=-1,front=(1.2,1.8),rear=(.5,1.3)); sf=mk('scarf',520,220,40,110,lambda c:(c.fill(cr([(0,-40),(120,-70),(260,-30),(420,-60),(440,30),(280,66),(130,24),(10,50)]),YEL,RED,5,h=10,r=22,tex='silk',gloss=.6),[c.cord(spiral(x,-6,22,1.4,x),4,RED) for x in(90,210,340)])); B2=bg('#2f7f8a','#f0d890',key='g5'); sh_=star(110,YEL)
     def pic(f,t):
@@ -485,7 +485,7 @@ def _():
     return pic
 # ======================================================================== VIII
 card('x8','VIII','Гурван хүү','#2a5a34')
-@shot('h1','Аварга Бадмин Улаан Бумбын оронд\nзаналхийлэв. Явахыг хэн ч зүрхэлсэнгүй.','Шагай наадаж суусан\nгурван настай хүү босов: «Би явна.»')
+@shot('h1','Аварга Бадмин Улаан заналхийлэв.\nЯвахыг хэн ч зүрхэлсэнгүй.','Шагай наадаж суусан\nгурван настай хүү босов: «Би явна.»')
 def _():
     B=bg('#5a8a9a','#e8d8a0'); h=hills('#6a9a4a',GOLD,60,4); h2=hills('#8ab060',IV,140,3); gt=Man('badmin','stand',2.6,flip=-1,front=(1.4,1.7),rear=(.4,1.2),mood=1,tag='gi'); L=[Man(n,'stand',.95,front=(.2,.5),rear=(.2,.5),mood=-1,tag='sad') for n in('sanal','gumbe','folk','mingyan')]; b=Man('boyk','sit',1.0,front=(.7,1.7),rear=(.6,1.6)); b2=Man('boyk','stand',1.15,front=(3.7,3.3),rear=(.3,.8),mood=1); sg=[shagai(c) for c in(IV,'#e8a0a0','#9ad0c0')]; c=cloud('#6a6a80',INK)
     def pic(f,t):
@@ -493,7 +493,7 @@ def _():
         z=back(8.3,8.9,t); X=1010; (b.draw(f,X,745,.85,t,a=.4*max(0,sin(t*4))) if t<8.3 else b2.draw(f,X,lerp(760,680,z),.95,t))
         for i in range(6): v=max(0,sin(t*4+0))*(i==0)*(t<8.3); f.b(sg[i%3],X+80+i*40,795-(i%2)*20-v*90,.55,i+v*4)
     return pic
-@shot('h2','Гурван хүү\nгурван хүлгээр мордов.','Тэднийг цангаж унахад өвгөн хүлэг\nхэлээр ярьж, дахин босов.')
+@shot('h2','Гурван хүү\nгурван хүлгээр мордов.','Тэднийг цангаж унахад өвгөн хүлэг\nхүний хэлээр ярьж, дахин босгов.')
 def _():
     B=bg('#2f8fb0','#f0dca0'); h=hills('#7a9a4a',GOLD,50,8); h2=hills('#a8b060',IV,140,3); R=[rider(c,n,child=True,tag='h2') for c,n in(('aranzal','boyk'),('dun','boy2'),('gold','boy3'))]; B2=bg('#e89a4a','#e8c080',key='h2'); d=hills('#c8803a','#8a4a2a',60,6); S=steed('dun',1.35,1,True,neck=.75,legs=(1.25,1.,1.1,1.),sadc=BLUE); S2=steed('dun',1.35,1,True,sadc=BLUE); K_=[Man(n,'stand',.8,sleep=True,front=(.1,.2),rear=(.1,.2)) for n in('boyk','boy2','boy3')]; K2=[Man(n,'stand',.8,flip=-1,front=(3.7,3.3),rear=(2.5,2.9),mood=2,tag='joy') for n in('boyk','boy2','boy3')]
     def pic(f,t):
@@ -501,7 +501,7 @@ def _():
         else:
             f.b(B2,0,0); f.b(sunp(RED,YEL,120),1500,170,1.4,t*.1,d=.2); strip(f,d,0,770); z=ss(9.,9.9,t); dsteed(f,S if z<.5 else S2,640,lerp(690,560,z),1.35,t*(1+z),nod=.25*(1-ss(8,8.8,t))-.08*ss(8,8.8,t)*sin(t*7)*(z<.5)); w=z>.6; [(K2 if w else K_)[i].draw(f,1080+i*230,(690-abs(sin(t*5+i))*30) if w else 770,.8,t*(1 if w else .3)+i,lean=0 if w else -pi/2*.97) for i in range(3)]
     return pic
-@shot('h3','Хошуун Улаан могой болж, гучин мянган\nхаруулын дундуур өнгөрөв.','Аваргыг уутанд хийж,\nЖангарт авчирлаа.')
+@shot('h3','Хошуун Улаан могой болж,\nгучин мянган харуулын дундуур өнгөрөв.','Аваргыг уутанд хийж,\nЖангарт авчирлаа.')
 def _():
     B=bg('#1c2a3a','#4a4a5a'); h=hills('#2a3a34',GOLD,40,5); G_=[Man('foe','stand',1.05,flip=fl,front=(.5,.9),rear=(1.2,1.6),rhold=spear(230,150),sleep=sl,tag=f'gd{sl}') for fl,sl in((1,False),(-1,True))]; sn=snake(); ft=fort('#4a4054',ORNG,tag='h3'); B2=bg('#d9903f','#f5dc98',key='h3'); h2=hills('#6a9a4a',GOLD,50,8); R=rider('aranzal','boyk',child=True,tag='h2'); R2=rider('gold','boy3',child=True,tag='h2'); bag=mk('bag',380,420,190,210,lambda c:(c.fill(cr([(-40,-130),(-130,-60),(-160,60),(-110,150),(0,170),(110,150),(160,60),(130,-60),(40,-130)]),'#a8743f',INK,6,h=24,r=60),c.fill(cr([(-40,-128),(-60,-180),(0,-160),(60,-180),(40,-128)]),'#a8743f',INK,5,h=9,r=14),c.cord([(-50,-128),(50,-128)],14,RED),c.fill([circ(-40,0,13),circ(40,0,13)],YEL,INK,4,h=5,r=8),c.fill([circ(-38,2,5),circ(42,2,5)],INK,h=2,r=3),[c.cord([(-62,-26),(-22,-14)],7,INK,tw=False),c.cord([(62,-26),(22,-14)],7,INK,tw=False)],c.cord(cr([(-30,52),(0,40),(30,52)],False),6,INK,tw=False)))
     def pic(f,t):
@@ -510,7 +510,7 @@ def _():
     return pic
 # ======================================================================== IX
 card('x9','IX','Эзэнгүй орон','#1c1420',RED)
-@shot('i1','Нэг өглөө Жангар дуугүй болов.\nТэгээд юу ч хэлэлгүй явлаа.','Баатрууд нь ч\nар араасаа одов.')
+@shot('i1','Нэг өглөө Жангар дуугаа хураав.\nТэгээд юу ч хэлэлгүй явлаа.','Баатрууд нь ч\nар араасаа одов.')
 def _():
     B=bg('#6a7a8a','#c8b8a0'); h=hills('#5a7a5a',GREY,60,5); p=palace(.8); J=JA(1); R=[TS(1),GU(-1),SN(1),MI(-1)]; m=Man('khongor','stand',1.05,front=(1.2,1.6),rear=(.3,.9),mood=-1); c=cloud('#9aa0b0','#5a6070')
     def pic(f,t):
@@ -518,7 +518,7 @@ def _():
         if t<6.6: x=lerp(1080,2400,ss(1.2,6.6,t)); dust(f,x-120,785,t,.8); run(f,J,x,620,t,.85)
         for i,q in enumerate(R): t1=5.6+i*1.; u=(t-t1)/3.; s=1 if i%2==0 else -1; x=960+s*(100+u*1500); (dust(f,x-s*110,790,t+i,.8,dirn=-s),run(f,q,x,640,t,.8,i*7)) if 0<u<1 else None
     return pic
-@shot('i2','Ганц Хонгор л үлдэв.','Шулмасын хаан Шар Гүргүү\nгурван их цэрэгтэй ирлээ.')
+@shot('i2','Ганц Хонгор л үлдэв.','Шулмасын хаан Шар Гүргүү\nгурван их цэрэг дагуулан ирлээ.')
 def _():
     B=bg('#3a1c28','#a8482a'); h=hills('#2a1a20','#a8482a',50,5); h2=hills('#3a2028','#c8562f',140,3); k=Man('khongor','stand',1.35,front=(.4,1.1),rear=(1.2,1.6),rhold=spear(300,170),mood=1,tag='i2'); s=Man('shar','stand',2.2,flip=-1,front=(1.4,1.7),rear=(.4,1.2),mood=1); G_=[Man('foe','stand',.7,flip=-1,front=(.5,1.),rear=(1.2,1.6),rhold=spear(240,150),tag='ar'),Man('foe','stand',.7,flip=-1,front=(3.7,3.3),rear=(.6,1.),hold=sword(130,-.3),tag='ar2')]; c=cloud('#4a2a38',INK); fl=[mk(f'flg{i}',260,420,220,400,lambda c:(c.cord([(0,0),(0,-380)],8,BRWN,tw=False),banner(c,-370,('#1c1a22','dots'),i*.52)),1.) for i in range(12)]
     def pic(f,t):
@@ -552,7 +552,7 @@ def _():
             f.b(B2,0,0); f.b(p,1180,780,.9); [fire(f,900+i*105,(770,650,540,560,640,760)[i],1.2,t,i) for i in range(6)]; strip(f,h,0,775); [m.draw(f,(1500 if 0 else 1180)-(t-6)*95+i*150-200,700+(i%2)*26-4*abs(sin(t*4+i)),.72*(.75 if i==3 else 1),t+i,nod=.25,lean=-.08*(1)) for i,m in enumerate(LL)]
             for i in range(12): v=(t*.4+i/12)%1; f.b(star(8,ORNG),850+(i*97)%720+30*sin(t*2+i),760-v*700,1.,t,a=1-v,sh=0)
     LL=[Man(n,'stand',.72,flip=-1,front=(.3,.6),rear=(.3,.6),mood=-1,tag='go') for n in('folk','folkw','elder','boy','crone','girl')]; return pic
-@shot('i5','Алс газар Жангар гэр бүлтэй болж,\nхүү Шовшуур нь төрөв.','Нэг өдөр хүү нь Бумбын орны\nтамгатай хөх сум авчрав.')
+@shot('i5','Алс газар Жангар гэр бүлтэй болж,\nхүү Шовшуур нь төрөв.','Нэг өдөр хүү нь\nБумбын орны тамгатай хөх сум авчрав.')
 def _():
     B=bg('#4a9ac0','#e8e0b8'); w=waves('#2f8fae','#a8e6e0',IV,rows=3); h=hills('#7ab068',GOLD,50,4); tw=palace(.6,(IV,GOLD,GREY,WHITE),'wt',4); j=Man('jangar','stand',1.4,mood=4,front=(.4,1.2),rear=(.4,1.2)); wf=Man('gerenzel','stand',1.25,flip=-1,front=(.5,1.3),tag='wf') if 0 else Man('wife2','stand',1.25,mood=4,flip=-1,front=(.5,1.3)); b=Man('boy2','stand',1.0,flip=-1,front=(1.4,1.7),rear=(1.2,1.6),mood=2); ar=arrowp(1.5,BLUE,'#2f5fa8',190,True); gl=star(140,YEL)
     def pic(f,t):
@@ -573,7 +573,7 @@ def _():
         else:
             f.b(B2,0,0); strip(f,h,0,760); f.b(rn2,1250,770,1.2); r=rn(6); [f.b(gr,60+i*76,792+r.uniform(-20,26),r.uniform(.7,1.15),.10*sin(t*1.4+i*.6),skew=.1*sin(t*1.4+i*.6)) for i in range(26)]; X=lerp(-300,330,out(6,8,t)); dsteed(f,J,X,610,1.,t,nod=.25*ss(8,9,t)); m.draw(f,X+330,630,1.2,t,nod=.2*ss(8.4,9.4,t))
     return pic
-@shot('i7','Тэр Хонгорыг хайж\nдоод ертөнцөд буув.','Гуяа хугалаад хэвтэхдээ хулгана\nнавчаар эдгэрэхийг харав.')
+@shot('i7','Тэр Хонгорыг хайж\nдоод ертөнцөд буув.','Гуяа хугалаад хэвтэхдээ\nхулгана навчаар эдгэрэхийг харав.')
 def _():
     B=bg('#241a3a','#0c0a18'); h=hills('#2a2038','#7a5a9a',60,5); j=Man('jangar','stand',1.2,front=(3.5,3.25),rear=(.3,.8)); rp=mk('ropev',30,1000,15,990,lambda c:c.cord([(0,0),(0,-980)],10,IV)); mg=mangas(.9,3,'#4a2a5a','u'); j2=Man('jangar','stand',1.25,front=(.4,1.1),rear=(.4,1.1),mood=-1); ms=mouse(1.1,-1); lf=leaf(); tr=tree('#3f9a5a',YEL,k=1.); st=star(120,YEL)
     def pic(f,t):
@@ -584,7 +584,7 @@ def _():
             for i in range(6): v=(t*.25+i/6)%1; f.b(lf,1300+i*70+40*sin(t+i),380+v*360,.6,t+i,a=min(1,4*(1-v)))
             f.b(st,lerp(880,900,1),730,1.2*back(9.2,9.9,t),t*.4,a=.6*(t>9.2),sh=0)
     return pic
-@shot('i8','Тэр навчаар\nХонгорын ясыг амилуулав.','Шовшуур Шар Гүргүүг дарж,\nБумбын орон дахин мандлаа.')
+@shot('i8','Тэр навчаар\nХонгорыг яснаас нь амилуулав.','Шовшуур Шар Гүргүүг дарснаар\nБумбын орон дахин мандлаа.')
 def _():
     B=bg('#1f2a4a','#4a3a6a'); h=hills('#2f3a4a',TURQ,50,5); bn=mk('bones',620,200,310,100,lambda c:([c.fill([limb([(x,y),(x+l*cos(a),y+l*sin(a))],[8,8]),circ(x,y-6,11),circ(x,y+7,11),circ(x+l*cos(a),y+l*sin(a)-6,11),circ(x+l*cos(a),y+l*sin(a)+7,11)],IV,INK,3.4,h=8,r=10) for x,y,l,a in((-240,30,90,.1),(-110,50,100,-.2),(40,40,90,.15),(170,20,80,-.3),(-60,0,70,.5))],c.fill(cr([(-190,-50),(-140,-62),(-100,-40),(-104,-8),(-130,8),(-176,4),(-196,-20)]),IV,INK,3.6,h=11,r=18),[c.fill(circ(x,-26,8),INK,h=0,r=3) for x in(-164,-134)])); j=Man('jangar','stand',1.4,mood=4,front=(1.2,1.6),rear=(.4,1.2)); k=Man('khongor','stand',1.5,flip=-1,front=(1.2,1.6),rear=(.4,1.2),mood=2,tag='rv'); lf=leaf(); st=star(140,YEL); B2=bg('#2f9fc0','#f5e0a0',key='i8'); h2=hills('#5aa850',GOLD,60,5); S=rider('white','boy2',1,sword(150,.4),'sh',UP,child=True); sg=Man('shar','stand',1.5,flip=-1,front=(.5,1.2),mood=-1); p=rev(palace(.85),'up',2.6); fl=[flower(c) for c in(RED,YEL,PINK,IV)]
     def pic(f,t):
@@ -642,7 +642,7 @@ def _():
             f.b(pk[1 if u>.5 else 0],x,y,1.35,.035*sin(t*2.6)*(1-v)+.05*exp(-((t-9.)/.15)**2))
             if v>=1: k.draw(f,1310,612,1.1,t)
     return pic
-@shot('j5','Эдгээх бороо орж,\nунасан баатрууд босов.','Энгийн ардыг өршөөж, мянган нэгэн\nжил үнэнч байхыг тангараглуулав.')
+@shot('j5','Рашаан билгийн хур орж,\nунасан баатрууд босов.','Энгийн ардыг өршөөж,\nмянган нэгэн жил үнэнч байхыг тангараглуулав.')
 def _():
     B=bg('#4a7a9a','#d9d8a8'); h=hills('#6a9a5a',GOLD,50,5); L=[Man(n,'stand',1.15,mood=4,flip=fl,front=(.9,1.7),rear=(.4,1.2),tag='ri') for n,fl in(('savar',1),('sanal',1),('tseej',-1),('gumbe',-1))]; D=drop(); c=cloud('#d8e4ee',BLUE); B2=hall('j5','#2a5a6a','#d9a44c'); th=throne(1.2); j=Man('jangar','sit',1.2,mood=4,front=(.9,2.),rear=(.4,1.2),hold=cup,tag='cup'); e=Man('kinnis','sit',1.35,front=(.9,2.),rear=(.6,1.7),mood=-.5,tag='pe'); k=Man('khongor','sit',1.35,mood=4,flip=-1,front=(.9,2.),rear=(.5,1.5),hold=cup,tag='cup'); se=seal(1.); rb=mk('rainb',1700,760,850,740,lambda c:[c.cord(circ(0,0,800-i*30,680-i*30,None,pi,2*pi) if 0 else circ(0,0,800-i*30,680-i*30,pi,2*pi),26,q) for i,q in enumerate((RED,ORNG,YEL,GREEN,BLUE,PURP))]); rb_=rev(rb,'x',1.6)
     def pic(f,t):
@@ -654,7 +654,7 @@ def _():
     return pic
 # ======================================================================== XI
 card('x11','XI','Энэ тууль юуны тухай вэ?','#4a2a5a')
-@shot('k1','Нүүдэлчид үхэл, өлсгөлөнгүй\nорныг мөрөөддөг байв.','Бумбын орон газрын зураг дээр үгүй.\nГэвч туульд үүрд амьд.')
+@shot('k1','Нүүдэлчид үхэл ч, өлсгөлөн ч үгүй\nорныг мөрөөддөг байв.','Бумбын орон газрын зураг дээр үгүй.\nГэвч туульд үүрд амьд.')
 def _():
     B=bg('#8a94b0','#d8d0c8'); h=hills('#c8c4c0','#6a7090',60,8); h2=hills('#a8aac0',IV,140,3); cm=mk('cart',420,320,210,230,lambda c:(c.fill(np.array([(-150,-20),(150,-20),(140,16),(-140,16)],float),BRWN,GOLD,5,h=8,r=12),c.fill(cr([(-120,-24),(-110,-110),(0,-160),(110,-110),(120,-24)]),IV,RED,5,h=14,r=30),[c.cord(spiral(s*50,-84,18,1.3,0,s),4,RED) for s in(-1,1)])); wh=mk('whl',170,170,85,85,lambda c:(c.cord(circ(0,0,62),14,BRWN,True),[c.cord([(62*cos(a),62*sin(a)),(-62*cos(a),-62*sin(a))],7,BRWN,tw=False) for a in np.arange(0,3.1,.785)],c.fill(circ(0,0,13),GOLD,INK,3,h=6,r=9))); S=steed('bay',.95,1,False); F_=[Man(n,'stand',.95,front=(.4,1.1),rear=(.4,1.),mood=-1,tag='wk') for n in('folkw','folk','boy')]; sn=mk('snowf',30,30,15,15,lambda c:c.fill(circ(0,0,7),WHITE,h=4,r=6)); vis=mk('vis',900,640,450,320,lambda c:c.fill([circ(0,0,360,230),circ(-240,60,150,120),circ(240,60,150,120)],'#f6e2a0',GOLD,8,h=10,r=40)); p=palace(.45); tr=tree(k=.6); mt=mountain(420,380,'#7a94b8',IV,k=.7)
     def pic(f,t):
@@ -663,7 +663,7 @@ def _():
         strip(f,h,off,775); f.b(cm,560,650,1.25,.012*sin(t*3)); [f.b(wh,560+s*105,720,1.05,t*.9) for s in(-1,1)]; dsteed(f,S,980,610,.95,t,nod=.12+.04*sin(t*3),rot=.008*sin(t*4)); [m.draw(f,(1260,1420,1560)[i],665-3*abs(sin(t*3+i)),.95*(.72 if i==2 else 1),t+i,nod=.14-.3*ss(6,7,t),lean=.05) for i,m in enumerate(F_)]
         for i in range(46): w=(t*.22+i*.137)%1; f.b(sn,((i*173)%2000-w*160+20*sin(t+i)),-20+w*880,.6+.5*(i%3)/2,a=.95*(1-.6*ss(6,8,t)),sh=.2)
     return pic
-@shot('k2','Жангар ганцаараа бараг ялдаггүй.','Хүч нь нөхөрлөлдөө:\nнэг нь унахад нөгөө нь ирдэг.')
+@shot('k2','Жангар ганцаараа ялах нь ховор.','Хүч нь нөхөрлөлдөө:\nнэг нь унахад нөгөө нь ирдэг.')
 def _():
     B=bg('#1f3f6a','#5a7aa8',lambda c:c.cord(circ(960,430,590,330),10,GOLD,True),key='k2'); N=('khongor','tseej','savar','sanal','mingyan','gumbe'); M=[Man(n,'stand',.9,flip=1 if i in(0,1,2) else -1,front=(1.35,1.45),rear=(1.35,1.45),tag='ar') for i,n in enumerate(N)]; j=Man('jangar','stand',1.35,front=(.5,1.2),rear=(.5,1.2)); k=knot(1.,GOLD,11); arr_=[arrowp(1.2,c) for c in(RED,BLUE,GREEN,YEL,PINK)]
     def pic(f,t):
@@ -672,14 +672,14 @@ def _():
         j.draw(f,960,560,1.35,t,nod=.1*(1-ss(6,7,t)))
         for y,x,i in sorted(P): M[i].draw(f,x,y+40,.9,t+i,a=.05*sin(t*2+i))
     return pic
-@shot('k3','Олон бүлэг дайсныг алснаар биш,\nширээндээ суулгаснаар төгсдөг.','Хацар дээрх тамга,\nмянган нэгэн жилийн тангараг.')
+@shot('k3','Дайсныг алснаар биш, ширээндээ\nсуулгаснаар төгсдөг бүлэг олон.','Хацар дээрх тамга,\nмянган нэгэн жилийн тангараг.')
 def _():
     B=bg('#a8322a','#d9763a',lambda c:(c.fill(circ(960,560,620,250),'#e8b860',GOLD,9,h=8,r=30,tex='silk'),c.cord(circ(960,560,540,205),6,RED,True)),key='k3'); A=[Man(n,'sit',1.05,flip=fl,front=(.9,2.1),rear=(.5,1.5),hold=cup,tag='cup') for n,fl in(('jangar',1),('khongor',1),('foekhan',-1),('foe',-1))]; hf=Man('foekhan','stand',5.7,front=None,rear=None).o['head']; se=seal(1.); vs=mk('vessel',300,300,150,250,lambda c:(c.fill(cr([(-46,-190),(46,-190),(40,-140),(110,-70),(80,10),(-80,10),(-110,-70),(-40,-140)]),TURQ,GOLD,6,h=20,r=44,tex='silk',gloss=.7),c.cord(spiral(0,-66,40,1.6),6,GOLD)))
     def pic(f,t):
         if t<6.05: f.b(B,0,0); [m.draw(f,x,y,k,t+i,a=.3*max(0,sin(t*2+i*1.5))) for i,(m,x,y,k) in enumerate(zip(A,(690,430,1230,1490),(400,560,400,560),(1.05,1.25,1.05,1.25)))]; f.b(vs,960,640,1.)
         else: f.b(B2,0,0); f.b(hf,900,735,5.7,.01*sin(t)); u=(t-7.2)/.35; q=clamp(u,0,1); f.cam=(f.cam[0]+shake(t,7.55,14),f.cam[1],f.cam[2]); f.b(se,1065 if 0 else 1100,575,lerp(3.,.82,q),lerp(.5,-.12,q),a=min(1,max(u*3,0)),lift=lerp(6,.6,q))
     B2=bg('#2a3a5a','#6a5a7a',key='k3b'); return pic
-@shot('k4','Хамгийн том аюул гаднаас ирээгүй.','Жангарыг явахад Бумбын орон сүйрэв.\nЭзэнгүй орон хамгаалалтгүй.')
+@shot('k4','Хамгийн том аюул гаднаас ирдэггүй.','Жангарыг явахад Бумбын орон сүйрэв.\nЭзэнгүй орон тогтдоггүй.')
 def _():
     B=bg('#4a5a78','#a89a90'); h=hills('#4a5a50',GREY,50,5); p=palace(.95); th=throne(1.5); B2=hall('k4','#3a3a50','#7a6a5a'); w=rev(p,'y',1.)
     def pic(f,t):
@@ -697,7 +697,7 @@ def _():
         f.b(B,0,0); [pop(f,g,x,y,t,.5+i*.25,.62) for i,(x,y) in enumerate(((1330,400),(1480,360),(1600,420),(1420,470)))]; pop(f,lb[0],1470,650,t,1.); 
         if t>6: sew(f,pth,0,520,t,6.2); u=clamp((t-6.2)/4.6,0,1); [ (lambda q:run(f,R[i],q[0]+0,q[1]-50,t,.5,i*9))(pts[int(clamp(u*1.12-i*.06,0,1)*(len(pts)-1))]) for i in(2,1,0)]; [pop(f,g,x,y,t,10.4+i*.2,.62) for i,(x,y) in enumerate(((500,300),(630,340)))]; pop(f,lb[1],360,640,t,9.8)
     return pic
-def label_(s,z=56,c='#5a1418'): return cached(f'lab{s}{z}{c}',lambda:(lambda q:(q.text(s,z,0,0,c,track=1,h=3,r=3),q.done())[1])(Cv(900,140,450,70,1.)))
+def label_(s,z=56,c='#5a1418'): z=round(z*1.12); return cached(f'lab2{s}{z}{c}',lambda:(lambda q:(q.text(s,z,0,0,c,track=1.6,h=3,r=3,bold=.8),q.done())[1])(Cv(900,140,450,70,1.)))
 def book(k=1.): return mk('book',900,560,450,280,lambda c:([c.fill(np.array([(s*6,-200),(s*400,-220),(s*410,200),(s*6,220)],float),'#f3e6c4',BRWN,6,h=12,r=40,tex='silk',gloss=.1) for s in(-1,1)],c.cord([(0,-206),(0,216)],9,RED)),k)
 def script(k=1.): # upright strokes in the manner of the old vertical script, ornament only
     def fn(c):
@@ -708,7 +708,7 @@ def script(k=1.): # upright strokes in the manner of the old vertical script, or
             while y<150:
                 q=r.integers(0,3); (c.cord([(x,y),(x-16,y+8)],5,INK,tw=False) if q==0 else c.cord(cr([(x,y),(x+17,y+6),(x,y+16)],False),4.4,INK,tw=False) if q==1 else c.cord([(x,y),(x-18,y+3),(x-4,y+14)],4.4,INK,tw=False)); y+=r.integers(18,32)
     return mk('script',900,400,450,200,fn,k)
-@shot('l2','1800-аад оны эхээр Бергман\nтуулийг Европт анх танилцуулав.','1908 онд Номт Очиров жангарч\nЭэлян Овлаагаас арван бүлэг бичиж авав.')
+@shot('l2','1800-аад оны эхээр Бергман\nтуулийг Европт анх танилцуулав.','1908 онд Номт Очиров\nжангарч Ээлян Овлаагаас арван бүлэг бичиж авав.')
 def _():
     B=bg('#5a3a2a','#b5824a'); bk=book(); sc=rev(script(),'x',5.); s=Man('singer','sit',1.35,front=(-.14,.66),rear=(.9,2.2),tag='l2'); ts=mk('tovs',240,340,120,250,lambda c:tovsh(c,0),1.5); o=Man('folk','sit',1.35,flip=-1,front=(.9,1.7),rear=(.5,1.4),hatless=True,tag='wr'); y1,y2=label_('1802–1804',84,GOLD),label_('1908',110,GOLD); qu=mk('quill',60,190,20,170,lambda c:(c.fill(cr([(0,0),(8,-70),(30,-160),(34,-90),(10,-20)]),WHITE,BLUE,3,h=6,r=10,tex='silk'),))
     def pic(f,t):
@@ -738,9 +738,9 @@ def _():
             if t>6.1+i*.6: m.draw(f,x,y+60,1.05*max(z,.01),t+i); f.b(ts,x+20,y+65,1.05*max(z,.01),.62+.03*sin(t*5)); f.b(m.o['arm'],x-m.w*.75*m.flip,y+60-103,1.05*max(z,.01),.08*sin(t*8+i)); pop(f,lb[i],x,y+185 if i<2 else 95,t,6.4+i*.6,.9)
     return pic
 CH.update(col='#1b2348',cd=GOLD)
-@shot('z1','Гал унтарч, товшуур намжив.','Гэвч Бумбын оронд\nодоо ч хавар.',18)
+@shot('z1','Гал унтарч, товшуурын эгшиг намдав.','Гэвч Бумбын оронд\nодоо ч хавар.',18)
 def _():
-    P1=None; B=bg('#131a3a','#2f2a55'); h1=hills('#24264f','#5b62a8',110,4); h2=hills('#1a1c3a','#7a5a3a',70,7,orn=False); m=Man('singer','sit',1.5,front=(.2,.7),rear=(.5,1.2),tag='end'); g=gerp('#cfc2a4',DRED,1.); ts=mk('tovs',240,340,120,250,lambda c:tovsh(c,0),1.5); B2=bg('#3aa5c4','#f5e0b0',key='z'); p=palace(.62); h=hills('#4fa858',GOLD,60,8); hh=hills('#7cc06a',IV,150,2); c=cloud(); R=[JA(),KH(),MI(),SA(),TS()]; sw=swan(.9); fin=rev(cached('fin3',lambda:(lambda q:(q.text('Төгсөв',150,0,0,(1.22,1.1,.86),track=8,h=6,r=6,rim=('#5a1014',6)),q.done())[1])(Cv(1100,300,550,150,1))),'x',1.4)
+    B=bg('#131a3a','#2f2a55'); h1=hills('#24264f','#5b62a8',110,4); h2=hills('#1a1c3a','#7a5a3a',70,7,orn=False); m=Man('singer','sit',1.5,front=(.2,.7),rear=(.5,1.2),tag='end'); g=gerp('#cfc2a4',DRED,1.); ts=mk('tovs',240,340,120,250,lambda c:tovsh(c,0),1.5); B2=bg('#3aa5c4','#f5e0b0',key='z'); p=palace(.62); h=hills('#4fa858',GOLD,60,8); hh=hills('#7cc06a',IV,150,2); c=cloud(); R=[JA(),KH(),MI(),SA(),TS()]; sw=swan(.9); fin=rev(cached('fin3',lambda:(lambda q:(q.text('Төгсөв',150,0,0,(1.22,1.1,.86),track=8,h=6,r=6,rim=('#5a1014',6)),q.done())[1])(Cv(1100,300,550,150,1))),'x',1.4)
     def pic(f,t):
         if t<6.3:
             f.b(B,0,0); stars(f,t); f.b(moonp(),1560,150,d=.2); strip(f,h1,300,640,.5); strip(f,h2,0,770,.9); f.b(g,300,690,1.15); m.draw(f,600,640,1.5,t,nod=.12); f.b(ts,780,760,1.4,1.25); q=1-ss(1.,4.6,t); fire(f,1290,790,.95*q+.02,t,a=min(1,q*3)); [f.b(puff('#5a5a70'),1290+30*sin(t+i),780-((t*.2+i/4)%1)*420,.5+((t*.2+i/4)%1),t*.3+i,a=.6*(1-((t*.2+i/4)%1))*(1-q)) for i in range(4)]

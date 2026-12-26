@@ -1,6 +1,9 @@
 # renders the film scene by scene: python3 make.py all | python3 make.py only a1,a2   (run several at once; each takes the next free scene)
 # every scene also holds the change from the one before it: the new cloth is drawn over the old one, with a sewn cord edge
 import sys,time,os,subprocess; from film import *
+import importlib
+for c_ in sorted(f[:-3] for f in os.listdir('.') if f.startswith('ch') and f.endswith('.py')): importlib.import_module(c_)   # the redrawn scenes
+C_=dict(FILM)
 W=36; names=[n for n,_ in FILM]; C_=dict(FILM); FX=1920; FY=1080
 yy,xx=np.mgrid[0:FY,0:FX].astype(np.float32); HD=xx+.16*(yy-540)+24*np.sin(yy/64); r_=np.hypot(xx-960,yy-520); an=np.arctan2(yy-520,xx-960); RD=r_+16*np.sin(an*14); TW=.30*yy; TR=an*150*.62
 GO=np.float32([222,166,62]); RE=np.float32([140,26,34])
