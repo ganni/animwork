@@ -1,6 +1,6 @@
 # id | seconds | first caption | second caption   (~ line break) | what moves
 CH=[('','Оршил'),('I','Мартагдсан амлалт'),('II','Нусгай Жур'),('III','Рогмо гуа'),('IV','Хар эрээн барс'),('V','Гонма хааны гашуудал'),('VI','Арван хоёр толгойт мангас'),('VII','Шарайголын дайн'),('VIII','Буцах зам'),('IX','Илжиг болсон хаан'),('X','Тамын хаалга'),('XI','Энэ тууль юуны тухай вэ?'),('XII','Гэсэрийн зам')]
-T='''o1|12|Энэ туулийг олон үеэрээ~хайлж, ярьж ирсэн юм.|1716 онд Бээжинд анх~ном болгон барлажээ.|A brush writes in gold on black paper. The old Mongolian script glows, then the page turns.
+T='''o1|12|Энэ туулийг олон үеэрээ~хайлж, ярьж ирсэн юм.|1716 онд Бээжинд анх~ном болгон барлажээ.|A brush writes the title in gold, stroke by stroke. A light passes, and it is the first page of the 1716 book: Хурмаст on an elephant, Гэсэр on his horse. We go in to Гэсэр.
 o2|12|Гэсэр|Арван зүгийн эзэн Гэсэр хааны тууж|Title. Гэсэр rides out of the letters across a sea of clouds, in front of a rising sun.
 a1|11|Дээд тэнгэрт Хурмаст тэнгэр|гучин гурван тэнгэрийг тэргүүлнэ.|We rise through layers of cloud to Хурмаст on his throne, his gods in two great arcs.
 a2|13|Нэгэн өдөр Бурхан түүнд захив:|«Таван зуун жилийн дараа дэлхий самуурна.~Тэгэхэд нэг хүүгээ илгээгээрэй.»|Хурмаст kneels, tiny, before a Buddha as tall as the sky. The rays slowly turn.

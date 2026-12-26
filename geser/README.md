@@ -55,6 +55,7 @@ This needs `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `models/`, from the relea
 - `words.py`: Mongolian captions, chapter titles, scene lengths
 - `figs.py`, `faces.py`, `beasts.py`, `lib.py`: people, faces, animals and demons, landscapes and objects
 - `g.py`, `post.c`: the painting engine (gold leaf, light, paper, brocade)
+- `bichig.py`: the title of the opening in old Mongolian handwriting, and the brush that writes it stroke by stroke
 - `movie.py`: order of the scenes, cuts and transitions
 - `make.py`, `part.py`, `head.py`: draw the scenes into `seg/`
 - `narr.py`, `nar/`: narration script and recordings
@@ -68,4 +69,4 @@ This needs `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `models/`, from the relea
 
 ## Fonts
 
-Forum, Noto Sans Mongolian and Noto Serif Tibetan, all under the SIL Open Font License (`licenses/`).
+Forum, Noto Sans Mongolian and Noto Serif Tibetan, all under the SIL Open Font License, and Classical Mongolian Dashitseden, a free font of Bolorsoft (`licenses/`). Dashitseden has its own spelling, described in `bichig.py`: with the usual one it draws wrong letters.

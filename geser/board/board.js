@@ -13,7 +13,7 @@ const BOARD=[
 "Энэ туулийг олон үеэрээ\nхайлж, ярьж ирсэн юм.",
 "1716 онд Бээжинд анх\nном болгон барлажээ."
 ],
-"act": "A brush writes in gold on black paper. The old Mongolian script glows, then the page turns."
+"act": "A brush writes the title in gold, stroke by stroke. A light passes, and it is the first page of the 1716 book: Хурмаст on an elephant, Гэсэр on his horse. We go in to Гэсэр."
 },
 {
 "id": "o2",

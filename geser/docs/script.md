@@ -8,7 +8,7 @@ Every scene of the film: start time, Mongolian text on screen, English narration
 
 - Text: Энэ туулийг олон үеэрээ хайлж, ярьж ирсэн юм. / 1716 онд Бээжинд анх ном болгон барлажээ.
 - Narration: For centuries, singers carried this tale in memory, from fire to fire. In seventeen sixteen, in Beijing, it was printed as a book for the first time.
-- Picture: A brush writes in gold on black paper. The old Mongolian script glows, then the page turns.
+- Picture: A brush writes the title in gold, stroke by stroke. A light passes, and it is the first page of the 1716 book: Хурмаст on an elephant, Гэсэр on his horse. We go in to Гэсэр.
 
 ### 0.2 (o2), 0:12
 
