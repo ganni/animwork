@@ -26,7 +26,7 @@ Notes for when the film is published: what we took from which singer, what we ch
 | 2026-12-26 | **Jangar doesn't fall at the crowded door** (e7). He comes out upright when it is free; Savar bows to him, and runs at his sign | It isn't right for a khan, and the song doesn't name him in the crowd: it says the loyal heroes, and then Savar bows at Jangar's left stirrup, asks for a race to the white mountain, and hears "Agreed!" |
 | 2026-12-26 | **Jangar receives the banner** (e8), a scene of our own: Sanal kneels as at the farewell and holds it out, and Jangar hands it on without a look, raises him up and strokes his hair | He sent him for the banner and the horses. The song goes straight home, and a viewer would ask what became of them. It also answers Sanal's "Who will think of me?" |
 | 2026-12-26 | **The enemy has the last word on Sanal's ride** (e5): "Now that is the messenger of a mighty khan!" The user chose the words | It is in the song, and it is the honour he gets out there, from the men who struck him |
-| 2026-12-26 | **The names are said the Mongolian way in the English voice**, first in chapter V (`names.json`) | The user's rules, made for Geser. The first film's recordings still have the old sounds |
+| 2026-12-26 | **The names are said the Mongolian way in the English voice**, first in chapter V (`names.json`) | The user's rules, made for Geser. By ear the user chose here: both о of Хонгор the same, a soft э at the end of Гүмбэ, a long ээ in Цээж (250 ms). The first film's recordings still have the old sounds |
 
 ## Proposed with the script, waiting for the user's yes
 

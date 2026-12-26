@@ -163,7 +163,7 @@ Which song each chapter follows, what is ours, and why: `OUR_VERSION.md`. The te
 **Weak in chapter V as drawn** (seventh version, `renders/jangar/ch5_sanal_dev.mp4`, 3:41, 2026-12-26; new since the fifth: the khan's chase and the ring, the men left behind, the names. The fifth version was seen by a fresh viewer, and its witch by a second one, who knew nothing: from the pictures they told it as it is meant):
 
 1. Nobody but us has seen the chase (1:35 to 1:45) and the men left behind (2:00 to 2:06).
-2. Nobody has listened to the sound yet. The newest lines need it most: 0:17, 0:39, 0:49 to 1:12, 1:35 to 1:45, 1:59 to 2:05, and 3:26 to 3:39. The names follow the user's rules for Mongolian names, but these seven were only measured, not heard.
+2. Nobody has listened to the sound yet. The newest lines need it most: 0:17, 0:39, 0:49 to 1:12, 1:35 to 1:45, 1:59 to 2:05, and 3:26 to 3:39. Only the names were heard: the user chose Khongor, Gumbe and Tseej by ear (2026-12-26).
 3. No native reader has checked the new Mongolian captions: 0:08, 0:49 to 1:07, 1:17, 1:35 to 1:45, 1:59, 2:02, 2:48, 2:53, 2:58, 3:26 and 3:32.
 4. He leads his horse to the right, and after the cut both face left (3:06).
 5. The black horses are last seen at 2:05 and are back at 3:26, with nothing in between. The enemy khan is pushed out of the picture (3:24), and that is the last of him.
