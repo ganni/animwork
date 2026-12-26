@@ -87,7 +87,9 @@ def length(x, a, b, want):
     if abs(over) < 8: return x, 0
     if over > 0:
         b = min(b, a + ms(400)); q, L, p = cycle(x, a + .55 * (b - a), max(7, over - 6), over + 6); return join(x[:p + w], x[p + L - w:], w), L
-    q, L, p = cycle(x, a + .5 * (b - a), -over - 6, min(-over + 6, (b - a) / 24 * .8)); return join(x[:p + L + w], x[p - w:], w), -L
+    most = (b - a) / 24 * .8                                                                # (it can grow by no more than this at once; for more, by half of itself first)
+    if ms(-over - 6) >= ms(most): x, one = length(x, a, b, 1.5 * (b - a) / 24); x, two = length(x, a, b - one, want); return x, one + two
+    q, L, p = cycle(x, a + .5 * (b - a), -over - 6, min(-over + 6, most)); return join(x[:p + L + w], x[p - w:], w), -L
 def tap(x, a, b, first, n):
     """n taps on the r between a and b, each made of 34 to 44 ms of the voice's own r, closed once in the middle."""
     own = [] if first else dips(x, a - ms(20), b + ms(5)); m = b - ms(12) if first else max(own, key=lambda g: g[1])[0] if own else a + min(ms(20), (b - a) // 2)
