@@ -77,7 +77,7 @@ The title «Арван зүгийн эзэн Гэсэр хааны тууж» is
 | Six letters (9.6) | ཨོཾ མ ཎི པད མེ ཧཱུྃ in Tibetan script | [8011](https://www.asuult.net/ihtuuh/geser/8011.html) says only «зургаан үсэг»; reading them as the маани is ours |
 | Old Mongolian title (0.1, 12.2) | Arban jüg-ün ejen Geser qaγan-u tuγuji, columns from left to right | The 1716 title |
 | First page of the book (0.1) | Хурмаст on an elephant with two attendants on the left, Гэсэр on a horse with two warriors on the right, the title between them | [Joro’s Youth](https://press.anu.edu.au/publications/joros-youth), introduction, note 40, describes the first page of the 1716 print so. We found no photo of it: poses, clothes, colours and the gold on black are ours. The real page has eight lines of text there, not the six words of the title |
-| Handwriting of the title (0.1) | T. Jamyansuren’s handwriting font Dashitseden. The brush goes in writing order: down the axis, then the loops and tails, the dots last | The order is ours, from how the letters are built. Nobody who writes the script has checked it |
+| Handwriting of the title (0.1, 12.2, 12.5) | T. Jamyansuren’s handwriting font Dashitseden. The brush goes in writing order: down the axis, then the loops and tails, the dots last | The order is ours, from how the letters are built. Nobody who writes the script has checked it |
 
 ## Hair and clothing of the characters
 
