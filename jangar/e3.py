@@ -1,7 +1,10 @@
-# Jangar, e3: the lovely woman on the road and her beak of black steel (Ovla, 1908: he doesn't dismount; for forty-nine days she runs behind him;
+# Jangar, e3: the lovely woman on the road and her beak of black steel (Ovla, 1908: "Girl, I ride on urgent business. I'll taste it on my way back." - "When I sink
+# my black steel beak into your heart and suck your blood, then you, who would not taste my food, will know me!" For forty-nine days she runs behind him;
 # then he slides back onto the horse's rump and cuts the beak off with Khongor's yellow sword).
-from stage import *; from e2 import AX,SW,DG
-VO=(('e3a',.5),('e3b',5.35),('e3c',8.6),('e3d',11.0)); C1,C2,C3,C4=4.75,8.25,10.75,13.35
+from stage import *; from e2 import AX,SW,DG; from e6 import plainsun; from beasts import _dparts
+VO=(('e3a',.5),('e3b',4.95),('e3c',7.35),('e3d',9.7),('e3e',13.35),('e3f',14.95),('e3g',17.55),('e3h',19.95),('e3i',23.5),('e3j',25.55)); C1,C2,C3,C4=7.1,19.7,25.3,27.9
+BK,CH,LP=2.75,5.9,11.75                # from C1: her beak begins to grow; all of her changes; she flies at him
+X1,X2=14.85,17.42                      # he spurs his horse; her face again, as she threatens him
 class Rider:                            # Sanal on his roan, with his friends' weapons
     def __init__(s,n='sanal',coat='roan',cloth=NAVY,cp=None):       # cp: the colour of his cape, if he wears one
         import bearer as b; o=(b.M_,b.DK,b.MANE,b.CD,b.NAVY,b.pc); s.S=P(n); s.cp=cp
@@ -22,54 +25,75 @@ def floor(u): return int(np.floor(u))
 def gal(f,G,x,y,t,k,ph=0.):             # a baked galloping horse with a saddle; back: where its rider sits, and how the back tilts
     n=len(G); i=int(t*60+ph)%n; f.b(G[i],x,y,k); a=i/n*2*pi; return x-4*.9*k,y+(-58+9*sin(a+2.1))*.9*k,.055*sin(a+.6),a
 class Scene(Film_):
-    DUR=15.4; CUTS=(C1,C2,C3)
-    CAPS=(('Замд нь үзэсгэлэнт бүсгүй\nидээ ундаа барив.',.5,C1),('Гэтэл тэр хар ган хошуутай\nшулам байжээ.',5.35,C2),('Морийг нь гүйцэх шахахад',8.6,C3),('Хонгорын сэлэм\nхошууг нь тас цавчив.',11.0,14.6))
+    DUR=29.95; CUTS=(C1,X1,X2,C2,C3)
+    CAPS=(('Замд нь үзэсгэлэнт бүсгүй\nидээ ундаа барив.',.5,4.75),('«Яаралтай явна, буцахдаа\nамсъя» гэж Санал хэлэв.',4.95,9.4),('Гэтэл нүүрнээс нь\nхар ган хошуу ургав.',9.7,13.2),('Тэр чинь шулам байжээ.',13.35,14.8),('«Идээг минь амсаагүй чиний\nзүрхийг хошуугаараа амсъя!»',14.95,C2),('Дөчин есөн хоног\nхойноос нь нисэн хөөв.',19.95,23.3),('Морийг нь гүйцэх шахахад',23.5,C3),('Хонгорын сэлэм\nхошууг нь тас цавчив.',25.55,29.2))
     def make(s):
         s.B=bg('#6a4a8a','#f0b078',key='e3a',y0=0,y1=780); s.N=bg('#1c1030','#8a2c3c',key='e3b',y0=0,y1=800); s.h=hills('#6a4a5a','#e0a070',36,5,n=2); s.h2=hills('#8a6a8a','#d9a890',100,8); s.nh=hills('#1c1020','#7a3040',36,5,n=2); s.nh2=hills('#3a1a34','#8a3a4a',110,8)
-        s.R=Rider(cp=NAVY); s.W=P('girl',long=True); s.gr=cine.near('grass','#2a1a34'); s.gn=cine.near('grass','#120812'); s.tree=tree('#8a5a7a',YEL); s.moon=moonp(70); s.tab=mk('e3tab',240,120,120,40,lambda c:([c.fill(limb([(x,20),(x*1.1,66)],[8,7]),BRWN,GOLD,3,h=5,r=7) for x in(-70,70)],c.fill(limb([(-88,16),(88,16)],[13,13]),RED,GOLD,4,h=8,r=12),[c.fill(circ(x,-6-8*(x==0),16,13),q,GOLD,2.6,h=7,r=9,tex='silk') for x,q in((-46,'#f7f1e4'),(-14,'#e8b34a'),(0,'#f7f1e4'),(18,'#e8b34a'),(50,'#f7f1e4'))]),1.)
-        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.spk=star(26,PURP)
+        s.R=Rider(cp=NAVY); s.W=P('girl',long=True); s.gr=cine.near('grass','#2a1a34'); s.gn=cine.near('grass','#120812'); s.tree=tree('#8a5a7a',YEL); s.moon=moonp(70); s.tab=mk('e3tab3',240,200,120,120,lambda c:([c.fill(limb([(q,20),(q*1.1,66)],[8,7]),BRWN,GOLD,3,h=5,r=7) for q in(-70,70)],c.fill(limb([(-88,16),(88,16)],[13,13]),RED,GOLD,4,h=8,r=12),[c.fill(circ(q,y,13),'#c4281f','#7f1a1c',2.6,h=8,r=11,tex='silk',gloss=.8) for q,y in((-62,-22),(-38,-26),(-14,-22),(-50,-42),(-26,-43))],c.fill(cr([(-80,-18),(4,-18),(-8,6),(-24,12),(-52,12),(-68,6)]),'#f2ead6',BLUE,3.4,h=8,r=14,tex='silk',gloss=.6),
+            c.cord(cr([(66,-70),(92,-62),(90,-28),(70,-20)],False),6,'#8a4f1c',tw=False),c.fill(limb([(34,-26),(16,-52),(12,-72)],[9,6,5]),'#b9743a','#6b3a16',3,h=6,r=8,tex='silk'),c.fill(cr([(30,10),(34,-40),(42,-84),(60,-84),(68,-40),(74,10)]),'#b9743a','#6b3a16',3.4,h=10,r=18,tex='silk',gloss=.8),[c.fill(limb([(a_,y),(b_,y)],[4,4]),GOLD,h=3,r=4,tex='silk') for a_,b_,y in((36,68,-34),(33,71,-6))],c.fill(circ(51,-91,15,8),GOLD,'#6b3a16',2.6,h=5,r=7,tex='silk')),1.)      # a bowl of red fruit, a tall copper teapot
+        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.smk=puff('#2c1838'); s.hair,s.beak=_dparts(3.,1,True,parts=True); s.sun=plainsun('#f4a23a','#ffe08a',95,1.5); s.milk=puff('#fbf6ea')
     # on the road
     def road(s,f,t):
-        f.cam=cams(t,(0,1000,480,1.16),(C1,1060,470,1.28)); f.b(s.B,0,0); strip(f,s.h2,t*4,740,.6); f.b(s.tree,1690,770,1.15); strip(f,s.h,0,776)
-        X=1370; Y=800; lift=float(ss(.9,1.6,t)); tn=float(ss(3.2,3.6,t)); f.b(s.tab,X+150,Y-52,1.2,sh=.4)
-        s.W.draw(f,X,Y,1.32,t,-1,nod=.05*lift-.03*tn,lean=.05*lift,hands=((lerp(24,58,lift),lerp(24,2,lift)),(lerp(50,86,lift),lerp(24,-6,lift))),hold=(None,(CUP,0)),grip=(0,1),feel='warm' if t<3.9 else 'calm')
-        no=float(ss(2.3,2.8,t)); s.R.walk(f,t,480,Y+30,1.22,84.,nod=.06*float(ss(.8,1.4,t)),hands=((lerp(-34,60,no),lerp(52,-6,no)),(52,46)),grip=(0 if no>.3 else 1,1),palm=(lerp(0,-2.4,no) if no>.02 else None,None),feel='calm'); s.edge(f,s.gr,(60,930,1.1,1),(1880,935,1.,-1)); return DAYL
-    # her sleeve goes up before her face, and comes down
+        f.cam=cams(t,(0,1000,480,1.16),(4.8,1050,470,1.26),(C1,1070,470,1.28)); f.b(s.B,0,0); strip(f,s.h2,t*4,740,.6); f.b(s.tree,1690,770,1.15); strip(f,s.h,0,776)
+        X=1370; Y=800; lift=float(ss(.9,1.6,t)); tn=float(ss(5.6,6.0,t)); f.b(s.tab,X+150,Y-52,1.2,sh=.4)
+        s.W.draw(f,X,Y,1.32,t,-1,nod=.05*lift-.03*tn,lean=.05*lift,hands=((lerp(24,58,lift),lerp(24,2,lift)),(lerp(50,86,lift),lerp(24,-6,lift))),hold=(None,(CUP,0)),grip=(0,1),feel='warm' if t<6.1 else 'calm')
+        no=float(ss(4.6,5.1,t)); s.R.walk(f,t,400,Y+30,1.22,66.,nod=.06*float(ss(.8,1.4,t)),hands=((lerp(-34,60,no),lerp(52,-6,no)),(52,46)),grip=(0 if no>.3 else 1,1),palm=(lerp(0,-2.4,no) if no>.02 else None,None),feel='calm'); s.edge(f,s.gr,(60,930,1.1,1),(1880,935,1.,-1)); return DAYL
+    # he rides on; and in plain view, on the same spot and in the same dress, a beak of black steel grows out of her lovely face
     def turn(s,f,t):
-        u=t-C1; t0=1.12; dk=float(ss(.95,1.5,u)); sk=shake(u,t0+.05,16,.7); f.cam=cams(u,(0,960,360,1.75),(t0,975,356,1.86),(t0+.35,960,410,1.42),(3.5,975,400,1.56)); f.cam=(f.cam[0]+sk,f.cam[1]+sk*.5,f.cam[2]); f.b(s.B,0,0); strip(f,s.h2,0,740,.6)
-        if dk>0: f.b(s.N,0,0,a=dk,sh=0); f.b(s.moon,1420,150,1.,d=.4,a=dk); strip(f,s.nh2,0,740,.6,a=dk)
-        if u>=t0:                       # behind the sleeve there is somebody else
-            v=u-t0; g=1-(1-min(1.,v/.34))**3; g+=.10*sin(pi*min(1.,v/.55)); k=1.95*(.42+.58*g)
-            demon(f,820+26*float(ss(1.2,2.4,v)),540+8*sin(t*5),k,t,.04+.03*sin(t*4),reach=.15+.55*float(ss(.9,1.8,v))+.12*sin(t*6),steel=True,nod=-.10-.16*sin(pi*min(1.,max(0.,v-.55)/.7)))
-            for i in range(11):
-                q=v/.75; a=i*2*pi/11+.4
-                if q<1: f.b(s.spk,860+(150+430*(1-(1-q)**2))*cos(a),430+(120+330*(1-(1-q)**2))*sin(a),1.5*(1-q)+.2,i+q*4,sh=.1)
-            return mixL(DUSK,(900,400,760,1.18,.46,(1.06,.94,1.04)),ss(.95,1.5,u))
-        up=float(ss(.15,.75,u)); hx,hy=lerp(-30,16,up),lerp(50,-70,up)
-        o=s.W.draw(f,900,800,1.7,t,1,nod=.05-.10*up,lean=.03,hands=((lerp(-34,34,up),lerp(50,-60,up)),(40,44)),feel='warm',grip=(0,0),blink=False)
-        B=o['B']; S_=B.at(-27,-98); to=B.at(hx+14*up,hy-98+4) ; k=1.7
-        if up>.01:                      # the sleeve, wide, over everything
-            sl=getattr(s,'sl',None) or mk('e3sl2',200,170,30,40,lambda c:(c.fill(cr([(-8,-20),(60,-30),(120,-26),(156,-4),(162,60),(146,104),(128,92),(112,122),(94,100),(76,112),(58,70),(26,30),(-14,18)]),YEL,DRED,4.5,h=11,r=22,tex='silk'),[c.cord(cr(P_,False),3,'#c8941e',tw=False) for P_ in([(20,-8),(70,24),(94,92)],[(56,-14),(110,24),(128,84)],[(96,-14),(138,18),(146,84)])],pattern(c,'flower',20,140,-6,60,DRED)),1.5); s.sl=sl; f.b(sl,S_[0]+lerp(-20,-6,up),S_[1]+lerp(150,-104,up),k,lerp(.9,-.02,up),sh=.4,a=min(1,up*2.4))
-        return mixL(DUSK,(900,400,760,1.18,.46,(1.06,.94,1.04)),ss(.95,1.5,u))
-    def land(s,f,t,v): f.b(s.N,0,0); f.b(s.moon,690,170,1.,d=.25); stars(f,t,3,26,380,.8); strip(f,s.nh2,t*v*.35,744,.6); strip(f,s.nh,t*v,786)
+        u=t-C1; X=760; Y=800; k=1.5; dk=float(ss(BK,CH+.4,u)); w=float(ss(CH,CH+.09,u)); up=float(ss(CH+.05,CH+1.1,u)); lp=max(0.,u-LP)
+        f.cam=cams(u,(0,985,470,1.24),(2.3,900,440,1.40),(BK+.3,835,392,1.86),(CH-.2,850,384,1.94),(CH+.7,1010,372,1.22),(X2-C1,1020,364,1.24),(X2-C1,880,300,1.62),(LP,890,300,1.70),(12.6,1080,360,1.34)); q=shake(u,CH+.15,14,.7); f.cam=(f.cam[0]+q,f.cam[1]+q*.5,f.cam[2])
+        f.b(s.B,0,0); dk>0 and f.b(s.N,0,0,a=dk,sh=0); f.b(s.moon,560,150,1.,d=.4,a=dk); strip(f,s.h2,0,740,.6); dk>0 and strip(f,s.nh2,0,740,.6,a=dk); m=tuple(lerp(1.,q,dk) for q in(.50,.44,.60)); f.b(s.tree,1240,768,1.05,mul=m); strip(f,s.h,0,776); dk>0 and strip(f,s.nh,0,776,a=dk)
+        bk_=u<1.7 or u>6.75; wv=float(ss(.1,.45,u)*(1-ss(1.5,1.95,u)))
+        if t<X2: s.R.walk(f,u,1120,792,1.02,54.,look=-1 if bk_ else 1,hands=((lerp(-34,-84,wv),lerp(52,14,wv)),(52,46)),grip=(0 if wv>.3 else 1,1),feel='calm' if u<6.75 else 'shock')      # "on my way back": he waves, and rides on; then he looks round
+        f.b(s.tab,X+165,Y-54,1.2,sh=.4,mul=m); T=T_(X,Y-150*k-110*up,.03,k); H=T.to(3,-119,.02+.05*float(ss(2.2,2.7,u))); jr=(sin(u*43)*.02)*float(ss(BK,BK+.2,u)*(1-w)); H.r+=jr
+        if u>CH-.9: g=float(ss(CH-.9,CH+.1,u)); f.b(s.hair,H.x,H.y,k*g,H.r+.10*sin(t*5),a=1.-w,sh=.3)
+        dr=float(ss(2.35,2.55,u)); hb=lerp(0.,1.,float(ss(.2,.9,u)))        # the bowl: she lowers it, and lets it fall
+        if w<1: s.W.draw(f,X,Y-110*up,k,t,1,lean=.03,nod=H.r-.03*.55-.012*sin((t+2.44)*1.3),hands=((lerp(lerp(58,30,hb),-40,dr),lerp(lerp(2,46,hb),64,dr)),(lerp(lerp(86,62,hb),70,dr),lerp(lerp(-6,34,hb),46,dr))),hold=(None,(CUP,0) if u<2.45 else None),grip=(0,1 if u<2.45 else 0),feel='warm' if u<2.35 else 'grit',blink=False,a=1-float(ss(.55,1.,w)))
+        if u>=2.45:
+            v=u-2.45; e=min(1.,v/.42); bx,by=X+62*k+30*e,Y-(150+98-36)*k; by=lerp(by,Y+2,e*e); f.b(CUP(1),bx,by,k,1.75*e,sh=.35,mul=m if dk>.1 else None)
+            if 0<v-.40<.7: z=(v-.40)/.7; [f.b(s.milk,bx+(28+26*i)*z*(1 if i%2 else -.5),Y-6-60*sin(pi*min(1,z*1.2))*(.5+.25*i),.20*(1-z)+.08,i+z*2,a=(1-z),sh=.1) for i in range(5)]
+        g=key(u,(BK,0.),(BK+.55,.26),(BK+1.0,.30),(BK+1.6,.72),(BK+1.95,.74),(BK+2.5,1.06),(BK+2.7,1.))      # in three pushes
+        if g>0 and w<1: p=H.at(lerp(11,14,g)-14*g,lerp(-29,-47,g)+47*g); f.b(s.beak,*p,k*g,H.r,sh=.35)
+        if w>0:                          # and all of her follows: hair, claws, the red eye
+            tk=sin(u*7.5)*float(ss(8.,8.2,u)*(1-ss(12.0,12.2,u))); re=.15+.30*float(ss(7.3,8.2,u))+.40*float(ss(10.2,10.8,u))+.10*sin(t*6); lr=lp/.8
+            demon(f,H.x-8*k+250*lr*lr,H.y+66*k-70*sin(pi*min(1,lr*.7)),k*(1+.10*up),t,lerp(.03+.03*sin(t*4)*w,1.0,min(1,lr*1.3)),reach=re,steel=True,al=w,nod=lerp(H.r-.13-.07*sin(t*5.),-.10+.07*tk,up)-.60*min(1,lr*1.3))
+        for i in range(14):              # dark smoke, while the last of the woman goes
+            q=(u-CH+.16)/.95; z=i*2.4
+            if 0<q<1: rd=(30+20*(i%4))+(150+34*(i%3))*(1-(1-q)**2.4); f.b(s.smk,H.x+14+rd*1.05*cos(z),H.y+185+rd*1.25*sin(z)-50*q,(1.75-.12*(i%4))*sin(pi*min(1.,.16+.84*q)),z+q*1.6,sh=.25)
+        return mixL(DAYL,(900,400,760,1.18,.46,(1.06,.94,1.04)),dk)
+    def spur(s,f,t):                    # he sees her, and rides for his life
+        u=t-X1; off=200*u+350*u*u if u<1 else 550+900*(u-1); f.cam=cams(u,(0,930,400,1.34),(X2-X1,1130,400,1.56)); f.b(s.N,0,0); f.b(s.moon,560-.05*off,150,1.,d=.25); strip(f,s.nh2,off*.35,740,.6); m=(.50,.44,.60)
+        f.b(s.tree,860-off,768,1.05,mul=m); strip(f,s.nh,off,776); 440-off>-500 and demon(f,440-off,800-276*1.5,1.5,t,.03*sin(t*4),reach=.45+.1*sin(t*6),steel=True,nod=-.10+.07*sin(u*7.5))
+        x=1010+170*float(ss(0,2.2,u)); dust(f,x-60,806,t,1.1,'#7a4a5a'); s.ride(f,x,640,t,1.28,look=-1,feel='shock',nod=.02); s.edge(f,s.gn,(1900-1.6*off%2900,940,1.1,1)); return (900,400,760,1.18,.46,(1.06,.94,1.04))
+    def land(s,f,t,v,sky=0.,arc=None):      # sky: how much of it is day; arc: days gone by, the moon stands highest at 0, 1, 2...
+        f.b(s.N,0,0); sky>0 and f.b(s.B,0,0,a=sky,sh=0); stars(f,t,3,26,380,.8*(1-sky))
+        if arc is None: f.b(s.moon,690,170,1.,d=.25)
+        else:
+            for sp,z in((s.moon,(arc+.5)%1-.5),(s.sun,arc%1-.5)):
+                if abs(z)<.42: f.b(sp,690+1900*z,170+3300*z*z,1.,z*3,d=.25)
+        for a_,b_,y,sp in((s.nh2,s.h2,744,.35),(s.nh,s.h,786,1.)): strip(f,a_,t*v*sp,y,*((.6,) if sp<1 else ())); sky>0 and strip(f,b_,t*v*sp,y,*((.6,) if sp<1 else ()),a=sky)
     def ride(s,f,x,y,t,k,flip=1,dx=0.,**kw):
         X,Y,r,a=gal(f,s.go,x,y,t,k); q=.92*k*.9; kw={**dict(back=s.R.back,wear=s.R.wear,feel='grit',hands=((44,38),(66,34))),**kw}; kw['back']=(cloak(t,NAVY,1.,back=flip<0),)+tuple(kw['back']); s.R.S.draw(f,X+dx*q,Y,q,t,flip,h=0,ride=True,lean=(.20+.05*sin(a+3.3)),feet=((40,108),(0,0)),frot=(-.1,0),**kw)
+    # forty-nine days: the sun and the moon run over them
     def chase(s,f,t):
-        u=t-C2; f.cam=cams(u,(0,960,450,1.02),(2.5,1010,440,1.20)); s.land(f,t,900); x=1290+14*sin(u*1.7); y=610; dust(f,x-60,796,t,1.,'#7a4a5a'); s.ride(f,x,y,t,1.12,nod=-.05)
-        near_=float(ss(0,2.4,u)); demon(f,lerp(380,690,near_)+10*sin(u*5),545+16*sin(u*3.1),1.02,t,1.02+.05*sin(u*4),reach=.7+.3*sin(u*7),nod=-.84,steel=True); s.edge(f,s.gn,(1920-(t*2600)%2700,940,1.1,1)); return (1000,430,860,1.18,.50,(1.08,.94,1.02))
+        u=t-C2; f.cam=cams(u,(0,960,450,1.02),(3.4,965,448,1.05),(5.6,1010,440,1.20)); c=3*float(ss(-.2,3.8,u)) if u<3.8 else 3.; q=float(ss(.16,.40,.5-abs(c%1-.5)))
+        s.land(f,t,900,sky=q,arc=c); x=1290+14*sin(u*1.7); y=610; dust(f,x-60,796,t,1.,'#7a4a5a'); s.ride(f,x,y,t,1.12,nod=-.05)
+        near_=float(ss(.3,5.3,u)); demon(f,lerp(330,700,near_)+10*sin(u*5),545+16*sin(u*3.1),1.02,t,1.02+.05*sin(u*4),reach=.7+.3*sin(u*7),nod=-.84,steel=True); s.edge(f,s.gn,(1920-(t*2600)%2700,940,1.1,1)); return mixL((1000,430,860,1.18,.50,(1.08,.94,1.02)),DAYL,q)
     # the yellow sword
     def cut(s,f,t):
         u=t-C3; hit=1.42; z=float(ss(hit-.05,hit+.05,u)); f.cam=cams(u,(0,900,400,1.42),(1.2,880,400,1.55),(2.6,900,410,1.42)); c0=f.cam; f.cam=(c0[0]+shake(u,hit,12,.5),c0[1],c0[2]); s.land(f,t,900); x=1200; y=640; k=1.42; dust(f,x-60,820,t,1.,'#7a4a5a')
         bk=float(ss(.15,.65,u)); sw=key(u,(.5,0.),(1.15,1.),(hit+.08,2.),(1.9,2.0)); a1=lerp(-.5,-2.0,min(sw,1.)); h_=(lerp(40,24,min(sw,1)),lerp(20,-86,min(sw,1))) if sw<=1 else (lerp(24,86,sw-1),lerp(-86,10,sw-1)); rr=lerp(.3,-.55,min(sw,1)) if sw<=1 else lerp(-.55,1.95,sw-1)
         s.ride(f,x,y,t,k,-1,-46*bk-10,hands=((-30,44),h_),hold=(None,(YSWORD,rr)),back=(s.R.back[0],),feel='grit',nod=.04)
-        away=max(0.,u-hit); wx=lerp(500,616,float(ss(0,hit,u)))-(170*away+330*away*away); wy=575+10*sin(min(u,hit)*4)+190*away*away
+        away=max(0.,u-hit); wx=lerp(500,616,float(ss(0,hit,u)))-(120*away+150*away*away); wy=575+10*sin(min(u,hit)*4)+190*away*away
         X,Y,r=demon(f,wx,wy,1.16,t if u<hit else t*1.6,1.0-.95*float(ss(0,.8,away)),reach=.9 if u<hit else .9-1.3*float(ss(0,.4,away)),nod=-.82+.30*float(ss(0,.5,away)),steel=True,cut=u>=hit)
         if u<hit: s.tip=(X,Y,r)
         X,Y,r=getattr(s,'tip',(735,462,.2))
-        if u>=hit: f.b(beakend(),X+60*away,Y-620*away+980*away*away,1.35,r+7*away,sh=.4,mul=(2.1,2.0,1.9))      # it spins away, bright in the moon
+        if u>=hit: f.b(beakend(),X+60*away,Y-620*away+980*away*away,1.35,r+7*away,sh=.4,mul=(1.35,1.32,1.35))      # it spins away
         if 0<away<.16: f.b(mk('e3fl',320,320,160,160,lambda c:c.fill(cr([(cos(q)*(150 if i%2 else 34),sin(q)*(150 if i%2 else 34)) for i,q in enumerate(np.arange(0,2*pi,pi/8))],n=2),'#fff3c0',h=2,r=6)),X,Y,.9+away*4,away*3,1-away/.16,sh=0)
         return (900,420,860,1.18,.50,(1.08,.94,1.02))
-    def off(s,f,t):                     # he rides on, and wipes nothing: the sword shines
-        u=t-C4; f.cam=cams(u,(0,960,440,1.10),(2.1,960,430,1.02)); s.land(f,t,760); x=lerp(760,1180,u/2.05); demon(f,250-190*u,690+26*u,.78,t*1.3,-.30,reach=-.5,nod=.45,steel=True,cut=True); dust(f,x-60,790,t,.9,'#7a4a5a'); s.ride(f,x,620,t,1.,hands=((34,40),(56,-40)),hold=(None,(YSWORD,.35+.05*sin(t*6))),back=(s.R.back[0],),nod=-.03,feel='calm'); return (1000,430,860,1.18,.50,(1.08,.94,1.02))
-    def pic(s,f,t): return (s.road if t<C1 else s.turn if t<C2 else s.chase if t<C3 else s.cut if t<C4 else s.off)(f,t)
+    def off(s,f,t):                     # she falls, and stays behind; he rides on, the sword shines
+        u=t-C4; f.cam=cams(u,(0,960,440,1.10),(2.1,960,430,1.02)); s.land(f,t,760); x=lerp(1060,1350,u/2.05); hit=.46; e=min(1.,u/hit); r_=700*max(0.,u-hit); X=500-60*u-r_
+        X>-500 and demon(f,X,lerp(600,770,e*e),.80,t*1.3 if u<hit else 0.,lerp(-.5,-1.45,e),reach=-.4,nod=lerp(.45,.15,e),steel=True,cut=True); burst(f,X+10,800,(u-hit)/.8,1.1,9,'#7a4a5a')
+        dust(f,x-60,790,t,.9,'#7a4a5a'); s.ride(f,x,620,t,1.,hands=((34,40),(56,-40)),hold=(None,(YSWORD,.35+.05*sin(t*6))),back=(s.R.back[0],),nod=-.03,feel='calm'); return (1000,430,860,1.18,.50,(1.08,.94,1.02))
+    def pic(s,f,t): return (s.road if t<C1 else s.spur if X1<=t<X2 else s.turn if t<C2 else s.chase if t<C3 else s.cut if t<C4 else s.off)(f,t)
 if __name__=='__main__': main(Scene)

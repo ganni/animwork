@@ -59,8 +59,8 @@ def _claw(c,x,y,a,n=4,s=1.):
     for i in range(n):
         b=a+(i-(n-1)/2)*.38; m=(x+26*s*cos(b),y+26*s*sin(b)); e=(x+(48)*s*cos(b+.25),y+48*s*sin(b+.25)); c.fill(limb([(x+7*s*cos(b),y+7*s*sin(b)),m,e],[6*s,5.4*s,4*s]),SK2,INK,2.6,h=5,r=6); c.fill(cr([(e[0]-5*s*sin(b),e[1]+5*s*cos(b)),(e[0]+5*s*sin(b),e[1]-5*s*cos(b)),(e[0]+30*s*cos(b+.55),e[1]+30*s*sin(b+.55))]),'#c9ced6',INK,2.4,h=4,r=5,tex='silk',gloss=1.)
 def beakend(k=2.,flip=1): return props.mk('dm_end',200,140,40,90,lambda c:c.fill(np.array([(100,-64),(124,-52),(158,-32),(186,-8),(176,8),(150,-14),(96,-32),(106,-44),(92,-52)],float)-np.array([96,-46]),'#3a3648','#a9afc4',3.4,h=11,r=14,tex='silk',gloss=1.),k,flip)      # what the sword cuts off: 0,0 is the cut
-def _dparts(k,flip,steel=False,cut=False):      # steel: her beak is black, as in Ovla's song; cut: only the stump is left
-    Y,Y2='#d99a1e','#9a5a18'; bl,bu,br_=('#2a2736','#3a3648','#a9afc4') if steel else ('#8d95a4','#c3cad6',INK)
+def _dparts(k,flip,steel=False,cut=False,parts=False):      # steel: her beak is black, as in Ovla's song, and her dress still the girl's; cut: only the stump is left; parts: her head in pieces, for the change
+    Y,Y2=('#f2c33c','#b5791c') if steel else ('#d99a1e','#9a5a18'); bl,bu,br_=('#2a2736','#3a3648','#a9afc4') if steel else ('#8d95a4','#c3cad6',INK)
     def body(c):
         for i,(a,l) in enumerate(((-2.75,210),(-2.45,240),(-2.2,220),(-3.0,190),(2.95,170))): c.fill(limb([(-20,-80),(-20+l*.5*cos(a),-80+l*.5*sin(a)+18),(-20+l*cos(a+.12),-80+l*sin(a+.12))],[24,22,2]),'#1d1a28',PURP,3.2,h=8,r=13)      # a ragged black cloak
         for x in(-24,26): c.fill(limb([(x,170),(x+16,214),(x-2,262)],[11,7,6]),'#c9812e',INK,3.4,h=6,r=8); [c.fill(limb([(x-2,262),(x-2+dx,276)],[6,2.4]),'#c9812e',INK,2.6,h=4,r=5) for dx in(-26,8,34)]
@@ -69,19 +69,23 @@ def _dparts(k,flip,steel=False,cut=False):      # steel: her beak is black, as i
         for x,y in((-22,-26),(24,96),(-46,120),(60,140)): [c.fill(circ(x+6*cos(a*1.257),y+6*sin(a*1.257),3.8),DRED,h=2,r=3) for a in range(5)]
         c.fill(limb([(-52,2),(0,10),(52,2)],[9,10,9]),DRED,GOLD,3.4,h=8,r=11); c.fill(limb([(-20,8),(-30,48),(-22,84)],[8,8,2]),DRED,GOLD,3,h=6,r=8)
         for x,q in((-20,RED),(-8,TURQ),(4,RED),(16,TURQ),(28,RED)): c.fill(circ(x+4,-66+8*(1-((x-4)/26)**2),6.5),q,GOLD,2,h=5,r=6,tex='silk')
-    def head(c):      # turns about the neck at 0,0
+    def hair(c):      # the head and its pieces turn about the neck at 0,0
         for i,(a,l) in enumerate(((-2.0,120),(-2.35,170),(-2.65,190),(-2.95,180),(3.0,160),(2.7,130),(-1.65,80))): c.fill(limb([(-8,-48),(-8+l*.45*cos(a)-10,-48+l*.45*sin(a)-12),(-8+l*.8*cos(a+.15),-48+l*.8*sin(a+.15)),(-8+l*cos(a-.1),-48+l*sin(a-.1))],[15,13,9,1.6]),INK,'#4a4560',2.6,h=8,r=10)
-        c.fill(cr([(-34,-14),(-40,-52),(-24,-84),(8,-92),(36,-76),(42,-46),(30,-14),(4,4),(-18,2)]),SK2,INK,4.4,h=14,r=26)
+    def skull(c): c.fill(cr([(-34,-14),(-40,-52),(-24,-84),(8,-92),(36,-76),(42,-46),(30,-14),(4,4),(-18,2)]),SK2,INK,4.4,h=14,r=26)
+    def beak(c):
         c.fill(np.array([(16,-30),(52,-34),(80,-26),(74,-16),(86,-6),(40,-6),(16,-14)],float) if cut else cr([(18,-34),(52,-34),(110,-14),(150,8),(96,2),(40,-6),(16,-14)]),bl,br_,4 if not steel else 3,h=8,r=11,tex='silk',gloss=1.)      # lower half of the beak
         c.fill(cr([(14,-34),(54,-32),(72,-26),(66,-18),(40,-16)] if cut else [(14,-34),(60,-32),(104,-18),(96,-12),(40,-16)]),'#6a1418',h=0,r=3)
         c.fill(np.array([(6,-60),(14,-70),(28,-76),(64,-74),(100,-64),(92,-52),(106,-44),(96,-32),(44,-36),(12,-36)],float) if cut else cr([(6,-62),(26,-76),(64,-74),(124,-52),(186,-8),(176,8),(150,-14),(96,-32),(44,-36),(12,-36)]),bu,br_,4.6 if not steel else 3.4,h=13,r=17,tex='silk',gloss=1.); c.cord(cr([(34,-66),(60,-65),(84,-60)] if cut else [(34,-66),(84,-62),(140,-34)],False),2.6,'#ffffff' if not steel else '#8a90a8',tw=False); c.cord([(48,-54),(60,-50)],3.6,INK,tw=False)
+    def eye(c):
         [c.fill(circ(x,y,3.6),'#5b6472',INK,1.6,h=3,r=3,tex='silk') for x,y in((20,-46),(22,-62))]
         c.fill(cr([(-14,-58),(2,-68),(16,-56),(0,-46)]),YEL,INK,3,h=4,r=5,tex='silk'); c.fill(circ(3,-57,5),RED,INK,1.6,h=3,r=4,gloss=1.); c.fill(limb([(-22,-76),(-2,-74),(18,-62)],[4,7,5]),INK,h=5,r=6); [c.cord(cr([(-22,-40+j*7),(-12,-36+j*7),(-2,-38+j*7)],False),2.2,'#5f6647',tw=False) for j in range(3)]
         c.fill(cr([(-32,-78),(-30,-96),(0,-110),(28,-98),(34,-80),(0,-92)]),ORNG,GOLD,3.6,h=8,r=11,tex='silk'); [c.fill(circ(x,-86+abs(x)*.16-4,3.4),WHITE,h=3,r=3,tex='silk') for x in range(-26,30,9)]      # still the girl's cap
+    def head(c): hair(c); skull(c); beak(c); eye(c)
+    if parts: return [props.mk('dm_p'+n,620,480,340,360,fn,k,flip) for n,fn in(('hair',hair),('beak',beak))]
     def arm(c):       # hangs from the shoulder at 0,0, points right
         c.fill(limb([(30,8),(92,20),(140,0)],[12,10,9]),SK2,INK,3.6,h=8,r=11); _claw(c,150,-6,-.1)
         c.fill(cr([(-20,-16),(10,-22),(52,-10),(78,-2),(70,14),(82,34),(58,28),(50,48),(34,28),(0,24),(-22,8)]),Y,RED,4.4,h=10,r=16); c.cord(cr([(0,-4),(30,4),(52,14)],False),2.8,Y2,tw=False)
-    return props.mk('dm_b2',640,660,340,340,body,k,flip),props.mk('dm_h2'+'s'*steel+'c'*cut,620,480,340,360,head,k,flip),props.mk('dm_a',300,200,50,100,arm,k,flip)
+    return props.mk('dm_b2'+'s'*steel,640,660,340,340,body,k,flip),props.mk('dm_h2'+'s'*steel+'c'*cut,620,480,340,360,head,k,flip),props.mk('dm_a'+'s'*steel,300,200,50,100,arm,k,flip)
 def demon(f,x,y,k=1.,t=0.,rot=0.,flip=1,res=2.,al=1.,reach=0.,mul=None,nod=0.,steel=False,cut=False):      # the iron-beaked shulmas; reach 0..1 throws the claws forward; nod turns her head. Returns the place where the beak is cut, and its turn
     b,h,a=_dparts(res,flip,steel,cut); c_,s_=cos(rot),sin(rot); P=lambda px,py:(x+(px*flip*c_-py*s_)*k,y+(px*flip*s_+py*c_)*k); w=sin(t*7)
     f.b(a,*P(34,-46),k*.94,rot+flip*(-.25-.45*reach+.16*w),a=al,mul=mul); f.b(b,*P(0,0),k,rot,a=al,mul=mul); hr=rot+flip*(.10+.07*sin(t*5.)+nod); f.b(h,*P(8,-66),k,hr,a=al,mul=mul); f.b(a,*P(-30,-44),k,rot+flip*(.35-.75*reach+.2*sin(t*7+1.6)),a=al,mul=mul); X,Y=P(8,-66); return X+(96*flip*cos(hr)+46*sin(hr))*k,Y+(96*flip*sin(hr)-46*cos(hr))*k,hr

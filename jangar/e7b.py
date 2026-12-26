@@ -1,9 +1,9 @@
 # Jangar, e7b: dawn at the cave (Ovla, 1908: Sanal sees a thin column of red dust and knows Savar's mare. "At the feast he'll boast: I got to you first,
 # and I alone saved you!" So he leads Burul Galzan out, and fights).
 from stage import *; from e2 import AX,SW,DG; from e3 import Rider; from e7 import column,REDD
-from e6 import wallp,ledgep,spearsp
+from e6 import wallp,ledgep,spearsp; from bearer import LIE
 VO=(('e7ba',1.7),('e7bb',5.75),('e7bc',8.55),('e7bd',11.55)); C1,C2=5.4,10.9
-G=756; K_=1.2
+G=756; K_=1.2; N9=2.75                  # N9: the horse stands; a cut inside the last shot, to him leading it out
 class Mir:                              # the same drawing, looking the other way: everything sent through it is mirrored at cx
     def __init__(s,f,cx): s.f,s.cx=f,cx
     def b(s,sp,x=0,y=0,k=1.,rot=0.,sx=1.,skew=0.,**kw): s.f.b(sp,2*s.cx-x,y,k,-rot,sx=-sx,skew=-skew,**kw)
@@ -27,15 +27,15 @@ class Scene(Film_):
         f.b(s.wall,1180,G-10,1.); f.b(s.ledge,0,G-18)
     # he has sat with it all night
     def dawn(s,f,t):
-        z=float(ss(2.7,4.2,t)); f.cam=(lerp(1000,770,z),lerp(572,455,z),lerp(1.78,1.06,z)); s.place(f,t); m=Mir(f,1100); k=K_; g=G; F=s.F; F.gear=s.g[1]
-        hd=float(ss(1.95,2.75,t)); lk=float(ss(2.5,3.1,t)); br=sin(t*2.5)*.022; X=1100-62*k+22*k; nx=key(t,(.08,106),(.72,86),(1.0,106),(1.1,106),(1.65,80)); ny=key(t,(.08,-8),(.72,-126),(1.0,-8),(1.1,-8),(1.65,-140)); nb=1-float(ss(1.8,2.4,t))
-        O=F.carry(m,X,g-92*k,k,.50-.10*lk,((X-12*k,g),(X+76*k,g)),(0,0),hrot=0.,neck=.86-.34*hd+.012*sin(t*2.5),eye='shut' if t<2. else 'half' if t<2.3 else 'open',face='tender' if t<2.7 else 'set',nod=.24-.30*lk,tail=.55+.04*sin(t*1.7),sq=.82,lie=(1100,g-8,0.,0.,0.),grab=(0.,0.),breath=br,needle=(nx,ny,nb))
+        z=float(ss(2.7,4.2,t)); f.cam=(lerp(1190,800,z),lerp(572,455,z),lerp(1.78,1.06,z)); s.place(f,t); k=K_; g=G; F=s.F; F.gear=s.g[1]      # both just as they were when the night ended
+        hd=float(ss(1.95,2.75,t)); lk=float(ss(2.6,3.0,t)); br=sin(t*2.5)*.022; X=1100-62*k+22*k; nx=key(t,(.08,106),(.72,86),(1.0,106),(1.1,106),(1.65,80)); ny=key(t,(.08,-8),(.72,-126),(1.0,-8),(1.1,-8),(1.65,-140)); nb=1-float(ss(1.8,2.4,t))
+        O=F.carry(f,X,g-92*k,k,.50-.14*lk,((X-12*k,g),(X+76*k,g)),(0,0),hrot=0.,neck=.86-.34*hd+.012*sin(t*2.5),eye='shut' if t<2. else 'half' if t<2.3 else 'open',face='tender' if t<2.72 else 'front' if t<2.84 else 'sees',nod=.24-.34*lk,tail=.55+.04*sin(t*1.7),sq=.82,lie=(1100,g-8,0.,0.,0.),grab=(0.,0.),breath=br,needle=(nx,ny,nb))
         if t<1.85:                       # the last stitch: a golden thread from the seam to his hand
-            p=O.at(108,-2); S_=T_(X,g-92*k,.50,k).at(34,-98); _,h=ik(S_,O.at(nx,ny),56*k,56*k,1); L=hypot(h[0]-p[0],h[1]-p[1]); m.b(s.thr,p[0],p[1],1.,atan2(h[1]-p[1],h[0]-p[0]),sx=max(.05,L/200.),a=float(1-ss(1.7,1.85,t)),sh=.25)
+            p=O.at(108,-2); S_=T_(X,g-92*k,.50,k).at(34,-98); _,h=ik(S_,O.at(nx,ny),56*k,56*k,1); L=hypot(h[0]-p[0],h[1]-p[1]); f.b(s.thr,p[0],p[1],1.,atan2(h[1]-p[1],h[0]-p[0]),sx=max(.05,L/200.),a=float(1-ss(1.7,1.85,t)),sh=.25)
         N=O.to(94,-30,.86-.34*hd).at(156,-40)
         for i in range(3):
             v=(t-.3-1.5*i)/1.5
-            if 0<v<1: m.b(s.mist,N[0]+34*v,N[1]-30*v,.16+.36*v,v,a=.36*(1-v)**1.2*min(1,v*6),sh=0)
+            if 0<v<1: f.b(s.mist,N[0]+34*v,N[1]-30*v,.16+.36*v,v,a=.36*(1-v)**1.2*min(1,v*6),sh=0)
         return (760,470,1050,1.14,.56,(1.08,.97,.96))
     # what he will have to listen to
     def boast(s,f,t):
@@ -51,17 +51,21 @@ class Scene(Film_):
         return (860,420,1000,1.14,.60,(1.08,.98,.94))
     # it gets up
     def rise(s,f,t):
-        s.F.gear=s.g[0]; u=t-C2; f.cam=cams(u,(0,960,500,1.30),(2.3,930,455,1.12),(4.9,880,450,1.10)); s.place(f,t,1.); k=K_; hk=k*HS; g=G; x=1120; m=Mir(f,x); q=lambda *ks:key(u,*ks)
-        tau=max(0.,u-3.35); tau=tau*tau/(tau+.35) if tau>0 else 0.; X,H4=hooves(x,g,k,tau,up=min(1.,.25+tau*2)); st=float(ss(1.95,2.15,u))
-        hh=q((.35,60),(.95,112),(1.25,116),(1.85,171),(2.2,163)); rot=q((.35,0),(1.0,-.34),(1.25,-.36),(1.85,.05),(2.15,0.)); up=q((.4,1.18),(1.25,1.02),(1.9,.32)); ff=q((.10,0),(.55,1.)); fn=q((.35,0),(.8,1.)); fh=q((1.2,0),(1.75,1.))
+        s.F.gear=s.g[0]; u=t-C2; k=K_; hk=k*HS; g=G; x=1120; q=lambda *ks:key(u,*ks)
+        if u>=N9: return s.lead(f,t,u-N9)
+        f.cam=cams(u,(0,1230,500,1.30),(2.3,1236,455,1.17),(N9,1238,452,1.16)); s.place(f,t,1.); X,H4=hooves(x,g,k,0.,up=.25); st=float(ss(1.95,2.15,u))
+        hh=q((.35,60),(.95,112),(1.25,116),(1.85,171),(2.2,163)); rot=q((.35,0),(1.0,-.34),(1.25,-.36),(1.85,.05),(2.15,0.)); up=q((.4,LIE),(1.25,1.02),(1.9,.32)); ff=q((.10,0),(.55,1.)); fn=q((.35,0),(.8,1.)); fh=q((1.2,0),(1.75,1.))
         lie=((84,9),(106,11),(-20,8),(10,9)); L4=[(x+a_*hk,g-b_*hk) for a_,b_ in(lie[0],lie[2],lie[1],lie[3])]; H=[(lerp(p[0],r_[0],e),lerp(p[1],r_[1],e)-20*hk*sin(pi*e)) for p,r_,e in zip(L4,H4,(fn,fh,ff,fh))]
-        str_=ss(.4,.7,u)*(1-ss(1.8,2.,u)); tr=str_*sin(u*47)*1.6; shk=float(ss(2.3,2.45,u)*(1-ss(2.85,3.05,u))); bx=X-6*hk*sin(pi*min(1,max(0,(u-.4)/1.5))); nk=q((0,.52),(.5,.70),(1.0,.18),(1.6,.42),(2.2,.12))+.16*shk*sin(u*24)
-        lead=float(ss(3.0,3.3,u)); O,Hd=s.F.horse(m,bx+tr,g-(hh+2.4*sin(4*pi*tau/1.15)*min(1,tau*2))*hk,hk,rot,H,nk,'shut' if .45<u<.9 or shk>.6 else 'open',up,.55*(1-st)+.07*sin(t*2.2)+.2*shk*sin(u*20))
-        burst(f,2*x-(x-70*hk),g-2,(u-1.9)/.9,.55,7,'#e8e6f4')
-        if u>2.35: v=(u-2.4)/.8; N=Hd.at(150,-38); 0<v<1 and [m.b(s.mist,N[0]+(50+30*i)*v,N[1]+(20-26*i)*v,.20+.42*v,v+i,a=.5*(1-v)*min(1,v*8),sh=0) for i in(0,1)]
-        tx,ty=Hd.at(96,-48); tx=2*x-tx                       # its bridle, on the picture
-        tw=turnw(u,3.12); F_=1 if u<3.12 else -1; mw,ft,fr,ri=walk(u,3.4,3,60,.48); X_=640-mw*k; sw=float(ss(3.2,3.6,u)); back=(s.R.back[0],) if u>3.12 else s.R.back
-        hb=(('w',tx,ty)); s.S.draw(f,X_,g,k,t,F_,h=q((0,118),(.4,112),(1.7,146),(2.,150))+ri*(u>3.4),lean=q((0,.10),(.5,-.10),(1.7,-.05),(2.1,.04)) if F_>0 else .05,nod=q((0,.14),(1.6,-.05),(2.2,.02)) if F_>0 else -.03,feet=((-30,0),(34,0)) if u<3.12 else ft,frot=(0,0) if u<3.12 else fr,hands=((lerp(-34,30,1-st),lerp(50,40,1-st)),hb) if F_>0 else ((lerp(10,40,sw),lerp(40,-52,sw)),(-70,30)),hold=(None,None) if F_>0 else ((YSWORD,lerp(2.7,.42,sw)),None),grip=(1,1),side=(-1,1),tw=tw,feel='strain' if .45<u<1.8 else 'glad' if 1.9<u<3.12 else 'calm',back=back,wear=s.R.wear+BACK,blink=False)
-        return (760,470,1050,1.14,.58,(1.08,.98,.95))
+        str_=ss(.4,.7,u)*(1-ss(1.8,2.,u)); tr=str_*sin(u*47)*1.6; shk=float(ss(2.15,2.28,u)*(1-ss(2.6,2.75,u))); bx=X-6*hk*sin(pi*min(1,max(0,(u-.4)/1.5))); nk=q((0,.52),(.5,.70),(1.0,.18),(1.6,.42),(2.2,.12))+.16*shk*sin(u*24)
+        O,Hd=s.F.horse(f,bx+tr,g-hh*hk,hk,rot,H,nk,'shut' if .45<u<.9 or shk>.6 else 'open',up,.55*(1-st)+.07*sin(t*2.2)+.2*shk*sin(u*20))
+        burst(f,x-70*hk,g-2,(u-1.9)/.9,.55,7,'#e8e6f4')
+        if u>2.2: v=(u-2.25)/.8; N=Hd.at(150,-38); 0<v<1 and [f.b(s.mist,N[0]+(50+30*i)*v,N[1]+(20-26*i)*v,.20+.42*v,v+i,a=.5*(1-v)*min(1,v*8),sh=0) for i in(0,1)]
+        s.S.draw(f,1600,g,k,t,-1,h=q((0,118),(.4,112),(1.7,146),(2.,150)),lean=q((0,.10),(.5,-.10),(1.7,-.05),(2.1,.04)),nod=q((0,.14),(1.6,-.05),(2.2,.02)),feet=((-30,0),(34,0)),hands=((lerp(-34,30,1-st),lerp(50,40,1-st)),('w',*Hd.at(96,-48))),grip=(1,1),side=(-1,1),feel='strain' if .45<u<1.8 else 'glad' if 1.9<u else 'calm',back=s.R.back,wear=s.R.wear+BACK,blink=False)
+        return (900,470,1050,1.14,.58,(1.08,.98,.95))
+    def lead(s,f,t,u):                  # out of the cave, and down to where the spears are
+        f.cam=cams(u,(0,690,400,2.15),(1.0,735,484,1.44),(2.2,690,488,1.48)); s.place(f,t,1.); k=K_; hk=k*HS; g=G; x=1120; m=Mir(f,x); tau=.45+u; X,H4=hooves(x,g,k,tau,up=1.)
+        O,Hd=s.F.horse(m,X,g-(163+2.4*sin(4*pi*tau/1.15))*hk,hk,.012*sin(2*pi*tau/1.15),H4,.10+.05*sin(4*pi*tau/1.15+1),'open',.32,.07*sin(t*2.2)); b=Hd.at(96,-48); tx,ty=2*x-b[0],b[1]      # its bridle, on the picture
+        mw,ft,fr,ri=walk(u,-.30,5,37,.60); sw=float(ss(.75,1.25,u)); s.S.draw(f,628-mw*k,g,k,t,-1,h=150+ri,lean=.05,nod=-.03,feet=ft,frot=fr,hands=((lerp(10,40,sw),lerp(40,-52,sw)),('w',tx,ty)),hold=((YSWORD,lerp(2.7,.42,sw)),None),grip=(1,1),side=(-1,1),feel='grit' if sw>.3 else 'calm',back=(s.R.back[0],),wear=s.R.wear+BACK,blink=False)
+        return (700,470,1050,1.14,.58,(1.08,.98,.95))
     def pic(s,f,t): return (s.dawn if t<C1 else s.boast if t<C2 else s.rise)(f,t)
 if __name__=='__main__': main(Scene)

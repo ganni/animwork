@@ -51,17 +51,17 @@ class Scene(Film_):
         u=t-C2; n=N2-C2
         if u>=n:                         # his face alone: who will think of me, out there?
             f.cam=cams(u,(n,1040,446,2.8),(7.7,1034,452,3.15)); f.b(s.H,0,0); o=s.kneel(f,t,1090,1.55,790,w=s.SC)
-            for t0,a in((n+.05,0),(n+1.05,1),(n+1.75,0)): tear(s,f,o,u,t0,30 if a else -10,-36,.85,24)
+            for t0,a in((n+.05,0),(n+1.05,1),(n+1.75,0)): tear(s,f,o,u,t0,21 if a else -19,-36,.85,24)
             return (960,400,820,1.14,.54,(1.05,1.,.92))
         f.cam=cams(u,(0,860,470,1.12),(1.,860,470,1.14),(4.6,985,470,1.62)); f.b(s.H,0,0); f.b(s.th,480,720,1.55); s.J.draw(f,480,720,1.55,t,1,h=22,sit=True,hands=((-44,66),(58,60)),nod=.05+.05*float(ss(3,5,u)),feel='worn' if u<.35 else 'tender')
         o=s.kneel(f,t,1090,1.55,790)
-        for t0,a in((2.6,0),): tear(s,f,o,u,t0,24 if a else -4,-38,1.,26)
+        for t0,a in((2.6,0),): tear(s,f,o,u,t0,24 if a else -15,-38,1.,26)
         return HALLL
     def comfort(s,f,t):                 # Jangar has come down to him, and strokes his hair
         u=t-C3; f.cam=cams(u,(0,985,462,1.42),(1.,985,452,1.55),(4.6,1010,412,1.95)); f.b(s.H,0,0); f.b(s.th,300,712,1.55); up=float(ss(2.5,3.5,u)); o=s.kneel(f,t,1165,1.55,790,0.,w=s.SC,up=up)
         a=float(ss(.1,.85,u)); st=sin((u-1.4)*2.3)*float(ss(1.4,1.7,u)); q=float(ss(.55,1.3,u)); hx,hy=on(o,'head',6-12*st,-112+3*abs(st)); sx_,sy_=on(o,'B',42,-78); X=872         # he goes down on his knee as well, to be no higher than he is
         s.JC.draw(f,X,794,1.55,t,1,h=lerp(150,94,a),lean=.06+.10*a,nod=.10*a,feet=((lerp(-30,-86,a),-4*a-12*sin(pi*a)),(lerp(30,40,a),0)),frot=(1.15*a,0),hands=(('w',lerp(X-20,sx_,q),lerp(620,sy_,q)),('w',lerp(X+70,hx,q),lerp(560,hy-22*sin(pi*q),q))),grip=(0,0),side=(-1,-1),feel='tender',palm=(None,lerp(-1.0,-1.9,q)+.12*st))
-        for t0,b in((.2,1),(1.5,0)): tear(s,f,o,u,t0,24 if b else -8,-38,1.,26)
+        for t0,b in((.2,1),(1.5,0)): tear(s,f,o,u,t0,24 if b else -17,-38,1.,26)
         return HALLL
     def pic(s,f,t): return s.host(f,t) if t<C1 else s.send(f,t) if t<C0 else s.order(f,t) if t<C2 else s.plead(f,t) if t<C3 else s.comfort(f,t)
 if __name__=='__main__': main(Scene)

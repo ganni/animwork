@@ -1,7 +1,8 @@
 # Jangar, e4: out of the khan's hall with his friends' weapons, the banner, the black horses (Ovla, 1908: ten thousand warriors rush at him from
 # every side; he draws Gumbe's dagger, breaks out through fourteen doors, tears the black-motley banner, and drives off eighty thousand black horses).
-from stage import *; from e2 import AX,SW,DG; from e3 import Rider,gal
-VO=(('e4a',.5),('e4b',3.5),('e4c',9.25),('e4d',12.25)); C0,C1,C2=2.9,5.7,9.0      # C0: the khan chooses; after it the clock starts again
+from stage import *; from e2 import AX,SW,DG; from e3 import Rider,gal; from e6 import spearsp
+A0=3.2                                  # he arrives; then the clock starts at 0 again
+VO=(('e4a',A0+.5),('e4b',A0+3.5),('e4c',A0+9.25),('e4d',A0+12.25)); C0,C1,C2=2.9,5.7,9.0      # C0: the khan chooses; after it the clock starts once more
 N4=1.15                                 # a cut inside the first shot, from the khan's face to the hall
 def tread(t,*feet,d=.30):               # each foot: where it stands, and when it goes where; returns places, lifts and the middle
     o=[]
@@ -11,11 +12,11 @@ def tread(t,*feet,d=.30):               # each foot: where it stands, and when i
         o.append((x,up))
     return o,(o[0][0]+o[1][0])/2
 class Scene(Film_):
-    DUR=17.5; CUTS=(C0,C0+C1,C0+C2)
-    CAPS=(('Хаан дайныг сонгов.',.5,C0),('Нөхдийнхөө зэвсгээр хааны\nордноос тулалдан гарч,',C0+.6,C0+C1),('тугийг нь урж аваад,',C0+6.35,C0+C2),('наян мянган хар адууг нь\nхөөгөөд одов.',C0+9.35,17.))
+    DUR=A0+17.5; CUTS=(A0,A0+C0,A0+C0+C1,A0+C0+C2)
+    CAPS=(('Хаан дайныг сонгов.',A0+.5,A0+C0),('Нөхдийнхөө зэвсгээр хааны\nордноос тулалдан гарч,',A0+C0+.6,A0+C0+C1),('тугийг нь урж аваад,',A0+C0+6.35,A0+C0+C2),('наян мянган хар адууг нь\nхөөгөөд одов.',A0+C0+9.35,A0+17.))
     def make(s):
         s.H=hall('e4','#3a2430','#8a5a34'); s.foe=Foes(); s.zan=P('foekhan'); s.zanC=P('foekhan',q=4.); s.th=throne(1.); s.S=P('sanal'); s.R=Rider(); s.dr=cine.near('drape','#14080e'); s.gr=cine.near('grass','#1a0c14'); s.gg=cine.near('grass','#5a3a12')
-        s.B=bg('#2a1228','#b8482c',key='e1a',y0=0,y1=780); s.h=hills('#2c1420','#a8502c',40,5,n=2); s.pal=palace(.9,('#3a2430','#8a4a2a','#5a2a30','#a8683a'),'zan9',4,dark=True); s.fl=flags(MOTLEY,l=560,w=300,h=180,tag='big')
+        s.B=bg('#2a1228','#b8482c',key='e1a',y0=0,y1=780); s.h=hills('#2c1420','#a8502c',40,5,n=2); s.pal=palace(.9,('#3a2430','#8a4a2a','#5a2a30','#a8683a'),'zan9',4,dark=True); s.fl=flags(MOTLEY,l=560,w=300,h=180,tag='big'); s.sp=spearsp()
         s.pole=mk('e4pole',90,640,45,600,lambda c:(c.cord([(0,0),(0,-560)],9,BRWN,tw=False),c.fill(circ(0,-570,11),GOLD,INK,2.6,h=7,r=9,tex='silk',gloss=1.),c.fill(np.array([(0,-552),(-22,-548),(-14,-520),(-26,-500),(-10,-470),(-20,-440),(-6,-410),(-14,-384),(0,-374)],float),'#17151d',GOLD,3,h=4,r=6,tex='silk')))
         s.cl=[mk(f'e4cl{i}',400,300,340,110,lambda c,i=i:banner(c,-60,MOTLEY,2*pi*i/16,300,170)) for i in range(16)]
         s.door=mk('e4door',420,760,210,700,lambda c:(c.fill(np.array([(-190,0),(-190,-520),(-120,-640),(0,-690),(120,-640),(190,-520),(190,0)],float),'#8a5a2a',GOLD,7,h=14,r=26),c.fill(np.array([(-140,0),(-140,-490),(-84,-580),(0,-616),(84,-580),(140,-490),(140,0)],float),'#e8783a','#5a1a14',5,h=3,r=8,tex='silk')))
@@ -26,7 +27,13 @@ class Scene(Film_):
             c.fill(np.array([(-150,0),(-118,-150),(118,-150),(150,0)],float),'#7a1a20',GOLD,4,h=5,r=14)
         s.dais=mk('e4dais',860,190,430,170,dais)
         s.fsh=mk('e3fl',320,320,160,160,lambda c:c.fill(cr([(cos(q)*(150 if i%2 else 34),sin(q)*(150 if i%2 else 34)) for i,q in enumerate(np.arange(0,2*pi,pi/8))],n=2),'#fff3c0',h=2,r=6))
-    def refuse(s,f,t):                  # Jangar's word has been said; the khan gets up from his throne, and points
+    def come(s,f,t):                    # alone, at a walk, up to the black banner, between the spears of the khan's men
+        f.cam=cams(t,(0,900,440,1.02),(A0,1010,430,1.13)); f.b(s.B,0,0); f.b(s.sp,-60,742,.95,d=.62,sh=0); f.b(s.sp,980,748,.95,d=.62,sh=0); f.b(s.pal,1540,786,1.,d=.8); strip(f,s.h,0,786); f.b(s.fl(t),1105,800,1.05,sh=.4); x=430+74*t
+        for i in range(8): X=330+i*118+(i>5)*330; s.foe.v(i).draw(f,X,778-6*(i%2),.92,t+i,1 if X<x else -1,h=148,nod=.03*sin(t*1.3+i),hands=((-46,40),(50,14)),hold=(None,(SPEAR,.03*(1 if i%2 else -1))),feel='grit',mul=(.80,.72,.80),tw=max(.14,min(1.,abs(X-x)/34)))      # they turn to look after him
+        s.R.walk(f,t,430,822,1.02,74.,feel='calm',nod=-.02,back=(cloak(t,wind=.35),)+tuple(s.R.back))
+        for i,(X,F) in enumerate(((150,1),(1790,-1))): s.foe.v(i+1).draw(f,X,1010,1.75,t+i,F,h=148,hands=((-46,40),(52,10)),hold=(None,(SPEAR,.05)),mul=(.26,.20,.30))
+        s.edge(f,s.gr,(120,935,1.,1),(1850,935,.9,-1)); return DUSK
+    def refuse(s,f,t):                # Jangar's word has been said; the khan gets up from his throne, and points
         near=t<N4; f.cam=cams(t,(0,462,452,2.75),(N4,452,446,3.05),(N4,900,455,1.12),(2.0,870,450,1.18),(2.9,850,445,1.26)); f.b(s.H,0,0); f.b(s.th,420,748,1.45,mul=(.80,.62,.72)); up=float(ss(N4-.05,1.6,t)); pt=float(ss(1.5,1.75,t)); lw=float(ss(1.8,2.2,t)); f.cam=(f.cam[0]+shake(t,1.75,5,.4),)+tuple(f.cam[1:])
         if near:                        # his face alone: he hears it out, shuts his eyes, and has chosen
             s.zanC.draw(f,430,748,1.5,t,1,h=60,lean=.02+.04*float(ss(.6,1.,t)),nod=.09-.13*float(ss(.55,.95,t)),hands=((-44,56),(60,60)),grip=(1,1),feel='calm' if t<.42 else 'shut' if t<.62 else 'grit',blink=False); return (900,400,760,1.16,.48,(1.08,.95,.86))
@@ -84,6 +91,6 @@ class Scene(Film_):
             if int(p*7)%3==0: dust(f,X-50,y+150*k,t+p,k*.8,'#e9cf98')
         x=lerp(250,330,float(ss(0,5,u))); y=690; k=1.12; X,Y,r_,a=gal(f,s.go,x,y,t,k); q=.92*k*.9; ln=.18+.05*sin(a+3.3); up=(-84,2+5*sin(t*9)); s.cloth(f,t,T_(X,Y,ln,q),up,.82); o=s.S.draw(f,X,Y,q,t,1,h=0,ride=True,lean=ln,feet=((40,108),(0,0)),frot=(-.1,0),back=(cloak(t),)+tuple(s.R.back),wear=s.R.wear,feel='calm',hands=(up,(62,36)),nod=-.05)
         dust(f,x-60,y+150,t,1.1,'#e9cf98'); s.edge(f,s.gg,(1920-(t*2300)%2900,945,1.1,1)); return DAYL
-    def pic(s,f,t): return s.refuse(f,t) if t<C0 else s.ride_(f,t-C0)
+    def pic(s,f,t): return s.come(f,t) if t<A0 else s.refuse(f,t-A0) if t<A0+C0 else s.ride_(f,t-A0-C0)
     def ride_(s,f,t): return (s.fight if t<C1 else s.steal if t<C2 else s.horses)(f,t)
 if __name__=='__main__': main(Scene)

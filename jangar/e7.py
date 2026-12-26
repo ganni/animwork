@@ -1,7 +1,8 @@
 # Jangar, e7: Altan Tseej sees it, the crowded door, and Savar (Ovla, 1908: the 6,012 heroes, crowding in the jade and silver door, get out with
-# difficulty; Savar the Heavy-handed can hardly hold his mare Kureng Galzan, and the column of dust over him is red).
+# difficulty; Jangar isn't named among them. Savar the Heavy-handed, who can hardly hold his mare Kureng Galzan, bows at Jangar's left stirrup and asks
+# for a race to the white mountain. "Agreed!" says Jangar. The column of dust over Savar is red).
 from stage import *; from e3 import Rider,gal
-VO=(('e7a',.6),('e7b',4.3),('e7c',9.3)); C1,C2=3.8,8.9
+VO=(('e7a',.6),('e7b',4.3),('e7c',10.75)); C1,C2=3.8,10.3
 REDD='#c2553c'
 N7=1.3                                  # a cut inside the first shot, from his face to what he sees
 def mount(f,G,who,x,y,t,k,lean=.20,ph=0.,**kw):   # any hero on a baked galloping horse
@@ -15,8 +16,8 @@ class Fade:                             # the same drawing, coming in from nothi
     def __init__(s,f,a,mul): s.f,s.a,s.mul=f,a,mul
     def b(s,sp,x=0,y=0,k=1.,rot=0.,a=1.,mul=None,**kw): s.f.b(sp,x,y,k,rot,a=a*s.a,mul=s.mul,**kw)
 class Scene(Film_):
-    DUR=13.9; CUTS=(C1,C2)
-    CAPS=(('Алтан Цээж алсаас\nүүнийг харж хэлэв.',.6,C1),('Баатрууд үүдээр зэрэг\nгарах гэж чихцэлдэнэ.',4.3,C2),('Савар бүгдийнх нь өмнө,\nулаан тоос манарган давхина.',9.3,13.6))
+    DUR=15.3; CUTS=(C1,C2)
+    CAPS=(('Алтан Цээж алсаас\nүүнийг харж хэлэв.',.6,C1),('Баатрууд үүдээр зэрэг\nгарах гэж чихцэлдэнэ.',4.3,8.4),('Савар бүгдийнх нь өмнө,\nулаан тоос манарган давхина.',10.75,15.0))
     def make(s):
         s.H=palacehall(); s.TC=P('tseej',q=4.); s.host=Host(); s.T,s.S,s.V,s.K,s.G,s.M,s.J=(P(n) for n in('tseej','sanal','savar','khongor','gumbe','mingyan','jangar')); s.foe=Foes(); s.R=Rider(); s.R.F.gear=load(TORN); s.dr=cine.near('drape','#3a0f1c'); s.ge=cine.near('grass','#3a5a34'); s.gg=cine.near('grass','#4a3a14')
         def vis(c):                      # what he sees: a round of night, the white mountain, spears all around
@@ -47,22 +48,24 @@ class Scene(Film_):
         up=float(ss(.35,.95,t)); pt=float(ss(2.3,2.75,t)); w=s.TC if near else s.T; w.draw(f,640,806,1.62,t,1,h=150,lean=.04-.08*up*(1-pt)+.05*pt,nod=-.12*up*(1-pt),hands=((lerp(-47,-10,up),lerp(101,30,up)),(lerp(58,108,pt),lerp(-80+3*(1-up),-30,pt))),arms=(1,0),grip=(1,0),side=(-1,-1),feel='calm' if t<.9 else 'tender' if t<2.3 else 'shock',palm=(None,lerp(1.68,-1.5,pt))); w.arm_(1)      # this arm over his face: he shades his eyes
         s.edge(f,s.dr,(-70,470,1.,1),(1990,470,1.,-1)); return HALLL
     def crowd(s,f,t):
-        u=t-C1; P0=3.35; pop_=float(ss(P0,P0+.12,u)); st=(1-pop_)*float(ss(.35,.6,u)); jo=st*(sin(u*17)*4+sin(u*11+1)*5); f.cam=cams(u,(0,960,470,1.20),(P0,960,480,1.36),(P0+.5,1010,470,1.12)); c=f.cam; f.cam=(c[0]+shake(u,P0,14,.5),c[1],c[2]); G=796
-        f.b(s.B,0,0); f.b(s.wall,960,G-10,1.,sh=.3)
-        for i in (0,2,4,6,1,3,5): b_=float(ss(P0,P0+.8,u)); s.hd[i%4].draw(f,770+i*64+5*sin(u*7+i*2),G+(4 if i%2 else -10)-abs(sin(u*6+i*1.7))*20*(1-.7*b_),1.08 if i%2 else 1.02,t+i,1 if i<4 else -1,h=150,lean=.07*sin(u*8+i)*(1-b_),hands=((-40,lerp(-40,40,b_)),(50,lerp(-46,44,b_))),grip=(0,0),feel='shock' if b_>.3 else 'grit',mul=(.55,.52,.60),sh=.25)          # those behind them
-        come=float(ss(0,.45,u)); L=[(s.M,-196,1.10,-1,.6),(s.J,-96,1.12,1,1.3),(s.G,150,1.16,-1,2.2),(s.K,56,1.20,1,.2),(s.V,-14,1.22,1,3.)]
-        if u>P0: f.b(s.jamb,960,G-4,1.,0,sh=.45)
-        for j,(w,dx,k,F,p) in enumerate(L):  # four and one more, in one door
-            v=max(0.,u-P0); q=sin(u*(9+j)+p)*st; sq=st*(.5+.5*sin(u*13+p)); X=960+dx+jo+q*7; Y=G+6*(j>1); push=float(ss(0,.3,v))
-            if v<=0: a1=u*7+p; w.draw(f,X,Y-(1-come)*30,lerp(.9,1.,come)*k,t+p,F,h=146-7*sq,lean=.13*q+(-.0006*dx)*F*st*2,nod=.10*sin(u*8+p),feet=((-26,-7*max(0,sin(a1))),(24,-7*max(0,-sin(a1)))),hands=((-40+20*sin(a1),-60-34*sin(a1*.9)),(64+10*sin(a1*1.1),-52+34*cos(a1))),grip=(0,0),feel='pain' if (int(u*2.4+p)%2 and j!=2) else 'grit' if j!=2 else 'shock',blink=False); continue
+        u=t-C1; P0=3.35; v=u-P0; pop_=float(ss(P0,P0+.12,u)); st=(1-pop_)*float(ss(.35,.6,u)); jo=st*(sin(u*17)*4+sin(u*11+1)*5); f.cam=cams(u,(0,960,470,1.20),(P0,960,480,1.36),(P0+.55,1085,455,1.12),(P0+1.3,1165,440,1.20),(P0+3.2,1175,436,1.26)); c=f.cam; f.cam=(c[0]+shake(u,P0,14,.5),c[1],c[2]); G=796
+        f.b(s.B,0,0); f.b(s.wall,960,G-10,1.,sh=.3); way=float(ss(.25,.95,v))       # way: those behind make way for their khan
+        for i in (0,2,4,6,1,3,5): b_=float(ss(P0,P0+.8,u)); s.hd[i%4].draw(f,770+i*64+5*sin(u*7+i*2)*(1-b_)+(-46 if i<3 else 58 if i>3 else 96)*way,G+(4 if i%2 else -10)-abs(sin(u*6+i*1.7))*20*(1-b_),1.08 if i%2 else 1.02,t+i,1 if i<4 else -1,h=150,lean=.07*sin(u*8+i)*(1-b_)+.10*way,nod=.12*way,hands=((-40,lerp(-40,40,b_)),(50,lerp(-46,44,b_))),grip=(0,0),feel='calm' if way>.7 else 'shock' if b_>.3 else 'grit',mul=(.55,.52,.60),sh=.25)          # those behind them
+        come=float(ss(0,.45,u)); L=[(s.M,-150,1.10,-1,.6),(s.G,142,1.16,-1,2.2),(s.K,52,1.20,1,.2),(s.V,-46,1.22,1,3.)]
+        if v>0:                          # and Jangar comes out as a khan does: upright, when the door is free
+            f.b(s.jamb,960,G-4,1.,0,sh=.45); a=float(ss(.30,1.25,v)); m,ft,fr,ri=walk(v,.42,2,30,.40); go=float(ss(1.95,2.25,v)); k=lerp(1.12,1.24,a); f_=float(ss(.18,.42,v)); q=lerp(.55,1.,a)
+            s.J.draw(f,908+m*k*.9,lerp(G-8,G+10,a),k,t,1,h=150+ri,lean=.02+.05*go,nod=.04-.05*go,feet=ft,frot=fr,hands=((lerp(-47,-40,go),lerp(101,60,go)),(lerp(45,112,go),lerp(99,-26,go))),grip=(1,0),palm=(None,None if go<=0 else lerp(0,-1.5,go)),feel='calm',mul=(q,q*.98,min(1.,q*1.06)),a=f_)
+        for j,(w,dx,k,F,p) in enumerate(L):  # four of them, in one door
+            v_=max(0.,v); q=sin(u*(9+j)+p)*st; sq=st*(.5+.5*sin(u*13+p)); X=960+dx+jo+q*7; Y=G+6*(j>0)
+            if v_<=0: a1=u*7+p; w.draw(f,X,Y-(1-come)*30,lerp(.9,1.,come)*k,t+p,F,h=146-7*sq,lean=.13*q+(-.0006*dx)*F*st*2,nod=.10*sin(u*8+p),feet=((-26,-7*max(0,sin(a1))),(24,-7*max(0,-sin(a1)))),hands=((-40+20*sin(a1),-60-34*sin(a1*.9)),(64+10*sin(a1*1.1),-52+34*cos(a1))),grip=(0,0),feel='pain' if (int(u*2.4+p)%2 and j!=1) else 'grit' if j!=1 else 'shock',blink=False); continue
             if w is s.V: continue
-            d=float(ss(0,.62,v)); dirx=(-300,-110,250,90)[j]; L_=1.36*F*d if j!=1 else .9*d; Yg=G+(18,34,26,46)[j]     # the others fall over one another
-            w.draw(f,X+dirx*d,Yg-150*sin(pi*min(1,v/.5))*.35,k,t+p,F if j!=1 else 1,h=lerp(146,46,d),lean=abs(L_)*.98,nod=-.35*d,feet=((lerp(-26,-74,d),0),(lerp(24,-40,d),0)),frot=(.9*d,.9*d),hands=((lerp(-40,30,d),lerp(-50,-30,d)),(lerp(64,60,d),lerp(-40,-60,d))),grip=(0,0),feel='shock' if v<.5 else 'worn' if j!=2 else 'glad',blink=v>.7)
-        v=u-P0
+            d=float(ss(0,.62,v_)); dirx=(-330,64,-330)[j]; F=(-1,1,1)[j]; Yg=G+(18,30,50)[j]     # they fall over one another, and look round
+            w.draw(f,X+dirx*d,Yg-150*sin(pi*min(1,v_/.5))*.35,k,t+p,F,h=lerp(146,46,d),lean=1.33*d,nod=lerp(0,-.35,d)-.25*float(ss(.9,1.3,v_)),feet=((lerp(-26,-74,d),0),(lerp(24,-40,d),0)),frot=(.9*d,.9*d),hands=((lerp(-40,30,d),lerp(-50,-30,d)),(lerp(64,60,d),lerp(-40,-60,d))),grip=(0,0),feel='shock' if v_<.5 else 'worn' if j!=1 else 'glad',blink=v_>.7)
         if v<=0: f.b(s.jamb,960+jo*.4,G-4,1.,.004*jo*.4,sh=.45)
-        if v>0:                          # Savar is out, and runs
-            x=960+60*ss(0,.2,v)+720*max(0,v-.12); a1=v*11.7; s.V.draw(f,x,G+52-16*abs(sin(a1)),1.34,t,1,h=142,lean=.30,feet=((-46*sin(a1),-26*max(0,cos(a1))),(46*sin(a1),-26*max(0,-cos(a1)))),frot=(.3*sin(a1),-.3*sin(a1)),hands=((-46-44*sin(a1),26),(56+44*sin(a1),14)),feel='grit',blink=False)
-            burst(f,960,G,v/.8,1.1,9,'#e8d8a8')
+        if v>0:                          # Savar is out; but first he turns round, bows and asks; and at his khan's sign he is gone
+            r1=float(ss(.0,.62,v)); g=max(0.,v-2.42); gone=780*g*min(1.,g*2.6); x=lerp(934,1476,r1)+gone; run=(1-float(ss(.50,.66,v))) if v<1 else float(ss(2.42,2.55,v)); a1=v*11.7; F=1 if v<.86 or v>=2.36 else -1; bow=float(ss(1.0,1.35,v)*(1-ss(1.95,2.25,v)))
+            s.V.draw(f,x,G+52-16*abs(sin(a1))*run,1.34,t,F,h=lerp(150,142,run)-12*bow,lean=lerp(.02,.30,run)+.50*bow,nod=.22*bow,feet=((lerp(-28,-46*sin(a1),run),-26*max(0,cos(a1))*run),(lerp(28,46*sin(a1),run),-26*max(0,-cos(a1))*run)),frot=(.3*sin(a1)*run,-.3*sin(a1)*run),hands=((lerp(lerp(-47,10,bow),-46-44*sin(a1),run),lerp(lerp(99,16,bow),26,run)),(lerp(lerp(45,22,bow),56+44*sin(a1),run),lerp(lerp(99,40,bow),14,run))),feel='grit' if run>.5 else 'calm',tw=turnw(v,.86,2.36),blink=False)
+            burst(f,960,G,v/.8,1.1,9,'#e8d8a8'); burst(f,1484,G+50,(v-2.45)/.7,.6,7,'#e8d8a8')
         s.edge(f,s.ge,(70,940,1.,1),(1860,940,.95,-1)); return DAYL
     def race(s,f,t):
         u=t-C2; f.cam=cams(u,(0,900,440,1.0),(4.3,1060,420,1.18)); f.b(s.B2,0,0); f.b(s.mt,1560,790,1.,d=.35); strip(f,s.g1,t*260,742,.6); strip(f,s.g2,t*840,800); fr=float(ss(0,2.9,u))

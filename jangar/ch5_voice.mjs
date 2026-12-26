@@ -40,14 +40,14 @@ async function say(text, speed = 0.95) {
 }
 
 // Each line is spoken in one breath and then cut at its pauses (|), so that the pictures can wait for the words.   node voice_ch.mjs outdir
-const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If he wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / I left everyone I had to follow you, says Sanal. / Who will think of me, out there?",
- e2: "Then the others stand up, one after another. / Savar gives him his axe.| Khongor gives him his sword.| The big one gives him his dagger.",
- e3: "On the road a lovely woman offers him food and drink.| Then he sees her beak of black steel. / She has almost caught his horse,| when Khongor's sword cuts off the beak.",
+const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If he wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / To follow you, I left everyone I had, says Sanal. / Who will think of me, out there?",
+ e2: "Then the others stand up, one after another. / Savar gives him his axe.| Khongor gives him his sword.| Gumbe gives him his dagger.",
+ e3: "On the road a lovely woman offers him food and drink. / I am in a hurry, says Sanal.| I will eat on my way back. / Then a beak of black steel grows out of her face. / She is a witch. / You would not taste my food, she cries.| Then my beak will taste your heart! / For forty-nine days she flies after him. / She has almost caught his horse,| when Khongor's sword cuts off the beak.",
  e4: "The khan chooses war. / With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
  e5: "Five thousand spears strike him in the back,| and five thousand strike his horse. / The horse rears up,| and shakes itself,| until the last one has fallen out.",
  e7: "Far away, Altan Tseej sees it.| The heroes all try to get through the door at once. / Savar rides ahead of them all, under a cloud of red dust.",
  e7b: "Sanal sees the red dust, and knows who is coming. / At every feast, he thinks, Savar will say:| I saved you, all by myself. / So he leads out his horse, and fights.",
- e8: "Come here, my Sanal, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come. / They win the day,| and Sanal rides home among his friends." };
+ e8: "Come here, my Sanal, Savar calls. / First let me hold you. / The enemy are only sheep. Where would they go? / Then the others come. / They win the day. / Here is the khan's banner, says Sanal,| and here are his horses. / But Jangar looks only at Sanal. / And Sanal rides home, among his friends." };
 for (const [n, l] of Object.entries(LINES)) {
   if (rest.length && !rest.includes(n)) continue;
   let k = 0; const o = [];
@@ -57,7 +57,7 @@ for (const [n, l] of Object.entries(LINES)) {
     const cuts = [0]; let c = 0;
     for (const s of seg.slice(0, -1)) { c += s.length; const at = c / total * x.length; let best = null, bs = -1; for (const [a, b2] of quiet) { const m = (a + b2) / 2, sc = (b2 - a) / RATE - Math.abs(m - at) / RATE * 0.35; if (m > cuts.at(-1) + 0.2 * RATE && sc > bs) { bs = sc; best = [a, b2]; } } cuts.push(best ? Math.round((best[0] + best[1]) / 2) : Math.round(at)); }
     cuts.push(x.length);
-    seg.forEach((s, i) => { const y = x.slice(cuts[i], cuts[i + 1]); let a = 0, z = y.length - 1; while (a < z && Math.abs(y[a]) < 0.012) a++; while (z > a && Math.abs(y[z]) < 0.012) z--; const w = y.slice(Math.max(0, a - 400), Math.min(y.length, z + 1800)); const id = n + "abcdefgh"[k++]; writeFileSync(`${out}/${id}.wav`, wav(w)); o.push(`${id} ${(w.length / RATE).toFixed(2)}`); });
+    seg.forEach((s, i) => { const y = x.slice(cuts[i], cuts[i + 1]); let a = 0, z = y.length - 1; while (a < z && Math.abs(y[a]) < 0.012) a++; while (z > a && Math.abs(y[z]) < 0.012) z--; const w = y.slice(Math.max(0, a - 400), Math.min(y.length, z + 1800)); const id = n + "abcdefghijkl"[k++]; writeFileSync(`${out}/${id}.wav`, wav(w)); o.push(`${id} ${(w.length / RATE).toFixed(2)}`); });
   }
   console.log(o.join("  "));
 }

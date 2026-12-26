@@ -1,18 +1,21 @@
 # Jangar, e8: Savar holds Sanal in the middle of the battle (Ovla, 1908: "My Sanal, come here! Let us drive away the longing of our separation;
 # where would those sheep go from us?" They jump off their horses, embrace and weep. Then the others come).
+# That Jangar receives the banner is ours: the epic goes straight home. But it was his order: tear down the banner, bring it, drive off the horses.
 from stage import *; from e2 import AX,SW,DG; from e3 import Rider,gal; from e7 import column,mount,Host; from e7b import Mir,stand; from e4 import Scene as E4; from e6 import plainsun
-VO=(('e8a',3.7),('e8b',7.0),('e8c',9.75),('e8d',13.6),('e8e',15.7),('e8f',18.3)); C1,C2,C3,C4=6.55,9.35,13.2,17.6
+VO=(('e8a',3.7),('e8b',7.0),('e8c',9.75),('e8d',13.6),('e8e',15.7),('e8f',18.05),('e8g',20.9),('e8h',23.5),('e8i',27.9)); C1,C2,C3,C4,C5=6.55,9.35,13.2,17.6,27.2
 N8=7.85                                 # a cut inside the second shot, to their two faces
+N5=5.2                                  # and one after he has given the banner (from C4)
 G=800
 def spr(a,b,t,t0,t1): return lerp(a,b,float(ss(t0,t1,t)))
 class Scene(Film_):
-    DUR=23.4; CUTS=(C1,C2,C3,C4)
-    CAPS=(('«Санал минь, нааш ир!',3.7,C1),('Эхлээд санаснаа гаргая.',7.0,C2),('Энэ хонинууд хаачих вэ дээ?»',9.75,C3),('Удалгүй бусад нь ирж,',13.6,15.6),('хамтдаа ялав.',15.7,C4),('Санал нөхдийнхөө дунд\nнутаг буцлаа.',18.3,22.8))
+    DUR=33.0; CUTS=(C1,C2,C3,C4,C5)
+    CAPS=(('«Санал минь, нааш ир!',3.7,C1),('Эхлээд санаснаа гаргая.',7.0,C2),('Энэ хонинууд хаачих вэ дээ?»',9.75,C3),('Удалгүй бусад нь ирж,',13.6,15.6),('хамтдаа ялав.',15.7,C4),('«Тугийг нь, адууг нь\nавчирлаа» гэж Санал хэлэв.',18.05,23.2),('Харин Жангар\nСаналаа л ширтэнэ.',23.5,C5),('Санал нөхдийнхөө дунд\nнутаг буцлаа.',27.9,32.5))
     def make(s):
-        s.B=bg('#5a86ba','#f4d9b0',key='e8a',y0=0,y1=780); s.h=hills('#d8d2e6','#a79cc6',26,5,n=2); s.h2=hills('#b8c0dc','#e8dcea',80,8); s.mt=mountain(1150,640,'#dcd8ec','#8f82b4','#ffffff',seed=4); s.S,s.V,s.foe=P('sanal'),P('savar'),Foes(); s.two=(s.S,s.V); s.twoC=(P('sanal',q=3.6),P('savar',q=3.6)); s.host=Host(); s.dawn=plainsun('#f4a23a','#ffe08a',190,1.6)
+        s.B=bg('#5a86ba','#f4d9b0',key='e8a',y0=0,y1=780); s.h=hills('#d8d2e6','#a79cc6',26,5,n=2); s.h2=hills('#b8c0dc','#e8dcea',80,8); s.mt=mountain(1150,640,'#dcd8ec','#8f82b4','#ffffff',seed=4); s.S,s.V,s.foe=P('sanal'),P('savar'),Foes(); s.two=(s.S,s.V); s.twoC=(P('sanal',q=3.6),P('savar',q=3.6)); s.JC=P('jangar',q=3.6); s.J,s.K,s.G=(P(n) for n in('jangar','khongor','gumbe')); s.host=Host(); s.dawn=plainsun('#f4a23a','#ffe08a',190,1.6)
         s.bay=gallop('bay',None,dead=True,sadc=DRED,tag='e7'); s.gn=cine.near('grass','#4a4a6a'); s.gg=cine.near('grass','#5a3a14'); s.fly=mk('e8sp',90,560,45,410,spear(300,120),1.)
         s.fl=flags((YEL,'sun'),l=520,w=290,h=170,tag='bum'); s.B2=bg('#c86a4a','#f8dc98',key='e8e',y0=0,y1=780); s.g1=hills('#7a9a50','#e8d088',60,9); s.g2=hills('#5a7a3a','#d9b85a',34,5,n=2); s.sun=plainsun(RED,GOLD,120,1.5); s.pal=palace(.55,(RED,GOLD,TURQ,IV),'e8',5)
-        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.H=Rider().F; s.H.gear=load(SEWN); s.zan=P('foekhan'); s.herd=gallop('black',None,k=.9,tag='h'); s.W=[Rider('jangar','aranzal',RED,cp=RED),Rider('gumbe','black',GREEN,cp=GREEN),Rider(),Rider('savar','bay',DRED),Rider('khongor','grey',BLUE,cp=RED),Rider('mingyan','gold',TURQ,cp=PURP)]; s.W[2].F.gear=load(SEWN); s.graze=[gallop('black',None,k=.9,tag='h')]
+        s.go=gallop('roan',None,dead=True,sadc=NAVY,tag='e3'); s.H=Rider().F; s.H.gear=load(SEWN); s.zan=P('foekhan'); s.herd=gallop('black',None,k=.9,tag='h'); s.W=[Rider('jangar','aranzal',RED,cp=RED),Rider('gumbe','black',GREEN,cp=GREEN),Rider(),Rider('savar','bay',DRED),Rider('khongor','grey',BLUE,cp=RED),Rider('mingyan','gold',TURQ,cp=PURP)]; s.W[2].F.gear=load(SEWN)[1:]; s.W[4].F.gear=load()      # on the way home the banner is behind Khongor's saddle
+        s.cloth=mk('e8clo2',190,170,95,34,lambda c:(c.fill(cr([(-74,-10),(-62,-16),(-30,-4),(0,0),(30,-4),(62,-16),(74,-10),(72,40),(76,92),(56,106),(34,94),(12,108),(-12,96),(-36,108),(-58,96),(-76,102),(-72,44)]),'#17151d',GOLD,3.4,h=3,r=7),[c.fill(circ(x,y,q),GOLD,h=1.5,r=3) for x,y,q in((-44,26,8),(8,40,10),(46,22,7.5),(-24,72,7.5),(40,74,8.5))],[c.cord(cr(P_,False),2.6,'#3a3546',tw=False) for P_ in([(-60,2),(-56,40),(-62,84)],[(-12,12),(-16,50),(-10,88)],[(26,8),(22,50),(20,88)],[(60,2),(60,44),(62,86)])]))      # the khan's banner, opened
     def land(s,f,t,mx=1500,sun=(960,470),sk=1.): f.b(s.B,0,0); f.b(s.dawn,sun[0],sun[1]-2.*t,sk,t*.04,d=.35,sh=.1); f.b(s.mt,mx,800,1.,d=.4); strip(f,s.h2,0,744,.6); strip(f,s.h,0,G-6)
     def ring(s,f,t,L,back_=0.,feel='grit',sheep=0.,n0=0):       # the khan's men around them
         for i,(x,y,k,F) in enumerate(L):
@@ -74,11 +77,49 @@ class Scene(Film_):
             if i<4: i==3 and f.b(s.fl(t),x-46,y-10,.92,.06,sh=.35); s.host.draw(f,('mingyan','khongor','gumbe','jangar')[i],x,y,t,k,p); continue
             q=.828*k; X,Y,r,a=gal(f,s.go if i==5 else s.bay,x,y,t,k,p); i==5 and loaded(f,X,Y,r,k,SEWN); (s.S if i==5 else s.V).draw(f,X,Y,q,t,1,h=0,ride=True,lean=.18+.05*sin(a+3.3),feet=((40,108),(0,0)),frot=(-.1,0),hands=((lerp(-34,56,a1),lerp(-92,-46,a1)),(66,34)),hold=((YSWORD,lerp(-.5,.8,a1)) if i==5 else (SPEAR,lerp(.35,1.15,a1)),None),wear=((SDAG,*DG),)+BACK if i==5 else (),back=((lambda F:AXE(-F),*AX),) if i==5 else (),feel='grit',nod=-.05)      # Savar's axe is still on Sanal's back
         s.edge(f,s.gn,(90,940,1.,1),(1880,940,.95,-1)); return DAYL
+    # what he was sent for: the khan's banner and the horses. But Jangar has eyes only for him
+    def herd_(s,f,u,y=700,k=.48,v=300.,n=26):
+        for i in range(n): X=(i*151+(i%5)*37+v*u)%(n*151)-900; f.b(s.herd[int(u*58+i*7)%30],X,y+15*(i%3),k+.05*(i%3),d=.85,sh=.3,mul=(.62,.60,.68)); i%4==0 and dust(f,X-30,y+15*(i%3)+66,u+i,.42,'#eef0f8')
+    def around(s,f,t,u,flag=True):      # the sun behind Jangar, and those who came with him
+        s.land(f,t,1660,(690,262),.8); s.herd_(f,u); late=u>3.4
+        if flag: f.b(s.fl(t),318,790,1.15,sh=.4); s.G.draw(f,410,776,1.14,t,1,h=150,hands=REST,grip=(0,0),nod=.02,feel='glad' if late else 'calm')
+        s.V.draw(f,1690,780,1.24,t,-1,h=150,hands=REST,grip=(0,0),nod=.04,feel='warm' if late else 'tender')
+    def gift(s,f,t):
+        u=t-C4
+        if u>=N5: return s.lift_(f,t,u-N5)
+        f.cam=cams(u,(0,1020,486,1.52),(1.7,1010,478,1.48),(3.5,1085,452,1.10),(N5,1030,455,1.20)); s.around(f,t,u); Y=802; k=1.45; X=1165
+        of=float(ss(.10,.80,u)); tk=float(ss(1.35,1.90,u)); ps=float(ss(2.35,3.10,u)); kh=float(ss(2.2,2.8,u)); pt=float(ss(3.25,3.8,u)*(1-ss(4.75,5.15,u))); st=float(ss(4.0,4.9,u)); dn=float(ss(3.2,3.7,u)); xj=838+46*st
+        # the banner: open on Sanal's hands, then in Jangar's, then over Khongor's arm. (cx,cy): the middle of its upper edge; w: half of its width
+        kx,ky=600+62*1.24,784-(150+40)*1.24; cx,cy,w=X-88*k,lerp(Y-(91+66)*k,Y-(91+92)*k,of),62*k
+        if tk>0: cx,cy=lerp(cx,xj+88*k,tk),lerp(cy,Y-(150+34)*k,tk)
+        if ps>0: cx,cy,w=lerp(xj+88*k,kx,ps),lerp(Y-(150+34)*k,ky,ps)-16*sin(pi*ps),lerp(62*k,40*1.24,ps)
+        ck=1.45*lerp(1.,.86,ps); cl=lambda:f.b(s.cloth,cx,cy,ck,.03*sin(t*2.3),sx=w/(62*ck),sh=.35); rl=float(ss(1.55,1.95,u))      # rl: Sanal lets go
+        g1,g2=('w',cx-w+10,cy-13),('w',cx+w-10,cy-13); mixw=lambda p,q,z:('w',lerp(p[1],q[1],z),lerp(p[2],q[2],z)); TS=T_(X,Y-(88+3*of)*k,.12-.05*of,k)
+        def wS(q): p=TS.at(q[0],q[1]-98); return ('w',2*X-p[0],p[1])
+        S1,S2=(lerp(74,-84,pt),lerp(14,-34,pt)),(lerp(96,62,rl),lerp(30,60,rl))                    # when he has let go, he points at the horses behind him
+        s.S.draw(f,X,Y,k,t,-1,h=88+3*of,lean=.12-.05*of,nod=.10-.14*of,feet=((-86,-4),(40,0)),frot=(1.15,0),sq=.62,bare=True,look=1 if not(3.45<u<4.55) else -1,feel='tender',hands=(mixw(g2,wS(S1),rl),mixw(g1,wS(S2),rl)),grip=(1,1) if rl<.4 else (0,0),palm=(None if pt<=0 else lerp(-1.2,1.5,pt),None),side=(-1,1),back=((lambda F:AXE(-F),*AX),(YSWORD,*SW)),wear=((SDAG,*DG),)+BACK); f.b(HELM(-1),X-122*k,Y+4*k,k*.92,-.06,sh=.4)
+        s.K.draw(f,600,784,1.24,t,1,h=150,lean=.05*kh*(1-dn),nod=.04,hands=((lerp(-47,30,kh),lerp(101,56,kh)),(lerp(45,94,kh),lerp(99,56,kh))),grip=(0,0),side=(-1,1),feel='calm' if u<3.4 else 'warm')
+        if ps>=.5: cl()
+        a2=(lerp(45,104,st),lerp(99,44,st)); T=T_(xj,Y-150*k,.02,k); wd=lambda q:('w',*T.at(q[0],q[1]-98))
+        h1=mixw(wd((-47,101)),g1,tk) if ps<=0 else mixw(g1,wd((-47,101)),dn); h2=mixw(wd((45,99)),g2,tk) if ps<=0 else mixw(('w',xj+150*k-10,Y-(150+34)*k-13),wd(a2),float(ss(2.35,2.9,u)) if st<=0 else 1.)
+        s.J.draw(f,xj,Y,k,t,1,h=150,lean=.02+.05*tk*(1-ps)+.07*st,nod=.08,feet=((-26,0),(24+72*st*(1-st),-32*st*(1-st))),hands=(h1,h2),grip=(1 if .6<tk and dn<.4 else 0,1 if .6<tk and ps<=.02 else 0),side=(-1,1),feel='calm' if u<.9 else 'tender')
+        if ps<.5: cl()
+        s.edge(f,s.gn,(90,940,1.,1),(1880,940,.95,-1)); return DAYL
+    def lift_(s,f,t,v):                 # he raises him up, and strokes his hair, as on the day he sent him
+        f.cam=cams(v,(0,1015,452,1.56),(1.3,1005,412,1.66),(4.4,1003,352,2.10)); s.around(f,t,v+N5,False); k=1.55; Y=800; up=float(ss(.20,1.25,v)); lo=1-up; X=lerp(1165,1128,up); xj=868
+        s.K.draw(f,470,784,1.24,t,1,h=150,nod=.04,hands=((30,56),(94,56)),grip=(0,0),side=(-1,1),feel='warm'); f.b(s.cloth,470+62*1.24,784-190*1.24,1.247,.03*sin(t*2.3),sx=.64,sh=.35)
+        q=float(ss(1.9,2.6,v)); br=.5+.5*sin(v*5.); f.b(HELM(-1),1165-122*k,Y+4*k,k*.92,-.06,sh=.4)
+        o=s.twoC[0].draw(f,X,Y,k,t,-1,h=lerp(91,150,up)-1.2*br*q,lean=lerp(.07,.10+.05*q,up)+.10*sin(pi*up),nod=lerp(-.04,.06+.10*q,up),feet=((lerp(-26,-86,lo),-4*lo-14*sin(pi*lo)),(lerp(24,40,lo),0)),frot=(1.15*lo,0),sq=None if up>.5 else .62,bare=True,feel='tender' if v<2.3 else 'shut' if 2.95<v<3.15 else 'grief' if v<2.95 else 'warm',hands=((lerp(20,30,up),lerp(66,40,up)),(lerp(62,50,up),lerp(60,34,up))),grip=(0,0),side=(-1,1),back=((lambda F:AXE(-F),*AX),(YSWORD,*SW)),wear=((SDAG,*DG),)+BACK)
+        st=sin((v-2.6)*2.3)*float(ss(2.6,2.9,v)); hx,hy=on(o,'head',6-12*st,-114+3*abs(st)); e1=on(o,'B',36,-52); e2=on(o,'B',-20,-64); g=float(ss(0,.22,v))
+        s.JC.draw(f,xj,Y,k,t,1,h=150-10*sin(pi*up),lean=.12*lo+.05+.05*q+.05*sin(pi*up),nod=.10+.05*q,feet=((-30,0),(34,0)),hands=(('w',lerp(xj+60*k,e1[0],g),lerp(Y-190*k,e1[1],g)),('w',lerp(e2[0],hx,q)-120*sin(pi*q),lerp(e2[1],hy,q)-20*sin(pi*q))),grip=(0,0),side=(-1,1),feel='tender' if v<3.3 else 'warm',palm=(-1.1,lerp(-1.0,-1.9,q)+.12*st))
+        for t0,b in((2.35,0),(3.2,1)): tear(s,f,o,v,t0,24 if b else -17,-38,1.,26)
+        return DAYL
     # home, in the middle of his friends
     def home(s,f,t):
-        u=t-C4; f.cam=cams(u,(0,900,440,1.22),(2.6,930,430,1.02),(5.8,960,425,1.0)); f.b(s.B2,0,0); f.b(s.sun,1500,470+5*u,1.5,t*.05,d=.25); f.b(s.pal,1700,752,.9,d=.5); strip(f,s.g1,0,748,.6); strip(f,s.g2,0,804)
-        for i in range(16): X=-260+i*132+(i%3)*34+110*u; f.b(s.herd[int(t*46+i*7)%30],X,694+13*(i%3),.50,d=.8,sh=.3,mul=(.62,.60,.68))      # the black horses, on their way to Bumba
-        P_=[(1,60,744,.80,.2,0),(4,430,750,.84,.75,0),(5,262,806,.96,.35,0),(0,1120,752,.88,.4,1),(3,664,806,1.0,.95,0),(2,850,832,1.04,.1,0)]
+        u=t-C5; f.cam=cams(u,(0,1010,440,1.26),(2.6,985,430,1.06),(5.8,1000,425,1.0)); f.b(s.B2,0,0); f.b(s.sun,1560,500+5*u,1.35,t*.05,d=.25); f.b(s.pal,1745,752,.60,d=.5); strip(f,s.g1,0,748,.6)
+        for i in range(24): X=-260+i*104+(i%3)*30+84*u; f.b(s.herd[int(t*46+i*7)%30],X,722+9*(i%3),.32,d=.7,sh=.3,mul=(.62,.60,.68))      # the black horses, on their way to Bumba
+        strip(f,s.g2,0,804)
+        P_=[(1,60,752,.86,.2,0),(4,376,790,.94,.75,0),(0,1240,776,.96,.4,1),(3,712,808,1.02,.95,0),(2,906,828,1.06,.1,0)]
         for i,x0,y,k,ph,fl in P_:
             R=s.W[i]; warm='warm' if i!=2 else 'calm'; look=1; kw={}
             if i==3: kw=dict(hands=((-34,52),(96,20)),arms=(1,0),back=((lambda F:AXE(-F),*AX),),feel='warm')          # Savar lays a hand on his shoulder
@@ -88,5 +129,5 @@ class Scene(Film_):
             R.walk(f,u,x0,y,k,74.,t0=ph,**{**dict(feel=warm),**kw})
         o3,o2=s.W[3].S.out['B'],s.W[2].S.out['B']; z=float(ss(1.2,2.0,u)); p=o3.at(38,-98); a_=o3.at(52,-46); b_=o2.at(-40,-94); s.reach(f,s.W[3].S,p,(lerp(a_[0],b_[0],z),lerp(a_[1],b_[1]+4*sin(u*5)*z,z)),1.0,1 if z<.02 else 1)
         s.edge(f,s.gg,(80,940,1.,1),(1890,940,.95,-1)); return (1200,430,1000,1.14,.60,(1.06,.99,.88))
-    def pic(s,f,t): return (s.come if t<C1 else s.near_ if t<C2 else s.sheep if t<C3 else s.charge if t<C4 else s.home)(f,t)
+    def pic(s,f,t): return (s.come if t<C1 else s.near_ if t<C2 else s.sheep if t<C3 else s.charge if t<C4 else s.gift if t<C5 else s.home)(f,t)
 if __name__=='__main__': main(Scene)

@@ -87,7 +87,7 @@ class Scene:
         s.place(f,t); F=s.F; X=880
         w=ss(0,.9,t)*(1-ss(.95,1.1,t)); tr=w*sin(t*31)*2.2
         h=key(t,(0,166),(.95,158),(1.45,118),(1.85,60),(2.02,64),(2.2,60)); rot=key(t,(0,.02),(.95,.05),(1.4,.20),(1.9,-.02),(2.1,.0)); x=X+key(t,(0,0),(.9,8),(1.9,34)); y=G-h*HK
-        fr=key(t,(.95,98),(1.7,84)); fy=key(t,(1.,14),(1.8,9)); rr=key(t,(1.35,-104),(2.,-20)); up=key(t,(1.2,.30),(2.,1.18)); ry=key(t,(1.3,14),(2.,8)); g=lambda a,b:(x+a*HK,G-b*HK)
+        fr=key(t,(.95,98),(1.7,84)); fy=key(t,(1.,14),(1.8,9)); rr=key(t,(1.35,-104),(2.,-20)); up=key(t,(1.2,.30),(2.,LIE)); ry=key(t,(1.3,14),(2.,8)); g=lambda a,b:(x+a*HK,G-b*HK)
         breath=ss(2.2,2.6,t)*sin((t-2.2)*3.1); neck=key(t,(0,.62),(.95,.78),(1.5,.55),(2.2,.86),(2.7,.94))+.012*breath; eye='open' if t<.8 else 'half' if t<2.5 else 'shut'
         # Sanal stands behind it, and goes down with it
         mh=key(t,(0,170),(1.15,168),(2.05,100),(2.9,92)); ml=key(t,(0,.04),(1.,.10),(2.,.30),(2.9,.58)); mx=X+key(t,(0,150),(1.2,150),(2.1,128),(2.9,122)); Gm=G-16; my=Gm-mh*K1; nod=key(t,(0,.10),(1.9,.05),(2.9,.24)); face='set' if t<1.0 else 'grief' if t<2.55 else 'weep'; lx=X+150

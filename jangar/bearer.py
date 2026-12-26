@@ -3,6 +3,7 @@
 from props import *
 Q=1.5                                   # the pieces are drawn at this size
 HS=1.2                                  # the horse, against the man (as in e5: 1.5 to 1.35)
+LIE=1.5                                 # how far forward its thigh lies when it is down: any less, and the hock comes out under the ground
 N_='sanal'; COATC='#333c58'; TH,SH=80.,72.; FT=20.      # thigh, shin, height of the ankle over the sole
 M_,DK,MANE,CD=COAT['roan']
 FU,FL,RU,RM,RL=76.,70.,64.,66.,62.      # the horse's front leg (upper, lower) and hind leg (upper, middle, lower)
@@ -18,7 +19,7 @@ def skirt(c):
 def body(c): torso(c,N_,1,'ride')
 SAD=dict(brow='sad',bw=5.,by=-57); WORN=dict(brow='flat',bw=4.6,by=-56,eye='droop',es=.92,mouth='set')
 FACES=dict(set=(0,False),shut=(0,True),grit=(1,False),grief=(-1,False,1,SAD),weep=(-1,True,1,SAD),        # what his face can do: mood, eyes shut, which way he looks, features
-    worn=(-.25,False,1,WORN),strain=(1,True,1,dict(brow='angry',bw=4.8,by=-54,mouth='set')),back=(-.25,False,-1,WORN),front=(-.25,False,0,WORN),tender=(-.35,False,1,{**WORN,'brow':'sad'}))
+    worn=(-.25,False,1,WORN),strain=(1,True,1,dict(brow='angry',bw=4.8,by=-54,mouth='set')),back=(-.25,False,-1,WORN),sees=(0,False,-1),front=(-.25,False,0,WORN),tender=(-.35,False,1,{**WORN,'brow':'sad'}))
 def hd(mood,sleep,look=1,feat=None):
     def go(c):
         o=H_[N_]; H_[N_]={**o,'f':{**o['f'],**(feat or {})}}
@@ -105,7 +106,7 @@ class Figs:
         H4=[B.at(*q) for q in((8,12),(24,6),(-14,10),(-30,2))]                 # where the hooves hang: over his shoulders and down his chest
         if lie: H4=[(lerp(lx+a*hk,p[0],q),lerp(gy-b*hk,p[1],q)-hk*46*sin(pi*q)) for (a,b),p,q in zip(((84,9),(106,11),(-20,8),(10,9)),H4,(wf,wf,wh,wh))]
         h1,h2,h3,h4=H4; af,ah=float(ss(.2,.5,wf)),float(ss(.2,.5,wh))          # its legs are behind him until he has pulled them over his shoulders
-        def legs(p,q): s.fleg(f,O.at(104,8),h2,hk,1,a=p); s.rleg(f,O.at(-104,-4),h4,hk,lerp(1.18,1.08-hrot*.4,wh),1,a=q); return s.fleg(f,O.at(86,14),h1,hk,0,a=p)+s.rleg(f,O.at(-90,-2),h3,hk,lerp(1.18,.98-hrot*.4,wh),0,a=q)
+        def legs(p,q): s.fleg(f,O.at(104,8),h2,hk,1,a=p); s.rleg(f,O.at(-104,-4),h4,hk,lerp(LIE,1.08-hrot*.4,wh),1,a=q); return s.fleg(f,O.at(86,14),h1,hk,0,a=p)+s.rleg(f,O.at(-90,-2),h3,hk,lerp(LIE,.98-hrot*.4,wh),0,a=q)
         if lie: legs(float(af<1),float(ah<1)); s.leg(f,B.at(12,-2),feet[1],k,1,frot[1],knee[1])
         s.leg(f,B.at(-10,0),feet[0],k,0,frot[0],knee[0])
         s.hang(f,B,k,'man','back'); s.put(f,'sk',*B.at(0,0),k,lean*.35+skew,sh=.35,sy=sq,sx=1+(1-sq)*.35); s.put(f,'body',*B.at(0,0),k,lean,sh=.4); s.hang(f,B,k,'man','front')
