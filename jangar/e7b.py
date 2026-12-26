@@ -23,7 +23,7 @@ class Scene(Film_):
         def vis(c): c.fill(circ(0,0,236),'#9a2a30',GOLD,12,h=14,r=26,tex='silk'); [c.cord(spiral(q*150,-110,22,1.4,0,q),4.5,GOLD) for q in(-1,1)]; c.fill(cr([(-206,104),(0,96),(206,104),(168,158),(96,204),(0,222),(-96,204),(-168,158)]),'#d9a02e',RED,4,h=8,r=18)
         s.vis=mk('e7bvis',560,560,280,280,vis,1.6); s.halo=mk('e7halo',640,640,320,320,lambda c:[c.cord(circ(0,0,262),5,GOLD,True)]+[c.cord(spiral(280*cos(q),280*sin(q),16,1.3,q),4,GOLD) for q in np.arange(0,6.2,pi/8)],1.2); s.peb=star(9,GOLD)
     def place(s,f,t,far=0.):
-        f.b(s.B,0,0); f.b(s.sun,560,655-6*t,1.,t*.05,d=.35); f.b(s.far,120,800,.9,d=.45); strip(f,s.plain,0,716,.6); f.b(s.sp,-240+t*4,742,.62,d=.62,sh=0); column(f,250+t*14,735,t,.62+.10*far,9,a=.95)
+        f.b(s.B,0,0); f.b(s.sun,560,655-6*t,1.,t*.05,d=.35); f.b(s.far,120,800,.9,d=.45); strip(f,s.plain,0,716,.6); f.b(s.sp,-240+t*4,742,.62,d=.62,sh=0); column(f,150+t*12,738,t,.50+.10*far,9,a=.9)
         f.b(s.wall,1180,G-10,1.); f.b(s.ledge,0,G-18)
     # he has sat with it all night
     def dawn(s,f,t):
@@ -40,7 +40,7 @@ class Scene(Film_):
     # what he will have to listen to
     def boast(s,f,t):
         u=t-C1; f.cam=cams(u,(0,960,430,1.10),(5.5,945,425,1.20)); f.b(s.B,0,0); f.b(s.wall,1560,G+60,1.25); f.b(s.ledge,0,G+50,1.); a=float(ss(.2,.95,u)); X,Y=600,392
-        fp=float(ss(3.7,4.15,u)); th=float(ss(.7,1.3,u)); o=s.S.draw(f,1330,858,1.75,t,-1,h=150,lean=-.02+.05*fp,nod=-.06+.05*th+.16*fp,look=1,hands=((lerp(-46,-6,th),lerp(56,50,th)),(lerp(46,14,th),lerp(56,2,th))) if fp<=0 else ((-6,50),(lerp(14,16,fp),lerp(2,-62,fp))),grip=(1,0),side=(-1,1),palm=(None,lerp(0,-1.0,th)-.7*fp),feel='calm' if u<3.0 else 'worn' if u<3.95 else 'shut',back=s.R.back,wear=s.R.wear+BACK)
+        fp=float(ss(3.7,4.15,u)); th=float(ss(.7,1.3,u)); o=s.S.draw(f,1330,858,1.75,t,-1,h=150,lean=-.02+.05*fp,nod=-.06+.05*th+.16*fp,look=1,hands=((lerp(-47,-6,th),lerp(101,50,th)),(lerp(45,14,th),lerp(99,2,th))) if fp<=0 else ((-6,50),(lerp(14,16,fp),lerp(2,-62,fp))),grip=(1,0),side=(-1,1),palm=(None,lerp(0,-1.0,th)-.7*fp),feel='calm' if u<3.0 else 'worn' if u<3.95 else 'shut',back=s.R.back,wear=s.R.wear+BACK)
         if a>0:
             z=1.38*(.35+.65*a); f.b(s.halo,X,Y,z,t*.08,a=a,sh=.3); f.b(s.vis,X,Y,z,0,a=a,sh=.45)
             q=float(ss(.7,1.,a))

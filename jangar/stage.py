@@ -2,7 +2,19 @@
 #   python e1.py sheet out.jpg 1,2,3 640 3     stills      python e1.py part i n out.mp4     frames i of n, half size
 from film import *
 import sys,subprocess; from math import log,exp
-from joints import *; from bearer import Figs,HS
+from joints import *; from bearer import Figs,HS; from rig import cape; from redo import hall2,R_; from beasts import demon,beakend
+REST=((-47,101),(45,99)); FOLD=((2,66),(14,70))      # hands that hang down; hands laid together, before one's khan
+def palacehall(): return hall2('e1','#7a2a34','#c8954a','#b8322a')        # Jangar's hall, the same in every chapter
+def cloak(t,col=NAVY,wind=1.,back=False,ph=0.):      # a cape, for P.draw's back=; back: the wind comes from behind him
+    i=int(t*14+ph)%16; return (lambda F:cape(col,Q,-F if back else F,16,wind)[i],0,0,0.)
+DUSTS=('#c9603f','#d98458','#b04a36')
+def dustp(col): return mk(f'dustp{col}',220,120,110,64,lambda c:c.fill([circ(-58,16,38,20),circ(-26,-4,40,26),circ(14,-14,44,30),circ(50,4,40,24),circ(74,20,24,14)],col,h=6,r=26))
+def reddust(f,x,y,t,k=1.,h=300,back=560,seed=0,a=1.,n=30):      # the red dust behind a galloping horse: thrown up at its hooves, drifting back and up, thinner and thinner. x,y: its hind hooves
+    for i in range(n):
+        u=(t*.40+i/n+seed)%1; q=.5+.5*sin(i*2.4+seed*9); e=1-(1-u)**1.6; X=x-back*e*k*(.82+.3*q); Y=y-h*k*u**1.15*(.30+.80*q)+10*sin(t*2+i)*u*k; z=k*(.30+1.25*e)
+        f.b(dustp(DUSTS[i%3]),X,Y,z,.16*sin(i*1.7)+.10*u,a*.74*min(1,u*9)*(1-u)**.9,sh=.05,sy=.72+.2*q)
+    g=mk('dustg',14,14,7,7,lambda c:c.fill(circ(0,0,3.6),'#e2a070',h=2,r=3))
+    for i in range(n): u=(t*.75+i*.381+seed)%1; f.b(g,x-(back*.9*u+30*sin(i*3.1))*k,y-(130+170*(.5+.5*sin(i*1.9)))*k*u*(1.55-u),k*(.6+.5*(i%3)),0,a*(1-u),sh=0)
 DUSK=(930,430,860,1.16,.54,(1.06,.97,.94)); HALLL=(900,400,900,1.18,.52,(1.06,1.,.90)); DAYL=(960,360,1000,1.08,.72,(1.03,1.,.95)); NIGHTL=(960,420,860,1.16,.50,(.93,.98,1.14))
 def mixL(a,b,u): u=round(float(u)*30)/30; return a if u<=0 else b if u>=1 else tuple(lerp(p,q,u) for p,q in zip(a[:5],b[:5]))+(tuple(lerp(p,q,u) for p,q in zip(a[5],b[5])),)
 MOTLEY=('#17151d','dots')
@@ -16,7 +28,7 @@ def yellow(l=170):
 YSWORD=held('ysw',80,250,40,200,yellow()); HELM=held('helm',190,200,110,150,lambda c:(c.push(0,84),hat(c,'dark',NAVY),c.pop()))
 SCAB=held('scab',60,200,30,20,lambda c:(c.fill(limb([(0,0),(-4,80),(-16,158)],[8,8,6]),DRED,GOLD,3,h=6,r=8,tex='silk'),c.fill(limb([(-14,-2),(14,-2)],[5,5]),RED,GOLD,2.4,h=5,r=5,tex='silk'),c.cord([(0,-4),(2,-28)],8,DRED)))        # Khongor's yellow sword, in its sheath
 SDAG=held('sdag',50,120,25,34,lambda c:(c.fill(limb([(0,0),(0,56)],[8,4]),INK,GOLD,3,h=6,r=7,tex='silk'),c.fill(limb([(-11,-2),(11,-2)],[4.5,4.5]),GOLD,INK,2.2,h=4,r=4,tex='silk'),c.cord([(0,-4),(0,-24)],8,'#4a5266')))   # Gumbe's dagger
-TORN=held('torn',70,56,35,28,lambda c:(c.fill(cr([(-22,1),(-9,-10),(8,-9),(23,0),(8,10),(-10,9)]),'#f6ecd4','#2a1c24',3.4,h=7,r=7),c.cord([(-24,1),(-31,-5)],2.2,'#2a1c24',tw=False),c.cord([(23,0),(31,5)],2.2,'#2a1c24',tw=False)))      # where a spear was: the felt is torn, and the wool shows
+TORN=held('torn3',70,56,35,28,lambda c:(c.fill(np.array([(-27,2),(-17,-6),(-19,-13),(-7,-10),(1,-17),(6,-10),(17,-13),(16,-5),(28,-1),(18,5),(20,13),(8,10),(0,17),(-7,10),(-18,13),(-16,6)],float),'#3a1a20',INK,1.8,h=1,r=3),c.fill([circ(-10,2,6.5),circ(-3,-4,7),circ(5,3,7.5),circ(12,-2,5.5),circ(0,7,5)],'#e9dcc0',h=6,r=5),[c.cord(cr(P_,False),1.6,'#f6ecd4',tw=False) for P_ in([(-12,4),(-19,9),(-17,15)],[(10,-4),(17,-9),(22,-7)],[(3,8),(6,15),(12,17)])]))      # where a spear was: the felt is torn, and the wool shows
 SEWN=held('sewn',70,56,35,28,lambda c:(c.cord([(-26,0),(26,0)],3,'#5a3a34',tw=False),[c.cord([(x-5,-10),(x+5,10)],4.2,'#f2c33c') for x in(-19,-6.5,6,18.5)]))       # and sewn with gold
 ROLL=held('roll',110,130,55,30,lambda c:(c.fill(cr([(-34,-6),(34,-6),(38,40),(30,82),(10,74),(-8,84),(-28,76),(-38,38)]),'#17151d',GOLD,3.4,h=7,r=12),[c.fill(circ(x,y,6.5),GOLD,h=4,r=5,tex='silk') for x,y in((-16,22),(14,34),(-8,54),(20,60))],c.fill(limb([(-36,-8),(36,-8)],[13,13]),'#17151d',GOLD,3.4,h=11,r=12),[c.cord([(x,-21),(x,5)],4,RED) for x in(-18,18)]))      # the khan's banner, tied behind the saddle
 HURT=((108,-2,.5),(80,20,-.4),(104,34,.2)); BACK=((TORN,-30,-72,.7),(TORN,-20,-40,-.5))      # where the spears were: on the horse's chest, and on his back

@@ -11,8 +11,8 @@ def key(t,*ks):                         # (time, value) with soft ways between
 SAD=dict(brow='sad',by=-57)
 import figs
 _beard=figs.beard
-def _low(c,h,f,S,G,d,line):             # a khan's moustache with its tips down, for when he isn't smiling
-    if h.get('bk')!='low': return _beard(c,h,f,S,G,d,line)
+def _low(c,h,f,S,G,d,line,*m):          # a khan's moustache with its tips down, for when he isn't smiling
+    if h.get('bk')!='low': return _beard(c,h,f,S,G,d,line,*m)
     col=h['beard']; ch=S[-1][0]; y=f['my']
     for q in(-1,1): c.fill(limb([(d+q*2,y-7),(d+q*11,y-5),(d+q*19,y+4)],[3,4,1]),col,h=4,r=5)
     c.fill(cr([(d-7,y+5),(d+7,y+5),(d+3,ch+16),(d,ch+22)]),col,h=4,r=4)
@@ -21,11 +21,11 @@ FEEL=dict(tender=(-.4,False,dict(brow='sad',by=-57,eye='droop')),calm=(None,Fals
 LONG={'jangar','tseej','gumbe','foekhan','girl','elder','shigshirge','mingyan'}
 class P:
     """One person. draw(): x,y the ground between the feet, k the size; everything else in the person's own measure (hips 152 over the ground when standing)."""
-    def __init__(s,n,long=None):
-        s.n=n; h=s.h=H_[n]; s.f=h.get('fat',1.); s.co=h['coat']; s.tr=h['trim']; s.tex='silk' if h.get('pat') else 'felt'; s.long=n in LONG if long is None else long; s.sk=h.get('sk',SKIN); s.c={}; s.fem=h.get('fem'); s.b=(36 if not s.fem else 27)*s.f; s.w=(34 if not s.fem else 27)*min(s.f,1.2); s.edge=GOLD if s.co!=GOLD else INK; s.arm=mixc(s.co,'#ffffff',.10) if h.get('arm') else s.co; s.bo=DRED if s.co!=RED else INK
+    def __init__(s,n,long=None,q=None):  # q: how finely the pieces are sewn; about 3.5 for a close-up
+        s.n=n; s.q=q or Q; h=s.h=H_[n]; s.f=h.get('fat',1.); s.co=h['coat']; s.tr=h['trim']; s.tex='silk' if h.get('pat') else 'felt'; s.long=n in LONG if long is None else long; s.sk=h.get('sk',SKIN); s.c={}; s.fem=h.get('fem'); s.b=(36 if not s.fem else 27)*s.f; s.w=(34 if not s.fem else 27)*min(s.f,1.2); s.edge=GOLD if s.co!=GOLD else INK; s.arm=mixc(s.co,'#ffffff',.10) if h.get('arm') else s.co; s.bo=DRED if s.co!=RED else INK
     def pc(s,key_,w,h,ox,oy,fn,flip):
         q=(key_,flip)
-        if q not in s.c: s.c[q]=mk(f'jt5{s.n}{key_}',w,h,ox if flip>0 else w-ox,oy,fn,Q,flip,seed=6)
+        if q not in s.c: s.c[q]=mk(f'jt5{s.n}{key_}',w,h,ox if flip>0 else w-ox,oy,fn,s.q,flip,seed=6)
         return s.c[q]
     def piece(s,n,flip):
         f=s.f; af=min(f,1.15); b=s.b

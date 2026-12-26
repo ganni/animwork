@@ -55,7 +55,7 @@ for i in range(12): add(tov((38,45,50,45)[i%4],i%3),B+i*.25,.50,-.3,.25); note('
 bow(B+.2,(62,63,65,66,67),(.5,.5,.45,.45,.7),.42); swish(C+1.22,.55,.26,900,5200); steel(C+1.42,.95,760,1.8,-.1); hit('boom',C+1.42,1.); steel(C+1.47,.5,1180,1.2,-.2); [note('reed',C+1.5+i*.13,86-i*2,.2,.16*(1-i*.12),-.4) for i in range(6)]
 bed(C+1.6,(38,50,57,62),3.6,.24); bow(C+2.1,(62,65,67,69,74),(.35,.35,.35,.45,1.5),.52)
 # ---- e4: three blows, the door, the banner, the herd
-o0=O['e4']; bed(o0,(38,44,50),2.8,.16,'low'); wind(o0,o0+3,.04,150,600,28); step(o0+.65,.5,-.3); hit('boom',o0+1.2,.8); hit('frame',o0+1.2,.6,-.3); [steel(o0+1.35+i*.07,.22,1300+130*i,.6,.3) for i in range(3)]; drum(o0+1.55,'o.oo',.45,.33); note('reed',o0+1.0,50,.9,.20,-.3)
+o0=O['e4']; bed(o0,(38,44,50),2.8,.16,'low'); wind(o0,o0+3,.04,150,600,28); hit('tap',o0+.60,.35,-.1); step(o0+1.45,.5,-.3); hit('boom',o0+1.75,.8); hit('frame',o0+1.75,.6,-.3); [steel(o0+1.95+i*.07,.22,1300+130*i,.6,.3) for i in range(3)]; drum(o0+2.05,'o.o',.45,.33); note('reed',o0+.55,50,1.2,.20,-.2)
 o=o0+e4.C0; A,B=o+e4.C1,o+e4.C2; drum(o+.05,'o.o.o.oox.ooxooxoo',.50,.3); bed(o,(38,45,50),5.4,.17,'low'); rumble(o,A,.35)
 for h,f in((1.35,1050),(2.55,820),(4.05,560)): swish(o+h-.2,.5,.26,800,4600); steel(o+h,.80,f,1.4,.1); hit('boom',o+h+.01,.85); fallen(o+h+.85,.30,.3)
 hit('boom',o+4.12,1.); hit('frame',o+4.16,.9); bow(o+4.5,(57,62,65),(.3,.3,.9),.46); [step(o+q,.3) for q in(1.95,3.05,3.65,4.65,5.25)]
@@ -69,6 +69,7 @@ for i,(w,bx,by,an,ti) in enumerate(S5.J): p=-.35 if w==0 else .35; swish(o+ti-.2
 for i in range(26): swish(o+.5+R.uniform(0,4.4),.06,.5,1600,5200,R.uniform(-.8,.8))
 add(khoomii(38,(6,7,6,8,7),1.0),o+.3,.20,0,.5); U5=o+e5.C1; bed(U5,(38,50,57),1.4,.22); bow(U5+.3,(50,57,62,65,69),(.35,.35,.4,.4,1.5),.60); hit('boom',U5+.35,.6); [hit('tap',U5+1.5+i*.095,.22,0,.2) for i in range(18)]
 for i,q in enumerate(S5.off):
+    if i==0: swish(o+e5.CAPE-.10,.22,.55,900,6500,-.3); swish(o+e5.CAPE+.15,.8,.22,200,1500,-.45)       # his cape is torn off, and sails away
     l=o+q+(.55 if i!=15 else .42); hit('tap',l,.55 if i!=15 else .9,R.uniform(-.4,.4),.3); hit('tap',l+.10,.30 if i!=15 else .5,R.uniform(-.4,.4),.3); hit('frame',l,.16 if i!=15 else .4,0,.3)
 fallen(U5+3.92,.9); hit('boom',U5+3.92,.9); bed(U5+2.,(46,53,58),2.2,.18); bed(U5+4.1,(38,50,57),3.2,.13); bow(U5+5.45,(57,62),(.35,.6),.40)
 Q=o+e5.C2; gallop_(Q,o+DU['e5'],.50,0); drum(Q,'x.oox.oo',.62,.3); swish(Q+.18,.45,.3,700,3800); [(hit('boom',Q+q,.62),steel(Q+q,.4,800+90*i,.8,.1*i),fallen(Q+q+.8,.42,.2+.1*i)) for i,q in enumerate((.53,.88,1.27,1.66))]; bed(Q,(43,50,55,58),1.3,.22); bed(Q+1.25,(46,53,58,62),1.3,.22); bow(Q+.05,(62,65,69,67,65,62),(.3,.3,.45,.3,.35,.8),.54)      # out

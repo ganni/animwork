@@ -38,10 +38,10 @@ def wallp():                            # the cave at the top, from near: a wall
         for x,y,q in((-180,-330,60),(170,-360,72),(20,-180,50)): c.cord(spiral(x,y,q,1.4,x*.02),4,'#231b3a')
         r=rn(3); E=cr(MOUTH); I=[]
         for x in np.arange(-330,380,44):
-            u=E[E[:,1]<-200]; y=float(np.interp(x,*(lambda a:(a[:,0],a[:,1]))(u[np.argsort(u[:,0])]))); l=r.uniform(34,104)*(1-.35*abs(x)/400); X=x+r.uniform(-9,9); I.append(np.array([(X-10,y-7),(X+10,y-7),(X+2,y+l)],float))
+            u=E[E[:,1]<-200]; y=float(np.interp(x,*(lambda a:(a[:,0],a[:,1]))(u[np.argsort(u[:,0])]))); l=r.uniform(26,92)*(1-.35*abs(x)/400)*(.45+.55*sin(x*.019+1)**2); X=x+r.uniform(-15,15); r.uniform()<.52 and I.append(np.array([(X-10,y-7),(X+10,y-7),(X+2,y+l)],float))
         c.fill(I,'#dfe8f6','#8f9fcc',3,h=7,r=7,tex='silk',gloss=.8)
         c.fill(cr([(-600,-160),(-530,-330),(-548,-428),(-424,-572),(-404,-704),(-240,-752),(-180,-872),(-120,-860),(-170,-760),(-226,-690),(-350,-640),(-372,-540),(-486,-410),(-478,-326),(-560,-190)]),'#eef0f8','#8f82b4',4,h=9,r=14)
-    return mk('e6wall3',1840,980,620,900,fn)
+    return mk('e6wall4',1840,980,620,900,fn)
 def ledgep():                           # the ledge in front of it: snow, and at the left the edge of the mountain
     def fn(c):
         top=cr([(300,130),(330,60),(390,16),(500,2),(760,0),(1200,4),(2100,0)],False); c.fill(np.vstack([top,[[2100,240],[260,240]]]),'#cfc7e0','#f3dfa8',6,h=14,r=40)
@@ -66,9 +66,19 @@ def burst(f,x,y,u,k=1.,n=9,col='#c79a78'):
     if not 0<u<1: return
     P=puff(col)
     for i in range(n): s_=(i/(n-1)-.5)*2; f.b(P,x+s_*(150+230*(1-(1-u)**2))*k,y-(26+34*(i%3))*u*k,k*(.35+.65*u),u*2+i,.9*(1-u)**1.3,sh=.1)
+def plainsun(col,ray,r,k):              # the sun without its spiral: half hidden, the spiral looks like a grin
+    def fn(c):
+        for i in range(16): c.push(0,0,i*pi/8); c.fill(cr([(-9,-r-12),(0,-r-48-(i%2)*18),(9,-r-12)]),ray,INK,2.6,h=5,r=7,tex='silk'); c.pop()
+        c.fill(circ(0,0,r),col,ray,7,h=16,r=44,tex='silk',gloss=.5)
+    return mk(f'psun{col}{ray}{r}',r*2+170,r*2+170,r+85,r+85,fn,k)
+M1,M2=3.0,5.62                         # two cuts inside the climb: to the big sun, and to their faces
+class Dark:                             # everything sent through it is black, before the light
+    def __init__(s,f): s.f=f
+    def b(s,sp,x=0,y=0,k=1.,rot=0.,a=1.,mul=None,sh=None,**kw): s.f.b(sp,x,y,k,rot,a=a,mul=(.17,.11,.20),sh=0,**kw)
 class Scene:
     def __init__(s):
-        from stage import YSWORD,AXE,SDAG,TORN,BACK,load; s.F=Figs(); s.F.gear=load(TORN)+((YSWORD(1),-40,-2,1.30,'horse','front',1.),(AXE(1),-70,-26,1.42,'horse','front',1.),(SDAG(1),15,-4,-.55,'man','front',1.))+tuple((m(1),x,y,r,'man','front',1.) for m,x,y,r in BACK); s.band=bandp('#2a3a50',GOLD); s.B=bg('#33244f','#ea935c',key='e6a',y0=40,y1=800); s.B3=bg('#33244f','#f0a262',key='e6b',y0=0,y1=760); s.sun=sunp(RED,GOLD,120); s.h=hills('#4a2c3c','#c98a5a',34,5,n=2); s.h2=hills('#6f4460','#b9789a',90,8); s.mt=mountain(1250,820,'#cfc7e0','#8f82b4',IV); s.sp=spearsp(); s.sl=slopep(); s.cave=cavep(); s.peb=pebble(); s.tear=drop('#7cc6e8'); s.far=mountain(900,420,'#8a6a9a','#c79ab8','#e8c8d0',seed=3); s.gr=near('grass','#24141a') if 0 else cine.near('grass','#24141a'); s.rk=cine.near('rock','#2a2040'); s.caps=[(capt(a),t0,t1) for a,t0,t1 in CAPS]; r,y,_,m=s.caps[0][0][1]; s.caps[0][0][1]=(r,y,SECOND-CAPS[0][1],m)
+        import bearer as b; q_=b.Q; b.Q=3.2; s.FC=Figs(); b.Q=q_; s.big=plainsun('#d63a22','#f0a040',235,1.7); s.low=plainsun(RED,GOLD,120,1.8)
+        from stage import YSWORD,AXE,SDAG,TORN,BACK,load; s.F=Figs(); s.F.gear=load(TORN)+((YSWORD(1),-40,-2,1.30,'horse','front',1.),(AXE(1),-70,-26,1.42,'horse','front',1.),(SDAG(1),15,-4,-.55,'man','front',1.))+tuple((m(1),x,y,r,'man','front',1.) for m,x,y,r in BACK); s.FC.gear=s.F.gear; s.band=bandp('#2a3a50',GOLD); s.B=bg('#33244f','#ea935c',key='e6a',y0=40,y1=800); s.B3=bg('#33244f','#f0a262',key='e6b',y0=0,y1=760); s.sun=sunp(RED,GOLD,120); s.h=hills('#4a2c3c','#c98a5a',34,5,n=2); s.h2=hills('#6f4460','#b9789a',90,8); s.mt=mountain(1250,820,'#cfc7e0','#8f82b4',IV); s.sp=spearsp(); s.sl=slopep(); s.cave=cavep(); s.peb=pebble(); s.tear=drop('#7cc6e8'); s.far=mountain(900,420,'#8a6a9a','#c79ab8','#e8c8d0',seed=3); s.gr=near('grass','#24141a') if 0 else cine.near('grass','#24141a'); s.rk=cine.near('rock','#2a2040'); s.caps=[(capt(a),t0,t1) for a,t0,t1 in CAPS]; r,y,_,m=s.caps[0][0][1]; s.caps[0][0][1]=(r,y,SECOND-CAPS[0][1],m)
         s.B4=bg('#141230','#3d3a70',key='e6n',y0=0,y1=760); s.moon=moonp(64); s.wall=wallp(); s.ledge=ledgep(); s.plain=hills('#1d1834','#3b3466',40,12,n=2); s.far4=mountain(900,420,'#3a3566','#5a5590','#8f93c4',seed=3); s.flake=mk('e6flake',16,16,8,8,lambda c:c.fill(circ(0,0,4.5),IV,h=2,r=3)); s.mist=puff('#c9d2ee')
     def place(s,f,t):
         f.b(s.B,0,0); f.b(s.sun,1215,560+3*t,1.3,t*.05,d=.25,mul=(1.,.92,.86)); f.b(s.mt,1690,800,1.,d=.5); strip(f,s.h2,0,740,.6); f.b(s.sp,-60+t*5,700,.8,d=.62,sh=0); f.b(s.sp,-560+t*5,706,.9,d=.64,sh=0); strip(f,s.h,0,G+4)
@@ -103,8 +113,10 @@ class Scene:
         burst(f,x+70*K1,G-2,(t-4.7)/.8,.45,7)
     # ---------- he climbs
     ST=[.35+i*1.06 for i in range(5)]+[7.15,8.25,9.35]; L=76.; K3=.80; X0=560
-    def climb(s,f,t):
-        F=s.F; k=s.K3; f.b(s.B3,0,0); stars(f,t,4,20,250,.75*ss(1,8,t)); f.b(s.far,210,820,1.,d=.45); f.b(s.sun,952,372+7*t,1.75,t*.05,d=.55); strip(f,s.h2,300,852,.6); f.b(s.sp,-250+t*7,835,.95,d=.62,sh=0); f.b(s.cave,1600,ridge(1600)+14,1.,slope(1600)*.6); f.b(s.sl,0,0,sh=0)
+    def climb(s,f,t,how=''):            # how: '' the whole mountain; 'dark' the two of them black before the sun; 'near' their faces
+        F=s.FC if how=='near' else s.F; k=s.K3; f.b(s.B3,0,0)
+        if how=='dark': f.b(s.big,800,392,1.,t*.03,sh=0); f=Dark(f); f.b(s.sl,0,0,sh=0)
+        else: stars(f,t,4,20,250,.75*ss(1,8,t)); f.b(s.far,210,820,1.,d=.45); f.b(s.low,952,372+7*t,1.75,t*.05,d=.55); strip(f,s.h2,300,852,.6); f.b(s.sp,-250+t*7,835,.95,d=.62,sh=0); f.b(s.cave,1600,ridge(1600)+14,1.,slope(1600)*.6); f.b(s.sl,0,0,sh=0)
         A,B_,n,e,ph,sx=gait(t,s.ST,s.X0,s.L,ridge,slope,k); s.log=(A,B_,n,e)
         hi=ss(5.75,6.15,t)*(1-ss(6.2,6.42,t)); hop=ss(6.2,6.4,t)*(1-ss(6.4,6.9,t))        # he stops, and shifts the weight
         bx=sx(ph-.5)+9*k; hh=139+9*sin(pi*e)-13*hi+7*hop; by=lerp(ridge(bx),(A[1]+B_[1])/2,.5)-hh*k; vel=sin(pi*e)
@@ -136,7 +148,12 @@ class Scene:
         if t<C1: f.cam=(lerp(1010,1030,t/C1),lerp(452,560,float(ss(.9,3.4,t))),lerp(1.05,1.42,float(ss(.6,3.7,t)))); c0=f.cam; s.fall(f,t); L_=(930,520,820,1.16,.52,(1.06,.97,.94))
         elif t<C2: u=t-C1; z0=float(ss(.3,2.4,u)); z=float(ss(4.5,6.3,u)); f.cam=(960+shake(u,6.62,3),lerp(lerp(566,520,z0),430,z),lerp(lerp(1.46,1.34,z0),1.12,z)); c0=f.cam; s.lift(f,u); L_=(930,500,820,1.16,.52,(1.06,.97,.94))
         elif t>=C3: u=t-C3; z=float(ss(2.8,7.,u)); z2=float(ss(8.,10.2,u)); f.cam=(lerp(lerp(930,1010,z),905,z2),lerp(lerp(432,520,z),462,z2),lerp(lerp(1.03,1.26,z),1.10,z2)); c0=f.cam; s.arrive(f,u); L_=(1000,500,980,1.10,.50,(.90,.98,1.16))
-        else: u=t-C2; z=float(ss(.8,8.6,u)); f.cam=(lerp(960,955,z),lerp(425,392,z),exp(lerp(0,log(1.52),z))); c0=f.cam; s.climb(f,u); L_=(930,380,900,1.16,.56,(1.05,.98,.96))
+        else:
+            u=t-C2; L_=(930,380,900,1.16,.56,(1.05,.98,.96))
+            if u<M1: z=float(ss(.3,M1+1.,u)); f.cam=(lerp(960,900,z),lerp(425,432,z),lerp(1.,1.16,z)); how=''
+            elif u<M2: z=(u-M1)/(M2-M1); f.cam=(lerp(790,812,z),lerp(412,398,z),lerp(1.50,1.66,z)); how='dark'; L_=(960,400,900,1.12,.60,(1.04,.98,.96))
+            else: z=float(ss(M2,C3-C2,u)); f.cam=(lerp(962,1072,z),lerp(336,274,z),lerp(2.9,3.25,z)); how='near'
+            c0=f.cam; s.climb(f,u,how)
         z=c0[2]; zz=1+(z-1)*.5; ox=(960-c0[0])*.55; f.cam=(960,425,1.)
         if t<C2: f.b(s.gr,40+ox,915,1.1*zz,.02*sin(t*1.3),sh=0); f.b(s.gr,1900+ox,925,1.*zz,.02*sin(t*1.1+2),sh=0,sx=-1)
         f.im[:PH]=cv2.multiply(f.im[:PH],cine.lightmap(L_),scale=1/128.); f.h=H; f.im[PH:]=s.band
