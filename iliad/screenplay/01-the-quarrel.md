@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 15:30, of which 1:15 in 3D.
+Books 1 and 2. Target 15:44, of which 1:15 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
@@ -30,7 +30,7 @@ Behind Achilles, where there was bare clay, a hand is painted in. White: a woman
 
 ## 2. The wrath
 
-VASE · Il. 1.1-7, with background from 2.134-137, 2.161-162, 3.351-354 · 1:05
+VASE · Il. 1.1-7, with background from 2.134-137, 2.161-162, 3.351-354 · 1:06
 
 Bare clay, turning. Figures arrive one at a time and fall as they arrive, until the lower border is crowded with the dead. Painted birds come down.
 
@@ -54,7 +54,7 @@ The turn goes on, over the plain, to a walled city.
 The kings' ships pass, each with its painted name. The vase slows at the last.
 
 **NARRATOR**
-> And the best of them is Achilles. His mother is a goddess. His father is a man. So he will die, like the rest.
+> And the best of them is Achilles. His mother is a goddess. His father is a man. So he will die, like the rest, only sooner.
 
 ---
 
@@ -307,14 +307,14 @@ It reaches him and settles in front of him. A hollow appears in the sand, as if 
 He goes on talking. We hear only the sea, and watch his hands explain it. (silence)
 
 **AS ACHILLES** (hard again)
-> Zeus is in your debt. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and have the good of their king.
+> Mother, Zeus is in your debt. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and see what good their king does them.
 
 The mist does not move.
 
 **AS THETIS**
 > Oh, my child. Was it for this I brought you up? You should be without tears, and without pain, because you have so little time, so very little.
 >
-> I will go to him. Keep your anger, and keep out of the fighting.
+> I will go to him. Stay by your ships, keep your anger, and keep out of the fighting.
 
 It thins. The hollow in the sand fills with water. He is alone.
 
@@ -377,29 +377,32 @@ The vase turns down, away from the light, to the dark beach and the sleeping shi
 
 ## 13. The dream
 
-VASE · Il. 2.1-335 · 1:28
+VASE · Il. 2.1-335 · 1:41
 
 Card: **ХАЙЛААН II**, *Хөлөг онгоцны жагсаалт*. Night grade. Rows of sleepers. Over one of them stands a thin figure with Nestor's white hair.
 
 **NARRATOR**
-> That night Zeus sends Agamemnon a dream. It looks like Nestor, and it says: arm your men, today you will take Troy. It's a lie. And Agamemnon wakes up, with the voice still all round him, and believes it.
+> That night Zeus begins to keep his promise, and sends Agamemnon a dream. It looks like Nestor, and it says: arm your men, today you will take Troy. It's a lie. And Agamemnon wakes up, with the voice still all round him, and believes it.
 >
-> Only first he will test his army. He stands up, and tells them it's hopeless, and they may as well go home.
+> But first he will test his army's courage. He stands up, and tells them it's hopeless, and they may as well go home.
 
 The whole crowd bends, one way, like corn when the west wind gets into it, and then pours round the vase toward the ships.
 
 **NARRATOR**
-> And they go, cheering, and the war would have ended that morning, if Athena hadn't found Odysseus.
+> And they go, cheering, and the war would have ended that morning, if Athena hadn't sent Odysseus to stop them.
 
 Against the stream comes one man, running the other way, with the king's staff in his hand.
 
 **AS ODYSSEUS** (kindly, to a captain, with a hand on his arm)
-> My dear sir, do sit down, and get your people to sit. We don't yet know what the king really has in mind.
+> Sir, this isn't like you. Do sit down, and get your people to sit. The king is only testing us, and he won't thank anyone who runs.
 
 The same staff comes down across a common soldier's shoulders. **AS ODYSSEUS**, loud, without a pause:
 > You. Sit down, and listen to your betters.
 
 They sit. One man is left standing: bent, lame, thin-haired.
+
+**NARRATOR**
+> Only one of them won't be quiet: Thersites, who is always quarrelling with kings.
 
 **AS THERSITES** (shrill, and not wrong)
 > What do you want now, Agamemnon? You've got your hut full of bronze, and full of women, and we gave them to you. And now you've shamed Achilles, who is worth far more than you. You took his prize, and you keep it. Let's go home, and leave this king here to chew on his prizes.
