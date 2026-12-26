@@ -1,6 +1,6 @@
 # Episode 1: The quarrel
 
-Books 1 and 2. Target 15:30, of which 1:15 in 3D.
+Books 1 and 2. Target 15:31, of which 1:15 in 3D.
 
 **On screen:** АХИЛЛЭС Achilles · АГАМЭМНОН Agamemnon · АФИНА Athena · ХРИСЭС Chryses · ХРИСЭИС Chryseis · АПОЛЛО Apollo · КАЛХАС Calchas · НЭСТОР Nestor · БРИСЭИС Briseis · ПАТРОКЛ Patroclus · ТЭТИС Thetis · ЗЕВС Zeus · ХЭРА Hera · ХЭФАЙСТОС Hephaestus · ОДИССЭЙ Odysseus · ТЭРСИТ Thersites · ХЭКТОР Hector · ПРИАМ Priam · ПАРИС Paris · ХЭЛЭН Helen · МЭНЭЛАЙ Menelaus · ДИОМЭД Diomedes · ИХ АЯКС Ajax · МИРМИДОН the Myrmidons
 
@@ -30,7 +30,7 @@ Behind Achilles, where there was bare clay, a hand is painted in. White: a woman
 
 ## 2. The wrath
 
-VASE · Il. 1.1-7, with background from 2.134-137, 2.161-162, 3.351-354 · 1:05
+VASE · Il. 1.1-7, with background from 2.134-137, 2.161-162, 3.351-354 · 1:06
 
 Bare clay, turning. Figures arrive one at a time and fall as they arrive, until the lower border is crowded with the dead. Painted birds come down.
 
@@ -54,7 +54,7 @@ The turn goes on, over the plain, to a walled city.
 The kings' ships pass, each with its painted name. The vase slows at the last.
 
 **NARRATOR**
-> And the best of them is Achilles. His mother is a goddess. His father is a man. So he will die, like the rest.
+> And the best of them is Achilles. His mother is a goddess. His father is a man. So he will die, like the rest, only sooner.
 
 ---
 
