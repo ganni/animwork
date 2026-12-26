@@ -307,14 +307,14 @@ It reaches him and settles in front of him. A hollow appears in the sand, as if 
 He goes on talking. We hear only the sea, and watch his hands explain it. (silence)
 
 **AS ACHILLES** (hard again)
-> Zeus is in your debt. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and have the good of their king.
+> Mother, Zeus is in your debt. Go and take hold of his knees. Ask him to help the Trojans. Let the Achaeans die here, beside their ships, and see what good their king does them.
 
 The mist does not move.
 
 **AS THETIS**
 > Oh, my child. Was it for this I brought you up? You should be without tears, and without pain, because you have so little time, so very little.
 >
-> I will go to him. Keep your anger, and keep out of the fighting.
+> I will go to him. Stay by your ships, keep your anger, and keep out of the fighting.
 
 It thins. The hollow in the sand fills with water. He is alone.
 
