@@ -9,7 +9,7 @@
 //   <Blender's python> iliad/ep1/sound.py [6 7]    sound/s6.wav ... simple sound under the narration
 //   node iliad/ep1/build.mjs --join                NAME.mp4 and NAME.srt, with a scene number and a clock for notes
 import { spawn, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
@@ -65,7 +65,7 @@ function assemble(n) {                                                 // a fold
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "shared.js"), read(`${KIT}/shared.js`) + "\n" + read(`${KIT}/books.js`) + "\n" + read(path.join(HERE, "people.js")) + "\n" + read(path.join(HERE, "people_fine.js")) + "\n" + read(path.join(HERE, "cast.js")) + `\nwindow.EP = ${JSON.stringify(Object.fromEntries(BOARDS.map((b) => [b, voice(b)])))};\n`);
   writeFileSync(path.join(dir, "base.css"), read(`${KIT}/base.css`));
-  copyFileSync(path.join(HERE, "boards.js"), path.join(dir, "boards.js"));
+  writeFileSync(path.join(dir, "boards.js"), read(path.join(HERE, "boardkit.js")) + "\n" + read(path.join(HERE, "boards.js")));
   const spec = JSON.parse(read(`${KIT}/books.json`));
   delete spec.about;
   spec.fps = DRAWN;
@@ -84,7 +84,7 @@ if (what === "--stills") {
 } else if (what === "--render") {
   const jobs = (wanted.length ? wanted : BOARDS).flatMap((n) => {
     const dir = assemble(n), len = voice(n).seconds, k = Math.max(1, Math.round(len / 30)), cut = (i) => Math.round(len * DRAWN * i / k) / DRAWN;
-    const since = Math.max(made(path.join(HERE, "boards.js")), made(path.join(HERE, "cast.js")), made(path.join(HERE, "people.js")), made(path.join(HERE, "people_fine.js")), made(path.join(OUT, "voice", `s${n}.json`)));
+    const since = Math.max(made(path.join(HERE, "boards.js")), made(path.join(HERE, "boardkit.js")), made(path.join(HERE, "cast.js")), made(path.join(HERE, "people.js")), made(path.join(HERE, "people_fine.js")), made(path.join(OUT, "voice", `s${n}.json`)));
     return Array.from({ length: k }, (_, i) => {
       const part = path.join(dir, `part${i}.mp4`), done = made(part) > since && Math.abs(seconds(part) - cut(i + 1) + cut(i)) < 0.1;      // (kept from a render that stopped halfway)
       return { n, i, k, go: async () => { if (!done) await render(dir, part, "--from", String(cut(i)), "--to", String(cut(i + 1))); } };
