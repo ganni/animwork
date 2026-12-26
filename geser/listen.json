@@ -1,0 +1,77 @@
+{
+ "title": "Geser: Arlan and Rogmo",
+ "script": "geser/SCRIPT.md",
+ "new": "renders/geser/script_v4_reading.m4a",
+ "old": "renders/geser/script_v3_reading.m4a",
+ "spots": [
+  {
+   "id": "foal",
+   "at": [
+    "c0",
+    "c0b"
+   ],
+   "title": "Arlan and the foal",
+   "before": "Joor is still a snotty boy. Arlan had no scene of her own until now.",
+   "ask": "Is this the right beginning for Arlan?",
+   "epic": "Arlan, the food for her father's pasture, the foal in her lap while she sleeps, and the cord from its tail as a pledge (Joro's Youth, chapter XI).",
+   "ours": "That she alone doesn't laugh, that the foal is a joke between children (in the epic he shames her with it), and that it stays a secret."
+  },
+  {
+   "id": "silence",
+   "at": [
+    "f4",
+    "f4b"
+   ],
+   "title": "Rogmo keeps silent",
+   "before": "Geser is ill. Uncle Tsoton has put a curse on the tent where Arlan lives, far away.",
+   "ask": "Do you understand why Rogmo says nothing?",
+   "epic": "The two ride to the seers and hear of a queen with a camp of her own. Rogmo says \"I have forgotten\", word for word, and Tsoton begs her to keep quiet.",
+   "ours": "What Rogmo thinks: Geser never told me about her."
+  },
+  {
+   "id": "bowl",
+   "at": [
+    "f21"
+   ],
+   "title": "Why Arlan stays",
+   "before": "The demon is dead, and Geser is with Arlan. In the next scene she hands him the bowl that makes him forget.",
+   "ask": "Do you understand Arlan here?",
+   "epic": "They stay in the demon's country, by the golden stupa, and she gives him the food that makes him forget.",
+   "ours": "Why she does it. The epic gives no reason."
+  },
+  {
+   "id": "runs",
+   "at": [
+    "i5"
+   ],
+   "title": "Rogmo runs to the khan",
+   "before": "Nine years later. Rogmo is the White Khan's wife. Geser has come in secret, as a small boy.",
+   "ask": "Is it clear why Rogmo betrays Geser?",
+   "epic": "Rogmo weeps falsely, to test the boy. He is touched, and shows himself. \"Geser has come!\" she says, and runs. He catches her just before her house, throws her down, and makes her forget.",
+   "ours": "Why she runs, and that it is anger. The epic gives no reason. The letters and the nine months of waiting are in it, but not in this scene."
+  },
+  {
+   "id": "nobody",
+   "at": [
+    "i9"
+   ],
+   "title": "Rogmo tells nobody",
+   "before": "Geser has made Rogmo forget. Now she recognises him a second time.",
+   "ask": "Do you feel that this time she protects him?",
+   "epic": "She weeps and recognises him. She tells one person, the khan's niece, and takes it back when the niece wants to report him. Geser says: outside you weep, inside you lie.",
+   "ours": "\"She tells nobody\" is that, made shorter."
+  },
+  {
+   "id": "two",
+   "at": [
+    "i18",
+    "i19"
+   ],
+   "title": "The two face to face",
+   "before": "The war is over, and everybody is home again. Rogmo goes to see Arlan.",
+   "ask": "Can you follow who blames whom, and for what?",
+   "epic": "Rogmo asks for one of the two boys, Arlan blames her for the demon, and Rogmo says \"it is true\" and answers with a reproach of her own.",
+   "ours": "The secret between the two children, and the cord."
+  }
+ ]
+}

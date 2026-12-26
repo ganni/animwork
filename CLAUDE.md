@@ -5,6 +5,7 @@
 - `iliad/`: nine episodes. **Episode 1 is finished and published before anything else.** It has more rules of its own in `iliad/CLAUDE.md`: Homer, the vase, 3D, the steps of an episode.
 - `gilgamesh/`, `jangar/`, `dune/`, `geser/`: first versions made elsewhere, each with a README. Of the two Gilgamesh intros, `intro-painted` is the one to go on with.
 - `scripts/` and the `.blend` files: the 3D scenes, and the farewell of Hector and Andromache (paused).
+- `scripts/listen/`: spot listening, for every film. `node scripts/listen/listen.mjs geser/listen.json`; how to write a film's list stands at the top of `listen.mjs`.
 
 ## Making a film
 
@@ -12,6 +13,7 @@
 - **Read before drawing:** the source itself, and for every place, building, ship or garment also what has been dug up. What comes to mind first is usually modern. Write down what is the story's and what is ours (`[staging]`).
 - **The order:** the words, a rough cut, one finished scene as the sample, the others, a fresh viewer, the final. In full: `iliad/CLAUDE.md`, "An episode".
 - **Show before you build:** one picture, or a few seconds, of what is new or most at risk. For a matter of taste: two or three ideas side by side, with the one you would take. Wait for the yes, also after the sample scene.
+- **After a change, only the changed places are heard again,** with `scripts/listen/`: at most six, about three minutes, old beside new, one question each. Keep the previous cut until then. The whole film is heard once, at the end.
 
 ## The four questions, before anything is shown
 

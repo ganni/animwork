@@ -21,6 +21,9 @@ jangar/docs/Jangar storyboard.pdf
 # Source texts kept for reference, never committed (same convention as in bookish)
 */_sources/
 
+# Spot listening: the user's answers, on this Mac only
+*.answers.json
+
 # Claude Code: local settings, and the Blender skill pack (installed, not written here)
 .claude/settings.local.json
 .claude/skills/

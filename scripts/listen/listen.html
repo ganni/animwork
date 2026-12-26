@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What changed</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#1b1512,#f6efe9);--mute:light-dark(#6d625b,#ab9f96);--line:light-dark(#e2dad4,#3a312c);--side:light-dark(#b3301a,#5e1a0e);--red:light-dark(#c8371d,#ff7a5c);--mark:light-dark(#ffe1d7,#5c2316);--good:light-dark(#0b7a6f,#38b8a8);--on:light-dark(#fff,#15110f)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(220px,280px) minmax(0,1fr)}
+button{font:600 15px/1.2 "Avenir Next",system-ui,sans-serif;color:inherit;background:none;border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+input{font:inherit;color:inherit;background:none;border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px}
+kbd{font:600 12px/1 "Avenir Next",system-ui,sans-serif;border:1px solid;border-radius:4px;padding:2px 5px;opacity:.6;margin-left:7px;white-space:nowrap}
+aside{grid-row:1/3;background:var(--side);color:#fff;padding:26px 14px 18px;overflow:auto;display:flex;flex-direction:column}aside h1{font-size:24px;line-height:1.12;margin:0 0 4px 10px}aside p{margin:0 0 16px 10px;color:#ffe0d6;font-size:15px}
+aside nav button,#all,#mn{display:grid;grid-template-columns:20px 1fr auto;gap:8px;width:100%;text-align:left;border-color:transparent;padding:10px;font-weight:500;align-items:baseline}aside button:hover{background:#ffffff1f}aside button[aria-current=true]{background:#fff;color:#7d1f0f;font-weight:700}aside button span:last-child{opacity:.75;font-weight:400;font-variant-numeric:tabular-nums}
+#mn{color:#ffe0d6}#mn span{font-family:system-ui,sans-serif}#all{margin-top:10px;border-top:1px solid #ffffff40;border-radius:0 0 10px 10px}#done{background:#fff;color:#7d1f0f;border-color:#fff;margin-top:auto;font-weight:700;flex:none}#done:hover{background:#ffe0d6}#done.ready{box-shadow:0 0 0 4px #ffb300}aside .hint{margin:12px 0 12px 10px;font-size:13px}
+main{overflow:auto;padding:clamp(20px,4.5vh,56px) clamp(18px,5vw,80px) 32px}main>*{max-width:860px}
+h2{font-size:clamp(27px,3.1vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}.before{color:var(--mute);margin:0 0 18px;font-size:17px}.ask{font-size:19px;font-weight:600;margin:22px 0 10px}
+video{display:none;width:100%;max-height:52vh;background:#000;border-radius:8px;margin-bottom:16px}video.see{display:block}
+.words{font:400 clamp(19px,1.8vw,23px)/1.5 Charter,"Iowan Old Style",Georgia,serif}.words p{margin:0}.pair{margin:0 0 .7em}.words .around{color:var(--mute);font-size:.86em}.mn{color:var(--mute);cursor:pointer;margin-top:.15em!important}.mn.now{color:var(--ink)}body.nomn .mn{display:none}.l{cursor:pointer;border-radius:4px;text-decoration:underline 3px transparent;text-underline-offset:5px}.l:hover{text-decoration-color:var(--line)}.l.now{text-decoration-color:var(--red)}mark{background:var(--mark);color:inherit;border-radius:3px;box-shadow:0 0 0 2px var(--mark)}
+.verdict{position:sticky;bottom:-32px;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 16px;margin-top:14px}main:has(.verdict){scroll-padding-bottom:130px}.verdict .ask{margin-top:0}.say{display:flex;flex-wrap:wrap;gap:10px}.say input{flex:1 1 260px}.say .on[data-v=good]{background:var(--good);border-color:var(--good);color:var(--on)}.say .on[data-v="not yet"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:10px 0 0;font-size:15px;color:var(--mute)}dt{font-weight:600;color:var(--ink)}dd{margin:0}.marks:not(:empty){margin:6px 0 4px;border-top:1px solid var(--line)}.marks div{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}.marks span{font:italic 16px/1.35 Charter,Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.marks button{min-height:36px;padding:5px 10px;font-variant-numeric:tabular-nums}.marks input{min-height:36px;padding:5px 10px}
+.find{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}.find input{flex:1 1 260px}.find .on{background:var(--ink);border-color:var(--ink);color:var(--bg)}h3{font-size:17px;margin:26px 0 4px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:0 12px;border-top:1px solid var(--line);padding:11px 8px;cursor:pointer;align-items:baseline}.row:hover{background:light-dark(#faf6f3,#1e1815)}.row>small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}.row .words{font-size:17px;line-height:1.45}.row .pair{margin:0 0 .35em}.row.on{background:light-dark(#fbf1ec,#241a16)}.row .marks{grid-column:2/4}
+footer{background:light-dark(#1b1512,#0b0807);color:#f6efe9;padding:10px clamp(14px,2.4vw,32px) 12px;--line:#4d423b}canvas{display:block;width:100%;height:64px;cursor:pointer;touch-action:none}
+.top{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}.ctl{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}.ctl button{font-size:14px;padding:8px 11px;white-space:nowrap}.ctl kbd{margin-left:6px}.ctl .gap{flex:1}.ctl button:hover:not(:disabled){border-color:#ab9f96}.ctl .on{background:#ff7a5c;border-color:#ff7a5c;color:#15110f}.seg{display:flex}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}
+#go{min-width:122px;background:#f6efe9;border-color:#f6efe9;color:#1b1512;display:inline-flex;align-items:center;justify-content:center;gap:8px}#go kbd{margin-left:0}#time{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;line-height:1.35;white-space:nowrap}#time small{display:block;color:#ab9f96;font-size:14px;font-weight:400}
+#lost{display:none;position:fixed;inset:16px 16px auto;background:#ffb300;color:#1b1512;padding:14px 18px;border-radius:10px;font-weight:600;z-index:3}
+@media(min-width:1100px){body:not(.nomn) main:has(.mn)>*{max-width:1040px}body:not(.nomn) .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}.mn{margin-top:0!important}body:not(.nomn) .words:has(.mn){font-size:clamp(18px,1.55vw,21px)}body:not(.nomn) .row .words:has(.mn){font-size:16px}}@media(max-width:1200px){.ctl .gap{display:none}}@media(max-width:820px){.top{grid-template-columns:92px minmax(0,1fr)}aside kbd{display:none}#all span:last-child,#mn span:last-child{margin-left:7px}.verdict{position:static}main:has(.verdict){scroll-padding-bottom:16px}body{display:flex;flex-direction:column;height:100dvh}aside{padding:12px 10px;flex:none;display:block}aside h1{font-size:20px}aside p{margin-bottom:8px}aside nav{display:flex;overflow-x:auto;gap:4px}aside nav button{flex:none;width:auto}#all,#mn,#done{display:inline-block;width:auto;margin:6px 0 0;border-top:0}aside .hint,footer kbd{display:none}main{flex:1}.marks div{grid-template-columns:auto minmax(0,1fr) auto}.marks span{grid-column:2/4}.marks input{grid-column:1/3}canvas{height:44px}#go{min-width:0}.row{grid-template-columns:44px minmax(0,1fr)}.row>small:last-of-type{display:none}.row .marks{grid-column:1/3}}
+</style></head><body>
+<aside><h1 id="title"></h1><p id="sum"></p><nav id="list"></nav><button id="all"><span></span><span>All scenes<kbd>F</kbd></span><span id="many"></span></button><button id="mn" lang="mn"><span></span><span>Монгол<kbd>T</kbd></span><span id="mnis"></span></button><p class="hint">↑ ↓ or 1 to 9: another place</p><button id="done">Finished</button></aside>
+<main id="main"><video id="new" playsinline preload="metadata"></video><video id="old" playsinline preload="metadata"></video><section id="view"></section></main>
+<footer><div class="top"><span id="time"></span><canvas id="wave" role="slider" aria-label="Place in the recording"></canvas></div><div class="ctl">
+<span class="seg"><button data-c="new" title="From the beginning, the new version">New<kbd>N</kbd></button><button data-c="old" title="From the beginning, the old version">Old<kbd>O</kbd></button></span>
+<button data-c="back" title="3 seconds back, with Shift 10">−3 s<kbd>←</kbd></button><button id="go" data-c="go"></button><button data-c="on" title="3 seconds on, with Shift 10">+3 s<kbd>→</kbd></button><span class="gap"></span>
+<button data-c="mark" title="Mark this moment, and go on listening">Mark<kbd>M</kbd></button><button data-c="rate" title="Faster, with Shift slower"><span id="rate"></span><kbd>S</kbd></button><button data-c="loop" title="Again and again">Repeat<kbd>R</kbd></button><button data-c="around" title="With what comes before and after">Around<kbd>A</kbd></button><button data-c="chain" title="One place after another, without a stop">Play all<kbd>P</kbd></button></div></footer>
+<div id="lost" role="alert">Not saved: the tool isn't running any more. Ask Claude to start it again. What you saved before is safe.</div>
+<script type="module">
+const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const R = await (await fetch("/round")).json(), M = { new: $("new"), old: $("old") }, RATES = [0.75, 1, 1.25, 1.5, 1.75, 2], STEP = 0.02;
+for (const k in R.media) M[k].src = R.media[k].src;
+const set = { rate: 1, loop: false, around: false, mn: true }; try { Object.assign(set, JSON.parse(localStorage.listen ?? "{}")); } catch {}
+const keep = () => { try { localStorage.listen = JSON.stringify(set); } catch {} };
+let view = "spot", at = Math.max(0, R.spots.findIndex((s) => !s.answer?.verdict)), cur = null, which = "new", parts = [], total = 0, P = 0, playing = false, ended = false, chain = false, turn = 0, spans = [], only = R.scenes.some((s) => s.changed), q = "";
+$("title").textContent = document.title = R.title; $("many").textContent = R.scenes.length; if (!R.scenes.length) $("all").style.display = "none"; const HAS = R.pieces.new.some((p) => p.mn), language = () => { document.body.classList.toggle("nomn", !set.mn || !HAS); $("mnis").textContent = set.mn ? "on" : "off"; $("mn").setAttribute("aria-pressed", set.mn); $("mn").style.display = HAS ? "" : "none"; }; language();
+
+// ---- What a place is made of ----
+const details = new Map(), detail = (k, n) => { const key = `${k}/${n}`; if (!details.has(key)) details.set(key, fetch(`/piece/${key}`).then((r) => (r.ok ? r.json() : null)).then((d) => { details.set(key, d); return d; }).catch(() => { details.delete(key); return null; })); return details.get(key); };
+const text = (s, k) => (s?.[k]?.list ?? []).map((n) => R.pieces[k][n].text).join(" / "), length = (s, k) => (s?.[k]?.list ?? []).reduce((n, i) => n + R.pieces[k][i].to - R.pieces[k][i].from, 0), tokens = (t) => t.split(/\s+/).filter((w) => w && w !== "/");
+function compose(s, k) {
+  const list = s[k].list.map((n) => ({ n, role: "main" })); if (set.around) { if (s[k].before >= 0) list.unshift({ n: s[k].before, role: "around" }); if (s[k].after >= 0) list.push({ n: s[k].after, role: "around" }); }
+  let off = 0; return list.map((p) => { const { from, to } = R.pieces[k][p.n], x = { ...p, from, to, off }; off += to - from; return x; });
+}
+/** The words of one version that the other doesn't have. Where nearly all of it is new, none: marks would only be in the way. */
+function fresh(s, k) {
+  const o = k === "new" ? "old" : "new", out = new Set(); if (!s[o]) return out; const A = tokens(text(s, k)), B = tokens(text(s, o)), n = A.length, m = B.length, T = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  for (let i = 0, j = 0; i < n;) if (j < m && A[i] === B[j]) { i++; j++; } else if (j >= m || T[i + 1][j] >= T[i][j + 1]) out.add(i++); else j++;
+  return out.size > n * 0.45 ? new Set() : out;
+}
+function wordsOf(s, k, list) {
+  const f = fresh(s, k); let w = 0, out = "";
+  for (const p of list) {
+    const d = details.get(`${k}/${p.n}`), lines = d?.lines ?? R.pieces[k][p.n].text.split(" / ").map((t, half) => ({ text: t, half, from: p.from, to: p.to })); let half = -1; const mn = R.pieces[k][p.n].mn?.split(" / "), end = () => (half < 0 ? "" : `</p>${mn?.[half] ? `<p class="mn" lang="mn">${esc(mn[half])}</p>` : ""}</div>`);
+    for (const l of lines) {
+      if (l.half !== half) { out += `${end()}<div class="pair${mn ? " two" : ""}${p.role === "around" ? " around" : ""}"><p>`; half = l.half; }
+      let open = false, inner = ""; for (const t of tokens(l.text)) { const on = p.role === "main" && f.has(w); if (p.role === "main") w++; inner += (inner ? (on && open ? " " : `${open ? "</mark>" : ""} `) : "") + (on && !open ? "<mark>" : "") + esc(t); open = on; }
+      out += `<span class="l" data-p="${(p.off + l.from - p.from).toFixed(2)}" data-t="${l.from.toFixed(2)}">${inner}${open ? "</mark>" : ""}</span> `;
+    } out += end();
+  } return out;
+}
+
+// ---- Playing ----
+const partAt = (p) => { let i = 0; while (i < parts.length - 1 && p >= parts[i + 1].off) i++; return i; }; let part = 0, began = 0, lit = null;
+/** Puts a place into the player, and into the page where it belongs. */
+async function load(s, k = "new", play = false, from = null) {
+  if (!s[k]) k = "new"; pause(); const mine = ++turn; cur = s; which = k; parts = compose(s, k); total = parts.at(-1).off + parts.at(-1).to - parts.at(-1).from; ended = false;
+  M.new.classList.toggle("see", !!R.media.new.film && k === "new"); M.old.classList.toggle("see", !!R.media.old?.film && k === "old");
+  P = 0; part = 0; if (from !== null) { const p = parts.find((x) => from >= x.from - 0.05 && from <= x.to + 0.05); if (p) P = p.off + from - p.from; } seek(P); if (play) go();
+  box().innerHTML = wordsOf(s, k, parts); lines(); paint(); if (!parts.every((p) => details.get(`${k}/${p.n}`)?.lines)) { await Promise.all(parts.map((p) => detail(k, p.n))); if (mine !== turn) return; box().innerHTML = wordsOf(s, k, parts); lines(); } paint();
+}
+const box = () => (view === "all" ? document.querySelector(`.row[data-id="${CSS.escape(cur.id)}"] .words`) : $("words")) ?? document.createElement("div"), lines = () => { spans = [...box().querySelectorAll(".l")].map((el) => ({ el, p: Number(el.dataset.p) })); };
+function seek(p) { P = Math.min(total, Math.max(0, p)); ended = P >= total - 0.01; began = P; part = partAt(P); const x = parts[part], m = M[which]; m.currentTime = Math.min(x.to - 0.02, x.from + P - x.off); draw(); }
+function go() { if (!cur) return; if (ended) seek(0); began = P; const m = M[which], mine = turn; m.playbackRate = set.rate; playing = true; m.play().catch((e) => { if (mine === turn && e.name !== "AbortError") { playing = false; paint(); } }); paint(); }
+function pause() { playing = false; M.new.pause(); M.old.pause(); paint(); }
+function step() {
+  if (!playing) return; const m = M[which], x = parts[part]; if (m.seeking) return; const t = m.currentTime, next = parts[part + 1];
+  if (t >= x.to - 0.015 || m.ended) {
+    if (next) { part++; if (next.from - t > 0.3 || t - next.from > 0.3) m.currentTime = next.from; P = next.off; }
+    else if (set.loop) { seek(0); if (m.paused) go(); } else { m.pause(); playing = false; ended = true; P = total; paint(); if (chain) { const mine = turn; setTimeout(() => { if (mine === turn && chain && !playing) { const n = after(); if (n >= 0) show(n, true); else { chain = false; paint(); } } }, 900); } }
+  } else P = Math.max(P > x.off + 0.5 && t < x.from ? P : 0, x.off + Math.max(0, t - x.from));
+}
+const after = () => (view === "spot" && at + 1 < R.spots.length ? at + 1 : -1);
+(function frame() { step(); if (cur) draw(); requestAnimationFrame(frame); })(); for (const m of Object.values(M)) m.addEventListener("timeupdate", step);   // (a page in the background gets no frames)
+
+// ---- The player's face ----
+const probe = document.body.appendChild(document.createElement("i")); probe.hidden = true; let shown = "";
+function draw() {
+  const c = $("wave"), W = c.clientWidth, H = c.clientHeight, r = devicePixelRatio || 1; if (!W) return; const key = [W, H, r, turn, P.toFixed(2), marks().length, details.size, parts.map((p) => !!details.get(`${which}/${p.n}`)?.loud)].join(); 
+  let now = null; for (const s of spans) if (s.p <= P + 0.02) now = s; for (const s of spans) s.el.classList.toggle("now", s === now && (playing || (P > 0 && !ended))); const mine = now && (playing || (P > 0 && !ended)) ? now.el.closest(".pair") : null; for (const m of box().querySelectorAll(".mn")) m.classList.toggle("now", m.parentNode === mine); if (mine !== lit) { lit = mine; if (mine && playing) mine.scrollIntoView({ block: "nearest", behavior: "smooth" }); }   // (the page follows the voice)
+ 
+  if (key === shown) return; shown = key; if (c.width !== Math.round(W * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); } const g = c.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); const mid = H / 2 + 3;
+  for (let x = 0; x < W; x += 4) { const p = (x / W) * total, i = partAt(p), d = details.get(`${which}/${parts[i]?.n}`)?.loud, a = d ? Math.floor((p - parts[i].off) / STEP) : 0; let v = 0; if (d) for (let j = a; j < a + (4 / W) * total / STEP; j++) v = Math.max(v, d[j] ?? 0); const h = Math.max(2, v * (H - 14)), dim = parts[i]?.role === "around"; g.fillStyle = p <= P ? (dim ? "#a8503c" : "#ff7a5c") : dim ? "#463c36" : "#8d8078"; g.fillRect(x, mid - h / 2, 2.5, h); }
+  for (const m of marks()) { const p = parts.find((y) => m.t >= y.from && m.t <= y.to); if (!p || m.which !== which) continue; const x = ((p.off + m.t - p.from) / total) * W; g.fillStyle = "#ffb300"; g.fillRect(x - 1, 0, 2, H); g.beginPath(); g.moveTo(x - 1, 0); g.lineTo(x + 9, 5); g.lineTo(x - 1, 10); g.fill(); }
+  g.fillStyle = "#fff"; g.fillRect(Math.min(W - 2, (P / total) * W), 0, 2, H); const f = parts[part]; $("time").innerHTML = `${clock(P)} / ${clock(total)} <small>at ${clock(f.from + P - f.off)}</small>`; c.setAttribute("aria-valuetext", `${clock(P)} of ${clock(total)}`);
+}
+function paint() {
+  const on = (c, v) => document.querySelector(`[data-c=${c}]`).classList.toggle("on", !!v); on("new", cur && which === "new"); on("old", cur && which === "old"); on("loop", set.loop); on("around", set.around); on("chain", chain); on("rate", set.rate !== 1); $("rate").textContent = `Speed ${set.rate}×`; document.querySelector("[data-c=old]").disabled = !cur?.old;
+  $("go").innerHTML = `<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path fill="currentColor" d="${playing ? "M0 0h4.5v14H0zM8.5 0H13v14H8.5z" : "M0 0l13 7-13 7z"}"/></svg>${playing ? "Pause" : "Play"}<kbd>Space</kbd>`; shown = "";
+}
+new ResizeObserver(() => { shown = ""; }).observe($("wave"));
+
+// ---- Answers and marks ----
+const marks = () => cur?.answer?.marks ?? [];
+async function save(s) { const a = s.answer ?? {}; try { const r = await fetch("/answer", { method: "POST", headers: { "content-type": "application/json", "x-listen": "1" }, body: JSON.stringify({ id: s.id, verdict: a.verdict, note: a.note, marks: a.marks ?? [] }) }); if (!r.ok) throw 0; $("lost").style.display = "none"; } catch { $("lost").style.display = "block"; } }
+function mark() {
+  if (!cur) return; const f = parts[part], t = f.from + P - f.off, a = (cur.answer ??= {}), said = [...spans].reverse().find((s) => s.p <= Math.max(began, P - 0.5) + 0.02) ?? spans[0]; (a.marks ??= []).push({ which, t: Math.round(t * 100) / 100, line: said?.el.textContent.trim() ?? "", note: "" }); a.marks.sort((x, y) => x.t - y.t); marksOf(); save(cur); side(); shown = "";
+}
+function marksOf() { const el = view === "all" ? document.querySelector(`.row[data-id="${CSS.escape(cur?.id ?? "")}"] .marks`) : $("marks"); if (el) el.innerHTML = marks().map((m, i) => `<div><button data-m="${i}" title="Hear it from a little before">${clock(m.t)}${R.media.old ? ` ${m.which}` : ""}</button><span title="${esc(m.line)}">${esc(m.line)}</span><input id="m${i}" data-n="${i}" value="${esc(m.note)}" placeholder="What is it?" aria-label="What is it?"><button data-del="${i}" aria-label="Take this mark away">×</button></div>`).join(""); }
+async function answer(v) {
+  if (view !== "spot") return; const s = R.spots[at], a = (s.answer ??= {}); a.note = $("note").value.trim(); if (v) a.verdict = a.verdict === v ? undefined : v; document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === a.verdict)); side(); save(s);
+  if (v === "good" && a.verdict) { let n = R.spots.findIndex((x, i) => i > at && !x.answer?.verdict); if (n < 0) n = R.spots.findIndex((x) => !x.answer?.verdict); if (n >= 0) show(n, true); else pause(); } else if (v && a.verdict) { pause(); $("note").focus(); }
+}
+
+// ---- The page ----
+function side() {
+  const open = R.spots.filter((s) => !s.answer?.verdict); $("sum").textContent = open.length ? `${open.length} ${open.length === 1 ? "place" : "places"}, ${clock(open.reduce((n, s) => n + length(s, "new"), 0))} to hear` : "Every place has an answer"; $("done").classList.toggle("ready", !open.length); $("done").textContent = "Finished"; sure = false;
+  $("list").innerHTML = R.spots.map((s, i) => `<button data-i="${i}" aria-current="${view === "spot" && i === at}"><span>${s.answer?.verdict === "good" ? "✓" : s.answer?.verdict ? "✎" : i + 1}</span><span>${esc(s.title)}</span><span>${clock(length(s, "new"))}</span></button>`).join(""); $("all").setAttribute("aria-current", view === "all");
+}
+function show(i, play) {
+  view = "spot"; at = i; const s = R.spots[i], v = s.answer?.verdict; side(); $("main").scrollTop = 0;
+  $("view").innerHTML = `<h2>${esc(s.title)}</h2><p class="before">${esc(s.before)}</p><div class="words" id="words"></div><div class="marks" id="marks"></div><div class="verdict"><p class="ask">${esc(s.ask)}</p><div class="say"><button data-v="good" class="${v === "good" ? "on" : ""}">Good<kbd>G</kbd></button><button data-v="not yet" class="${v === "not yet" ? "on" : ""}">Not yet<kbd>X</kbd></button><input id="note" aria-label="What is wrong?" placeholder="What is wrong? A word is enough" value="${esc(s.answer?.note)}"></div></div>${s.epic || s.ours ? `<dl>${s.epic ? `<dt>In the source</dt><dd>${esc(s.epic)}</dd>` : ""}${s.ours ? `<dt>Ours</dt><dd>${esc(s.ours)}</dd>` : ""}</dl>` : ""}`;
+  load(s, "new", play); marksOf(); const n = R.spots[i + 1]; if (n) for (const k of ["new", "old"]) n[k]?.list.forEach((x) => detail(k, x)); s.old?.list.forEach((x) => detail("old", x));
+}
+function all() {
+  view = "all"; chain = false; pause(); side(); $("main").scrollTop = 0;
+  $("view").innerHTML = `<h2>All scenes</h2><p class="before">Nothing is asked here. Click a scene to hear it.</p><div class="find"><input id="q" type="search" placeholder="Find a word: ladle, шанага, Aju" aria-label="Find a word" value="${esc(q)}">${R.scenes.some((s) => s.changed) ? `<button id="only">Only changed (${R.scenes.filter((s) => s.changed).length})</button>` : ""}</div><div id="rows"></div>`; rows();
+}
+function rows() {
+  const want = q.toLowerCase().trim(), hit = R.scenes.filter((s) => (want ? `${text(s, "new")} ${s.new.list.map((n) => R.pieces.new[n].mn ?? "").join(" ")}`.toLowerCase().includes(want) : !only || s.changed)); let ch = null; $("only")?.classList.toggle("on", only && !want);
+  $("rows").innerHTML = hit.map((s) => `${s.chapter !== ch ? `<h3>${esc((ch = s.chapter) || "Prologue")}</h3>` : ""}<div class="row" data-id="${esc(s.id)}"><small>${esc(s.title)}</small><div class="words">${wordsOf(s, "new", compose({ new: { ...s.new, before: -1, after: -1 } }, "new"))}</div><small>${clock(length(s, "new"))}</small><div class="marks"></div></div>`).join("") || `<p class="before">No scene has “${esc(q)}”.</p>`; if (cur && hit.includes(cur)) pick(cur, false, true);
+}
+function pick(s, play, stay) { document.querySelectorAll(".row.on").forEach((r) => { r.classList.remove("on"); r.querySelector(".marks").innerHTML = ""; }); const r = document.querySelector(`.row[data-id="${CSS.escape(s.id)}"]`); r?.classList.add("on"); if (stay && cur === s) { box().innerHTML = wordsOf(s, which, parts); lines(); } else load(s, "new", play); marksOf(); r?.scrollIntoView({ block: "nearest" }); }
+let sure = false; async function finish() {
+  const open = R.spots.filter((s) => !s.answer?.verdict).length; if (open && !sure) { sure = true; $("done").textContent = `Finish with ${open} open?`; return; } pause(); if (document.activeElement?.tagName === "INPUT") document.activeElement.blur(); await new Promise((r) => setTimeout(r, 150));
+  try { await fetch("/done", { method: "POST", headers: { "x-listen": "1" }, body: "{}" }); } catch {} cur = null; document.body.innerHTML = '<main style="grid-column:1/-1"><h2>Saved</h2><p class="before">Claude has your answers. You can close this page.</p></main>';
+}
+const DO = {
+  go: () => (playing ? pause() : go()), back: (e) => seek(P - (e?.shiftKey ? 10 : 3)), on: (e) => seek(P + (e?.shiftKey ? 10 : 3)), new: () => cur && load(cur, "new", true), old: () => cur?.old && load(cur, "old", true), mark,
+  rate: (e) => { const i = RATES.indexOf(set.rate), n = RATES.length; set.rate = RATES[(i + (e?.shiftKey ? n - 1 : 1)) % n]; M.new.playbackRate = M.old.playbackRate = set.rate; keep(); paint(); }, loop: () => { set.loop = !set.loop; keep(); paint(); },
+  around: () => { if (!cur) return; const f = parts[part], t = f.from + P - f.off, was = playing, inside = parts[part].role === "main" && P > 0 && !ended; set.around = !set.around; keep(); load(cur, which, was, inside ? t : null); }, mn: () => { set.mn = !set.mn; keep(); language(); }, chain: () => { chain = !chain; if (chain) { if (view === "all") show(at, true); else if (!playing) go(); } paint(); },
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"), l = e.target.closest(".l"), r = e.target.closest(".row"); if (b && e.detail) b.blur();                 // (or the space bar would press the button again)
+  if (b?.dataset.c) DO[b.dataset.c](e); else if (b?.dataset.i) { chain = false; show(Number(b.dataset.i), true); } else if (b?.id === "all") all(); else if (b?.id === "mn") DO.mn(); else if (b?.id === "done") finish(); else if (b?.id === "only") { only = !only; q = $("q").value = ""; rows(); } else if (b?.dataset.v) answer(b.dataset.v);
+  else if (b?.dataset.m) { const m = marks()[b.dataset.m]; load(cur, m.which, true, Math.max(R.pieces[m.which][cur[m.which].list[0]].from, m.t - 2.5)); } else if (b?.dataset.del) { cur.answer.marks.splice(b.dataset.del, 1); marksOf(); save(cur); shown = ""; }
+  else if (!b && !e.target.closest("input") && String(getSelection()) === "") { if (r && !r.classList.contains("on")) { const s = R.scenes.find((x) => x.id === r.dataset.id); pick(s, true); } else { const to = l ?? e.target.closest(".mn")?.closest(".pair").querySelector(".l"); if (to) { seek(Number(to.dataset.p)); if (!playing) go(); } } }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "q") { q = e.target.value; rows(); } });
+document.addEventListener("change", (e) => { if (e.target.id === "note") answer(); else if (e.target.dataset.n) { marks()[e.target.dataset.n].note = e.target.value.trim(); save(cur); } });
+{ const c = $("wave"), to = (e) => { if (!cur) return; const r = c.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * total); }; c.onpointerdown = (e) => { c.setPointerCapture(e.pointerId); to(e); if (!playing) go(); }; c.onpointermove = (e) => { if (e.buttons) to(e); }; }
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return; const field = e.target.tagName === "INPUT"; if (field) { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
+  if (e.key === " " || e.code === "Space") { if (e.target.tagName === "BUTTON") e.target.blur(); e.preventDefault(); if (!e.repeat) DO.go(); return; } if (e.key === "Enter" && e.target.tagName === "BUTTON") return;
+  const k = e.code.startsWith("Key") ? e.code[3].toLowerCase() : e.key, move = (d) => { if (view === "spot") { if (R.spots[at + d]) { chain = false; show(at + d, true); } } else { const v = [...document.querySelectorAll(".row")], i = v.findIndex((r) => r.classList.contains("on")), r = v[i + d]; if (r) pick(R.scenes.find((x) => x.id === r.dataset.id), true); } };
+  const run = { ArrowLeft: DO.back, ArrowRight: DO.on, ArrowUp: () => move(-1), ArrowDown: () => move(1), Home: () => seek(0), 0: () => seek(0), n: DO.new, o: DO.old, m: mark, s: DO.rate, r: DO.loop, a: DO.around, p: DO.chain, t: DO.mn, g: () => answer("good"), x: () => answer("not yet"), f: () => { all(); $("q").focus(); } }[k];   // (letters by their place on the keyboard: they work in Mongolian and German too)
+  if (run) { e.preventDefault(); if (!e.repeat || k.startsWith("Arrow")) run(e); } else if (/^[1-9]$/.test(k) && R.spots[k - 1]) { chain = false; show(k - 1, true); }
+});
+show(at, false);
+</script></body></html>
