@@ -1,4 +1,4 @@
-from beasts import *; from words import S,CH
+from beasts import *; from words import S,CH; from bichig import hand_word,Written,at,bir
 G0=880      # where people stand
 def cam(g,x=960,y=540,z=1.): g.push(960,540,0,z); 
 def look(g,x,y,z): g.push(960-x*z,540-y*z,0,z)
@@ -59,16 +59,42 @@ def caption(g,s,a1,a2):
         q.c.drawPath(P,q._p('#000000',.8,9,None,4)); q.m.drawPath(P,q._p('#000000',.9,6)); q.f(P,'#fdf1d2',1); q.pop(); _CP[txt]=[skia.Image.fromarray(b.copy(),skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType) for b in(q.A,q.B)]
     p=skia.Paint(Alphaf=a); [cv.drawImage(im,0,H-420,skia.SamplingOptions(),p) for cv,im in zip((g.c,g.m),_CP[txt])]
 # ================================================================= Оршил
-def o1(g,t):
-    g.lx=500+90*t; g.ly=420; look(g,960,540,1.04+.01*t); g.f(rect(-200,-200,W+200,H+200),'#0a0910'); P=rect(90,120,W-90,H-240); g.grad(P,'#14131c','#08070c',0,100,0,900); g.leaf(P,1,5); g.leaf(rect(108,138,W-108,H-258),.8,1.8); g.pat(rect(108,138,W-108,178),'lat',1.2,.7); g.pat(rect(108,H-298,W-108,H-258),'lat',1.2,.7)
-    words=['ᠠᠷᠪᠠᠨ','ᠵᠦᠭ\u202fᠦᠨ','ᠡᠵᠡᠨ','ᠭᠡᠰᠡᠷ','ᠬᠠᠭᠠᠨ\u202fᠤ','ᠲᠤᠭᠤᠵᠢ']
-    w=(t-.35)/1.12; tip=None      # one brush: it writes a word, then moves on to the next
-    for i,q in enumerate(words):
-        P,l=mongol(q,150); b=P.getBounds(); x=360+i*236; f=ss(0,1,(w-i)/.78) if i<w<i+.78 else float(w>=i+.78); m=ss(0,1,min(1,max(0,(w-i+.22)/.22))); at=lambda q_:(x+6+7*sin(q_*l/11)*min(1,8*q_,8*(1-q_)),480-l/2+lerp(b.top(),b.bottom(),q_))
-        if m>0: tip=at(f) if m>=1 or not tip else (lerp(tip[0],at(0)[0],m),lerp(tip[1],at(0)[1],m)-60*sin(pi*m))
-        if f>0: g.push(x-(b.left()+b.right())/2,480-l/2); g.clip(rect(-300,-100,300,lerp(b.top()-6,b.bottom()+8,f))); g.leaf(P,1,0,GOLD,glow=.25); g.pop(); g.pop()
-    away=ss(5.85,7.0,w); inn=1-ss(-.25,.05,w); tip=tip or (366,480-mongol(words[0],150)[1]/2)
-    if away<1: X,Y=tip[0]+500*away+260*inn,tip[1]-900*away-620*inn; g.halo(X,Y,70,'#ffe0a0',.5,.4); g.push(X,Y,.35); g.f(cr([(0,0),(-12,-34),(-9,-60),(9,-60),(12,-34)]),INK); g.leaf(cr([(0,0),(-7,-22),(7,-22)])); g.body(limb([(0,-58),(0,-420)],[11,9],2),CINN,GOLD,2.4); g.pop()
+def leaf_l(g,t):              # left picture on the first page of the 1716 book: Хурмаст on an elephant, with two attendants
+    g.push(-6,0); g.halo(306,440,330,'#ffcf6a',.55); [g.leaf(brush([(306+a*150,404+b*150),(306+a*430,404+b*430)],3.2),.5) for a,b in[(cos(q),sin(q)) for q in np.arange(24)*pi/12]]; cloud(g,204,262,.62,DLAP); cloud(g,418,300,.5,DLAP,flip=-1); g.push(292,738,0,.76)
+    man(g,-128,4,.86,1,MALA,'flower',GOLD,hd=dict(fc='folk2',sk=FAIR,hat='dagina',must=0,fem=1),R=(26,-150),Lh=(-14,-150),shawl=CORAL,t=t); man(g,150,4,.86,-1,AZUR,'cloud',GOLD,hd=dict(fc='folk0',sk='#d9a884',hat='dagina',must=0,fem=1),R=(26,-150),Lh=(-14,-150),shawl=JADE,t=t)
+    elephant(g,0,0,1.32,1,IVORY,t); man(g,-8,-226,.98,1,LAPIS,'cloud',GOLD,pose='sit',hd=KHOR(),R=(52,-120),Lh=(-52,-118),shawl=CORAL,t=t); g.pop(); cloudband(g,772,4,.62,'#24449a',seed=2,t=t); g.pop()
+def leaf_r(g,t):              # right picture: Гэсэр on his horse, with two warriors
+    x=W-300; g.halo(x,440,330,'#ff9a4a',.5); sun(g,x,384,92,t,CINN,24); cloud(g,x-120,290,.5,'#4a1c30'); cloud(g,x+112,262,.58,'#4a1c30',flip=-1); g.push(x-2,738,0,.76)
+    man(g,-158,2,.9,1,MALA,'dot',CORAL,hd=TSAS(hat='helm'),arm_=True,R=(40,-150),t=t); man(g,172,2,.9,-1,VIOL,'dot',GOLD,hd=dict(fc='nanchun',sk='#d99a66',hat='helm',must=.6),arm_=True,R=(40,-150),t=t)
+    horse(g,0,0,1.12,1,'bay',0,'stand',t=t,wind=.4,rider=rider(CINN,hd=GES(),cape=LAPIS,held=sword(-1.0,110),R=(56,-132),t=t)); g.pop(); cloudband(g,772,4,.62,'#5a2438',seed=5,t=t)
+O1=dict(z=127,x=(508,758,866,1050,1174,1352),y=196,start=.7,write=5.1,light=(6.1,7.7),into=(9.9,12.7))      # letter height, columns, and the times: writing, the light that prints the page, the way into the right picture
+def o1_words():
+    if 'o1' not in _C: P=[hand_word(i,O1['z']) for i in range(6)]; L=[(p,x,O1['y']-p.getBounds().top()) for p,x in zip(P,O1['x'])]; w=[Written(i,*q,O1['z']) for i,q in enumerate(L)]; n=np.array([q.len+60 for q in w]); _C['o1']=(L,w,np.r_[0,np.cumsum(n)]/n.sum()*O1['write']+O1['start'])
+    return _C['o1']
+def o1_tip(t):                # where the brush is: it writes a word, then moves on to the next; at last it goes away
+    L,w,E=o1_words(); i=int(np.clip(np.searchsorted(E,t,'right')-1,0,5)); q=w[i]; e=E[i]+(E[i+1]-E[i])*q.len/(q.len+60); x,y,l=q.tip(min(1,max(0,(t-E[i])/(e-E[i])))); inn=1-ss(0,E[0],t); away=ss(E[6]+.05,E[6]+.95,t)
+    if t>e and i<5: v=ss(e,E[i+1],t); a,b,_=w[i+1].tip(0); x,y=lerp(x,a,v),lerp(y,b,v); l=max(l,2*sin(pi*v))
+    return x+520*away+260*inn,y-1000*away-620*inn-26*l,l+2*away+inn
+def o1(g,t):                  # a brush writes the title. A light passes, and it is the first page of the printed book, with its two pictures. Then into the right one, where Гэсэр is
+    L,w,E=o1_words(); p=ss(*O1['into'],t); g.lx=lerp(760,1500,p); g.ly=390; look(g,lerp(960,W-300,p),lerp(540,470,p),(1.03+.004*t)*(1-p)+1.95*p)
+    g.f(rect(-200,-200,W+200,H+200),'#0a0910'); P=rect(90,120,W-90,H-240); g.grad(P,'#15131c','#08070c',0,100,0,900); g.leaf(P,1,5); g.leaf(rect(108,138,W-108,H-258),.8,1.8)
+    s=ss(*O1['light'],t); X=lerp(40,1900,s)      # how far the light has come
+    for x0,x1,c0,c1,f in((130,470,'#101c48','#2a1a3a',leaf_l),(W-470,W-130,'#2a1024','#5a2420',leaf_r)):
+        P=rect(x0,160,x1,H-280)
+        if X>x0: g.clip(rect(x0,160,min(x1,X),H-280)); g.grad(P,c0,c1,0,160,0,H-280); f(g,t); g.pop()
+        g.leaf(P,1,4); g.leaf(rect(x0+9,169,x1-9,H-289),.8,1.4)
+    if s<1:                   # written, right of the light
+        g.clip(rect(X if s else -200,60,W+200,900))
+        for i,q in enumerate(w):
+            e=E[i]+(E[i+1]-E[i])*q.len/(q.len+60)
+            if t>=e: P=at(*L[i]); c=max(0,1-(t-e)/.5); g.leaf(P,1,0,mix(GOLD,'#ffeeb0',.6*c),glow=.25+.3*c); g.leaf(P,1,2.,glow=.25)
+            elif t>E[i]: q.draw(g,(t-E[i])/(e-E[i]))
+        g.pop()
+    if s>0:                   # printed, left of it: the same letters, cut broader
+        g.clip(rect(-200,60,X if s<1 else W+200,900)); h=.2+.5*exp(-max(0,t-O1['light'][0]-.8)/.6); [(g.leaf(P,1,0,GOLD,glow=h),g.leaf(P,1,6.,glow=h)) for P in(at(*q) for q in L)]; g.pop()
+        if s<1: k=sin(pi*s)**.5; g.halo(X,480,190,'#ffd98a',.75*k,.5,ry=520); g.halo(X,480,36,'#fff2cf',.9*k,.9,ry=430)
+    if t<E[6]+1.1:            # the way of the last third of a second bends the hair and swings the tassel
+        x,y,l=o1_tip(t); a,b=o1_tip(t-.2),o1_tip(t-.32); g.halo(x,y,70,'#ffe0a0',.5*(1-.6*min(1,l)),.4); bir(g,x,y,l,((x-a[0])*2.5+(x-b[0])*1.56,(y-a[1])*2.5+(y-b[1])*1.56),t,1.12)
     g.pop()
 def o2(g,t):
     g.ly=380; sky(g,'#0b1238','#2a2a6a','#7a2a3a',stars=160,t=t,h=900); sun(g,960,560,200,t,CINN,40); rays(g,960,560,330,1400,90,t,.28)
@@ -640,26 +666,36 @@ def l1(g,t):
     Q=crp([(470,520),(700,500),(1000,540),(1110,510),(1060,400),(870,390),(1040,330),(1330,420),(1640,410)],False,20); n=int(len(Q)*k); 
     q=(len(Q)-1)*k; n=min(int(q),len(Q)-2); x,y=lerp2(Q[n],Q[n+1],q-n)
     if t>1.3: g.layer(ss(1.3,2.1,t)); g.leaf(poly(list(Q[:n+1])+[(x,y)],False),1,7,GOLD,glow=.4) if n>1 else None; g.halo(x,y-40,200,'#ffd070',.8,.4); horse(g,x,y+8,.42,1,'bay',t*7,'gallop',t=t,rider=rider(CINN,hd=GES(),cape=LAPIS,t=t)); g.pop()
+SCR=dict(z=140,x=(-283,-30,66,254,376,578),y=-300)
+def scribe_words():
+    if 'scribe' not in _C: P=[hand_word(i,SCR['z']) for i in range(6)]; L=[(p,x,SCR['y']-p.getBounds().top()) for p,x in zip(P,SCR['x'])]; _C['scribe']=([Written(i,*q,SCR['z']) for i,q in enumerate(L)],L)
+    return _C['scribe']
+def scribe_k(u): return 6*ss(-.6,5.6,u)*1.02      # which word he is at, and how far
+def scribe_tip(k):            # where the pen is: 78 % of the time in the word, then on to the next
+    w,L=scribe_words(); i=int(min(5,max(0,floor(k)))); x,y,l=w[i].tip(min(1,max(0,(k-i)/.78)))
+    if k-i>.78 and i<5: v=ss(.78,1,k-i); a,b,_=w[i+1].tip(0); x,y,l=lerp(x,a,v),lerp(y,b,v),max(l,2*sin(pi*v))
+    return x,y,l
 def scribe(g,u,t):      # l2: the other chapters, written by hand in gold on black paper
-    W6=['ᠠᠷᠪᠠᠨ','ᠵᠦᠭ\u202fᠦᠨ','ᠡᠵᠡᠨ','ᠭᠡᠰᠡᠷ','ᠬᠠᠭᠠᠨ\u202fᠤ','ᠲᠤᠭᠤᠵᠢ']; g.lx,g.ly=1240,420; g.rad(rect(0,0,W,H),'#4a3220','#0c0808',1100,520,1300); look(g,960+14*u,540,1.03+.012*u); lamp(g,1800,560,3.4,t); g.halo(1500,520,900,'#ffb050',.35)
+    w,L=scribe_words(); g.lx,g.ly=1240,420; g.rad(rect(0,0,W,H),'#4a3220','#0c0808',1100,520,1300); look(g,960+14*u,540,1.03+.012*u); lamp(g,1800,560,3.4,t); g.halo(1500,520,900,'#ffb050',.35)
     for j in(3,2,1): g.push(900-22*j,560+20*j,-.012*j); g.body(rect(-720,-370,720,370,8),'#0e0c14',GOLD,3,.3,.1,16); g.pop()
     g.push(900,540); g.body(rect(-720,-370,720,370,8),'#100e18',GOLD,4,.3,.12,24); g.leaf(rect(-690,-340,690,340),1,5); g.leaf(rect(-674,-324,674,324),.8,2); g.push(-500,10,0,1.1); g.halo(0,0,200,'#6a4ab0',.4); g.leaf(circ(0,0,150),1,4); g.leaf(circ(0,0,162),.7,1.6); rays(g,0,0,152,182,48,t,.6); g.clip(circ(0,0,147)); horse(g,-22,112,.6,1,'bay',t*6,'gallop',t=t,rider=rider(CINN,hd=GES(),cape=LAPIS,t=t)); g.pop(); g.pop()
-    w=6*ss(-.6,5.6,u)*1.02; tip=None
-    for i,q in enumerate(W6):
-        Pm,l=mongol(q,164); b=Pm.getBounds(); x=-230+i*164; f=min(1,max(0,(w-i)/.74)); top,bot=-306+b.top(),-306+b.bottom(); m=ss(0,1,min(1,max(0,(w-i+.26)/.26)))      # the hand moves on to the next column
-        if tip and 0<m<1: tip=(lerp(tip[0],x,m),lerp(tip[1],top,m)-50*sin(pi*m))
-        if f<=0: continue
-        g.push(x-(b.left()+b.right())/2,-306); g.clip(rect(b.left()-20,b.top()-20,b.right()+20,b.top()+(b.bottom()-b.top()+8)*f)); g.leaf(Pm,1,0,GOLD,glow=.25*(1-f)); g.pop(); g.pop()
-        tip=(x+9*sin(f*l/9)*min(1,8*f,8*(1-f)),lerp(top,bot,f))
-    if tip: x,y=tip; g.halo(x,y,60,'#ffe0a0',.5,.4); P=limb([(x+210,y+10),(x+420,y+240),(x+760,y+640),(x+1100,y+1060)],[54,84,120,150],12); g.body(P,LAPIS,GOLD,4,.45,.2,18); g.pat(P,'cloud',1.5,.6); g.body(limb([(x+160,y-46),(x+226,y+30)],[44,56],2),'#c89a3a',GOLD,3); g.body(limb([(x+18,y-26),(x+176,y-262)],[8,7],2),UMB,GOLD,2.4); g.f(poly([(x,y),(x+8,y-36),(x+32,y-20)]),'#f0c860'); hand(g,x+132,y-82,-2.62,SKIN,'fist',5.2)
+    k=scribe_k(u)
+    for i,q in enumerate(w):  # stroke by stroke, as in the opening
+        f=(k-i)/.78
+        if f>=1: P=at(*L[i]); g.leaf(P,1,0,GOLD,glow=.12); g.leaf(P,1,2.)
+        elif f>0: q.draw(g,f)
+    x,y,l=scribe_tip(k); y-=22*l; hx_,hy=np.mean([scribe_tip(scribe_k(u+.022*j))[:2] for j in range(-4,5)],0); c=min(1,46/(hypot(hx_-x,hy-y)+1e-6)); hx_,hy=x+(hx_-x)*c,y+(hy-y)*c      # the pen follows every stroke, the arm goes more calmly, but never far behind
+    g.halo(x,y,60,'#ffe0a0',.5*(1-.6*min(1,l)),.4); P=limb([(hx_+210,hy+10),(hx_+420,hy+240),(hx_+760,hy+640),(hx_+1100,hy+1060)],[54,84,120,150],12); g.body(P,LAPIS,GOLD,4,.45,.2,18); g.pat(P,'cloud',1.5,.6); g.body(limb([(hx_+160,hy-46),(hx_+226,hy+30)],[44,56],2),'#c89a3a',GOLD,3)
+    p,n=np.array([x,y]),np.array([hx_+82-x,hy-112-y]); n/=np.hypot(*n); m=np.array([-n[1],n[0]]); g.body(limb([tuple(p+n*30),tuple(p+n*308)],[8,7],2),UMB,GOLD,2.4); g.f(poly([tuple(p),tuple(p+n*36-m*9),tuple(p+n*36+m*9)]),'#f0c860'); hand(g,hx_+132,hy-82,-2.62,SKIN,'fist',5.2)
     g.pop(); g.pop()
 def l2(g,t):
     if t>=5.7: return scribe(g,t-5.7,t)
-    k=ss(3.6,5.4,t); g.lx,g.ly=960,400; tentin(g,'#3a2a1a',t) if 0 else g.rad(rect(0,0,W,H),'#4a3220','#0c0808',960,480,1200); [lamp(g,x,840,3.2,t+x) for x in(130,1790)]; look(g,960,560,1.02); words=['ᠠᠷᠪᠠᠨ','ᠵᠦᠭ\u202fᠦᠨ','ᠡᠵᠡᠨ','ᠭᠡᠰᠡᠷ','ᠬᠠᠭᠠᠨ\u202fᠤ','ᠲᠤᠭᠤᠵᠢ']
+    k=ss(3.6,5.4,t); g.lx,g.ly=960,400; tentin(g,'#3a2a1a',t) if 0 else g.rad(rect(0,0,W,H),'#4a3220','#0c0808',960,480,1200); [lamp(g,x,840,3.2,t+x) for x in(130,1790)]; look(g,960,560,1.02)
+    if 'leaf' not in _C: _C['leaf']=[at(p,x,-172-p.getBounds().top()) for p,x in zip((hand_word(i,74) for i in range(6)),(-374,-238,-180,-74,-6,94))]      # the title of the opening, cut broader for the block
     def pg(c,ink,wood):
         P=rect(-430,-240,430,240,8); g.body(P,c,GOLD,4,.35 if not wood else .55,.15,20); g.c.drawPath(rect(-406,-218,406,218),g._p(ink,1,5)); g.c.drawPath(rect(-394,-206,394,206),g._p(ink,1,2))
-        for i,w in enumerate(words): Pm,l=mongol(w,84); b=Pm.getBounds(); g.push(-330+i*76-(b.left()+b.right())/2,-l/2); g.f(Pm,ink); g.pop()
-        g.push(270,150,0,.62); g.layer(1); horse(g,0,0,1,-1,(ink,ink),0,'rear',tack=False); g.pop(); g.pop(); g.f(rect(130,-190,380,190),c,.0)
+        for P in _C['leaf']: g.f(P,ink); g.c.drawPath(P,g._p(ink,1,3.4))
+        g.push(272,136,0,.52); g.layer(1); horse(g,0,0,1,-1,(ink,ink),0,'rear',tack=False); g.pop(); g.pop(); g.f(rect(130,-190,380,190),c,.0)
     g.push(960,640,0,1,-1); pg('#5a3a20','#140a08',True); g.pop()
     if t<3.4: x=960+380*sin(t*2.4); g.push(x,520+20*cos(t*2.4),.2*sin(t)); g.body(cr([(-120,20),(-100,-30),(100,-30),(120,20),(0,44)]),'#1a1218',GOLD,3); g.body(limb([(0,-30),(0,-110)],[24,30],2),UMB,GOLD,3); g.pop(); hand(g,x-20,410,1.4,SKIN,'fist',5)
     else: y=lerp(620,330,k); g.push(960,y,-.05*k,1+.10*k); g.halo(0,0,600,'#ffe0a0',.4*k); pg('#efe2c2','#1a1014',False); g.pop()
@@ -678,7 +714,9 @@ def l4(g,t):
     g.push(700,1000,0,1.9); morin(g,46,-22); bx=-10+16*sin(t*3); g.ln([(bx-10,-46),(bx+60,-52),(bx+112,-58)],3.4,UMB,1,0,False); g.ln([(bx-6,-43),(bx+60,-48),(bx+110,-55)],1.6,IVORY,1,0,False); hand(g,bx-8,-46,0,SKIN,'fist'); hand(g,48,-150,-1.4,SKIN,'fist'); g.pop(); g.pop()
 def z1(g,t):
     k=ss(9,13,t); g.lx=960+300*sin(t*.4); g.ly=440; g.f(rect(0,0,W,H),'#07060a'); look(g,960,480,1.06-.004*t); a=1-.86*k; P=rect(90,120,W-90,H-240); g.layer(a); g.grad(P,'#14131c','#08070c',0,100,0,900); g.leaf(P,1,5); g.leaf(rect(108,138,W-108,H-258),.8,1.8); g.pat(rect(108,138,W-108,178),'lat',1.2,.7); g.pat(rect(108,H-298,W-108,H-258),'lat',1.2,.7)
-    sun(g,480,470,70,t,CINN,24); moon(g,1440,470,66,.7); [cloud(g,x,700,.6,DLAP) for x in(480,1440)]; g.pop(); Pm,l=mongol('ᠭᠡᠰᠡᠷ',330); b=Pm.getBounds(); g.push(960-(b.left()+b.right())/2,480-l/2); g.halo((b.left()+b.right())/2,l/2,420,'#ffb040',.5+.2*sin(t),.2); g.leaf(Pm,1,0,GOLD,glow=.3); g.pop(); g.pop(); sparks(g,960,860,t,50,2,500,700,'#ffd890',.7)
+    sun(g,480,470,70,t,CINN,24); moon(g,1440,470,66,.7); [cloud(g,x,700,.6,DLAP) for x in(480,1440)]; g.pop()
+    if 'z1' not in _C: P=hand_word(3,246); b=P.getBounds(); _C['z1']=at(P,960-(b.left()+b.right())/2,480-(b.top()+b.bottom())/2)
+    g.halo(960,480,420,'#ffb040',.5+.2*sin(t),.2); g.leaf(_C['z1'],1,0,GOLD,glow=.3); g.leaf(_C['z1'],1,7.,glow=.3); g.pop(); sparks(g,960,860,t,50,2,500,700,'#ffd890',.7)
 # ================================================================= chapter leaves
 def card(g,i,t=2.):
     n,ti=CH[i]; g.lx,g.ly=700+130*t,400; g.f(rect(0,0,W,H),'#0a0910'); P=rect(70,70,W-70,H-70); g.grad(P,'#15131e','#08070c',0,70,0,1000); g.leaf(P,1,5); g.leaf(rect(90,90,W-90,H-90),.8,1.8); [g.pat(q,'lat',1.3,.75) for q in(rect(90,90,W-90,134),rect(90,H-134,W-90,H-90))]
