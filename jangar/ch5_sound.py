@@ -35,7 +35,7 @@ bow=lambda t,ms,ds,v,pan=.12,send=.55:add(khuur(tuple(ms),tuple(ds)),t,v,pan,sen
 def bed(t,ms,d,v,ins='strings'): [note(ins,t,m,d,v,0,.55) for m in ms]
 def pl(t,ms,st,v,pan=-.25): [add(tov(m,i%3),t+i*st,v,pan,.3) for i,m in enumerate(ms) if m]
 # ---- e1: the host; one man sent; the lament
-o=O['e1']; A,Z,B,C=(o+q for q in e1.Scene.CUTS); rumble(o,A,.5); drum(o+.1,'x.ooxoooxo',.62); add(khoomii(38,(6,6,7,6),.9),o,.26,0,.5); bed(o,(38,45,51),3.2,.14,'low')
+o=O['e1']; A,Z,B,C,P_=(o+q for q in e1.Scene.CUTS); rumble(o,A,.5); drum(o+.1,'x.ooxoooxo',.62); add(khoomii(38,(6,6,7,6),.9),o,.26,0,.5); bed(o,(38,45,51),3.2,.14,'low')
 for i in range(12): steel(o+1.85+i*.045,.18,1500+90*(i%5),.4,-.5+i*.08)
 hit('boom',o+2.05,.8)
 bed(A,(43,50,58),2.4,.13); bed(A+2.4,(41,48,57),2.4,.13); pl(A+.35,(62,58,55,50,0,57,53),.55,.34); [step(A+2.2+i*.52+.45,.40,.2-.08*i) for i in range(4)]
@@ -43,6 +43,7 @@ bed(Z,(43,50,58),3.6,.12); pl(Z+.2,(55,0,62,0,58,0,55,0),.44,.28); bow(Z+.5,(62,
 steel(B+1.22,.10,1600,.5,-.15); hit('frame',B+1.24,.20,-.15,.3)      # he puts his helmet down
 bed(B,(38,50,57),3.6,.13); bow(B+.35,(62,65,62,60,57),(1.0,.7,.6,.6,1.6),.46); bed(B+3.7,(43,50,55,58),3.6,.16); bow(B+4.7,(58,62,60,57,55,57),(.6,.7,.5,.5,.6,1.2),.50); [sob(B+q,.13) for q in(5.1,6.3,7.1)]
 bed(C,(46,53,58,62),2.6,.19); bed(C+2.5,(41,53,57,60),2.4,.18); bow(C+.5,(62,65,67,65,62),(.6,.6,.8,.6,1.7),.46); [note('felt',C+q,m,1.6,.30,.15,.6) for q,m in((.6,74),(1.5,72),(2.5,69),(3.4,65))]
+bed(C+4.7,(43,50,58,62),1.9,.17); bow(C+4.9,(60,62),(.5,1.),.26); bed(P_,(46,53,58),3.2,.13); bed(P_+3.1,(43,50,55,58),3.2,.14); pl(P_+.2,(58,0,62,65,0,62,0,58,0,60,0,62),.5,.26); K_=o+e1.N4; bed(K_,(41,53,57,60),2.9,.18); bow(K_+.35,(65,69,67),(.6,.7,1.3),.34); hit('frame',K_+.98,.34,.1,.3); add(tov(53,0),K_+.1,.45,.1,.35)      # his khan's promise; old Tseej; Khongor's fist on his heart
 # ---- e2: they stand up; three gifts
 o=O['e2']; bed(o,(38,50,57),3.8,.12); [(hit('frame',o+t,.34,p,.3),add(tov(m,0),o+t,.55,p,.4),add(tov(m+7,1),o+t+.18,.34,p,.4)) for t,m,p in((.5,50,-.3),(1.4,53,.1),(2.25,57,.35))]
 for i,(c,m,f) in enumerate(((e2.C1,(41,53,57,60),620),(e2.C2,(43,55,58,62),1250),(e2.C3,(46,53,58,65),980))): c+=o; bed(c,m,2.7,.15+.02*i); step(c+.45,.3,-.2); steel(c+1.05,.26,f,1.4,.1); hit('frame',c+2.1,.42,0,.3); add(tov(m[1],0),c+.05,.5,-.2,.35); add(tov(m[2],1),c+.42,.34,-.2,.35)

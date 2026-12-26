@@ -48,7 +48,7 @@ function spoken(key) {
 }
 
 // Each line is spoken in one breath and then cut at its pauses (|), so that the pictures can wait for the words.   node voice_ch.mjs outdir
-const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If the khan wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / To follow you, I left everyone I had, says Sanal. / Who will think of me, out there?",
+const LINES = { e1: "A foreign khan is preparing for war. / Jangar sends Sanal to him, alone. / If the khan wants peace, he says, bring me his word. / If he wants war,| bring me his banner, and his horses. / To follow you, I left everyone I had, says Sanal. / Who will think of me, out there? / If you are in trouble, says Jangar,| I will not leave you there. / Sanal is the man for it, says wise Altan Tseej. / As clever as I am,| and as brave as Khongor.",
  e2: "Then the others stand up, one after another. / Savar gives him his axe.| Khongor gives him his sword.| Gumbe gives him his dagger.",
  e3: "On the road a lovely woman offers him food and drink. / I am in a hurry, says Sanal.| I will eat on my way back. / Then a beak of black steel grows out of her face. / She is a witch. / You would not taste my food, she cries.| Then my beak will taste your heart! / For forty-nine days she flies after him. / She has almost caught his horse,| when Khongor's sword cuts off the beak.",
  e4: "Peace, or war? asks Sanal. / The khan chooses war. / With his friends' weapons he fights his way out of the khan's hall,| and tears down the banner, / and drives away all the khan's black horses.",
