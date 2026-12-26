@@ -20,8 +20,10 @@ const mix = (a, b, p) => (Array.isArray(a) ? a.map((v, i) => lerp(v, b[i], p)) :
 const moves = (t, first, ...K) => K.reduce((v, [a, to, d = 0.7]) => mix(v, to, go(t, a, a + d)), first);
 
 // ---------------------------------------------------------------- when things happen (the words: from the pauses in the voice)
-const T = { drain: 25.33, mist: 25.5, rises: 26.0, turns: 26.25, kneels: 27.05, why: 28.18, hide: 31.14, tell: 33.37, talks: 38.95, debt: 48.51, knees: 51.32, troy: 54.67, die: 57.8, king: 61.09, still: 63.13,
-  child: 65.36, raised: 67.68, tears: 70.99, pain: 73.02, little: 74.34, goes: 78.59, keep: 81.14, fight: 82.36, away: 83.13, dark: 83.55, light: 83.85, end: 84.45 };
+const T = { drain: 25.33, mist: 25.5, rises: 26.0, turns: 26.25, kneels: 27.05, why: 28.18, hide: 31.14, tell: 33.37, talks: 38.95, debt: 48.9, knees: 51.62, troy: 54.97, die: 58.1, king: 61.6, still: 63.855,
+  child: 66.085, raised: 68.405, tears: 71.715, pain: 73.745, little: 75.065, goes: 79.315, stay: 81.86, keep: 83.4, fight: 84.35, away: 85.105, dark: 85.525, light: 85.825, end: 86.425 };
+// The times typed below were written before three of her and his lines got longer ("Mother, Zeus…", "what good their king does them", "Stay by your ships"): so much later they are now.
+const LATE = (t) => t + (t < 50 ? 0 : t < 60 ? 0.3 : t < 62.5 ? 0.51 : t < 80.7 ? 0.725 : t < 99 ? 1.975 : 0);
 
 // ---------------------------------------------------------------- who is where
 const G = 704, Z = 1.12, TZ = 1.04, TU = 168, SHIPS = [-520, -905, -1290];
@@ -84,7 +86,7 @@ function mist(t, rot, k, c, high) {
 }
 
 // ================================================================ what he asks for: the Trojans run past the two of them to the ships, and strike
-const RUN = 285, FIGHT = [{ who: 'hector', to: -385, hit: 58.58, man: 0 }, { who: 'trojan', i: 1, to: -640, hit: 59.13, man: 3 }, { who: 'trojan', i: 4, to: -900, hit: 59.58, man: 6 }];
+const RUN = 285, FIGHT = [{ who: 'hector', to: -385, hit: LATE(58.58), man: 0 }, { who: 'trojan', i: 1, to: -640, hit: LATE(59.13), man: 3 }, { who: 'trojan', i: 4, to: -900, hit: LATE(59.58), man: 6 }];
 function battle(t, rot) {
   if (!on(t, T.troy - 0.4, T.still + 0.8)) return ''; let s = '';
   const dead = 1 - go(t, T.still, T.still + 0.6), here = go(t, T.die - 0.6, T.die - 0.1), left = 1 - go(t, T.king - 0.75, T.king - 0.25);
@@ -126,7 +128,7 @@ const VIEWS = [[0, 26.75, PIC, PIC], [26.75, 28.3, 0, cam(78, 2.42, 553)], [28.3
   [35.25, 38.7, 0, cam(86, 4.8, 527)], [38.7, 40.05, 0, cam(-92, 1.72, 543)], [40.05, 43.0, 0, cam(-128, 1.8, 543)], [43.0, 47.23, 0, cam(-190, 1.95, 543)], [47.23, 48.43, 0, cam(34, 3.3, 545)], [48.43, 50.93, 0, cam(40, 3.5, 543)], [50.93, 52.03, 0, cam(86, 2.95, 585)], [52.03, 54.03, 0, cam(90, 3.05, 585)],
   [54.03, 55.33, 0, cam(150, 1.5, 541)], [55.33, 58.03, 0, cam(-560, 1.5, 541)], [58.03, 60.53, 0, cam(-700, 1.56, 543)], [60.53, 61.73, 0, cam(-704, 2.16, 562)], [61.73, 62.83, 0, cam(-700, 2.26, 562)], [62.83, 64.13, 0, cam(80, 2.5, 552)], [64.13, 65.13, 0, cam(82, 2.56, 552)],
   [65.13, 66.13, 0, cam(116, 4.2, 505)], [66.13, 67.33, 0, cam(116, 4.35, 505)], [67.33, 68.53, 0, cam(140, 2.3, 552)], [68.53, 70.53, 0, cam(144, 2.38, 552)], [70.53, 71.63, 0, cam(84, 4.5, 530)], [71.63, 74.13, 0, cam(82, 4.3, 540)], [74.13, 76.23, 0, cam(66, 1.62, 512)], [76.23, 78.03, 0, cam(66, 1.5, 512)],
-  [78.03, 79.43, 0, cam(94, 2.3, 545)], [79.43, 80.93, 0, cam(96, 2.36, 543)], [80.93, 83.13, 0, PIC], [83.13, 99, 0, PIC]];
+  [78.03, 79.43, 0, cam(94, 2.3, 545)], [79.43, 80.93, 0, cam(96, 2.36, 543)], [80.93, 83.13, 0, PIC], [83.13, 99, 0, PIC]].map(([a, b, ...v]) => [LATE(a), LATE(b), ...v]);
 VIEWS.forEach((v, i) => { if (!v[2]) v[2] = VIEWS[i - 1][3]; });
 const camera = (t) => { const [a, b, P, Q] = VIEWS.findLast((v) => t >= v[0]), p = eio(seg(t, a, b)), z = mix(P, Q, p); z[1] = Math.exp(lerp(Math.log(P[1]), Math.log(Q[1]), p)); return z; };
 
@@ -150,7 +152,7 @@ const weeps = (el, t, list) => el.querySelectorAll('.tear').forEach((e, k) => { 
 
 function anim(t, F, w, rot, half, set) {
   const E = w.el, br = Math.sin(t * 2.1), show = (ks, v) => ks.forEach((k) => { F[k].op = v ? 1 : 0; }), sea = go(t, T.drain, T.drain + 0.5);
-  show(['sh0', 'sh1', 'sh2'], on(t, 34, 66.23));     // (they come and go while only the faces are seen)
+  show(['sh0', 'sh1', 'sh2'], on(t, 34, LATE(66.23)));     // (they come and go while only the faces are seen)
   told(t, F, E); alone(t, F, E); set('fight', battle(t, rot)); set('far', waves(t, rot, half, [0], sea)); set('near', waves(t, rot, half, [1, 2], sea));
 
   // ---- Achilles. He turns to her out of the 3D picture, and at the end after her, away from us
@@ -161,12 +163,12 @@ function anim(t, F, w, rot, half, set) {
   a.querySelectorAll('.tr').forEach((g) => setT(g, 'translate(2 100) rotate(' + n1(lean) + ' 0 -128)')); E.arm.querySelectorAll('.tr').forEach((g) => setT(g, 'translate(2 100) rotate(' + n1(lean) + ' 0 -128)')); CAST.nod(a, head);
   const s = Math.sin(lean * RAD), c = Math.cos(lean * RAD), K = (x, y) => { const p = x - 2, q = y - 100 + 128; return [p * c + q * s, -p * s + q * c - 128]; };       // (a point beside him, in the measure of his body)
   const LAP = K(76, -68), KNEE = K(84, -100), HERS = K((TU - 34) / Z, -50 / Z), HERS2 = K((TU - 26) / Z, -62 / Z);
-  const na = moves(t, LAP, [T.talks + 0.2, [92, -196]], [40.55, [84, -166]], [42.5, [96, -206], 0.6], [43.6, [84, -158], 0.6], [44.4, [98, -188], 0.6], [45.3, LAP, 0.9], [T.debt - 0.35, [70, -252], 0.5], [50.23, [88, -214], 0.6], [T.knees - 0.35, HERS, 0.55], [T.troy - 0.35, [100, -212], 0.45], [T.still - 0.3, LAP], [T.goes, HERS2, 0.8], [T.goes + 2.3, [96, -190], 0.8], [T.fight + 0.2, [100, -198], 0.5], [T.away, LAP, 0.5]);
+  const na = moves(t, LAP, [T.talks + 0.2, [92, -196]], [40.55, [84, -166]], [42.5, [96, -206], 0.6], [43.6, [84, -158], 0.6], [44.4, [98, -188], 0.6], [45.3, LAP, 0.9], [T.debt - 0.35, [70, -252], 0.5], [LATE(50.23), [88, -214], 0.6], [T.knees - 0.35, HERS, 0.55], [T.troy - 0.35, [100, -212], 0.45], [T.still - 0.3, LAP], [T.goes, HERS2, 0.8], [T.goes + 2.3, [96, -190], 0.8], [T.fight + 0.2, [100, -198], 0.5], [T.away, LAP, 0.5]);
   const DOWN = hangs(a, 'fa', 6), fa = moves(t, KNEE, [T.talks + 0.55, DOWN, 0.4], [T.talks + 0.88, [-92, -212], 0.6], [45.0, DOWN, 0.5], [45.42, KNEE, 0.55], [T.knees - 0.25, HERS2, 0.55], [T.troy - 0.2, KNEE, 0.6]);
-  const fist = on(t, 45.7, T.debt - 0.2) || on(t, 55.63, T.still), rests = eio(clamp(1 - Math.hypot(na[0] - LAP[0], na[1] - LAP[1]) / 60)), aims = go(t, T.debt - 0.3, T.debt + 0.2) * (1 - go(t, 50.18, 50.78));      // (rests: his hand hangs over his shin; aims: it points to Zeus)
+  const fist = on(t, 45.7, T.debt - 0.2) || on(t, LATE(55.63), T.still), rests = eio(clamp(1 - Math.hypot(na[0] - LAP[0], na[1] - LAP[1]) / 60)), aims = go(t, T.debt - 0.3, T.debt + 0.2) * (1 - go(t, LATE(50.18), LATE(50.78)));      // (rests: his hand hangs over his shin; aims: it points to Zeus)
   CAST.use(E.arm, 'na', fist ? 'fist' : 'open', na); bend(E.arm, 'na-' + (fist ? 'fist' : 'open'), na, aims > rests ? -58 : 74, Math.max(aims, rests));
   bend(a, 'fa', fa, 62, 1 - go(t, T.talks + 0.55, T.talks + 0.9) + go(t, 45.4, 45.85));
-  weeps(a, t, [[29.3, 1.8], [30.4, 1.6], [33.0, 1.9], [34.2, 1.6], [37.2, 1.9], [45.6, 1.8], [46.7, 1.6], [63.83, 1.8], [66.03, 1.8], [69.73, 1.7]]);      // ("Child, why are you crying?"; the last one is wiped away at "without tears")
+  weeps(a, t, [[29.3, 1.8], [30.4, 1.6], [33.0, 1.9], [34.2, 1.6], [37.2, 1.9], [45.6, 1.8], [46.7, 1.6], [63.83, 1.8], [66.03, 1.8], [69.73, 1.7]].map(([a, d]) => [LATE(a), d]));      // ("Child, why are you crying?"; the last one is wiped away at "without tears")
 
   // ---- his mother: she rises out of the sea; sits down in front of him; is there; and goes again
   const M = F.the, e = E.the, up = go(t, T.rises, T.rises + 1.0), off = go(t, T.fight + 0.15, T.away + 0.45), kn = go(t, T.kneels, T.kneels + 0.85) * (1 - go(t, T.goes - 0.15, T.goes + 0.75)), here = up * (1 - off);
@@ -178,11 +180,11 @@ function anim(t, F, w, rot, half, set) {
   const cheek = [CH[0] + 19, CH[1] + 15], chin = [CHIN[0] + 12, CHIN[1] + 15], hair = [HAIR[0] + 24, HAIR[1] + 2], shoulder = [A.u + Z * 44, G - Z * 104], hand = [A.u + Z * 74, G - Z * 78], lap = [M.u - 38, G - 62], breast = [A.u + Z * 40, G - Z * 82];
   const stroke = 7 * Math.sin((t - T.why) * 2.4) * between(t, T.why, 30.9), comb = 9 * Math.sin((t - T.child) * 2.2) * between(t, T.child - 0.2, T.raised);
   const wipe = go(t, T.tears + 0.5, T.tears + 1.1), W = [cheek[0] + 2 + 3 * wipe, cheek[1] - 5 + 8 * wipe];
-  const right = moves(t, her(M.u - 46, 560), [T.kneels + 0.45, her(cheek[0], cheek[1] + stroke), 0.7], [T.hide - 0.15, her(...chin), 0.6], [T.talks, her(...hand), 0.8], [T.child - 0.45, her(hair[0] - 3, hair[1] + comb), 0.8], [T.raised + 0.1, her(...shoulder), 0.8], [T.tears - 0.2, her(...W), 0.7], [T.pain - 0.1, her(...breast), 0.7], [T.little + 0.5, her(...cheek), 0.9], [T.keep - 0.5, her(...hair), 0.8], [T.fight + 0.05, her(M.u - 78, 520), 0.8]);
+  const right = moves(t, her(M.u - 46, 560), [T.kneels + 0.45, her(cheek[0], cheek[1] + stroke), 0.7], [T.hide - 0.15, her(...chin), 0.6], [T.talks, her(...hand), 0.8], [T.child - 0.45, her(hair[0] - 3, hair[1] + comb), 0.8], [T.raised + 0.1, her(...shoulder), 0.8], [T.tears - 0.2, her(...W), 0.7], [T.pain - 0.1, her(...breast), 0.7], [T.little + 0.5, her(...cheek), 0.9], [T.stay - 0.35, her(...shoulder), 0.6], [T.keep - 0.5, her(...hair), 0.8], [T.fight + 0.05, her(M.u - 78, 520), 0.8]);
   const LOW = hangs(e, 'fa', 4), left = moves(t, her(M.u - 40, 610), [T.kneels + 0.6, her(...shoulder), 0.8], [T.talks + 2.6, her(own[0] - 3, own[1] + 15), 0.9], [T.debt - 0.4, her(...lap), 0.8], [T.still, her(own[0] - 3, own[1] + 15), 0.9], [T.child - 0.3, her(...shoulder), 0.9], [T.raised - 0.1, LOW, 0.45], [T.raised + 0.28, her(M.u + 58, 574), 0.55], [T.tears - 0.7, LOW, 0.45], [T.tears - 0.32, her(...lap), 0.55], [T.goes, her(...shoulder), 0.8], [T.fight, her(M.u - 60, 560), 0.8]);
-  const tn = moves(t, 10, [T.kneels + 0.45, 2], [T.hide - 0.15, -38, 0.6], [T.talks, 20], [T.child - 0.45, -6], [T.raised + 0.1, 24], [T.tears - 0.2, -16], [T.pain - 0.1, 6], [T.little + 0.5, 0], [T.keep - 0.5, 10], [T.fight, -14]), tl = moves(t, 30, [T.talks + 2.6, -62, 0.9], [T.debt - 0.4, 24, 0.8], [T.still, -62, 0.9], [T.child - 0.3, 24, 0.9], [T.raised, 150, 0.7], [T.tears - 0.6, 24, 0.7]);
+  const tn = moves(t, 10, [T.kneels + 0.45, 2], [T.hide - 0.15, -38, 0.6], [T.talks, 20], [T.child - 0.45, -6], [T.raised + 0.1, 24], [T.tears - 0.2, -16], [T.pain - 0.1, 6], [T.little + 0.5, 0], [T.stay - 0.35, 24, 0.6], [T.keep - 0.5, 10], [T.fight, -14]), tl = moves(t, 30, [T.talks + 2.6, -62, 0.9], [T.debt - 0.4, 24, 0.8], [T.still, -62, 0.9], [T.child - 0.3, 24, 0.9], [T.raised, 150, 0.7], [T.tears - 0.6, 24, 0.7]);
   CAST.reach(e, 'na', right, { turn: tn - k.r }); bend(e, 'fa', left, tl - k.r, 1, 1 - 2 * go(t, T.raised + 0.2, T.raised + 0.44) * (1 - go(t, T.tears - 0.4, T.tears - 0.16)));
-  weeps(e, t, [[63.73, 2.0], [64.83, 1.9], [66.13, 1.9], [66.83, 1.8], [75.23, 1.9], [76.83, 1.9]]);
+  weeps(e, t, [[63.73, 2.0], [64.83, 1.9], [66.13, 1.9], [66.83, 1.8], [75.23, 1.9], [76.83, 1.9]].map(([a, d]) => [LATE(a), d]));
   F.kid.op = kid; F.kid.y = G - 2;
 
   // ---- the thread of his life

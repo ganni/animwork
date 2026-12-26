@@ -15,7 +15,7 @@ import path from "node:path";
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", RENDERER = "/Users/suren/codes/bookish/tools-js/motion_render.mjs";
 const OUT = path.join(ROOT, "renders", "iliad", "ep1"), FPS = 24, DRAWN = 12;      // boards are drawn at half the rate
-const NAME = "ep1_rough_v22";
+const NAME = "ep1_rough_v23";
 const BOARDS = [1, 2, 6, 8, 9, 10, 11, 12, 13, 14, 15];
 const film = (name) => path.join(ROOT, "renders", "iliad", `ep1_${name}_performed_dev.mp4`);      // with the performed voice; as in v20: ep1_NAME_dev.mp4 (and mother_vase; 3 to 5 begin at 0, 71.29 and 116.833 there)
 const FILMS = {                                                        // finished scenes: each stands in ORDER in place of its boards, with its .srt beside it

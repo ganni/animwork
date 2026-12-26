@@ -239,7 +239,7 @@ const led = () => CAST.helen({ no: ['held', 'fa'], add: hand2('fa', ...FA_H, ['o
 const ASH = BODY.kit(FG.spear(0, 0, -90, 158, 150));
 const hero = () => CAST.achilles({ no: ['na'], add: hand2('na', ...NA_A, ['open', 'fist']) + inHand(CAST.arm('na-spear', ...NA_A, 'fist'), ASH) });
 // ---- the kings' ships
-const SUN = BODY.kit(FG.blazon('sun')), FLEET = [['НЭСТОР', 2, CAST.nestor()], ['ОДИССЭЙ', 4, CAST.odysseus()], ['АЯКС', 6, CAST.ajax()], ['ДИОМЭД', 0, CAST.diomedes()]];
+const SUN = BODY.kit(FG.blazon('sun')), FLEET = [['НЭСТОР', 2, CAST.nestor()], ['ОДИССЭЙ', 4, CAST.odysseus()], ['ИХ АЯКС', 6, CAST.ajax()], ['ДИОМЭД', 0, CAST.diomedes()]];
 const SAIL = 62, THERE = AT(69.6), sails = (i, t) => FL(i) + SAIL * (Math.min(t, THERE) - THERE + 1.6 + 0.7 * eo(seg(t, THERE, THERE + 1.4)));       // (behind the last ship they come to rest)
 
 const over = (k, u, y, w) => ({ k, u, y, s: 1.2, svg: V.inscrW(w, true), name: true }), word = (k, u, y, w) => ({ k, u, y, s: 1.1, svg: V.inscr(w), name: true }), RAW = (k, svg = '') => ({ k, u: 0, raw: true, svg });

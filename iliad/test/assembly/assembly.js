@@ -140,7 +140,7 @@ const PANEL = {
     { k: 'b0', u: 0, y: 330, s: 0.8, svg: bird() },
     word('iach', 8, 470, 'АХИЛЛЭС'), word('iaga', 358, 424, 'АГАМЭМНОН'), over('ical', CAL, 352, 'КАЛХАС'),
     // others of the ring, farther round
-    { k: 'pa', u: AJ + 150, s: 1, svg: tripod(0, 1.5) }, { k: 'aja', u: AJ, svg: CAST.ajax() }, word('iaja', AJ - 104, 440, 'АЯКС'), { k: 'po', u: OD + 120, s: 1, svg: cloths(0, 1.1) }, { k: 'odd', u: OD, svg: CAST.odysseus() }, over('iody', OD, 376, 'ОДИССЭЙ'),
+    { k: 'pa', u: AJ + 150, s: 1, svg: tripod(0, 1.5) }, { k: 'aja', u: AJ, svg: CAST.ajax() }, word('iaja', AJ - 104, 440, 'ИХ АЯКС'), { k: 'po', u: OD + 120, s: 1, svg: cloths(0, 1.1) }, { k: 'odd', u: OD, svg: CAST.odysseus() }, over('iody', OD, 376, 'ОДИССЭЙ'),
     { k: 'men', u: MEN2, flip: true, svg: CAST.menelaus() }, over('imen', MEN2, 366, 'МЭНЭЛАЙ'),
     // the plague: her father across the water, and the arrows that pass over her
     { k: 'sea0', u: 0, svg: '<path class="sea" d="M0 0"/>', raw: true }, { k: 'fat', u: PL - 300, svg: CAST.chryses() }, ...[250, 330, 410].map((d, i) => ({ k: 'pf' + (90 + i), u: PL + d, s: 1, svg: flame('fl') })), { k: 'chs', u: PL + 150, flip: true, s: 1.2, svg: CAST.chryseis() }, over('ichs', PL + 150, 418, 'ХРИСЭИС'), ...[0, 1, 2, 3, 4, 5].map((i) => ({ k: 'a' + i, u: PL, y: 330, s: 1.2, svg: arrow() })),

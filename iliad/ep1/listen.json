@@ -1,0 +1,67 @@
+{
+ "title": "Iliad, Episode 1: the clearer words (scenes 2, 10 and 13)",
+ "new": "renders/iliad/ep1/ep1_v23_changes.mp4",
+ "old": "renders/iliad/ep1/ep1_rough_v22.mp4",
+ "spots": [
+  {
+   "id": "sooner",
+   "at": "1:12.2-1:26.1",
+   "oldAt": "1:49.8-2:03",
+   "title": "2. He will die, only sooner",
+   "before": "The poem has begun, and the kings' ships have passed. Ajax's ship now carries his full name, ИХ АЯКС, as in the script.",
+   "ask": "Do you understand now that Achilles has little time?",
+   "epic": "His life is short, and he will die sooner than any other man (1.352, 1.416, 1.505).",
+   "ours": "That the narrator says it here, beside the dead, before the story begins."
+  },
+  {
+   "id": "debt",
+   "at": "2:14.4-2:29.6",
+   "oldAt": "11:35.8-11:50.4",
+   "title": "10. Mother, Zeus is in your debt",
+   "before": "Achilles has told his mother that the king took his prize.",
+   "ask": "Is it clear what he asks of her, and that the king is to be shown up by it?",
+   "epic": "She is to take Zeus by the knees and ask him to help the Trojans, so that the Achaeans die beside their ships and all have joy of their king (1.407-412). She once saved Zeus (1.396).",
+   "ours": "\"See what good their king does them\", in place of Homer's bitter \"have joy of their king\"."
+  },
+  {
+   "id": "stay",
+   "at": "2:45.0-2:54.0",
+   "oldAt": "12:05.6-12:13.6",
+   "title": "10. Stay by your ships",
+   "before": "Thetis has wept for him. The vase now stays two seconds longer; the 3D pictures are the same as before.",
+   "ask": "Does her hand on his shoulder go with \"Stay by your ships\"?",
+   "epic": "\"Stay by your ships, be angry with the Achaeans, and keep out of the war altogether\" (1.421-422).",
+   "ours": "The hand on his shoulder, and then on his hair."
+  },
+  {
+   "id": "promise",
+   "at": "2:59-3:33.0",
+   "oldAt": "14:26.7-14:57.5",
+   "title": "13. Zeus begins to keep his promise",
+   "before": "Zeus has nodded: he will do what Thetis asked.",
+   "ask": "Does the dream now follow from the promise? The night at the beginning is three seconds longer: too long?",
+   "epic": "Zeus lies awake, thinking how to honour Achilles, and sends the false dream (2.1-15). It looks like Nestor (2.20). The king wants to test the army first (2.73).",
+   "ours": "\"Begins to keep his promise\" and \"his army's courage\" are our words for that."
+  },
+  {
+   "id": "captain",
+   "at": "3:35.0-3:57.4",
+   "oldAt": "14:59.5-15:18.0",
+   "title": "13. Odysseus stops them",
+   "before": "The king has told his army to go home. New picture: the king's head over a row of small men, and the one who runs.",
+   "ask": "Do you understand that the king was only testing them? Does the small picture help, or is it too much?",
+   "epic": "Hera sends Athena, and Athena sends Odysseus (2.155-181). He tells the captains: it isn't right for you to be frightened like a coward, sit down and make the others sit. The king is testing them now, and soon he may strike them (2.190-193).",
+   "ours": "The picture of the test: it isn't in Homer."
+  },
+  {
+   "id": "thersites",
+   "at": "4:03.0-4:14.4",
+   "oldAt": "15:23.3-15:28.6",
+   "title": "13. Who Thersites is",
+   "before": "Odysseus has made them all sit down again. The narrator's line is new, and so are the two pictures under it.",
+   "ask": "Do you know now who this man is, before he speaks?",
+   "epic": "Everyone sat; only Thersites went on scolding. He always quarrelled with the kings, and he was lame, bent and thin-haired (2.211-219).",
+   "ours": "That he points at the king before we hear him."
+  }
+ ]
+}

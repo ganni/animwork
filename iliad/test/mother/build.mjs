@@ -13,7 +13,7 @@ import { render } from "../draw.mjs";
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, "..", "..", "..");
 const KIT = "/Users/suren/codes/bookish/the-iliad/motion", R = path.join(ROOT, "renders", "iliad", "mother"), OUT = path.join(R, "vase"), FPS = 24;
 // The pictures of the 3D scene are numbered from 1. The vase begins after number IN, and ends before number OUT + 1 goes on (make.sh has them too).
-export const IN = 606, LAST = 2027, OUT_PIC = 1680;
+export const IN = 606, LAST = 2075, OUT_PIC = 1680;
 const PICS = { in: `04_near/${String(IN).padStart(4, "0")}.png`, out: `07_near/${OUT_PIC}.png` };
 const read = (f) => readFileSync(f, "utf8"), CURVE = "format=gbrp,curves=all='0/0 0.20/0.135 0.45/0.43 0.70/0.755 0.88/0.94 1/1',scale=1920:1080:flags=lanczos";      // (the contrast of mother_render.sh)
 const png = (...a) => "data:image/png;base64," + execFileSync("ffmpeg", ["-v", "error", ...a, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 26 }).toString("base64");

@@ -18,10 +18,10 @@ const mix = (a, b, p) => a.map((v, i) => lerp(v, b[i], p)), on = (t, a, b) => t 
 
 // ---------------------------------------------------------------- when things happen (the words that fall inside a sentence: from the pauses in the voice)
 const T = {
-  dream: 4.82, like: 8.93, says: 10.0, arm: 11.32, troy: 12.2, lie: 15.07, wake: 17.2, round: 19.39, believes: 21.43,
-  test: 23.0, there: 26.0, stands: 27.31, hopeless: 28.38, home: 30.27, peek: 31.15, corn: 32.6, run: 34.1, go: 34.72, ended: 36.92, athena: 39.2, hand: 40.55, up: 41.35, against: 41.9, take: 43.25,
-  sir: 43.85, sit: 45.33, people: 46.0, mind: 48.95, blow: 53.0, you: 54.5, down: 56.45, betters: 57.35, all: 59.2, one: 60.2,
-  what: 62.25, king: 63.47, bronze: 65.79, women: 67.82, gave: 69.26, robbed: 71.86, worth: 74.24, took: 76.95, home2: 80.425, chew: 81.765, hit: 85.325, laugh: 85.725, welt: 87.875, sits: 90.365, tear: 91.885, sick: 93.415, last: 95.525, end: CUES.at(-1).end,
+  dream: 8.0, like: 11.48, says: 12.55, arm: 13.87, troy: 14.75, lie: 17.62, wake: 19.75, round: 21.94, believes: 23.98,
+  test: 25.55, there: 29.05, stands: 30.36, hopeless: 31.43, home: 33.32, peek: 34.2, corn: 35.65, run: 37.15, go: 37.77, ended: 39.97, athena: 42.25, hand: 43.6, up: 45.1, against: 45.75, take: 47.15,
+  sir: 47.75, sit: 50.9, people: 52.1, mind: 54.7, thank: 57.13, runs: 58.0, blow: 60.3, you: 61.8, down: 63.75, betters: 64.65, all: 66.5, one: 67.5, thers: 71.75, kings: 73.1,
+  what: 76.675, king: 77.895, bronze: 80.215, women: 82.245, gave: 83.685, robbed: 86.285, worth: 88.665, took: 91.375, home2: 94.85, chew: 96.19, hit: 99.75, laugh: 100.15, welt: 102.3, sits: 104.79, tear: 106.31, sick: 107.84, last: 109.95, end: CUES.at(-1).end,
 };
 NOW.all(T, LINES);                                                     // (in the reading that is heard: iliad/ep1/when.js)
 
@@ -79,7 +79,6 @@ const small = (d, w = 2.3, body = 'none') => '<path style="fill:' + body + ';str
 const WIFE = small('M-14 0 C-12 -24 -10 -42 -7 -57 L-9 -71 C-6 -77 5 -77 8 -71 L6 -57 C9 -40 13 -20 15 0 Z', 2.3, CLAY) + small('M-7 -57 H6 M-13 -7 H14') + small(ring(-10.4, -92, 4), 2, CLAY) + small('M-4.4 -74 L-5 -82 C-12 -96 3 -104 8.6 -94 L12 -88 L9.2 -86.6 C9.6 -82 7.6 -80.6 4 -81 L4.4 -74', 2.3, CLAY) + small('M8.4 -95 C2 -95 -3 -91 -5.4 -83') + small('M1 -72 C7 -69 11 -66 15 -63 L29 -70 L31 -65 L15 -57 C9 -59 3 -62 0 -65 Z', 2, CLAY);
 const CHILD = small('M-4.6 -16 V-1 H1 M4.6 -16 V-1 H10.4') + small('M-7.5 -36 C-9 -28 -10.4 -22 -11 -14 H11 C10.4 -22 8.6 -28 7 -36 C4 -39 -4 -39 -7.5 -36 Z', 2.3, CLAY) + small('M-8.8 -25 H8.8') + small('M-3.4 -38 C-11 -42 -10.6 -55 -0.6 -56 C6.4 -56.4 8.6 -51.6 9 -48.6 L11.8 -44.6 L9 -43.4 C9 -39.8 6.4 -38.8 2.8 -39', 2.3, CLAY) + small('M3 -33 L14 -41 L18 -53', 2.6);
 const TRIPOD = ['M-34 -92 C-34 -56 -18 -42 0 -42 C18 -42 34 -56 34 -92 Z', 'M-22 -48 L-31 0 M0 -42 L0 0 M22 -48 L31 0', 'M-33 -83 H33', 'M-28 -103 a9 10 0 1 1 18 0 a9 10 0 1 1 -18 0 M10 -103 a9 10 0 1 1 18 0 a9 10 0 1 1 -18 0', 'M-25 -28 H25', 'M-22 -72 l7 8 l7 -8 l7 8 l7 -8 l7 8 l7 -8'];
-const MAZE = ['M2 -31 h5 v6 h-12 v-13 h20 v21 h-28 v-29 h36 v24'];
 const tripod = () => line('M-20 -34 L-28 0 M0 -30 L0 0 M20 -34 L28 0', 4.4) + fill('M-32 -66 H32 C32 -40 18 -28 0 -28 C-18 -28 -32 -40 -32 -66 Z', '', 'fill:' + GOLD + ';' + INK) + fill('M-32 -62 H32 V-55 H-32 Z', 'red', 'stroke:#17110E;stroke-width:1.2') + [-22, 22].map((x) => '<circle cx="' + x + '" cy="-76" r="9" style="fill:none;stroke:#17110E;stroke-width:6"/><circle cx="' + x + '" cy="-76" r="9" style="fill:none;stroke:' + GOLD + ';stroke-width:2.8"/>').join('');
 
 // ---- corn: a stalk that bends, and its ear
@@ -137,7 +136,7 @@ const PANEL = {
     ...[0, 1, 2].map((i) => ({ k: 'lv' + i, u: RG + 60, y: 402, s: 0.66, svg: scratch(SHIP, 3.2) })), { k: 'thi', u: THR, svg: thersites() },
     // those who run, those who are made to sit down, Athena, Odysseus
     ...BACK.flatMap(({ k, u, m, flip }) => [{ k: 'a' + k, u, flip, s: CAST.tall(m), svg: CAST.soldier(m, { stand: true, bare: k !== 'ca0', hand: 'open', spear: false }) }, { k: 'z' + k, u, flip, s: CAST.tall(m), svg: CAST.soldier(m) }]),
-    { k: 'hdk', u: CA - 160, y: 640, s: 1, svg: CAST.head('agamemnon') }, { k: 'mz', u: CA - 168, y: 419, s: 1, svg: scratch(MAZE, 9) + scratch(MAZE, 2.8).replace('var(--ground)', 'var(--accent)') },
+    { k: 'hdk', u: CA - 92, y: 612, s: 1, flip: true, svg: CAST.head('agamemnon') }, ...LITTLE.slice(1).map((m, i) => ({ k: 'te' + i, u: CA - 196 - 42 * i, y: 446, flip: true, s: 0.27, svg: CAST.soldier(m, { stand: true, spear: false }) })),
     { k: 'ath', u: OD + 96, flip: true, svg: CAST.athena({ no: ['na'], add: CAST.arm('na', [-14, -188], [12, -158], [58, -170], 9.8, 'open', true) }) }, { k: 'ody', u: OD, svg: odysseus() }, { k: 'clo', u: OD, s: 0.94, flip: true, svg: CLOAK },
     ...['Т', 'Р', 'О', 'Й'].map((c, i) => ({ k: 'lt' + i, u: BD, y: 400, s: 1.35, svg: V.inscrW(c, true) })),
     over('iaga', AGA + 6, 352, 'АГАМЭМНОН'), word('iath', OD + 186, 470, 'АФИНА'), word('iody', OD - 92, 480, 'ОДИССЭЙ'), over('iod2', CA + 126, 352, 'ОДИССЭЙ'), word('ithi', THR - 78, 500, 'ТЭРСИТ'),
@@ -307,15 +306,18 @@ function anim(t, F, w) {
     if (k === 'co0') { walk(w, F, 'aco0', 0, 0); CAST.reach(e, 'na', [34, -146]); CAST.reach(e, 'fa', mix([-46, -176], [-26, -232], hitA), { side: 1 }); a.sy *= 1 - 0.12 * hitA; }
     a.r += -13 * hitA; if (k === 'ca0') { const wv = between(t, T.people - 0.1, T.people + 0.5, 0.2); a.r += -2 * wv; }
   });
-  const th = between(t, T.mind + 0.25, T.blow - 0.55, 0.3); F.hdk.op = F.mz.op = th; if (th) etch(E_.mz, t, T.mind + 0.75, 0, 1.9);
+  const th = between(t, T.mind + 0.25, T.blow - 0.55, 0.3); F.hdk.op = th;        // the king tests them: his eye goes along the row, and the one who runs is seen
+  if (th) { const seen = go(t, T.runs - 0.1, T.runs + 0.35); F.hdk.r = -3 * seen + 1.5 * Math.sin(t * 2.2) * (1 - seen); setT(E_.hdk.querySelector('.hd .open'), 'translate(' + n1(2.6 * Math.sin(t * 3) * (1 - seen) + 2.6 * seen) + ' 0)'); }
+  LITTLE.slice(1).forEach((m, i) => { const k = 'te' + i, o = F[k], a = T.mind + 0.45 + 0.13 * i, flees = i === 3 ? Math.max(0, t - T.runs) : 0; o.op = th * go(t, a, a + 0.3); if (!o.op) return; CAST.nod(E_[k], 3 * Math.sin(t * 2 + i) + (i < 3 ? 9 * go(t, T.runs + 0.2, T.runs + 0.6) : 0)); if (flees) { const far = 100 * flees * Math.min(1, flees * 3); o.u -= far; whole(w, k, BODY.runner(m, { d: far / 0.27, t })); } else whole(w, k, ''); });
 
   // ---- Thersites, on the spot where Achilles stood
   const H = E_.thi, z = F.thi, his = says('THERSITES', t), tb = his * Math.sin(t * 2.9), low = go(t, T.sits - 0.05, T.sits + 0.4), hitT = go(t, T.hit - 0.02, T.hit + 0.09) * (1 - 0.35 * go(t, T.hit + 0.5, T.hit + 1.3)) * (1 - 0.8 * low), jolt = t > T.hit ? Math.exp(-(t - T.hit) * 4) * Math.sin((t - T.hit) * 34) : 0;
   z.op = t >= T.one - 0.2 ? 1 : 0; const sitG = low > 0.5; H.querySelector('.low-s').style.opacity = sitG ? 0 : 1; H.querySelector('.low-k').style.opacity = sitG ? 1 : 0; setT(H.querySelector('.low-s'), 'scale(1 ' + n1(1 - 0.35 * low) + ')'); setT(H.querySelector('.w-up'), 'translate(0 ' + n1(104 * low + 12 * hitT) + ') rotate(' + n1(28 * hitT + 10 * low + 1.6 * tb + 1.4 * jolt) + ' 0 -120)'); setT(H.querySelector('.rag'), low ? 'translate(0 -140) scale(1 ' + n1(1 - 0.62 * low) + ') translate(0 140)' : '');
   z.u = THR + 14 * hitT; z.r = 0.8 * Math.sin(t * 1.9) * (1 - low);
   let arm = ['open', [56, -150]]; const lift = (a, b) => between(t, a, b, 0.25);
-  if (t < T.what) arm = ['open', [34, -142]]; else if (t < T.bronze - 0.2) arm = ['open', [80, -188 + 9 * tb]]; else if (t < T.gave - 0.1) arm = ['point', [88, -202 + 6 * tb]]; else if (t < T.robbed - 0.1) arm = ['open', mix([80, -196], [36, -176], lift(T.gave, T.robbed) * (0.6 + 0.4 * Math.sin(t * 5)))]; else if (t < T.took) arm = ['open', [94, -220 + 5 * tb]]; else if (t < T.home2 - 0.2) arm = ['point', [92, -176 + 6 * tb]]; else if (t < T.chew) arm = ['open', [-20, -248 + 6 * tb]]; else if (t < T.hit - 0.05) arm = ['point', [90, -198 + 8 * tb]]; else if (t < T.sits) arm = ['open', mix([80, -160], [18, -150], go(t, T.hit, T.hit + 0.3))]; else arm = ['open', mix([26, -140], [50, -222], between(t, T.tear + 0.25, T.sick + 0.2, 0.4))];
-  CAST.use(H, 'na', arm[0], arm[1], { side: t > T.sits ? 1 : t > T.home2 - 0.2 && t < T.chew ? -1 : 1, turn: t > T.tear && t < T.sick + 0.2 ? -60 : undefined }); CAST.nod(H, -6 + 3 * tb + 6 * bump(t, T.king, T.king + 0.8) + 18 * hitT + 16 * low, t > T.home2 && t < T.chew - 0.1 ? Math.cos(Math.PI * between(t, T.home2, T.chew, 0.25)) : 1); CAST.reach(H, 'fa', mix([-14, -140], [-40, -170], go(t, T.hit + 0.1, T.hit + 0.5) * (1 - low)), { side: 1 });
+  const quar = between(t, T.kings - 0.05, T.what - 0.35, 0.3);          // (he quarrels with the king before we hear what he says)
+  if (t < T.what) arm = quar > 0.4 ? ['point', mix([48, -150], [92, -206 + 14 * Math.sin(t * 7)], quar)] : ['open', [34 + 14 * quar, -142]]; else if (t < T.bronze - 0.2) arm = ['open', [80, -188 + 9 * tb]]; else if (t < T.gave - 0.1) arm = ['point', [88, -202 + 6 * tb]]; else if (t < T.robbed - 0.1) arm = ['open', mix([80, -196], [36, -176], lift(T.gave, T.robbed) * (0.6 + 0.4 * Math.sin(t * 5)))]; else if (t < T.took) arm = ['open', [94, -220 + 5 * tb]]; else if (t < T.home2 - 0.2) arm = ['point', [92, -176 + 6 * tb]]; else if (t < T.chew) arm = ['open', [-20, -248 + 6 * tb]]; else if (t < T.hit - 0.05) arm = ['point', [90, -198 + 8 * tb]]; else if (t < T.sits) arm = ['open', mix([80, -160], [18, -150], go(t, T.hit, T.hit + 0.3))]; else arm = ['open', mix([26, -140], [50, -222], between(t, T.tear + 0.25, T.sick + 0.2, 0.4))];
+  CAST.use(H, 'na', arm[0], arm[1], { side: t > T.sits ? 1 : t > T.home2 - 0.2 && t < T.chew ? -1 : 1, turn: t > T.tear && t < T.sick + 0.2 ? -60 : undefined }); CAST.nod(H, -6 + 3 * tb - 5 * quar * Math.sin(t * 7) +6 * bump(t, T.king, T.king + 0.8) + 18 * hitT + 16 * low, t > T.home2 && t < T.chew - 0.1 ? Math.cos(Math.PI * between(t, T.home2, T.chew, 0.25)) : 1); CAST.reach(H, 'fa', mix([-14, -140], [-40, -170], go(t, T.hit + 0.1, T.hit + 0.5) * (1 - low)), { side: 1 });
   const we = H.querySelector('.welt').style; we.opacity = go(t, T.hit + 0.02, T.hit + 0.2); we.setProperty('--swell', (0.35 + 0.8 * eo(seg(t, T.welt - 0.1, T.welt + 1.5)) + 0.07 * Math.sin(t * 7) * go(t, T.welt + 1, T.welt + 1.6)).toFixed(3));
   this.tears.forEach((g, i) => { const p = seg(t, T.tear - 0.7 + 0.9 * i, T.tear + 0.35 + 0.9 * i); g.style.opacity = p > 0 && p < 1 ? 1 : 0; setT(g, 'translate(' + n1(16 + 3 * p) + ' ' + n1(-21 + 21 * p * p) + ') scale(' + n1(0.5 + 0.7 * Math.min(1, p * 4)) + ')'); });
 
@@ -334,7 +336,7 @@ function anim(t, F, w) {
 
   // ---- the names
   F.iaga.op = on(t, T.there + 0.5, T.corn) ? go(t, T.there + 0.6, T.there + 1.0) * (t < T.home ? 1 : 1) : on(t, T.one + 1.5, T.bronze - 0.3) ? go(t, T.one + 1.6, T.one + 2) : 0; if (t > T.one) { F.iaga.u = SEAT; F.iaga.y = 350; } else F.iaga.op = 0;
-  F.iath.op = on(t, T.athena, T.against) ? go(t, T.athena + 0.9, T.athena + 1.3) : 0; F.iody.op = on(t, T.athena + 0.2, T.up) ? go(t, T.athena + 0.3, T.athena + 0.7) : 0; F.iod2.op = on(t, T.sir, T.blow - 0.55) || on(t, T.blow + 0.6, T.all) ? go(t, T.sir + 0.4, T.sir + 0.8) : 0; if (t >= T.blow - 0.55) F.iod2.u = CO + 140; F.ithi.op = between(t, T.what - 0.4, T.home2 - 0.3, 0.4);
+  F.iath.op = on(t, T.athena, T.against) ? go(t, T.athena + 0.9, T.athena + 1.3) : 0; F.iody.op = on(t, T.athena + 0.2, T.up) ? go(t, T.athena + 0.3, T.athena + 0.7) : 0; F.iod2.op = on(t, T.sir, T.blow - 0.55) || on(t, T.blow + 0.6, T.all) ? go(t, T.sir + 0.4, T.sir + 0.8) : 0; if (t >= T.blow - 0.55) F.iod2.u = CO + 140; F.ithi.op = between(t, T.thers, T.home2 - 0.3, 0.4);
   name(E_.iody, me); name(E_.iod2, me); name(E_.ithi, his); this.laughs.forEach((e) => { e.style.opacity = ha > 0.4 ? 1 : 0; }); ['iaga', 'iath', 'ines', 'idr'].forEach((x) => name(E_[x], 0.6));
 
   // ---- the real Nestor
@@ -350,9 +352,9 @@ const SHOTS = [
   [T.test - 0.25, B2 + 60, [2.0, B2 + 70, 520], [2.0, AGA - 40, 520], AGA - 40, T.there - T.test + 0.25], [T.there, AGA - 40, [2.0, AGA - 40, 520], [2.2, AGA - 20, 510]], [T.hopeless - 0.1, RG + 80, [2.2, RG + 120, 506], [2.3, RG + 100, 500]], [T.home, RG + 40, [1.95, RG + 10, 520], [2.0, RG + 10, 520]], [T.peek - 0.02, RG + 235, [4.3, AGA - 26, 426], [4.6, AGA - 26, 424]],
   [T.corn - 0.12, RG - 640, [1.75, RG - 640, 520], [1.75, RG - 690, 520]], [T.go, RG - 700, [1.75, RG - 700, 530], [1.75, SH + 90, 530], SH + 90], [T.ended, SH + 60, [1.75, SH + 60, 530], [1.75, SH - 170, 530], SH - 170],
   [T.athena, OD + 30, [2.1, OD + 50, 510], [2.4, OD + 40, 500]], [T.against, OD + 130, [2.0, OD + 130, 530], [2.0, OD + 700, 530], OD + 700], [T.against + 0.95, AGA - 80, [2.4, AGA - 90, 520], [2.5, AGA - 70, 510]],
-  [T.sir, CA + 40, [2.7, CA + 50, 500], [2.85, CA + 50, 494]], [T.people + 0.1, CA + 20, [1.95, CA + 40, 530], [2.0, CA + 40, 530]], [T.mind, CA + 20, [2.35, CA + 40, 494], [2.5, CA + 40, 486]],
+  [T.sir, CA + 40, [2.7, CA + 50, 500], [2.85, CA + 50, 494]], [T.people + 0.1, CA + 20, [1.95, CA + 40, 530], [2.0, CA + 40, 530]], [T.mind, CA - 10, [2.1, CA - 20, 500], [2.18, CA - 26, 494]],
   [T.blow - 0.55, CO + 40, [2.5, CO + 40, 520], [2.6, CO + 44, 516]], [T.you - 0.1, CO + 50, [3.4, CO + 60, 470], [3.6, CO + 60, 468]], [T.down - 0.15, CO + 40, [2.5, CO + 50, 520], [2.6, CO + 50, 520]], [T.all - 0.05, CO, [1.75, CO, 540], [1.7, CO, 540]],
-  [T.one - 0.1, RG, [1.72, RG, 540], [1.95, RG - 40, 536]], [T.what - 0.1, RG - 110, [3.4, THR - 22, 512], [3.5, THR - 20, 506]], [T.king - 0.05, RG + 80, [2.15, RG + 84, 524], [2.2, RG + 90, 522]],
+  [T.one - 0.1, RG, [1.72, RG, 540], [1.95, RG - 40, 536]], [T.thers - 0.12, RG - 110, [2.75, THR - 14, 556], [2.9, THR - 12, 552]], [T.kings - 0.08, RG + 70, [2.1, RG + 66, 530], [2.2, RG + 70, 528]], [T.what - 0.1, RG - 110, [3.4, THR - 22, 512], [3.5, THR - 20, 506]], [T.king - 0.05, RG + 80, [2.15, RG + 84, 524], [2.2, RG + 90, 522]],
   [T.bronze - 0.1, RG + 150, [2.05, RG + 176, 520], [1.72, RG + 160, 524]], [T.gave - 0.1, RG, [1.7, RG, 536], [1.76, RG, 534]], [T.robbed - 0.1, RG + 60, [2.0, RG + 70, 516], [1.84, RG + 70, 504]], [T.took - 0.1, RG + 150, [2.5, RG + 170, 560], [2.75, RG + 190, 572]],
   [T.home2 - 0.1, RG - 60, [1.95, RG - 60, 520], [2.0, RG - 70, 518]], [T.chew + 0.45, RG + 200, [3.0, SEAT - 40, 520], [3.2, SEAT - 40, 516]], [T.hit - 0.7, RG - 60, [2.1, RG - 70, 524], [2.1, RG - 64, 524]], [T.laugh + 0.1, RG, [1.7, RG, 536], [1.62, RG, 534]],
   [T.welt - 0.1, RG - 120, [4.3, THR - 10, 510], [4.6, THR - 8, 508]], [T.sits - 0.2, RG - 110, [2.6, THR + 10, 580], [2.7, THR + 10, 592]], [T.tear - 0.25, RG - 100, [4.6, THR + 34, 584], [4.9, THR + 34, 584]], [T.sick - 0.1, RG + 530, [3.6, RG + 550, 506], [3.75, RG + 552, 502]], [T.last + 0.42, RG + 530, [3.75, RG + 552, 502], [1.5, RG, 540], RG, 0.95],

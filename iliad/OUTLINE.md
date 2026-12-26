@@ -1,10 +1,10 @@
 # The Iliad: outline
 
-Nine episodes, 147:41 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
+Nine episodes, 147:22 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md`, the scripts are in `screenplay/`.
 
 | Ep. | Title | Books | Length | In 3D | Where it leaves the vase |
 |---|---|---|---|---|---|
-| 1 | The quarrel | 1-2 | 17:56 | 1:20 | The shore, and the mother |
+| 1 | The quarrel | 1-2 | 17:37 | 1:20 | The shore, and the mother |
 | 2 | The duel and the broken truce | 3-5 | 13:10 | 0:55 | Helen's loom, first and last |
 | 3 | Hector's farewell | 6-7 | 14:35 | 4:00 | The farewell |
 | 4 | The embassy | 8-10 | 15:55 | 0:45 | "There are two roads to my death" |
@@ -14,7 +14,7 @@ Nine episodes, 147:41 in all, 23:05 of it in 3D. Rules and look are in `GUIDE.md
 | 8 | The death of Hector | 20-22 | 20:50 | 3:15 | "Nobody", and the bath |
 | 9 | Priam | 23-24 | 22:05 | 8:00 | Priam in the hut |
 
-Episode 1 is as long as its cut (v20). The others are worked out from it: the narrator's real pace, the least time the pictures and silences need, and more for the moments in 3D. Length is no limit (the user, 2026-12-24): the aim is the best version, not the shortest. They need checking again against the Mongolian narration.
+Episode 1 is as long as its cut (v23). The others are worked out from it: the narrator's real pace, the least time the pictures and silences need, and more for the moments in 3D. Length is no limit (the user, 2026-12-24): the aim is the best version, not the shortest. They need checking again against the Mongolian narration.
 
 ---
 
@@ -25,19 +25,19 @@ Episode 1 is as long as its cut (v20). The others are worked out from it: the na
 | # | Scene | World | Homer | Length |
 |---|---|---|---|---|
 | 1 | The sword | Vase | 1.188-200 | 0:38 |
-| 2 | The wrath | Vase | 1.1-7 | 1:24 |
-| 3 | The father | Vase | 1.8-32 | 1:11 |
+| 2 | The wrath | Vase | 1.1-7 | 1:26 |
+| 3 | The father | Vase | 1.8-32 | 1:08 |
 | 4 | The shore | 3D | 1.33-42 | 0:46 |
 | 5 | The arrows | Vase | 1.43-53 | 0:41 |
-| 6 | The assembly | Vase | 1.53-187 | 3:00 |
-| 7 | The hand | Vase | 1.188-222 | 0:59 |
-| 8 | The staff. Nestor tries to make peace | Vase | 1.223-305 | 1:37 |
-| 9 | Briseis | Vase | 1.318-348 | 0:59 |
-| 10 | The mother | 3D, vase, 3D | 1.348-430 | 1:31 |
+| 6 | The assembly | Vase | 1.53-187 | 2:48 |
+| 7 | The hand | Vase | 1.188-222 | 0:54 |
+| 8 | The staff. Nestor tries to make peace | Vase | 1.223-305 | 1:32 |
+| 9 | Briseis | Vase | 1.318-348 | 0:55 |
+| 10 | The mother | 3D, vase, 3D | 1.348-430 | 1:33 |
 | 11 | The daughter | Vase | 1.430-492 | 0:29 |
-| 12 | The nod | Vase | 1.493-611 | 1:38 |
-| 13 | The dream | Vase | 2.1-335 | 1:37 |
-| 14 | The ships | Vase | 2.441-877 | 0:54 |
+| 12 | The nod | Vase | 1.493-611 | 1:39 |
+| 13 | The dream | Vase | 2.1-335 | 1:43 |
+| 14 | The ships | Vase | 2.441-877 | 0:52 |
 | 15 | The one who stayed | Vase | 2.685-694, 2.771-779 | 0:32 |
 
 ## Episode 2: The duel and the broken truce

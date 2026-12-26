@@ -19,8 +19,8 @@ s.music = []
 if "ILIAD" in os.environ:                                                                          # the performed reading: every sentence begins where it did, so no time here changes; but both speak low, and beside the other scenes it was too soft
     s.loud = 1.17
 # as in mother.js
-DRAIN, MIST, RISES, TURNS, KNEELS, WHY, HIDE, TALKS, DEBT, KNEES, TROY, DIE, KING, STILL, CHILD, RAISED, TEARS, PAIN, LITTLE, GOES, KEEP, FIGHT, AWAY, LIGHT = \
-    25.33, 25.5, 26.0, 26.25, 27.05, 28.18, 31.14, 38.95, 48.51, 51.32, 54.67, 57.8, 61.09, 63.13, 65.36, 67.68, 70.99, 73.02, 74.34, 78.59, 81.14, 82.36, 83.13, 83.85
+DRAIN, MIST, RISES, TURNS, KNEELS, WHY, HIDE, TALKS, DEBT, KNEES, TROY, DIE, KING, STILL, CHILD, RAISED, TEARS, PAIN, LITTLE, GOES, STAY, KEEP, FIGHT, AWAY, LIGHT = \
+    25.33, 25.5, 26.0, 26.25, 27.05, 28.18, 31.14, 38.95, 48.9, 51.62, 54.97, 58.1, 61.6, 63.855, 66.085, 68.405, 71.715, 73.745, 75.065, 79.315, 81.86, 83.4, 84.35, 85.105, 85.825
 HOLLOW = s.B(6) + 1.2
 
 
@@ -75,7 +75,7 @@ s.crowd(*[(a, 1.1 * v) for a, v in far])
 s.bed(noise(35, 140), 0.022, *far)
 s.steps(TROY - 0.2, DIE + 0.9, 0.21, 0.55, 0.4, -0.3, 3)                                          # they run past the two of them
 s.shout(DIE + 0.1, 1.9, 0.42)
-for x, p in ((58.58, 0.1), (59.13, -0.15), (59.58, -0.4)):                                        # three men fall: as in mother.js
+for x, p in ((58.88, 0.1), (59.43, -0.15), (59.88, -0.4)):                                        # three men fall: as in mother.js
     s.shield(x, 1.3, p)
     s.add(thud(88, 0.24), 0.06, p, x + 0.55)
     s.shield(x + 0.72, 0.6, p)
@@ -83,8 +83,8 @@ s.staff(KING + 0.3, 0.8, 0.05)                                                  
 
 # ---------------------------------------------------------------- she weeps
 s.turn(STILL - 0.4, 1.4, 1.0)
-breath(63.58, 0.4, 0.8, 0.15, False)
-breath(64.08, 1.1, 1.0, 0.15)
+breath(64.305, 0.4, 0.8, 0.15, False)
+breath(64.805, 1.1, 1.0, 0.15)
 touch(CHILD - 0.1, 1.1, 0.05)
 for x in np.arange(CHILD + 0.9, RAISED - 0.2, 1.43):
     touch(float(x), 0.6)
@@ -100,6 +100,7 @@ s.add(noise(1800, 5200, len(u)) * np.sin(np.pi * u / 4.6) ** 0.8 * (0.5 + 0.5 * 
 
 # ---------------------------------------------------------------- she goes, and the shore is there again
 cloth(GOES - 0.1, 0.9, 1.9, 0.15)
+touch(STAY + 0.1, 1.2)
 touch(KEEP - 0.1, 1.1)
 s.add(puff(700, 4200, 2.4, 0.35), 0.013, 0.2, FIGHT)
 s.add(puff(180, 1400, 1.3, 0.5, 1.3), 0.015, 0.3, FIGHT + 0.25)
